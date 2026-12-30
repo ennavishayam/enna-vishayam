@@ -255,6 +255,35 @@
     "umpire"
    ],
    "t": 1798623690.9044828
+  },
+  {
+   "tk": [
+    "circle",
+    "kangana",
+    "madhavan",
+    "manu",
+    "psychological",
+    "ranaut",
+    "reunite",
+    "tanu",
+    "thriller",
+    "weds"
+   ],
+   "t": 1798624921.615885
+  },
+  {
+   "tk": [
+    "announc",
+    "biopic",
+    "first",
+    "look",
+    "pawar",
+    "sharad",
+    "sule",
+    "supriya",
+    "unveil"
+   ],
+   "t": 1798624975.2490594
   }
  ],
  "drafts": [
@@ -904,6 +933,67 @@
    "image": "posts/2026-12-30/b8bd6e0f78.jpg",
    "why": [],
    "ask": 23
+  },
+  {
+   "id": "03224a3123",
+   "v": 3,
+   "t": 1798624921.6158872,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "Deccan Herald",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Kangana Ranaut and R. Madhavan reunite for a psychological thriller",
+    "highlight": [
+     "Kangana Ranaut and R. Madhavan"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Pazhaya magic, ipo thirumba varudhu!\n\n10 varushathukku apram namma fav jodi Kangana Ranautyum R. Madhavanum onna act panranga.\n\nIntha padam oru psychological thriller ah irukum nu solranga.\n\nIntha news keta odane ungalukku nyabagam varra friend-ku anuppunga.\n\n🎬 🍿",
+    "hashtags": [
+     "#KanganaRanaut",
+     "#RMadhavan",
+     "#CinemaNews",
+     "#Kollywood",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "Kangana Ranaut",
+     "R Madhavan actor",
+     "film clapperboard"
+    ],
+    "category": "cinema",
+    "character": "clapper",
+    "mood": "excited",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "Scene ready machan!",
+    "risk": "low",
+    "sources": [
+     "Deccan Herald",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": "clapper",
+     "mood": "excited",
+     "effect": "sparkle",
+     "count": 1,
+     "bg": "pink"
+    }
+   },
+   "caption": "Pazhaya magic, ipo thirumba varudhu!\n\n10 varushathukku apram namma fav jodi Kangana Ranautyum R. Madhavanum onna act panranga.\n\nIntha padam oru psychological thriller ah irukum nu solranga.\n\nIntha news keta odane ungalukku nyabagam varra friend-ku anuppunga.\n\n🎬 🍿\n\n#KanganaRanaut #RMadhavan #CinemaNews #Kollywood #TamilNadu\n\nSources: Deccan Herald, Daily Thanthi",
+   "links": [
+    "https://www.deccanherald.com/entertainment/after-tanu-weds-manu-kangana-ranaut-and-r-madhavan-reunite-for-psychological-thriller-circle-4272157",
+    "https://www.dailythanthi.com/cinema/cinemanews/kangana-and-r-madhavan-to-reunite-after-10-years"
+   ],
+   "image": "posts/2026-12-30/03224a3123.jpg",
+   "why": [],
+   "ask": 24
   }
  ],
  "posted": [
@@ -956,7 +1046,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 24
+  "2026-12-30": 27
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -986,6 +1076,6 @@
   "2026-12-30": 1
  },
  "nophoto": {
-  "2026-12-30": 2
+  "2026-12-30": 3
  }
 }
