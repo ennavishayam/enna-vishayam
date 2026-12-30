@@ -137,7 +137,7 @@ def desk(s,cs):
     for f in("stars","old"): k[f]={l:v for l,v in k[f].items() if now-v[-1]<2*86400}
     new=sum(not any(i["link"] in k["stars"] for i in c["items"]) for c in cs)
     if now-k["t"]>=C.EDITOR_EVERY_MIN*60 and new and len(cs)>1:
-        top=sorted(cs,key=lambda c:news.score(c),reverse=True)[:170]
+        top=sorted(cs,key=lambda c:news.score(c),reverse=True)[:240]
         try:
             counter(s,"desk_ai",C.EDITOR_PER_DAY)(); r=writer.editor([(", ".join(c["publishers"][:3]),c["title"]) for c in top],[d["story"]["headline"] for d in s["drafts"] if d["status"]!="needphoto"][-25:]); k["t"]=now
             if r:

@@ -21,6 +21,16 @@ FEEDS = [
     ("The Federal",      "https://thefederal.com/feeds.xml", 1, "thefederal.com", 0),
     ("Gadgets 360",      "https://feeds.feedburner.com/gadgets360-latest", 0, "gadgets360.com", 0),
     ("ScienceDaily",     "https://www.sciencedaily.com/rss/top/science.xml", 0, "sciencedaily.com", 0),
+    # more newsrooms, so that a good story finds its second source
+    ("The News Minute",  "https://www.thenewsminute.com/stories.rss", 2, "thenewsminute.com", 0),
+    ("Vikatan",          "https://www.vikatan.com/stories.rss", 2, "vikatan.com", 0),
+    ("Maalaimalar",      "https://www.maalaimalar.com/stories.rss", 2, "maalaimalar.com", 0),
+    ("OneIndia",         "https://www.oneindia.com/rss/feeds/oneindia-fb.xml", 0, "oneindia.com", 0),
+    ("Onmanorama",       "https://www.onmanorama.com/news/kerala.feeds.onmrss.xml", 0, "onmanorama.com", 0),
+    ("DNA India",        "https://www.dnaindia.com/feeds/india.xml", 0, "dnaindia.com", 0),
+    ("Free Press Journal","https://www.freepressjournal.in/stories.rss", 0, "freepressjournal.in", 0),
+    ("Telangana Today",  "https://telanganatoday.com/feed", 0, "telanganatoday.com", 0),
+    ("The Siasat Daily", "https://www.siasat.com/feed/", 0, "siasat.com", 0),
     # human stories, clever ideas, nature, science (they still need a second source like every other story)
     ("The Better India", "https://thebetterindia.com/feed", 2, "thebetterindia.com", 0),
     ("Mongabay India",   "https://india.mongabay.com/feed/", 1, "mongabay.com", 0),
@@ -48,7 +58,7 @@ CONFIRM = {"thehindu.com":"The Hindu","hindutamil.in":"Hindu Tamil Thisai","indi
  "smithsonianmag.com":"Smithsonian Magazine","space.com":"Space.com","nationalgeographic.com":"National Geographic","newscientist.com":"New Scientist","polimernews.com":"Polimer News","puthiyathalaimurai.com":"Puthiya Thalaimurai"}
 NEED_TEXT = {"RBI", "NASA"}      # skip their items that have no text
 # Same company = one source, not two.
-OWNER = {"Gadgets 360": "NDTV", "DT Next": "Thanthi group", "Daily Thanthi": "Thanthi group", "BBC News Tamil": "BBC", "BBC News": "BBC", "Hindu Tamil Thisai": "The Hindu", "The Economic Times": "Times group", "Times of India": "Times group", "The New Indian Express": "TNIE", "Dinamani": "TNIE"}
+OWNER = {"Gadgets 360": "NDTV", "DT Next": "Thanthi group", "Daily Thanthi": "Thanthi group", "Maalaimalar": "Thanthi group", "OneIndia Tamil": "OneIndia", "BBC News Tamil": "BBC", "BBC News": "BBC", "Hindu Tamil Thisai": "The Hindu", "The Economic Times": "Times group", "Times of India": "Times group", "The New Indian Express": "TNIE", "Dinamani": "TNIE"}
 AGENCIES = ("PTI", "ANI", "IANS", "UNI", "Reuters", "AFP", "AP", "Bloomberg")
 # Fact-checkers. If they call something false, the agent won't post it, and warns you if it already did.
 FACT_CHECKERS = [("BOOM", "https://www.boomlive.in/feeds.xml")]
@@ -56,7 +66,7 @@ FACT_CHECKERS = [("BOOM", "https://www.boomlive.in/feeds.xml")]
 WEAK_TITLE = r"(?i)\b(viral (videos?|photos?|pics?|posts?|clips?|trends?|reels?|memes?|on)|netizens?|internet (reacts|can't|is)|social media (reacts|users?|buzz)|reddit|horoscope|astrolog\w+|numerology|zodiac|opinion|editorial|column|sponsored|advertorial|partner(ed)? content|brand ?(connect|studio|spotlight)|press release|quiz|(best|top) deals|deals on|coupon|discount|best \d+|top \d+|rumou?rs?|gossip|good news in history)\b|^APOD|^Money Market Operations|\bauction\b.*\b(cut-?off|repo|treasury|state government securities)\b|^Weekly Statistical"
 WEAK_LINK = r"(?i)/(opinion|editorials?|columns?|blogs?|brand[\w-]*|partner[\w-]*|sponsored|press-release|astrology|horoscope|web-?stories|ampstories|deals|trending|cryptocurrency)/"
 
-MAX_AGE_HOURS   = 6      # older than this is not news any more
+MAX_AGE_HOURS   = 10     # older than this is not news any more
 SLOW_FEEDS      = {"NASA": 30, "ScienceDaily": 36, "RBI": 12, "The Better India": 36, "Mongabay India": 40, "Good News Network": 40, "Phys.org": 36}
 MAX_POSTS_DAY   = 8      # raise to 10-15 after two good weeks
 MIN_GAP_MINUTES = 25

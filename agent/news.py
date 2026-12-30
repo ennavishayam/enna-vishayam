@@ -136,17 +136,18 @@ def add(c, more):
         if any(t and len(t&k)/len(t|k)>=.8 for k in c["tks"]) or any(i["link"]==x["link"] for x in c["items"]): continue
         c["items"].append(i)
     return _done(c)
-_asked=[0]
+_asked=[0,0]
 def search(q, tk):
     """Looks for other trusted newsrooms with the same story in GDELT, the open index of world news. At most one question every 6 seconds."""
-    q=" ".join(re.findall(r"[A-Za-z0-9]{3,}",q)[:5])
-    if len(q.split())<2: return []
-    for n in range(3):
+    q=" ".join(re.findall(r"[A-Za-z0-9]{3,}",q)[:3])          # every word must match, so a few are enough
+    if len(q.split())<2 or _asked[1]>=2: return []                 # it said "too many questions" twice: leave it alone for this round
+    for n in range(2):
         w=_asked[0]+6-time.time()
         if w>0: time.sleep(w)
         r=requests.get("https://api.gdeltproject.org/api/v2/doc/doc",params=dict(query=q,mode="artlist",format="json",maxrecords=75,timespan="3d",sort="datedesc"),timeout=30,headers={"User-Agent":"EnnaVishayamBot/1.0 (news reader)"}); _asked[0]=time.time()
         if r.status_code!=429: break
-        time.sleep(8*(n+1))
+        time.sleep(8)
+    _asked[1]=_asked[1]+1 if r.status_code==429 else 0
     if r.status_code!=200: print("search:",r.status_code); return []
     try: found=r.json().get("articles") or []
     except ValueError: print("search:",r.text[:80]); return []
