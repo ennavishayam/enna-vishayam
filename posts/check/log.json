@@ -1,77 +1,122 @@
-[
- {
-  "headline": "Parliament winter session ends today",
-  "fits": true,
-  "photo": {
-   "title": "Parliament of India in New Delhi 08",
-   "by": "Pinakpani",
-   "lic": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Parliament_of_India_in_New_Delhi_08.jpg",
-   "site": "Wikimedia Commons",
-   "focus": [
-    0.5,
-    0.5
-   ]
-  }
+{
+ "posts": [],
+ "no_photo": [],
+ "good": [
+  [
+   3,
+   "zoho employee milk business chennai",
+   "https://tamil.oneindia.com/news/business/zoho-employee-quit-his-job-sold-his-emi-car-and-built-a-rs-25-crore-milk-business-in-chennai-857423.html"
+  ],
+  [
+   3,
+   "weavers handloom powerloom copy checks",
+   "https://thebetterindia.com/culture/how-to-identify-handloom-saree-vs-powerloom-keyphrase-how-to-identify-handloom-saree-12940279"
+  ],
+  [
+   3,
+   "varanasi gardener grow spinach coriander home",
+   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579"
+  ],
+  [
+   3,
+   "surat diamond firm gifts bmws cars employees",
+   "https://www.thehansindia.com/business/surat-diamond-firm-hk-designs-gifts-bmws-70-cars-and-gold-coins-to-employees-on-25th-anniversary-1157585"
+  ],
+  [
+   3,
+   "nit rourkela zero energy cooling chamber",
+   "https://www.deccanherald.com/education/nit-rourkela-develops-zero-energy-cooling-chamber-for-perishable-produce-4272065"
+  ],
+  [
+   3,
+   "iit madras quantum diamond technology",
+   "https://www.dtnext.in/news/chennai/iit-madras-advances-indias-push-for-indigenous-quantum-diamond-technology"
+  ],
+  [
+   3,
+   "ex banker barren acres forest walks",
+   "https://thebetterindia.com/sustainability/agastya-foundation-kuppam-barren-land-forest-science-campus-12956951"
+  ],
+  [
+   3,
+   "cheetahs population india cubs 2026",
+   "https://www.deccanherald.com/india/cheetahs-find-footing-in-india-as-record-36-cubs-lift-population-to-63-in-2026-highest-in-asia-4272209"
+  ],
+  [
+   3,
+   "black leopard cub bandipur forest",
+   "https://www.dailythanthi.com/news/india/rare-black-leopard-cub-found-in-bandipur-forest"
+  ],
+  [
+   3,
+   "arijit singh scooter traffic goa concert",
+   "https://www.dtnext.in/entertainment/cinema/jam-session-stuck-in-traffic-arijit-singh-rides-scooter-to-reach-goa-concert-venue"
+  ],
+  [
+   3,
+   "anjaneyar statue rameswaram 108 feet",
+   "https://www.dailythanthi.com/news/tamilnadu/work-on-the-construction-of-a-108-foot-tall-statue-of-anjaneyar-in-rameswaram-has-been-completed"
+  ],
+  [
+   2,
+   "update iphones ios cert in warning",
+   "https://www.deccanherald.com/technology/update-your-iphones-to-ios-2731-now-or-risk-a-data-breach-warns-cert-in-4272143"
+  ],
+  [
+   2,
+   "tnpsc group 4 hall ticket",
+   "https://www.dailythanthi.com/education-and-employment/tnpsc-group-4-hall-ticket-released"
+  ],
+  [
+   2,
+   "rbi new rules banks nbfcs january 1",
+   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html"
+  ],
+  [
+   2,
+   "nitin gadkari toll plaza highway plan",
+   "https://www.ndtv.com/india-news/no-more-toll-plaza-stops-nitin-gadkari-announces-big-highway-plan-12529690#publisher=newsstand"
+  ],
+  [
+   2,
+   "new year beach bans restrictions tamil nadu",
+   "https://www.dtnext.in/news/tamilnadu/new-year-2027-beach-bans-to-hotel-party-deadlines-what-are-the-restrictions-and-security-measures-across-tamil-nadu-check-here"
+  ],
+  [
+   2,
+   "lhb coaches nagercoil coimbatore express",
+   "https://www.dailythanthi.com/news/tamilnadu/good-news-for-passengers-lhb-coaches-added-to-the-nagercoilcoimbatore-express-train"
+  ],
+  [
+   2,
+   "chennai moderate rain weather forecast",
+   "https://www.thehansindia.com/chennai/moderate-rain-likely-in-3-tn-districts-today-chennai-may-receive-light-showers-1157509"
+  ],
+  [
+   1,
+   "us youtuber hyderabad offices packed 11pm",
+   "https://www.ndtv.com/offbeat/indians-are-working-us-youtuber-stunned-to-see-hyderabad-offices-packed-with-employees-at-11-pm-12529488#publisher=newsstand"
+  ],
+  [
+   1,
+   "apple depth pro ai model iphone",
+   "https://www.gadgets360.com/ai/news/apple-depth-pro-2-ai-model-iphone-camera-lidar-sensor-report-12529766"
+  ]
+ ],
+ "search": {
+  "https://www.dailythanthi.com/news/tamilnadu/work-on-the-construction-of-a-108-foot-tall-statue-of-anjaneyar-in-rameswaram-has-been-completed": [],
+  "https://tamil.oneindia.com/news/business/zoho-employee-quit-his-job-sold-his-emi-car-and-built-a-rs-25-crore-milk-business-in-chennai-857423.html": [],
+  "https://www.deccanherald.com/india/cheetahs-find-footing-in-india-as-record-36-cubs-lift-population-to-63-in-2026-highest-in-asia-4272209": [],
+  "https://www.dailythanthi.com/education-and-employment/tnpsc-group-4-hall-ticket-released": [],
+  "https://www.dtnext.in/news/chennai/iit-madras-advances-indias-push-for-indigenous-quantum-diamond-technology": [],
+  "https://www.dtnext.in/news/tamilnadu/new-year-2027-beach-bans-to-hotel-party-deadlines-what-are-the-restrictions-and-security-measures-across-tamil-nadu-check-here": [],
+  "https://www.dtnext.in/entertainment/cinema/jam-session-stuck-in-traffic-arijit-singh-rides-scooter-to-reach-goa-concert-venue": [],
+  "https://www.thehansindia.com/business/surat-diamond-firm-hk-designs-gifts-bmws-70-cars-and-gold-coins-to-employees-on-25th-anniversary-1157585": []
  },
- {
-  "headline": "Over 35 lakh bedsheets stolen from trains in four years",
-  "fits": true,
-  "photo": {
-   "title": "Bag-paper-AC-coach-Indian Railways-India631",
-   "by": "தகவலுழவன்",
-   "lic": "CC BY-SA 3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Bag-paper-AC-coach-Indian_Railways-India631.jpeg",
-   "site": "Wikimedia Commons",
-   "focus": [
-    0.5,
-    0.5
-   ]
-  }
- },
- {
-  "headline": "Sabarimala temple doors open today for Makaravilakku season",
-  "fits": true,
-  "photo": {
-   "title": "Shabarimala",
-   "by": "AnjanaMenon at Malayalam Wikipedia",
-   "lic": "CC BY-SA 3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Shabarimala.JPG",
-   "site": "Wikimedia Commons",
-   "focus": [
-    0.55,
-    0.45
-   ]
-  }
- },
- {
-  "headline": "Sri Lankan Navy arrests 10 Indian fishermen from Karaikal",
-  "fits": true,
-  "photo": {
-   "title": "Karaikal beach road",
-   "by": "Prabhu namgyel",
-   "lic": "CC BY-SA 3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Karaikal_beach_road.jpg",
-   "site": "Wikimedia Commons",
-   "focus": [
-    0.65,
-    0.65
-   ]
-  }
- },
- {
-  "headline": "Rainbow clouds light up the sky over Oslo in a rare winter show!",
-  "fits": true,
-  "photo": {
-   "title": "Polar Stratospheric Clouds",
-   "by": "Cepstral",
-   "lic": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=66607177",
-   "site": "Wikimedia",
-   "focus": [
-    0.5,
-    0.5
-   ]
-  }
- }
-]
+ "same": [
+  [
+   "https://www.dailythanthi.com/sports/cricket/bcci-mourns-demise-of-former-international-umpire-sk-bansal",
+   "https://www.deccanherald.com/sports/former-test-umpire-shyam-kumar-bansal-passes-away-at-86-4272008"
+  ]
+ ]
+}
