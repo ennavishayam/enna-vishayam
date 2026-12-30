@@ -21,6 +21,12 @@ FEEDS = [
     ("The Federal",      "https://thefederal.com/feeds.xml", 1, "thefederal.com", 0),
     ("Gadgets 360",      "https://feeds.feedburner.com/gadgets360-latest", 0, "gadgets360.com", 0),
     ("ScienceDaily",     "https://www.sciencedaily.com/rss/top/science.xml", 0, "sciencedaily.com", 0),
+    # human stories, clever ideas, nature, science (they still need a second source like every other story)
+    ("The Better India", "https://thebetterindia.com/feed", 2, "thebetterindia.com", 0),
+    ("Mongabay India",   "https://india.mongabay.com/feed/", 1, "mongabay.com", 0),
+    ("Good News Network","https://www.goodnewsnetwork.org/feed/", 1, "goodnewsnetwork.org", 0),
+    ("Phys.org",         "https://phys.org/rss-feed/breaking/", 0, "phys.org", 0),
+    ("NDTV",             "https://feeds.feedburner.com/ndtvnews-offbeat-news", 1, "ndtv.com", 0),
     # official
     ("RBI",              "https://www.rbi.org.in/pressreleases_rss.xml", 3, "rbi.org.in", 5.5),
     ("NASA",             "https://www.nasa.gov/news-release/feed/", 0, "nasa.gov", 0),
@@ -34,24 +40,34 @@ YOUTUBE = [
     ("Hindustan Times", "@hindustantimes", "hindustan times"),
     ("Times of India",  "@timesofindia",   "times of india"),
 ]
+# Second source for a good story that only one feed has: the open GDELT news index (gdeltproject.org, free for any use) is searched,
+# and ONLY these websites count. Used only to CONFIRM: we see their headline, not their report.
+CONFIRM = {"thehindu.com":"The Hindu","hindutamil.in":"Hindu Tamil Thisai","indianexpress.com":"The Indian Express","newindianexpress.com":"The New Indian Express",
+ "timesofindia.indiatimes.com":"Times of India","economictimes.indiatimes.com":"The Economic Times","hindustantimes.com":"Hindustan Times","indiatoday.in":"India Today","thenewsminute.com":"The News Minute",
+ "bbc.com":"BBC News","bbc.co.uk":"BBC News","reuters.com":"Reuters","apnews.com":"AP","theguardian.com":"The Guardian","cnn.com":"CNN","dinamani.com":"Dinamani","dinamalar.com":"Dinamalar",
+ "smithsonianmag.com":"Smithsonian Magazine","space.com":"Space.com","nationalgeographic.com":"National Geographic","newscientist.com":"New Scientist","polimernews.com":"Polimer News","puthiyathalaimurai.com":"Puthiya Thalaimurai"}
 NEED_TEXT = {"RBI", "NASA"}      # skip their items that have no text
 # Same company = one source, not two.
-OWNER = {"Gadgets 360": "NDTV", "DT Next": "Thanthi group", "Daily Thanthi": "Thanthi group", "BBC News Tamil": "BBC", "BBC News": "BBC"}
+OWNER = {"Gadgets 360": "NDTV", "DT Next": "Thanthi group", "Daily Thanthi": "Thanthi group", "BBC News Tamil": "BBC", "BBC News": "BBC", "Hindu Tamil Thisai": "The Hindu", "The Economic Times": "Times group", "Times of India": "Times group", "The New Indian Express": "TNIE", "Dinamani": "TNIE"}
 AGENCIES = ("PTI", "ANI", "IANS", "UNI", "Reuters", "AFP", "AP", "Bloomberg")
 # Fact-checkers. If they call something false, the agent won't post it, and warns you if it already did.
 FACT_CHECKERS = [("BOOM", "https://www.boomlive.in/feeds.xml")]
 # Weak stories, even from a good source: never drafted.
-WEAK_TITLE = r"(?i)\b(viral(?! (fever|infections?|disease|flu|hepatitis|load|outbreak))|netizens?|internet (reacts|can't|is)|social media (reacts|users?|buzz)|reddit|horoscope|astrolog\w+|numerology|zodiac|opinion|editorial|column|sponsored|advertorial|partner(ed)? content|brand ?(connect|studio|spotlight)|press release|quiz|(best|top) deals|deals on|coupon|discount|best \d+|top \d+|rumou?rs?|gossip|spotted|buzz)\b|^APOD|^Money Market Operations|\bauction\b.*\b(cut-?off|repo|treasury|state government securities)\b|^Weekly Statistical"
-WEAK_LINK = r"(?i)/(opinion|editorials?|columns?|blogs?|brand[\w-]*|partner[\w-]*|sponsored|press-release|astrology|horoscope|web-?stories|ampstories|deals|offbeat|trending|cryptocurrency)/"
+WEAK_TITLE = r"(?i)\b(viral (videos?|photos?|pics?|posts?|clips?|trends?|reels?|memes?|on)|netizens?|internet (reacts|can't|is)|social media (reacts|users?|buzz)|reddit|horoscope|astrolog\w+|numerology|zodiac|opinion|editorial|column|sponsored|advertorial|partner(ed)? content|brand ?(connect|studio|spotlight)|press release|quiz|(best|top) deals|deals on|coupon|discount|best \d+|top \d+|rumou?rs?|gossip|good news in history)\b|^APOD|^Money Market Operations|\bauction\b.*\b(cut-?off|repo|treasury|state government securities)\b|^Weekly Statistical"
+WEAK_LINK = r"(?i)/(opinion|editorials?|columns?|blogs?|brand[\w-]*|partner[\w-]*|sponsored|press-release|astrology|horoscope|web-?stories|ampstories|deals|trending|cryptocurrency)/"
 
 MAX_AGE_HOURS   = 6      # older than this is not news any more
-SLOW_FEEDS      = {"NASA": 30, "ScienceDaily": 36, "RBI": 12}
+SLOW_FEEDS      = {"NASA": 30, "ScienceDaily": 36, "RBI": 12, "The Better India": 36, "Mongabay India": 40, "Good News Network": 40, "Phys.org": 36}
 MAX_POSTS_DAY   = 8      # raise to 10-15 after two good weeks
 MIN_GAP_MINUTES = 25
 QUIET_HOURS     = (23, 6)     # no posts from 11 pm to 6 am
 DRAFT_EXPIRES_HOURS = 5
 ASK_PHOTO_PER_DAY   = 4       # verified stories without a free photo: how often it may ask you for one
 NEW_DRAFTS_PER_RUN  = 1
+TRIES_PER_RUN       = 5       # stories it may try to write before giving up until the next round
+EDITOR_EVERY_MIN    = 25      # how often the AI editor reads all headlines: finds the same story in different words, and picks the best
+EDITOR_PER_DAY      = 45
+LOOKUPS_PER_RUN     = 3       # good stories with one source: how many it searches a second source for, each round
 TRANSLATE_PER_DAY   = 90      # Tamil video titles turned into English so stories can be matched
 AI_CALLS_PER_DAY    = 120     # stays well inside the free quota
 DIGEST_HOUR     = 20          # evening round-up (24h clock)

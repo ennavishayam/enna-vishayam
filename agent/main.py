@@ -131,19 +131,57 @@ def translate(s,items):
     for i in items:
         if not i.get("en") and i["link"] in old: i["en"]=old[i["link"]][0]
 
+def desk(s,cs):
+    """The AI editor reads all headlines now and then. Its findings are kept by link, so they stay valid between rounds."""
+    now=time.time(); k=s.setdefault("desk",dict(t=0,same=[],stars={},old={},n=0)); k["same"]=[x for x in k["same"] if now-x[1]<2*86400]
+    for f in("stars","old"): k[f]={l:v for l,v in k[f].items() if now-v[-1]<2*86400}
+    new=sum(not any(i["link"] in k["stars"] for i in c["items"]) for c in cs)
+    if now-k["t"]>=C.EDITOR_EVERY_MIN*60 and new and len(cs)>1:
+        top=sorted(cs,key=lambda c:news.score(c),reverse=True)[:170]
+        try:
+            counter(s,"desk_ai",C.EDITOR_PER_DAY)(); r=writer.editor([(", ".join(c["publishers"][:3]),c["title"]) for c in top],[d["story"]["headline"] for d in s["drafts"] if d["status"]!="needphoto"][-25:]); k["t"]=now
+            if r:
+                same,best,old=r; print(f"editor: {len(top)} headlines, {len(same)} told in different words, {len(best)} good ones")
+                k["same"]+=[[[top[n]["items"][0]["link"] for n in g],now] for g in same]
+                for n,c in enumerate(top):
+                    l=c["items"][0]["link"]; k["stars"][l]=[*best.get(n,(0,"")),now]
+                    if n in old: k["old"][l]=[now]
+        except writer.QuotaError as e: print("editor unavailable:",e)
+    cs=news.merge(cs,[x[0] for x in k["same"]]); out=[]
+    for c in cs:
+        if any(i["link"] in k["old"] for i in c["items"]): continue
+        st=[k["stars"][i["link"]] for i in c["items"] if i["link"] in k["stars"]]
+        if st: b=max(st,key=lambda x:x[0]); c["stars"]=b[0]; c["find"]=b[1]
+        out.append(c)
+    return out
+
+def second_source(s,cs,rank):
+    """Good stories only one feed has: look for them in other trusted newsrooms. Each story is looked up at most 3 times, an hour apart."""
+    now=time.time(); f=s["found"]={l:v for l,v in s.get("found",{}).items() if now-v["t"]<2*86400}; left=C.LOOKUPS_PER_RUN
+    for c in sorted(cs,key=rank,reverse=True):
+        l=c["items"][0]["link"]; v=next((f[i["link"]] for i in c["items"] if i["link"] in f),None)
+        if not news.ready(c) and c.get("stars",0)>=2 and c.get("find") and left and not c["items"][0].get("confirm") and not(v and v["items"]) and (not v or v["n"]<3 and now-v["t"]>3600):
+            left-=1; got=[]
+            try: got=news.search(c["find"],c["tk"])
+            except Exception as e: print("search:",type(e).__name__)
+            v=f[l]=dict(t=now,n=(v or {}).get("n",0)+1,items=got); print("second source for:",c["title"][:80],"|",", ".join(i["publisher"] for i in got) or "none yet")
+        if v and v["items"]: news.add(c,[dict(i) for i in v["items"]])
+
 def find(s,ph,ch,make=True):
     items,dead=news.fetch(); day=nowist().date().isoformat()
     print(f"{len(items)} items, dead feeds: {dead}")
     if len(dead)>=len(C.FEEDS)//2 and s["warned"]!=day: s["warned"]=day; ph.say("⚠️ Many news feeds are not answering: "+", ".join(dead))
     items=news.fresh(items); translate(s,items)
     seen=[(set(x["tk"]),x.get("o")) for x in s["seen"]]; checks=facts(s,ph)
-    cs=[c for c in news.group(items) if not news.blocked(c) and not talk.muted(s,c) and not news.disputed(c["tk"],checks) and not any(news.same(c["tk"],x) and (o is None or len(c["origins"])<=o) for x,o in seen)]
     talk.tidy(s); rank=lambda c:news.score(c)+talk.bonus(s,c)
+    fresh=lambda c:not news.blocked(c) and not talk.muted(s,c) and not any(news.disputed(k,checks) for k in c["tks"]) and not any(news.same(k,x) and (o is None or len(c["origins"])<=o) for k in c["tks"] for x,o in seen)
+    cs=[c for c in news.group(items) if fresh(c)]
+    if make: cs=desk(s,cs); second_source(s,cs,rank); cs=[c for c in cs if fresh(c)]
     cs.sort(key=rank,reverse=True); made=[]; ch.cands=[c["title"]+("" if news.ready(c) else " (only one source so far, waiting)") for c in cs[:15]]
     cs=[c for c in cs if news.ready(c)]; print(len(cs),"cross-verified stories")
     if not make: return made
     count=counter(s)
-    for c in cs[:4]:
+    for c in cs[:C.TRIES_PER_RUN]:
         if len(made)>=C.NEW_DRAFTS_PER_RUN or rank(c)<3: break
         try: p,why=writer.write(c,count,talk.prefs(s)["notes"])
         except writer.QuotaError as e:
@@ -152,7 +190,7 @@ def find(s,ph,ch,make=True):
             break
         mark=dict(tk=sorted(c["tk"]),t=time.time())
         if not p and why.startswith(writer.UNVERIFIED): mark["o"]=len(c["origins"])      # look again only when one more source reports it
-        s["seen"].append(mark)
+        s["seen"]+=[dict(mark,tk=sorted(k)) for k in {frozenset(k) for k in c["tks"]}]
         if not p: print("skip:",c["title"],"|",why); continue
         d=dict(id=c["id"],v=3,t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
         p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])

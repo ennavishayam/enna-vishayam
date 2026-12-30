@@ -115,11 +115,47 @@ def group(items):
         for c in g:
             if same(tk,c["tk"]): c["items"].append(i); break
         else: g.append(dict(tk=tk,items=[i]))
-    for c in g:
-        c["publishers"]=list(dict.fromkeys(i["publisher"] for i in c["items"]))
-        c["items"].sort(key=lambda i:bool(i.get("confirm"))); c["title"]=en(c["items"][0]); c["origins"]=origins(c["items"])
-        c["id"]=hashlib.sha1(c["title"].encode()).hexdigest()[:10]
-    return g
+    return [_done(c) for c in g]
+def _done(c):
+    c["publishers"]=list(dict.fromkeys(i["publisher"] for i in c["items"]))
+    c["items"].sort(key=lambda i:bool(i.get("confirm"))); c["title"]=en(c["items"][0]); c["origins"]=origins(c["items"])
+    c["id"]=hashlib.sha1(c["title"].encode()).hexdigest()[:10]; c["tks"]=[k for k in [c["tk"]]+[tokens(en(i)) for i in c["items"]] if len(k)>=3]
+    return c
+def merge(cs, same_links):
+    """Joins groups the AI editor found to be one event told in different words. The writer cross-checks them again before anything is made."""
+    for links in same_links:
+        links=set(links); hit=[c for c in cs if any(i["link"] in links for i in c["items"])]
+        if len(hit)<2: continue
+        for c in hit[1:]: hit[0]["items"]+=c["items"]; cs=[x for x in cs if x is not c]
+        _done(hit[0])
+    return cs
+def add(c, more):
+    """Adds confirming headlines found by search. A headline printed word for word like one we have is the same agency report, not a second source."""
+    for i in more:
+        t=tokens(i["title"])
+        if any(t and len(t&k)/len(t|k)>=.8 for k in c["tks"]) or any(i["link"]==x["link"] for x in c["items"]): continue
+        c["items"].append(i)
+    return _done(c)
+_asked=[0]
+def search(q, tk):
+    """Looks for other trusted newsrooms with the same story in GDELT, the open index of world news. At most one question every 6 seconds."""
+    q=" ".join(re.findall(r"[A-Za-z0-9]{3,}",q)[:5])
+    if len(q.split())<2: return []
+    for n in range(3):
+        w=_asked[0]+6-time.time()
+        if w>0: time.sleep(w)
+        r=requests.get("https://api.gdeltproject.org/api/v2/doc/doc",params=dict(query=q,mode="artlist",format="json",maxrecords=75,timespan="3d",sort="datedesc"),timeout=30,headers={"User-Agent":"EnnaVishayamBot/1.0 (news reader)"}); _asked[0]=time.time()
+        if r.status_code!=429: break
+        time.sleep(8*(n+1))
+    if r.status_code!=200: print("search:",r.status_code); return []
+    try: found=r.json().get("articles") or []
+    except ValueError: print("search:",r.text[:80]); return []
+    out={}
+    for a in found:
+        d=str(a.get("domain","")).lower(); name=next((v for k,v in C.CONFIRM.items() if d==k or d.endswith("."+k)),None); t=clean(a.get("title"))
+        if not name or name in out or len(tokens(t)&set(tk))<2: continue
+        out[name]=dict(publisher=name,base=0,title=t,en=t,link=a.get("url",""),ts=calendar.timegm(time.strptime(a["seendate"],"%Y%m%dT%H%M%SZ")) if a.get("seendate") else int(time.time()),text="",agency="",confirm=True)
+    return list(out.values())[:4]
 
 def titles(c): return " ".join(en(i) for i in c["items"])
 def ready(c):
@@ -136,5 +172,6 @@ def score(c, now=None):
     s+=4*bool(t&set(C.LOCAL_WORDS))+1.5*bool(body&set(C.LOCAL_WORDS))+2*bool(t&set(C.USEFUL_WORDS))
     s-=1.5*bool(t&set(C.SENSITIVE))
     s-=min(6,(now-max(i["ts"] for i in c["items"]))/3600)*.8
+    if c.get("stars") is not None: s+=3*c["stars"]-2          # the AI editor: 3 = people would send this to friends, 0 = dull
     if re.match(r"(?i)(opinion|live|watch|explained|photos)\b",c["title"]): s-=6
     return s
