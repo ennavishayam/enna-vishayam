@@ -1560,6 +1560,33 @@
     "AI marked it risky"
    ],
    "msg": 41
+  },
+  {
+   "id": "welcome2026",
+   "v": 4,
+   "t": 1798645000.3242774,
+   "status": "unsent",
+   "story": {
+    "headline": "Welcome to Enna Vishayam",
+    "highlight": [],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Vanakkam! 👋\n\nSomeone always walks in and asks \"Enna vishayam?\" This page is for that moment.\n\nWe'll bring you the stories people are talking about, from Tamil Nadu and the rest of India. Short, clear and easy to read.\n\nWe check every story with at least two news sources before we post it.\n\nSo, which city are you reading from? Tell us in the comments 👇\n\n#EnnaVishayam #TamilNadu #Chennai #TamilNews #IndiaNews",
+    "button": "caption",
+    "hashtags": [],
+    "category": "tamilnadu",
+    "risk": "low",
+    "sources": [],
+    "look": {
+     "character": null
+    }
+   },
+   "caption": "Vanakkam! 👋\n\nSomeone always walks in and asks \"Enna vishayam?\" This page is for that moment.\n\nWe'll bring you the stories people are talking about, from Tamil Nadu and the rest of India. Short, clear and easy to read.\n\nWe check every story with at least two news sources before we post it.\n\nSo, which city are you reading from? Tell us in the comments 👇\n\n#EnnaVishayam #TamilNadu #Chennai #TamilNews #IndiaNews",
+   "links": [],
+   "image": "posts/2026-12-30/welcome2026.jpg",
+   "why": []
   }
  ],
  "posted": [
