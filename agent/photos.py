@@ -21,6 +21,14 @@ def _get(url, **k):
         time.sleep(min(45,max(w,4*2**n)))
     raise requests.HTTPError(f"{r.status_code} {err}")
 def _plain(x): return " ".join(html.unescape(re.sub(r"<[^>]+>"," ",str(x or ""))).split())
+def author(t):
+    """A clean photographer's name out of the free text people write."""
+    t=re.sub(r"(?i)^(this )?(photo|photograph|picture|image|file)?\s*(was |is )?(taken |made |created |shot |uploaded )?by:?\s+","",_plain(t)); t=re.sub(r"(?i)^user:","",t); t=re.sub(r"\s*[\[(<]?\s*(https?://|www\.)\S*.*$","",t); t=re.split(r"\s*(?:\(|\[|\||;| - | from |, |(?<=[a-z]{3})\. )",t)[0].strip(" .,:-[]")
+    return t if len(t)<=38 else t[:38].rsplit(" ",1)[0]
+def dull(im):
+    """Too dark, washed out or nearly without contrast: it would look weak on a post."""
+    from PIL import ImageStat
+    s=ImageStat.Stat(im.convert("L").resize((200,200))); return s.mean[0]<55 or s.mean[0]>232 or s.stddev[0]<24
 def licence(t):
     """Our short name and how freely it can be used (lower is better). None = not allowed."""
     t=t.lower().replace("_","-").strip()
@@ -35,14 +43,14 @@ def commons(q):
     for p in sorted((r.json().get("query") or {}).get("pages",{}).values(),key=lambda p:p.get("index",99)):
         i=(p.get("imageinfo") or [{}])[0]; m={k:_plain((v or {}).get("value")) for k,v in (i.get("extmetadata") or {}).items()}; l=licence(m.get("LicenseShortName",""))
         if not l or i.get("mime") not in("image/jpeg","image/png") or not _ok(i.get("width",0),i.get("height",1)) or "personality" in m.get("Restrictions","").lower(): continue
-        out.append(dict(id="c:"+p["title"],title=re.sub(r"^File:|\.\w+$","",p["title"]),about=m.get("ImageDescription","")[:200],date=m.get("DateTimeOriginal","")[:20],by=m.get("Artist","")[:40] or "Wikimedia Commons",lic=l[0],rank=l[1],url=i.get("thumburl") or i["url"],page=i.get("descriptionurl",""),site="Wikimedia Commons"))
+        out.append(dict(id="c:"+p["title"],title=re.sub(r"^File:|\.\w+$","",p["title"]),about=m.get("ImageDescription","")[:200],date=m.get("DateTimeOriginal","")[:20],by=author(m.get("Artist","")) or "Wikimedia Commons",lic=l[0],rank=l[1],url=i.get("thumburl") or i["url"],page=i.get("descriptionurl",""),site="Wikimedia Commons"))
     return out
 def openverse(q):
     r=_get("https://api.openverse.org/v1/images/",params=dict(q=q,license="cc0,pdm,by,by-sa",page_size=15)); out=[]
     for p in r.json().get("results",[]):
         l=licence(f"{p.get('license','')} {p.get('license_version') or ''}")
         if not l or not _ok(p.get("width") or 0,p.get("height") or 1) or p.get("mature"): continue
-        out.append(dict(id="o:"+str(p["id"]),title=_plain(p.get("title"))[:120],about="",date="",by=_plain(p.get("creator"))[:40] or "Unknown",lic=l[0],rank=l[1],url=p["url"],page=p.get("foreign_landing_url",""),site=str(p.get("source") or "Openverse").title()))
+        out.append(dict(id="o:"+str(p["id"]),title=_plain(p.get("title"))[:120],about="",date="",by=author(p.get("creator")) or "Unknown",lic=l[0],rank=l[1],url=p["url"],page=p.get("foreign_landing_url",""),site=str(p.get("source") or "Openverse").title()))
     return out
 def small(url): return re.sub(r"/\d+px-","/500px-",url)          # Wikimedia's own small version, for a first look
 def load(url, least=600):
@@ -75,7 +83,9 @@ def find(p, used=(), count=lambda:None):
         if len(cand)>=9: break
     good=[]
     for c in cand[:10]:
-        try: good.append((c,load(small(c["url"]),280)))
+        try:
+            im=load(small(c["url"]),280)
+            if not dull(im): good.append((c,im))
         except Exception as e: print("photo skipped:",type(e).__name__,e)
         if len(good)>=8: break
     print(len(cand),"free photos found,",len(good),"usable")
