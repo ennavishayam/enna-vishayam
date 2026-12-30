@@ -2,7 +2,8 @@
 python pro.py '{"object":"bus","count":1}' out.png scale samples"""
 import sys, json, os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import cast, studio
+import cast, studio, serious
+studio.STUDIO.update(serious.OBJ)
 from studio import *
 SF=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","fonts","Schibsted.ttf")
 def bump(m,scale,strength,rough=None,dist=.02):
@@ -63,7 +64,7 @@ def moon():
     area((-7,-5,6.5),2,2600,'#fff4e2',(0,0,2.5)); area((6,4,3),4,350,'#6f8cff',(0,0,2.5))
     return dict(cam=(0,-15,2.9),target=(-1.0,0,3.95),lens=53,catch=False)
 
-TURN={'bus':38,'metro':36,'car':34,'auto':34,'plane':42,'coin':0,'pig':28,'phone':0,'exam':-14,'newspaper':-16,'calendar':-18,'book':-22,'clapper':-16,'building':-32,'petrol':-24,'briefcase':-24,'traffic':-22,'cursor':-24,'robot':0,'heart':-16,'globe':0,'sun':-20,'gas':-8}
+TURN={'bus':38,'metro':36,'car':34,'auto':34,'plane':42,'coin':0,'pig':28,'phone':0,'exam':-14,'newspaper':-16,'calendar':-18,'book':-22,'clapper':-16,'building':-32,'petrol':-24,'briefcase':-24,'traffic':-22,'cursor':-24,'robot':0,'heart':-16,'globe':0,'sun':-20,'gas':-8,'gavel':-24,'cone':18,'candle':0}
 def single(name,n=1):
     reset('#ffffff',.22); W,H=5.7,3.15; cols=n if n<5 else (n+1)//2
     for k in range(n):
