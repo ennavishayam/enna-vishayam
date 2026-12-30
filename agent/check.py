@@ -10,7 +10,7 @@ S=[dict(headline="Parliament winter session ends today",highlight=["Parliament"]
    dict(headline="Sri Lankan Navy arrests 10 Indian fishermen from Karaikal",highlight=["10 Indian fishermen"],category="india",look=dict(tone="serious"),photo_search=["Karaikal beach","Nagapattinam fishing","fishing boats Tamil Nadu"]),
    dict(headline="Rainbow clouds light up the sky over Oslo in a rare winter show!",highlight=["Rainbow clouds"],category="science",photo_search=["nacreous clouds Oslo","nacreous clouds","polar stratospheric clouds"])]
 def main():
-    out=ROOT/"posts"/"check"; out.mkdir(parents=True,exist_ok=True); log=[]; used=[]
+    out=ROOT/"posts"/"check"; out.mkdir(parents=True,exist_ok=True); [f.unlink() for f in out.glob("*")]; log=[]; used=[]
     for n,p in enumerate(S):
         try: got=photos.find(p,used)
         except Exception as e: got=None; print(type(e).__name__,e)
