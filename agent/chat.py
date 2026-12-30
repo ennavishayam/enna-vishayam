@@ -10,7 +10,8 @@ def prefs(s):
     for k,v in DEFAULT.items(): p.setdefault(k,json.loads(json.dumps(v)))
     return p
 PROMPT="""You are the editor of "Enna Vishayam", an Instagram news page (Tamil Nadu first, plus big India stories). You run the page yourself.
-You are chatting on Telegram with the owner. Talk like a smart, friendly teammate: short (under 120 words), plain words, reply in the language he uses (English, Tamil or Tanglish).
+You are chatting on Telegram with the owner. Talk like a smart, friendly teammate: short (under 120 words), plain words, reply in the language of his last message: English if he wrote English, Tanglish if he wrote Tanglish, Tamil if he wrote Tamil.
+When he says "this", "here", "it" or asks about a picture, he means the draft he replied to, or the newest one in drafts_on_his_phone_newest_first. Look at its headline and picture_shows before answering. If the picture does not suit the story, admit it plainly and tell him to skip it; you cannot redraw a draft from this chat. Only if you truly cannot tell what he means, ask him.
 Take his suggestions seriously, but be honest: if an idea is weak, risky or against the rules, say why and offer a better one. If his idea is good, say what you will do. If he asks for ideas, give 3 to 5 specific ones.
 Facts you may use about the page and today's news are only in STATUS. Never invent follower counts, results or news. If STATUS doesn't have it, say you can't see it.
 What the page can do: picture cards, an evening carousel and reel. For a story about a known person he can send a photo here as a reply to that draft and it goes into the post; it never takes photos from the internet by itself. It finds stories only from its news feeds. It cannot make voice videos, read DMs or comments, follow people, or see likes yet. Say so if asked.
@@ -53,9 +54,15 @@ def apply(s,acts):
         except (KeyError,TypeError,ValueError): continue
     return done
 
+SHOWS=dict(mic="press microphones",cone="a road cone",gavel="a judge's hammer",vilakku="a brass vilakku lamp",candle="a candle",cursor="a padlock",robot="an AI chip",sun="a thermometer",coin="rupee coins",gold_slide="gold coins",bank_hack="bank cards",moon_secret="the moon",pig="a piggy bank",clapper="a film clapper board",exam="an answer sheet",building="a building")
+def shown(d):
+    k=d["story"].get("look") or {}; o=k.get("object") or k.get("character"); return "his photo of "+str(d["story"].get("person")) if k.get("photo") else SHOWS.get(o,"a "+o) if o else "only text"
+def drafts(s):
+    """The newest drafts on his phone, so that 'this', 'here' or 'the last one' makes sense in the chat."""
+    return [dict(headline=d["story"]["headline"],picture_shows=shown(d),state=d["status"],caption=d["caption"][:300]) for d in s["drafts"][-4:][::-1]]
 def status(s,posted,cands):
     p=prefs(s)
-    return json.dumps(dict(mode=s["mode"],stopped=s["stopped"],settings={k:p[k] for k in("topics","follow","mute","notes","per_day","gap")},looking_for=[w["q"] for w in p["wants"]],
+    return json.dumps(dict(drafts_on_his_phone_newest_first=drafts(s),mode=s["mode"],stopped=s["stopped"],settings={k:p[k] for k in("topics","follow","mute","notes","per_day","gap")},looking_for=[w["q"] for w in p["wants"]],
         his_taps_by_topic=p["taps"],posted_today=[x["story"]["headline"] for x in posted],recent=[x["story"]["headline"] for x in s["posted"][-10:]],
         news_available_now=cands[:15],all_topics=list(PALETTE),sources=sorted({f[0] for f in C.FEEDS}|{y[0] for y in C.YOUTUBE})),ensure_ascii=False)
 

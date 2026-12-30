@@ -90,7 +90,7 @@ def orders(s,ph,ch,wait=0):
         elif e.startswith("txt:"): said=True; reply(s,ph,ch,e[4:])
         elif e[:3] in("ok:","no:"):
             for d in s["drafts"]:
-                if d["id"]==e[3:] and d["status"]=="waiting": d["status"]="approved" if e[:2]=="ok" else "skipped"; talk.tap(s,d["story"]["category"],e[:2]=="ok")
+                if d["id"]==e[3:] and d["status"]=="waiting": ph.say(("✅ Approved: " if e[:2]=="ok" else "❌ Skipped: ")+d["story"]["headline"]); d["status"]="approved" if e[:2]=="ok" else "skipped"; talk.tap(s,d["story"]["category"],e[:2]=="ok")
     return said
 
 def publish(s,d,ph,ig):
@@ -200,6 +200,10 @@ def token(s,ph,ig):
     if age>=45 and s["warned"]!="tok"+day.isoformat(): s["warned"]="tok"+day.isoformat(); ph.say(f"⚠️ Instagram key is {age} days old and dies at 60. Please renew IG_TOKEN.")
 
 def release(s,ph,ig):
+    if not ig.on:                                        # posted by hand: no reason to hold it back, he chooses the time
+        for d in s["drafts"]:
+            if d["status"]=="approved": publish(s,d,ph,ig)
+        return
     for d in [d for d in s["drafts"] if d["status"]=="approved"]:
         if slot(s): print("hold:",slot(s)); break
         publish(s,d,ph,ig)
@@ -228,20 +232,26 @@ def work(s,ph,ig,ch):
         else: d["status"]="unsent"; print("draft made, phone not connected:",d["image"])
 
 def converse(s,ph,ig,ch,said):
-    """He wrote something: stay awake and answer quickly until he goes quiet."""
-    start=last=time.time()
-    while said and time.time()-last<C.CHAT_IDLE_MINUTES*60 and time.time()-start<C.CHAT_MAX_MINUTES*60:
-        if orders(s,ph,ch,25): last=time.time()
+    """After a new draft, a tap or a message: stay awake a few minutes and answer within seconds.
+    Not all day: GitHub's free runners are not meant for a bot that never sleeps."""
+    start=last=time.time(); wait=0
+    while ph.on and time.time()-start<C.CHAT_MAX_MINUTES*60:
+        before=s["offset"]; orders(s,ph,ch,wait)         # the first look is immediate: he may have tapped while a picture was being drawn
         if not s["stopped"]: release(s,ph,ig)
+        if s["offset"]!=before: said=True; last=time.time(); save(s); push("round")
+        if not said or time.time()-last>=C.CHAT_IDLE_MINUTES*60: break
+        wait=25
 
 def run():
     s=load(); ph=Phone(); ig=Instagram(); ch=talk.Chat(); talk.prefs(s); said=False
     try:
         for d in s["drafts"]:   # a crash mid-post: never post twice
             if d["status"]=="publishing": d["status"]="unsure"; ph.say("⚠️ Last run stopped while posting. Please check Instagram: "+d["story"]["headline"])
-        said=orders(s,ph,ch)
+        at=s["offset"]; orders(s,ph,ch); had={d["id"] for d in s["drafts"] if d["status"]=="waiting"}
         if not s["stopped"]: work(s,ph,ig,ch)
-        converse(s,ph,ig,ch,said)
+        new=any(d["status"]=="waiting" and d["id"] not in had for d in s["drafts"])
+        if new: save(s); push("round")
+        converse(s,ph,ig,ch,new or s["offset"]!=at)
     except Exception:
         traceback.print_exc(); ph.say("⚠️ The agent hit an error: "+traceback.format_exc().strip().splitlines()[-1][:200]); raise
     finally: save(s); push("round")

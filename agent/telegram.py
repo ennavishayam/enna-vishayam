@@ -1,5 +1,7 @@
 """Your phone remote. Only YOUR chat id is obeyed."""
 import os, json, time, requests
+def quoted(m):
+    r=m.get("reply_to_message") or {}; return " ".join((r.get("text") or r.get("caption") or "").split())[:300]
 class Phone:
     def __init__(s): s.t=os.getenv("TELEGRAM_TOKEN"); s.me=str(os.getenv("TELEGRAM_CHAT_ID",""))
     @property
@@ -50,11 +52,11 @@ class Phone:
             offset=max(offset,u["update_id"]+1)
             q=u.get("callback_query"); m=u.get("message")
             if q and str(q["from"]["id"])==s.me:
-                ev.append(q.get("data","")); s._c("answerCallbackQuery",callback_query_id=q["id"],text="Got it")
-                if q.get("message"): s._c("editMessageReplyMarkup",chat_id=s.me,message_id=q["message"]["message_id"])
+                ev.append(q.get("data","")); s._c("answerCallbackQuery",callback_query_id=q["id"],text="Got it 👍")
+                if q.get("message"): s._c("editMessageReplyMarkup",chat_id=s.me,message_id=q["message"]["message_id"])      # the buttons go away once it is done
             elif m and str(m.get("from",{}).get("id"))==s.me and (m.get("photo") or str((m.get("document") or {}).get("mime_type","")).startswith("image/")):
                 f=m["photo"][-1] if m.get("photo") else m["document"]
                 ev.append("pic:"+json.dumps(dict(file=f["file_id"],credit=(m.get("caption") or "").strip()[:60],to=(m.get("reply_to_message") or {}).get("message_id"))))
             elif m and str(m.get("from",{}).get("id"))==s.me and m.get("text","").strip():
-                x=m["text"].strip(); ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+x)
+                x=m["text"].strip(); ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+(f"[he is replying to this message: {quoted(m)}] " if quoted(m) else "")+x)
         return ev,offset
