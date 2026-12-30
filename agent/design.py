@@ -46,24 +46,48 @@ def post_html(s, art=None, handle="@ennavishayam"):
     q=lambda t:html.escape((t or "").replace("'","’")); fig=q(s.get("figure")); cap=q(s.get("figure_label"))
     fig=re.sub(r"^₹",'<span style="margin-right:.05em">₹</span>',fig)
     pic=f'<img src="data:image/webp;base64,{base64.b64encode(Path(art).read_bytes()).decode()}">' if art else ""
-    hh=210 if fig else 470 if art else 760
+    why=(s.get("impact") or "").strip(); dy=0 if why else 110; hh=(210 if fig else 470 if art else 760)+(0 if fig else dy)      # no நமக்கு என்ன? strip: everything uses the free space
     return f"""<!doctype html><meta charset=utf-8><style>{_sch()}*{{margin:0;box-sizing:border-box}}
 body{{width:1080px;height:1350px;background:linear-gradient({c0},{c1} 62%,{c2});color:{fg};font-family:S,T;position:relative;overflow:hidden}}body>*{{position:absolute}}
 .t{{left:64px;right:64px;top:50px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600}}.t b{{font:700 38px/1.2 T}}
 .h{{left:64px;right:60px;top:126px;height:{hh}px}}h1{{line-height:1;font-weight:800;letter-spacing:-.035em;text-wrap:balance}}h1 b{{color:{num};font-weight:800}}
 .g{{left:54px;top:338px;height:270px;line-height:270px;font-weight:900;letter-spacing:-.045em;color:{num};white-space:nowrap}}.c{{left:64px;top:606px;font-size:42px;letter-spacing:-.015em;font-weight:700;line-height:1.1}}
-img{{left:0;top:0;width:1080px;height:1350px}}.p{{left:0;right:0;bottom:0;height:226px;background:{panel};padding:30px 64px}}.p i{{font:700 34px/1.2 T;color:{num};display:block;margin-bottom:9px}}.p p{{font-size:36px;font-weight:600;line-height:1.2;height:88px;overflow:hidden}}.p div{{font-size:25px;font-weight:500;margin-top:10px;opacity:.8;text-align:right}}</style>
+img{{left:0;top:{dy}px;width:1080px;height:1350px}}.f{{right:64px;bottom:44px;font-size:25px;font-weight:500;opacity:.8}}.p{{left:0;right:0;bottom:0;height:226px;background:{panel};padding:30px 64px}}.p i{{font:700 34px/1.2 T;color:{num};display:block;margin-bottom:9px}}.p p{{font-size:36px;font-weight:600;line-height:1.2;height:88px;overflow:hidden}}.p div{{font-size:25px;font-weight:500;margin-top:10px;opacity:.8;text-align:right}}</style>
 <div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],[] if fig else s.get('highlight'))}</h1></div>
-{f'<div class=g id=g>{fig}</div><div class=c>{cap}</div>' if fig else ''}{pic}<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(s.get('impact'))}</p><div>{handle}</div></div>
+{f'<div class=g id=g>{fig}</div><div class=c>{cap}</div>' if fig else ''}{pic}{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p><div>{handle}</div></div>" if why else f"<div class=f>{handle}</div>"}
 <script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p'),g=e('g');let z={96 if fig else 132 if art else 150};h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>52)h.style.fontSize=(z-=2)+'px';
 if(g){{let y=270;g.style.fontSize=y+'px';while(g.offsetWidth>930&&y>120)g.style.fontSize=(y-=4)+'px'}}
 // the picture must not cover the words: shrink the headline (and the number) until they are clear of it
-const im=document.querySelector('img');if(im){{await im.decode();const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d',{{willReadFrequently:true}});x.drawImage(im,0,0,1080,1350);const A=x.getImageData(0,0,1080,1350).data;
+const im=document.querySelector('img');if(im){{await im.decode();const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d',{{willReadFrequently:true}});x.drawImage(im,0,{dy},1080,1350);const A=x.getImageData(0,0,1080,1350).data;
 const hit=el=>{{const r=document.createRange();r.selectNodeContents(el);let n=0;for(const c of r.getClientRects()){{const k=c.height;for(let j=c.top+k*.16|0;j<c.bottom-k*.2;j+=3)for(let i=c.left|0;i<c.right;i+=3)if(i>=0&&i<1080&&j>=0&&j<1350&&A[(j*1080+i)*4+3]>90)n++}}return n>6}};
 while(hit(h)&&z>84)h.style.fontSize=(z-=2)+'px';if(hit(h))b.style.zIndex=2;
 if(g){{let y=parseInt(g.style.fontSize);while(hit(g)&&y>170)g.style.fontSize=(y-=4)+'px';if(hit(g))g.style.zIndex=2;const c=document.querySelector('.c');let w=950;while(hit(c)&&w>240)c.style.maxWidth=(w-=20)+'px';if(hit(c))c.style.zIndex=2}}}}
-let q=36;while(p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';
-document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&p.scrollHeight<=p.clientHeight+3)?'1':'0'}})</script>"""
+let q=36;while(p&&p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';
+document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&(!p||p.scrollHeight<=p.clientHeight+3))?'1':'0'}})</script>"""
+
+# ---------- a story about a person, with the photo the owner sent ----------
+def photo_html(s, photo, art=None, handle="@ennavishayam"):
+    """The photo is only framed and faded into the background, never altered. In black and white, with a candle, for a death."""
+    from PIL import Image
+    w,h=Image.open(photo).size; tall=h>=w*.95; k=s.get("look") or {}; gone=k.get("object")=="candle"
+    cat=s.get("category") if s.get("category") in PALETTE else "india"; c0,c1,c2,fg,num,panel=SERIOUS if k.get("tone")=="serious" else PALETTE["tamilnadu" if k.get("tone")=="festive" else cat]
+    if s.get("figure"): s=dict(s,headline=f"{s['headline']}: {s['figure']} {s.get('figure_label','')}".strip(),highlight=[s["figure"]])
+    q=lambda t:html.escape((t or "").replace("'","’")); why=(s.get("impact") or "").strip(); low=226 if why else 0; b64=lambda f:base64.b64encode(Path(f).read_bytes()).decode()
+    box="left:330px;right:0;top:400px" if tall else "left:0;right:0;top:470px"
+    mask="linear-gradient(90deg,transparent,#000 34%),linear-gradient(transparent,#000 24%)" if tall else "linear-gradient(transparent,#000 26%)"
+    foot=c2 if panel.startswith("rgba") else panel
+    return f"""<!doctype html><meta charset=utf-8><style>{_sch()}*{{margin:0;box-sizing:border-box}}
+body{{width:1080px;height:1350px;background:linear-gradient({c0},{c1} 62%,{c2});color:{fg};font-family:S,T;position:relative;overflow:hidden}}body>*{{position:absolute}}
+.t{{left:64px;right:64px;top:50px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600}}.t b{{font:700 38px/1.2 T}}
+.h{{left:64px;right:60px;top:126px;height:{330 if tall else 380}px}}h1{{line-height:1;font-weight:800;letter-spacing:-.035em;text-wrap:balance}}h1 b{{color:{num};font-weight:800}}
+.ph{{{box};bottom:{low}px;background:url(data:image/jpeg;base64,{b64(photo)}) 50% 18%/cover;{'filter:grayscale(1);' if gone else ''}-webkit-mask:{mask};-webkit-mask-composite:source-in;mask-composite:intersect}}
+.s{{left:0;right:0;bottom:{low}px;height:190px;background:linear-gradient(transparent,{c2})}}.c{{left:-505px;top:{130 if why else 340}px;width:1080px;height:1350px;transform:scale(.68);transform-origin:50% 60%}}
+.p{{left:0;right:0;bottom:0;height:226px;background:{foot};padding:22px 64px}}.p i{{font:700 34px/1.2 T;color:{num};display:block;margin-bottom:9px}}.p p{{font-size:36px;font-weight:600;line-height:1.2;height:88px;overflow:hidden}}
+.f{{left:64px;right:64px;bottom:{20 if why else 44}px;display:flex;justify-content:space-between;font-size:25px;font-weight:500;opacity:.85}}</style>
+<div class=ph></div><div class=s></div>{f'<img class=c src="data:image/webp;base64,{b64(art)}">' if gone and art and tall else ''}<div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
+{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p></div>" if why else ""}<div class=f><span>{'Photo: '+q(s['credit']) if s.get('credit') else ''}</span><span>{handle}</span></div>
+<script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p');await Promise.all([...document.images].map(i=>i.decode()));let z=118;h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>52)h.style.fontSize=(z-=2)+'px';
+let q=36;while(p&&p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&(!p||p.scrollHeight<=p.clientHeight+3))?'1':'0'}})</script>"""
 
 # ---------- the evening reel, with characters ----------
 from .look import BG

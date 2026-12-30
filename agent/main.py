@@ -2,7 +2,7 @@
 import json, os, subprocess, sys, time, datetime as dt, traceback
 from pathlib import Path
 from . import config as C, news, writer, look, chat as talk
-from .design import Renderer, post_html
+from .design import Renderer, post_html, photo_html
 from .telegram import Phone
 from .instagram import Instagram, IGError, Unsure
 ROOT=Path(__file__).parent.parent; STATE=ROOT/"state.json"; POSTS=ROOT/"posts"
@@ -48,6 +48,33 @@ def reply(s,ph,ch,text):
     try: ph.say(ch.talk(s,today(s),text,counter(s,"chat_ai",80)))
     except writer.QuotaError: ph.say("My free AI is busy right now, so I can't chat. Please try again in a while. /status, /stop and the buttons still work.")
 
+def picture(s,ph,e):
+    """He sent a photo: put it in the draft he replied to, or the newest one that asked for a photo."""
+    from PIL import Image, ImageOps
+    import io, tempfile
+    w=[d for d in s["drafts"] if d["status"]=="waiting"]
+    d=next((d for d in w if e.get("to") and e["to"] in (d.get("msg"),d.get("ask"))),None) or (None if e.get("to") else next((d for d in reversed(w) if d.get("ask")),None))
+    if not d: ph.say("Which story is this photo for? Please send it again as a reply to that draft. It must still be waiting for your OK."); return
+    raw=ph.fetch(e["file"])
+    try: im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw or b""))).convert("RGB")
+    except Exception: ph.say("I couldn't open that photo. Please send it again as a normal photo."); return
+    if min(im.size)<400: ph.say("That photo is too small and would look blurry. Please send a bigger one."); return
+    im.thumbnail((1800,1800)); p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); art=ROOT/d["image"].replace(".jpg",".webp")
+    with tempfile.TemporaryDirectory() as t:                                  # only the finished post is saved, not his original
+        f=Path(t)/"p.jpg"; im.save(f,quality=92)
+        with Renderer() as r:
+            if not r.shot(photo_html(p,f,art if art.exists() else None,C.HANDLE),ROOT/d["image"]): ph.say("The headline doesn't fit with this photo, so I kept the earlier design."); r.shot(post_html(d["story"],art if art.exists() else None,C.HANDLE),ROOT/d["image"]); return
+    p["look"]=dict(p.get("look") or {},character=None,photo=True); d["story"]=p; d["caption"]=writer.caption(p)
+    send(ph,d,"With your photo."+("" if p["credit"] else " To add a photo credit, send the photo again with the photographer's or owner's name as its caption."),again=True)
+
+def send(ph,d,why,again=False):
+    r=ph.draft(d,ROOT/d["image"],why)
+    if not r: return False
+    if isinstance(r,dict): d["msg"]=r.get("message_id")
+    who=d["story"].get("person")
+    if who and not again: d["ask"]=ph.ask(f"📷 This story is about {who}. Send me a photo of {who} and I'll put it in the post. Use one you're allowed to use (a press photo from their team, or your own) and write the owner's name as its caption.\nNo photo? Just tap ✅ and it goes with the picture above.") or 1
+    return True
+
 def orders(s,ph,ch,wait=0):
     """Returns True if he said something, so the agent stays awake to chat."""
     ev,s["offset"]=ph.updates(s["offset"],wait); said=False
@@ -59,6 +86,7 @@ def orders(s,ph,ch,wait=0):
         elif e=="/ideas": said=True; reply(s,ph,ch,talk.IDEAS)
         elif e=="/plan":
             p=talk.prefs(s); ph.say(f"Topics: {p['topics'] or 'normal'}\nFollowing: {', '.join(p['follow']) or '-'}\nMuted: {', '.join(p['mute']) or '-'}\nLooking for: {', '.join(w['q'] for w in p['wants']) or '-'}\nStyle notes: {' | '.join(p['notes']) or '-'}\nMax posts a day: {p['per_day']}, gap {p['gap']} min")
+        elif e.startswith("pic:"): said=True; picture(s,ph,json.loads(e[4:]))
         elif e.startswith("txt:"): said=True; reply(s,ph,ch,e[4:])
         elif e[:3] in("ok:","no:"):
             for d in s["drafts"]:
@@ -131,6 +159,8 @@ def find(s,ph,ch,make=True):
             if not r.shot(post_html(p,art,C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); continue
         flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
         d["why"]=[]
+        if p["look"].get("object")=="gavel": p["person"]=""                 # never ask for a face in a crime or court story
+        if p.get("person"): d["why"].append("about "+p["person"]+", you can add a photo")
         if flags: d["why"].append("sensitive words: "+", ".join(flags[:5]))
         if str(p.get("risk")).lower()!="low": d["why"].append("AI marked it risky")
         s["drafts"].append(d); made.append(d); talk.tidy(s,c)
@@ -144,7 +174,7 @@ def evening(s,ph,ig):
     s["digest"]=day; save(s)
     from .digest import build, full
     out=POSTS/day/"digest"; imgs=[ROOT/f"posts/{day}/{p['id']}.jpg" for p in done]; slides,mp4=build(st,nowist().strftime("%d %B %Y"),out,imgs)
-    cap="Innaiku enna vishayam? Quick-ah paakalaam.\n\n"+"\n".join("• "+full(x)["headline"] for x in st)+"\n\nSources: "+", ".join(dict.fromkeys(z for x in st for z in x.get("sources",[])))+"\n\n#TamilNadu #Chennai #India #NewsInShort"
+    cap="Innaiku enna vishayam? Quick-ah paakalaam.\n\n"+"\n".join("• "+full(x)["headline"] for x in st)+"\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: "+", ".join(dict.fromkeys(z for x in st for z in x.get("sources",[])))
     sha=push("digest "+day)
     if ig.on and sha:
         for name,go in (("carousel",lambda:ig.carousel([url(p,sha) for p in slides],cap)),("reel",lambda:ig.reel(url(mp4,sha,True),cap))):
@@ -192,7 +222,7 @@ def work(s,ph,ig,ch):
         if s["mode"]=="auto" and not d["why"]:
             d["status"]="approved"
             if not slot(s): publish(s,d,ph,ig)
-        elif ph.draft(d,ROOT/d["image"],f"Verified by {', '.join(d['story']['sources'])}. Needs your OK: "+("; ".join(d["why"]) or "review mode")): d["status"]="waiting"
+        elif send(ph,d,f"Verified by {', '.join(d['story']['sources'])}. Needs your OK: "+("; ".join(d["why"]) or "review mode")): d["status"]="waiting"
         else: d["status"]="unsent"; print("draft made, phone not connected:",d["image"])
 
 def converse(s,ph,ig,ch,said):

@@ -16,9 +16,20 @@ class Phone:
     def draft(s,d,path,why):
         if not s.on: return None
         kb={"inline_keyboard":[[{"text":"✅ Post","callback_data":"ok:"+d["id"]},{"text":"❌ Skip","callback_data":"no:"+d["id"]}]]}
-        with open(path,"rb") as f: r=s._c("sendPhoto",files={"photo":f},chat_id=s.me,caption=f"{why}\n\n{d['caption']}"[:1020],reply_markup=json.dumps(kb))
+        with open(path,"rb") as f: r=s._c("sendPhoto",files={"photo":f},chat_id=s.me,caption=f"{why}\n\n{d['caption']}" if len(why)+len(d["caption"])<1000 else why[:1000],reply_markup=json.dumps(kb))
+        if r and len(why)+len(d["caption"])>=1000: s._c("sendMessage",chat_id=s.me,text="Caption:\n\n"+d["caption"][:3900])      # too long to sit under a picture
         if r: s._c("sendMessage",chat_id=s.me,text="Read the source first:\n"+"\n".join(list(dict.fromkeys(x.split("#")[0] for x in d["links"]))[:3]),disable_web_page_preview="true")
         return r
+    def ask(s,text):
+        """Sends a question and returns its message number, so his answer can be matched to it."""
+        r=s._c("sendMessage",chat_id=s.me,text=text[:4000]) if s.on else None; return r.get("message_id") if isinstance(r,dict) else None
+    def fetch(s,file_id):
+        """The photo he sent, as bytes. None if it can't be read."""
+        r=s._c("getFile",file_id=file_id)
+        if not r or r.get("file_size",0)>12_000_000: return None
+        try:
+            x=requests.get(f"https://api.telegram.org/file/bot{s.t}/{r['file_path']}",timeout=60); return x.content if x.ok else None
+        except Exception as e: print("telegram: photo",type(e).__name__); return None   # never print the address: it holds the key
     def updates(s,offset,wait=0):
         """returns (events, next_offset)"""
         if not s.on: return [],offset
@@ -31,6 +42,9 @@ class Phone:
             if q and str(q["from"]["id"])==s.me:
                 ev.append(q.get("data","")); s._c("answerCallbackQuery",callback_query_id=q["id"],text="Got it")
                 if q.get("message"): s._c("editMessageReplyMarkup",chat_id=s.me,message_id=q["message"]["message_id"])
+            elif m and str(m.get("from",{}).get("id"))==s.me and (m.get("photo") or str((m.get("document") or {}).get("mime_type","")).startswith("image/")):
+                f=m["photo"][-1] if m.get("photo") else m["document"]
+                ev.append("pic:"+json.dumps(dict(file=f["file_id"],credit=(m.get("caption") or "").strip()[:60],to=(m.get("reply_to_message") or {}).get("message_id"))))
             elif m and str(m.get("from",{}).get("id"))==s.me and m.get("text","").strip():
                 x=m["text"].strip(); ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+x)
         return ev,offset
