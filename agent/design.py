@@ -54,8 +54,14 @@ body{{width:1080px;height:1350px;background:linear-gradient({c0},{c1} 62%,{c2});
 img{{left:0;top:0;width:1080px;height:1350px}}.p{{left:0;right:0;bottom:0;height:226px;background:{panel};padding:30px 64px}}.p i{{font:700 34px/1.2 T;color:{num};display:block;margin-bottom:9px}}.p p{{font-size:36px;font-weight:600;line-height:1.2;height:88px;overflow:hidden}}.p div{{font-size:25px;font-weight:500;margin-top:10px;opacity:.8;text-align:right}}</style>
 <div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],[] if fig else s.get('highlight'))}</h1></div>
 {f'<div class=g id=g>{fig}</div><div class=c>{cap}</div>' if fig else ''}{pic}<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(s.get('impact'))}</p><div>{handle}</div></div>
-<script>document.fonts.ready.then(()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p'),g=e('g');let z={96 if fig else 132 if art else 150};h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>52)h.style.fontSize=(z-=2)+'px';
-if(g){{let y=270;g.style.fontSize=y+'px';while(g.offsetWidth>930&&y>120)g.style.fontSize=(y-=4)+'px'}}let q=36;while(p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';
+<script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p'),g=e('g');let z={96 if fig else 132 if art else 150};h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>52)h.style.fontSize=(z-=2)+'px';
+if(g){{let y=270;g.style.fontSize=y+'px';while(g.offsetWidth>930&&y>120)g.style.fontSize=(y-=4)+'px'}}
+// the picture must not cover the words: shrink the headline (and the number) until they are clear of it
+const im=document.querySelector('img');if(im){{await im.decode();const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d',{{willReadFrequently:true}});x.drawImage(im,0,0,1080,1350);const A=x.getImageData(0,0,1080,1350).data;
+const hit=el=>{{const r=document.createRange();r.selectNodeContents(el);let n=0;for(const c of r.getClientRects()){{const k=c.height;for(let j=c.top+k*.16|0;j<c.bottom-k*.2;j+=3)for(let i=c.left|0;i<c.right;i+=3)if(i>=0&&i<1080&&j>=0&&j<1350&&A[(j*1080+i)*4+3]>90)n++}}return n>6}};
+while(hit(h)&&z>84)h.style.fontSize=(z-=2)+'px';if(hit(h))b.style.zIndex=2;
+if(g){{let y=parseInt(g.style.fontSize);while(hit(g)&&y>170)g.style.fontSize=(y-=4)+'px';if(hit(g))g.style.zIndex=2;const c=document.querySelector('.c');let w=950;while(hit(c)&&w>240)c.style.maxWidth=(w-=20)+'px';if(hit(c))c.style.zIndex=2}}}}
+let q=36;while(p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';
 document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&p.scrollHeight<=p.clientHeight+3)?'1':'0'}})</script>"""
 
 # ---------- the evening reel, with characters ----------
@@ -120,6 +126,7 @@ class Renderer:
     def shot(self, doc, path, tall=False):
         pg=self.b.new_page(viewport={"width":1080,"height":1920 if tall else 1350})
         pg.set_content(doc); pg.evaluate("document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>r())))")
+        pg.wait_for_function("document.body.dataset.ok!==undefined",timeout=15000)
         ok=pg.evaluate("document.body.dataset.ok")!="0"
         Path(path).parent.mkdir(parents=True,exist_ok=True)
         pg.screenshot(path=str(path),type="jpeg",quality=92); pg.close()

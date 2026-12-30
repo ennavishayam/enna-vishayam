@@ -17,7 +17,7 @@ class Phone:
         if not s.on: return None
         kb={"inline_keyboard":[[{"text":"✅ Post","callback_data":"ok:"+d["id"]},{"text":"❌ Skip","callback_data":"no:"+d["id"]}]]}
         with open(path,"rb") as f: r=s._c("sendPhoto",files={"photo":f},chat_id=s.me,caption=f"{why}\n\n{d['caption']}"[:1020],reply_markup=json.dumps(kb))
-        if r: s._c("sendMessage",chat_id=s.me,text="Read the source first:\n"+"\n".join(d["links"][:3]),disable_web_page_preview="true")
+        if r: s._c("sendMessage",chat_id=s.me,text="Read the source first:\n"+"\n".join(list(dict.fromkeys(x.split("#")[0] for x in d["links"]))[:3]),disable_web_page_preview="true")
         return r
     def updates(s,offset,wait=0):
         """returns (events, next_offset)"""
