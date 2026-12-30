@@ -4,11 +4,11 @@ from pathlib import Path
 from . import config as C, photos
 from .design import Renderer, real_html
 from .main import ROOT, push
-S=[dict(headline="Parliament winter session ends today",highlight=["Parliament"],category="india",photo_search=["New Parliament House New Delhi","Parliament House India","New Delhi Parliament building"]),
-   dict(headline="Over 35 lakh bedsheets stolen from trains in four years",highlight=["35 lakh bedsheets"],category="travel",photo_search=["Indian Railways AC coach berth bedding","Indian Railways sleeper coach interior","Indian Railways express train"]),
-   dict(headline="Sabarimala temple doors open today for Makaravilakku season",highlight=["Sabarimala temple"],category="tamilnadu",look=dict(tone="festive"),impact="Only pilgrims with prior bookings are allowed for the rituals today.",photo_search=["Sabarimala temple","Sabarimala Sannidhanam","Kerala temple lamps"]),
-   dict(headline="Sri Lankan Navy arrests 10 Indian fishermen from Karaikal",highlight=["10 Indian fishermen"],category="india",look=dict(tone="serious"),photo_search=["Karaikal fishing harbour","fishing boats Tamil Nadu","Nagapattinam fishing boats"]),
-   dict(headline="Rainbow clouds light up the sky over Oslo in a rare winter show!",highlight=["Rainbow clouds"],category="science",photo_search=["nacreous clouds Oslo","polar stratospheric clouds Norway","nacreous clouds"])]
+S=[dict(headline="Parliament winter session ends today",highlight=["Parliament"],category="india",photo_search=["New Parliament House India","Parliament House Delhi","Sansad Bhavan"]),
+   dict(headline="Over 35 lakh bedsheets stolen from trains in four years",highlight=["35 lakh bedsheets"],category="travel",photo_search=["Indian Railways sleeper coach","Indian Railways AC coach","Indian Railways train"]),
+   dict(headline="Sabarimala temple doors open today for Makaravilakku season",highlight=["Sabarimala temple"],category="tamilnadu",look=dict(tone="festive"),impact="Only pilgrims with prior bookings are allowed for the rituals today.",photo_search=["Sabarimala temple","Sabarimala Sannidhanam","Sabarimala pilgrims"]),
+   dict(headline="Sri Lankan Navy arrests 10 Indian fishermen from Karaikal",highlight=["10 Indian fishermen"],category="india",look=dict(tone="serious"),photo_search=["Karaikal beach","Nagapattinam fishing","fishing boats Tamil Nadu"]),
+   dict(headline="Rainbow clouds light up the sky over Oslo in a rare winter show!",highlight=["Rainbow clouds"],category="science",photo_search=["nacreous clouds Oslo","nacreous clouds","polar stratospheric clouds"])]
 def main():
     out=ROOT/"posts"/"check"; out.mkdir(parents=True,exist_ok=True); log=[]; used=[]
     for n,p in enumerate(S):

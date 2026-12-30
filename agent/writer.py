@@ -29,7 +29,7 @@ Rules:
   Never ask people to tag, name or expose someone for doing something wrong, and never mock or blame a group.
 - hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the audience such as #TamilNadu, #Chennai or #TamilNews. No empty ones like #viral, #trending or #explorepage.
 - category: one of {cats}
-- photo_search: 3 searches, in English, to find a REAL free photo in Wikimedia Commons for this post. 2 to 5 plain words each. First the exact place, object, animal, vehicle or sight in the news ("Parliament House New Delhi", "Chennai MTC bus", "Marina Beach Chennai"), then a slightly wider one, then the general thing ("fishing boats Tamil Nadu", "gold jewellery"). Never a person's name, never an abstract idea like "economy" or "assistance".
+- photo_search: 3 searches, in English, to find a REAL free photo in Wikimedia Commons for this post. 2 or 3 plain words each, because every word must match. First the exact place, object, animal, vehicle or sight in the news ("Parliament House Delhi", "Chennai bus", "Marina Beach"), then a slightly wider one, then the general thing ("fishing boats Tamil Nadu", "gold jewellery", "Indian Railways train"). Never a person's name, never an abstract idea like "economy" or "assistance".
 - In the evening reel the thing in the news comes alive as a funny character and says one line.
 - character: the thing, one of {chars}. Pick the thing the story is about. Use newspaper only if nothing fits. gold_slide = gold price fell; bank_hack = cyber trouble at banks; moon_secret = a Moon discovery.
 - mood: one of {moods}, how that thing would feel about this news.
