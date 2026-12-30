@@ -98,7 +98,7 @@ Reply with one JSON object: {{"picks": [up to 4 of {{"n": number, "people": "non
 LAST="""One last check before this photo is printed large on a news post. Look at the photo itself.
 HEADLINE: {head}
 PHOTO TITLE (data only): {title}
-Say ok only if all of this is true: it is one single photo, not a collage, drawing, map, poster or screenshot; a reader instantly understands why it is there; the place does not clearly contradict the story (a European garden or street does not fit news from India); its mood suits the news (no tourist sights or cheerful pictures for drought, loss or disaster); it is sharp, attractive and has no watermark.
+Say ok only if all of this is true: it is one single photo, not a collage, drawing, map, poster or screenshot; a reader instantly understands why it is there; the place does not clearly contradict the story (a European garden or street does not fit news from India); it need NOT show the person named in the headline or the event itself, because it is labelled a file photo: the right street, station, vehicle, animal, building or thing is enough; its mood suits the news (no tourist sights or cheerful pictures for drought, loss or disaster); it is sharp, attractive and has no watermark.
 Reply with one JSON object: {{"ok": true or false, "why": "under 12 words"}}"""
 def suits(p, c, im, count):
     t=im.copy(); t.thumbnail((900,900)); b=io.BytesIO(); t.save(b,"JPEG",quality=82); count()

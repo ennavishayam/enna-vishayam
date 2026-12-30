@@ -26,8 +26,16 @@ Rules:
   If people died or were hurt, say so in the first sentence. A number that only one source gives may be used in the caption with that source's name ("NDTV reports 23 deaths").
   2. Then the details people would ask about: who, where, when, how, how much. Use the exact names, ages, numbers, places and times from the sources, never vague lines like "life was disrupted" or "officials are monitoring". Real facts from the sources, one per sentence, short sentences of mixed length.
   3. Only if there is something real to add, a last short sentence: what happens next, a useful tip from the sources, or a simple honest question. Otherwise just stop.
-  How real page captions sound (style only, invented story): "A bus driver in Erode has not taken a single day off in 14 years. Selvam, 52, starts at 4.30 every morning and says he would only get bored at home. The depot gave him a watch on Monday. He was back on route 8 the next day."
-  Never write: "found himself", "managed to", "instead of giving up", "hopped", "turned heads", "won hearts", "took the internet by storm", "sparked", "highlights", "reminds us", "proves that", "more than just", "not just X but Y", "talking point", "game changer", "dedication", "in a world", "imagine", "who knew", "send this to the friend who", "tag a friend", a moral, praise, or a comment on how amazing it is. No long dashes, no exclamation marks, no lists of three adjectives, no emojis.
+  Two or three paragraphs with two or three sentences each, never one sentence per line. Tell it in order, the way you would tell it across a table, with small real details (what he did, what it cost, what somebody said). If a person says something happened, write "he says" once and then tell it. Keep "allegedly" for crimes.
+  How real page captions sound (style only, all three stories are invented, never reuse them):
+  A) "A bus driver in Erode has not taken a single day off in 14 years. Selvam, 52, starts at 4.30 every morning and says he would only get bored at home. The depot gave him a watch on Monday. He was back on route 8 the next day."
+  B) "The Kovai zoo has a new baby hippo, and it was born during the Friday rain when half the staff had already gone home. One keeper, Ravi, stayed back till 2 am.
+
+Mother and calf are both fine. Visitors can see them from January 9, but only from the far side of the pond for now."
+  C) "Parking near the T Nagar market will cost Rs 40 an hour from Monday. It is Rs 20 now.
+
+The corporation says the money goes into fixing the footpaths. Bikes stay at Rs 5, and the first ten minutes are still free."
+  Never write: "found himself", "managed to", "instead of giving up", "hopped", "turned heads", "won hearts", "took the internet by storm", "sparked", "highlights", "reminds us", "proves that", "more than just", "not just X but Y", "talking point", "game changer", "dedication", "in a world", "imagine", "who knew", "send this to the friend who", "tag a friend", "claims that", "AI tool", "using visualization", "netizens", "the experiment", a moral, praise, or a comment on how amazing it is. No long dashes, no exclamation marks, no lists of three adjectives, no emojis.
   No sources, no links and no hashtags inside the caption. If the story involves death, injury, illness, crime, religion, courts, politics, or people losing money, homes, crops or work: only calm facts, and never a question at the end.
   Never ask people to tag, name or expose someone for doing something wrong, and never mock or blame a group.
 - button: what the reader should do, one of: caption (the normal choice, and always for death, crime, disaster, religion, courts or politics), save (ONLY practical information people will look up again: new rules, dates, routes, steps, prices), send (ONLY if it is fun, or useful for one kind of person), think (ONLY if ordinary people would really disagree about it in a harmless way).
@@ -104,7 +112,9 @@ CAPTION:
 {cap}
 Correct only what is wrong, and keep the facts, numbers, names, length and line breaks:
 - The caption must be plain English. Turn any Tamil written in English letters into simple English.
-- It must read as if a person typed it. Rewrite every sentence that sounds like an AI or an advert: hype, drama, morals, praise, teasers, neat summing-up lines, "found himself", "managed to", "instead of giving up", "major talking point", "send this to the friend who". Say the plain fact instead. No long dashes, exclamation marks or emojis. Start with the news itself. Stop when the facts stop.
+- It must read as if a person typed it: two or three small paragraphs, not one sentence per line, no formal words ("regenerated", "commuter", "utilised", "individuals", "allegedly" outside crime).
+- Names of people, places, apps and companies keep their capitals (Reddit, ChatGPT, QR).
+- Rewrite every sentence that sounds like an AI or an advert: hype, drama, morals, praise, teasers, neat summing-up lines, "found himself", "managed to", "instead of giving up", "major talking point", "send this to the friend who". Say the plain fact instead. No long dashes, exclamation marks or emojis. Start with the news itself. Stop when the facts stop.
 - Remove anything tasteless or mocking, and words addressed to nobody.
 - If the story is sad or serious (death, injury, illness, crime, drought, disaster, politics, religion): calm facts only, no closing question.
 - The headline must sound like a person talking, clear in one read, no stiff newspaper words. Add no new fact, and keep any doubt ("says", "may").
@@ -112,7 +122,7 @@ Reply with one JSON object: {{"headline": "...", "highlight": [2 or 3 short phra
 def polish(p, src, count):
     """A second look at the words. If the second look brings in anything the sources don't say, it is thrown away."""
     count(); raw=ask(POLISH.format(head=p["headline"],cap=p["caption"]),C.WRITER_MODELS)
-    try: j=json.loads(re.sub(r"^```(json)?|```$","",raw.strip(),flags=re.M)); new=dict(p,headline=clean(str(j["headline"])),caption=str(j["caption"]).strip(),**({"highlight":j["highlight"]} if j.get("highlight") else {}))
+    try: j=json.loads(re.sub(r"^```(json)?|```$","",raw.strip(),flags=re.M)); new=dict(p,headline=clean(str(j["headline"])).replace("!","") if "!" not in p["headline"] else clean(str(j["headline"])),caption=str(j["caption"]).strip(),**({"highlight":j["highlight"]} if j.get("highlight") else {}))
     except (ValueError,TypeError,KeyError,AttributeError): return p
     return new if new["caption"] and not problems(new,src) and not strangers(new["headline"],src+" "+p["headline"]) and numbers(new["headline"])<=numbers(p["headline"]) else p
 STIFF=r"(?i)\b(reconstruct(s|ed)?|successful(ly)?|amid|ditch(es|ed)|advanced|commences?|undergo(es)?|slated|inks?|mulls?|post which|declared)\b"
@@ -124,7 +134,9 @@ def names(t, src):
     """chatgpt -> ChatGPT, qr -> QR: written the way the sources write it."""
     form={}
     for w in re.findall(r"\b[A-Za-z]*[A-Z][A-Za-z]*[A-Z][A-Za-z]*\b",src): form.setdefault(w.lower(),w)
-    low=set(re.findall(r"\b[a-z]+\b",src))
+    low=set(re.findall(r"\b[a-z]+\b",src)); mid=re.findall(r"(?<=[a-z] )[A-Z][a-z]{2,}\b",src)
+    for w in set(mid):
+        if mid.count(w)>1 and w.lower() not in low: form.setdefault(w.lower(),w)          # Reddit, Goa
     return re.sub(r"\b[A-Za-z]{2,}\b",lambda m:form[m[0].lower()] if m[0].lower() in form and m[0].lower() not in low and not re.search("[A-Z].*[A-Z]",m[0]) else m[0],t)
 def human(t, src):
     """What still sounds wrong in a caption: Tamil words, or phrases that people only read in AI text and adverts."""
@@ -139,7 +151,7 @@ def ask(prompt, models=None, images=()):
             try:
                 r=requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",headers={"x-goog-api-key":key},timeout=60,
                     json={"contents":[{"parts":[{"text":prompt}]+[{"inline_data":{"mime_type":"image/jpeg","data":b}} for b in images]}],"generationConfig":{"responseMimeType":"application/json","temperature":.5}})
-                if r.ok: return "".join(p.get("text","") for p in r.json()["candidates"][0]["content"]["parts"])
+                if r.ok: print("written by",m) if models else None; return "".join(p.get("text","") for p in r.json()["candidates"][0]["content"]["parts"])
                 err.append(f"{m}: {r.status_code}")
             except Exception as e: err.append(f"{m}: {type(e).__name__}")
     key=os.getenv("GROQ_API_KEY")
@@ -229,7 +241,7 @@ def write(cluster, count=lambda:None, notes=()):
             if isinstance(p.get("hashtags"),str): p["hashtags"]=re.findall(r"\w+",p["hashtags"])
             p["hashtags"]=["#"+re.sub(r"\W","",h) for h in (p.get("hashtags") or []) if isinstance(h,str) and not re.search(r"viral|trending|explore|fyp|follow|like4",h,re.I)][:5]
             p["photo_search"]=[q for q in (p.get("photo_search") if isinstance(p.get("photo_search"),list) else []) if isinstance(q,str)][:3]
-            p["headline"]=names(p["headline"],src); p["caption"]=names(p["caption"],src)
+            p["headline"]=names(p["headline"],src); low=p["headline"].lower(); p["highlight"]=[p["headline"][low.index(h.strip().lower()):][:len(h.strip())] for h in p["highlight"] if h.strip().lower() in low]; p["caption"]=names(p["caption"],src)
             p["headline"]=clean(p["headline"]).rstrip("."); p["figure"]=clean(str(p.get("figure") or "")); p["figure_label"]=clean(str(p.get("figure_label") or "")).rstrip(".") if p["figure"] else ""; p["impact"]=clean(p["impact"])
             if p["figure"] and numbers(p["figure"])&numbers(p["headline"]): p["figure"]=p["figure_label"]=""          # the same number twice looks careless
             p["line"]=p["line"].strip() if line_ok(p.get("line")) else ""
