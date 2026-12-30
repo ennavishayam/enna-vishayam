@@ -1,38 +1,59 @@
-1031 items, dead feeds: ['Deccan Chronicle (HTTPError)', 'The Hans India (HTTPError)', 'The Federal (HTTPError)']
+1153 items, dead feeds: ['The Federal (HTTPError)', 'Deccan Chronicle (HTTPError)']
 fact-checker not answering: BOOM HTTPError
-editor: 240 headlines, 10 told in different words, 15 good ones
+editor: 240 headlines, 13 told in different words, 18 good ones
 compared: zoho employee quit his job sold his emi car and built a rs 25 crore mi | 6 similar | none the same
 compared: Tamil Nadu caps personal cash carried by govt staff at Rs 10,000 while | 6 similar | none the same
 compared: new tool invented for the benefit of farmers 13 year old boy who overc | 3 similar | none the same
-compared: new deep sea fish discovered indian scientists identify indian mirror  | 6 similar | none the same
+compared: severe drought in 30 districts moderate impact in 8 districts includin | 4 similar | none the same
 compared: Cheetahs find footing in India as record 36 cubs lift population to 63 | 6 similar | none the same
-compared: avalanche in kashmir 23 dead over 1000 rescued | 6 similar | none the same
-compared: Bank Of India To Discontinue Old Cheque Leaves From January 1, Custome | 4 similar | none the same
-compared: new rules for banks and nbfcs from january 1 reserve bank s new regula | 2 similar | none the same
-compared: plus 2 students to get 2 marks in public exams for growing trees | 4 similar | none the same
-compared: From Evolution to Periodic Table: NCERT brings back dropped topics in  | 6 similar | none the same
+compared: new year celebrations permitted only until 1 am 100000 police personne | 6 similar | none the same
+compared: Surat Diamond Firm HK Designs Gifts BMWs, 70 Cars And Gold Coins To Em | 5 similar | none the same
+compared: Bank Of India To Discontinue Old Cheque Leaves From January 1, Custome | 6 similar | none the same
+compared: new rules for banks and nbfcs from january 1 reserve bank s new regula | 2 similar | Free Press Journal: Bank Of India To Discontinue Old Cheque Leaves From January 
+compared: Starlink, Jio and OneWeb Get Satellite Licences In India | 3 similar | Free Press Journal: Starlink Granted Satellite Services Licence In India; Centre
 search: 429
-search: govt cash limit | 1 found | macg.co
-second source for: Tamil Nadu caps personal cash carried by govt staff at Rs 10,000 while on duty | none yet
-3 cross-verified stories worth making
-skip: Four places in India to watch the first sunrise of 2027 | not verified: sources are not about the same event
+search: 429
+6 cross-verified stories worth making
+written by gemini-3.5-flash-lite
+written by gemini-3.5-flash-lite
+skip: Irandu Vaanam Box Office Collection Day 5: Vishnu Vishal-Mamitha Baiju's Tamil Film Earns ₹12.10 Crore On Tuesday, Gives King Tough Competition | not verified: only one source gives this number, so leave it out of the headline and figure: 12.1
+written by gemini-3.5-flash-lite
+skip: new rules for banks and nbfcs from january 1 reserve bank s new regulations come into effect | not verified: sources are not about the same event
+written by gemini-3.5-flash-lite
+written by gemini-3.5-flash-lite
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons HTTPError
-15 free photos found, 8 usable
-photo choice: 0 crowd Goa street scene with scooter and traffic.
-last look: False Generic Goa street scene, does not show Arijit Singh.
-no fitting free photo: Arijit Singh Ditches Car For Scooty To Reach Goa Concert Amid Heavy Traffic, Video Goes Viral
+photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
+photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
+photos: commons HTTPError
+9 free photos found, 8 usable
+photo choice: 0 clear Features lead actor Kangana Ranaut in a clear close-up portrait.
+no fitting free photo: After 'Tanu Weds Manu', Kangana Ranaut and R. Madhavan reunite for psychological thriller ‘Circle’
 would ask for a photo: 📷 Verified story, but I found no free photo that fits:
 
-Arijit Singh rides a scooter to reach his Goa concert
+Kangana Ranaut and R. Madhavan reunite for psychological thriller Circle
 
-Send me a photo as a reply to this message and I'
-photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
-photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
-photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
-photos: commons HTTPError
-collage or symbol left out: Rapid Transit Map of Delhi
-15 free photos found, 8 usable
-photo choice: 3 crowd Delhi Metro station scene relevant to metro ticket story.
-last look: True Relevant photo of Delhi metro station matching the headline context.
+Send me a photo as a reply to 
+written by gemini-3.5-flash-lite
+written by gemini-3.5-flash-lite
+written by gemini-3.5-flash-lite
+written by gemini-3.5-flash-lite
+photos: live.staticflickr.com 403 
+photo skipped: HTTPError 403 
+photo skipped: HTTPError closed to us
+photo skipped: HTTPError closed to us
+photo skipped: HTTPError closed to us
+photo skipped: HTTPError closed to us
+13 free photos found, 5 usable
+photo choice: 3 none File photo of a scooter matching the story context.
+last look: True Photo shows the correct vehicle type matching the headline.
+written by gemini-3.5-flash-lite
+written by gemini-3.1-flash-lite
+written by gemini-3.5-flash-lite
+13 free photos found, 8 usable
+photo choice: 0 none Large satellite communication antenna fits the tech story well.
+last look: True Satellite dish clearly illustrates the topic of satellite internet services.
+written by gemini-3.5-flash-lite
+written by gemini-3.1-flash-lite
+skip: Man Says He Used ChatGPT Astra To Reconstruct Torn Delhi Metro QR Ticket, Claims Exit Gate Opened | too close to the source wording, rewrite it

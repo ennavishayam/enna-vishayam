@@ -1,163 +1,213 @@
 {
  "posts": [
   {
-   "headline": "Man says ChatGPT rebuilt his torn metro ticket QR code!",
+   "headline": "Arijit Singh rides scooter through Goa traffic to reach concert",
    "highlight": [
-    "chatgpt",
-    "torn metro ticket",
-    "qr code"
+    "Arijit Singh",
+    "scooter",
+    "Goa traffic"
    ],
    "button": "caption",
    "sources": [
-    "NDTV",
-    "Gadgets 360",
-    "OneIndia"
+    "OneIndia",
+    "DT Next",
+    "Maalaimalar"
    ],
    "photo": {
-    "id": "c:File:Delhi Metro Station (P1140769).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Delhi_Metro_Station_(P1140769).jpg",
-    "lic": "CC BY-SA 4.0",
-    "title": "Delhi Metro Station (P1140769)",
-    "short": "Celestinesucess / CC BY-SA 4.0"
+    "id": "c:File:TVS Scooty Streak.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:TVS_Scooty_Streak.jpg",
+    "lic": "CC BY-SA 2.0",
+    "title": "TVS Scooty Streak",
+    "short": "Girish Gopi / CC BY-SA 2.0"
    },
    "links": [
-    "https://www.ndtv.com/offbeat/reddit-user-says-he-used-chatgpt-astra-to-reconstruct-torn-delhi-metro-qr-ticket-claims-exit-gate-opened-12525870#publisher=newsstand",
-    "https://www.gadgets360.com/ai/news/delhi-metro-commuter-chatgpt-ai-regenerate-ticket-qr-code-12526011",
-    "https://www.oneindia.com/new-delhi/chatgpt-astra-passes-delhi-metro-test-man-claims-ai-recreated-torn-ticket-qr-code-successfully-8303977.html"
+    "https://www.oneindia.com/entertainment/arijit-singh-ditches-car-for-scooty-to-reach-goa-concert-amid-heavy-traffic-video-goes-viral-8303789.html",
+    "https://www.dtnext.in/entertainment/cinema/jam-session-stuck-in-traffic-arijit-singh-rides-scooter-to-reach-goa-concert-venue",
+    "https://www.maalaimalar.com/cinema/cinemanews/arijit-singh-goa-traffic-jam-helmet-controversy"
    ],
-   "caption": "A commuter in Delhi claims that ChatGPT helped him fix a torn metro ticket so he could exit the station.\n\nHe shared a picture of the damaged paper on reddit after the experiment.\n\nThe AI tool allegedly regenerated the missing parts of the code using visualization.\n\nThe station scanner read the new pattern and opened the gate.\n\n#ChatGPT #DelhiMetro #ArtificialIntelligence #TechNews #TamilNadu\n\nSources: NDTV, Gadgets 360, OneIndia\nFile photo: Celestinesucess, CC BY-SA 4.0, Wikimedia Commons (cropped)"
+   "caption": "Arijit Singh rode a scooter through heavy traffic in Goa to reach the HOME Festival 2026 venue on time.\n\nVideos of the singer taking the ride surfaced online after he got stuck on the road. Maalaimalar reports he rode a fan's bike without wearing a helmet.\n\nFans at the venue waited while the singer arrived through the road jam on two wheels.\n\n#ArijitSingh #GoaConcert #GoaTraffic #TamilNews #TamilNadu\n\nSources: OneIndia, DT Next, Maalaimalar\nFile photo: Girish Gopi, CC BY-SA 2.0, Wikimedia Commons (cropped)"
+  },
+  {
+   "headline": "Starlink, Jio and OneWeb get satellite internet licences in India",
+   "highlight": [
+    "Starlink, Jio and OneWeb",
+    "India"
+   ],
+   "button": "caption",
+   "sources": [
+    "Free Press Journal",
+    "The Hans India"
+   ],
+   "photo": {
+    "id": "c:File:Erdfunkstelle Raisting 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Erdfunkstelle_Raisting_2.jpg",
+    "lic": "CC BY-SA 2.5",
+    "title": "Erdfunkstelle Raisting 2",
+    "short": "Richard Bartz / CC BY-SA 2.5"
+   },
+   "links": [
+    "https://www.freepressjournal.in/tech/starlink-granted-satellite-services-licence-in-india-centre-says-authorisation-process-is-fair-non-discriminatory",
+    "https://www.thehansindia.com/tech/starlink-jio-and-oneweb-get-satellite-licences-in-india-1157616"
+   ],
+   "caption": "The Indian government has officially granted satellite communication licences to Starlink, Jio and OneWeb. These companies are now authorised to provide satellite-based internet services across the country.\n\nWhile the licences are cleared, the start of actual commercial services depends on upcoming spectrum allocation and further regulatory approvals. Users will have to wait for these final steps before they can sign up for these satellite connections.\n\n#Starlink #Jio #OneWeb #SatelliteInternet #IndiaTech\n\nSources: Free Press Journal, The Hans India\nFile photo: Richard Bartz, CC BY-SA 2.5, Wikimedia Commons (cropped)"
   }
  ],
  "no_photo": [
-  "Arijit Singh rides a scooter to reach his Goa concert"
+  "Kangana Ranaut and R. Madhavan reunite for psychological thriller Circle"
  ],
  "good": [
   [
    3,
-   "Zoho employee milk business",
+   "Zoho employee milk business Chennai",
    "https://tamil.oneindia.com/news/business/zoho-employee-quit-his-job-sold-his-emi-car-and-built-a-rs-25-crore-milk-business-in-chennai-857423.html"
   ],
   [
    3,
-   "Kashmir avalanche rescue",
-   "https://www.dailythanthi.com/news/india/avalanche-in-kashmir-23-dead-over-1000-rescued"
+   "Surat diamond firm gifts BMW cars employees",
+   "https://www.thehansindia.com/business/surat-diamond-firm-hk-designs-gifts-bmws-70-cars-and-gold-coins-to-employees-on-25th-anniversary-1157585"
   ],
   [
    3,
-   "Indian mirror dory discovery",
+   "Kashmir truck driver Fayaz Ahmad avalanche alive",
+   "https://www.oneindia.com/india/buried-under-10-feet-of-snow-for-4-days-kashmir-truck-driver-fayaz-ahmad-found-alive-in-minamarg-8303253.html"
+  ],
+  [
+   3,
+   "Indian mirror dory deep sea fish Arabian Sea",
    "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea"
   ],
   [
    3,
-   "India cheetah population record",
+   "Cheetah population India record 2026",
    "https://www.deccanherald.com/india/cheetahs-find-footing-in-india-as-record-36-cubs-lift-population-to-63-in-2026-highest-in-asia-4272209"
   ],
   [
    3,
-   "Disabled boy national award",
+   "13 year old boy national award farmer tool",
    "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award"
   ],
   [
    2,
-   "TN students tree marks",
-   "https://www.vikatan.com/government-and-politics/governance/plus-2-students-to-get-2-marks-in-public-exams-for-growing-trees"
-  ],
-  [
-   2,
-   "TN govt cash limit",
+   "Tamil Nadu government employee cash limit",
    "https://www.dtnext.in/news/tamilnadu/tamil-nadu-caps-personal-cash-carried-by-govt-staff-at-rs-10000-while-on-duty"
   ],
   [
    2,
-   "RBI new bank rules",
+   "Tamil Nadu drought report districts",
+   "https://www.dailythanthi.com/news/tamilnadu/severe-drought-in-30-districts-moderate-impact-in-8-districts-including-chennai-tamil-nadu-government-releases-report"
+  ],
+  [
+   2,
+   "Starlink Jio OneWeb satellite licences India",
+   "https://www.thehansindia.com/tech/starlink-jio-and-oneweb-get-satellite-licences-in-india-1157616"
+  ],
+  [
+   2,
+   "New year celebrations Tamil Nadu police security",
+   "https://www.dailythanthi.com/news/tamilnadu/new-year-celebrations-permitted-only-until-1-am-100000-police-personnel-deployed-for-security-across-tamil-nadu"
+  ],
+  [
+   2,
+   "New RBI rules banks NBFCs January 1",
    "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html"
   ],
   [
    2,
-   "RBI money transfer rules",
-   "https://www.dailythanthi.com/news/sirappukatturaigal/rbi-new-rules-for-sending-money-abroad"
+   "Irandu Vaanam box office collection Day 5",
+   "https://www.freepressjournal.in/entertainment/irandu-vaanam-box-office-collection-day-5-vishnu-vishal-mamitha-baijus-tamil-film-earns-rs-1210-crore-on-tuesday-gives-king-tough-competition"
   ],
   [
    2,
-   "NCERT textbooks dropped topics",
-   "https://www.deccanherald.com/education/from-evolution-to-periodic-table-ncert-brings-back-dropped-topics-in-class-10-science-math-textbooks-4272259"
-  ],
-  [
-   2,
-   "India first sunrise 2027",
-   "https://telanganatoday.com/four-places-in-india-to-watch-the-first-sunrise-of-2027"
-  ],
-  [
-   2,
-   "Bank of India cheque",
+   "Bank of India discontinue old cheque leaves",
    "https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books"
   ],
   [
    1,
-   "Manchester fake waterfall review",
-   "https://www.ndtv.com/offbeat/pakistani-tourists-among-visitors-tricked-by-fake-google-reviews-of-manchester-waterfall-12530473#publisher=newsstand"
+   "MR ROBOT Android banking malware India",
+   "https://www.deccanherald.com/technology/beware-of-mr-robot-hackers-using-android-banking-malware-as-a-service-to-target-indian-customers-4272277"
   ],
   [
    1,
-   "ChatGPT Delhi Metro ticket",
+   "Kangana Ranaut R Madhavan Circle thriller",
+   "https://www.deccanherald.com/entertainment/after-tanu-weds-manu-kangana-ranaut-and-r-madhavan-reunite-for-psychological-thriller-circle-4272157"
+  ],
+  [
+   1,
+   "ChatGPT Astra Delhi Metro QR ticket",
    "https://www.ndtv.com/offbeat/reddit-user-says-he-used-chatgpt-astra-to-reconstruct-torn-delhi-metro-qr-ticket-claims-exit-gate-opened-12525870#publisher=newsstand"
   ],
   [
    1,
-   "Arijit Singh Goa traffic",
+   "Arijit Singh scooty Goa concert video",
    "https://www.oneindia.com/entertainment/arijit-singh-ditches-car-for-scooty-to-reach-goa-concert-amid-heavy-traffic-video-goes-viral-8303789.html"
+  ],
+  [
+   1,
+   "Ajith Kumar Gladiators trailer released",
+   "https://www.maalaimalar.com/cinema/cinemanews/trailer-for-actor-ajith-kumars-gladiators-released"
   ]
  ],
- "search": {
-  "https://www.dtnext.in/news/tamilnadu/tamil-nadu-caps-personal-cash-carried-by-govt-staff-at-rs-10000-while-on-duty": []
- },
+ "search": {},
  "same": [
   [
+   "https://www.oneindia.com/india/buried-under-10-feet-of-snow-for-4-days-kashmir-truck-driver-fayaz-ahmad-found-alive-in-minamarg-8303253.html",
+   "https://www.thehansindia.com/news/national/sonamarg-rescue-operation-concluded-all-stranded-tourists-evacuated-safely-1157613"
+  ],
+  [
    "https://www.oneindia.com/india/third-year-b-tech-student-found-dead-at-jnu-barak-hostel-injury-marks-on-head-raise-questions-8303955.html",
-   "https://www.dtnext.in/news/national/jawaharlal-nehru-university-b-tech-student-found-murdered-in-hostel-room-police-launch-probe",
-   "https://www.maalaimalar.com/news/national/engineering-student-murdered-on-jnu-campus-police-investigation-underway",
-   "https://www.dnaindia.com/india/report-panic-grips-jnu-student-found-dead-in-campus-cops-suspect-foul-play-behind-incident-3226195"
+   "https://www.dtnext.in/news/national/jawaharlal-nehru-university-b-tech-student-found-murdered-in-hostel-room-police-launch-probe"
+  ],
+  [
+   "https://www.maalaimalar.com/news/topnews/over-2000-species-found-in-us-homes",
+   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea"
   ],
   [
    "https://www.dailythanthi.com/news/tamilnadu/severe-drought-in-30-districts-moderate-impact-in-8-districts-including-chennai-tamil-nadu-government-releases-report",
-   "https://www.dtnext.in/news/tamilnadu/bleak-future-entire-tamil-nadu-declared-drought-hit-kharif-cultivation-area-contracts-by-25-per-cent",
-   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-puts-rural-works-on-fast-track-districts-get-march-deadline-for-20-lakh-person-days-under-vb-g-ram-g"
+   "https://www.dtnext.in/news/tamilnadu/bleak-future-entire-tamil-nadu-declared-drought-hit-kharif-cultivation-area-contracts-by-25-per-cent"
   ],
   [
-   "https://www.dtnext.in/news/tamilnadu/cm-vijay-condoles-death-of-tuticorin-seafarer-orders-swift-repatriation",
-   "https://www.dailythanthi.com/news/tamilnadu/is-this-a-government-for-change-or-a-government-that-hides-things-udhayanidhi-stalins-question"
+   "https://www.freepressjournal.in/india/assam-chutia-community-members-vandalise-state-congress-office-over-iyc-post-video",
+   "https://www.thehansindia.com/news/national/avalanches-hit-himachal-pradesh-uttarakhand-amid-heavy-snowfall-hundreds-of-roads-closed-schools-shut-1157513"
   ],
   [
-   "https://www.dtnext.in/news/tamilnadu/dmk-slams-tvk-govts-rs-6000-cr-drought-package-as-inadequate-flays-pongal-invite-for-shivakumar",
-   "https://www.dtnext.in/news/tamilnadu/dmk-mp-slams-vetri-tamilnadu-event-amid-drought-hits-back-at-rahul-over-gaddar-remark",
-   "https://www.dailythanthi.com/news/tamilnadu/tvk-government-celebrates-victory-while-forgetting-the-plight-of-farmers-thangam-thennarasus-accusation"
+   "https://www.deccanherald.com/india/up-assembly-polls-2027-priyanka-akhilesh-hold-talks-to-break-congress-sp-seat-sharing-deadlock-4272120",
+   "https://www.dnaindia.com/india/report-sp-congress-alliance-deal-nears-finish-line-priyanka-gandhi-akhilesh-yadav-drop-positive-signals-3226191"
   ],
   [
-   "https://www.polimernews.com/districtnews/it-employee-swathi-sustained-10-incised-wounds-on-her-head-12963506",
-   "https://www.dailythanthi.com/shorts/our-girl-is-not-like-that-coimbatore-swathi-case-relatives-are-angry-daily-thanthi",
-   "https://www.dailythanthi.com/shorts/coimbatore-murder-public-reaction-daily-thanthi",
-   "https://www.dailythanthi.com/shorts/a-twist-in-swatis-case-sanjays-confession-change-in-fir-dina-thanthi"
+   "https://www.dtnext.in/news/business/markets-fall-for-2nd-day-amid-bank-stock-sell-off-us-fed-rate-hike-fears-sensex-down-635-points",
+   "https://www.freepressjournal.in/business/year-end-blues-grip-dalal-street-as-sensex-tumbles-636-points-nifty-cracks-below-25100"
   ],
   [
-   "https://www.maalaimalar.com/cinema/cinemanews/trailer-for-actor-ajith-kumars-gladiators-released",
-   "https://www.freepressjournal.in/entertainment/irandu-vaanam-box-office-collection-day-5-vishnu-vishal-mamitha-baijus-tamil-film-earns-rs-1210-crore-on-tuesday-gives-king-tough-competition"
+   "https://www.dailythanthi.com/cinema/cinemanews/love-today-actress-ivana-gets-engaged-photos-go-viral",
+   "https://cinema.vikatan.com/kollywood/actress-ivana-engagement-photos-in-instagram"
   ],
   [
    "https://www.dailythanthi.com/cinema/cinemanews/divorce-is-the-only-way-selvaraghavan-announces-the-end-of-his-marital-relationship",
    "https://www.maalaimalar.com/cinema/cinemanews/another-divorce-fans-shocked-by-selvaraghavans-post"
   ],
   [
-   "https://www.maalaimalar.com/news/national/bird-flu-outbreak-confirmed-in-kozhikode-health-department-maintains-strict-surveillance",
-   "https://www.onmanorama.com/kerala/top-news/2026/12/30/bird-flu-confirmed-kozhikode-poultry-farm.html"
+   "https://www.dnaindia.com/india/report-akhilesh-yadav-drops-big-hint-on-people-s-alliance-as-seat-sharing-talks-with-congress-drag-on-3226186",
+   "https://www.deccanherald.com/india/akhilesh-yadav-joins-lok-sabha-speakers-customary-tea-after-kiren-rijijus-invitation-rahul-priyanka-gandhi-stay-away-4272171"
   ],
   [
-   "https://www.dnaindia.com/india/report-hinduism-doesn-t-respect-women-mallikarjun-kharge-triggers-controversy-faces-backlash-bjp-slams-congress-president-3226185",
-   "https://www.ndtv.com/india-news/tribal-parliament-debate-rahul-gandhi-rss-vanvasi-vs-adivasi-the-ideological-battle-behind-a-political-row-vanvasi-kalyan-ashram-12529991#publisher=newsstand"
+   "https://www.freepressjournal.in/pune/pune-bomb-threat-email-sent-to-bank-of-maharashtras-shivajinagar-headquarters-bomb-squad-deployed",
+   "https://www.freepressjournal.in/india/bihar-special-vigilance-unit-launches-searches-against-rural-works-department-engineer-following-disproportionate-assets-complaint"
   ],
   [
-   "https://www.deccanherald.com/india/up-assembly-polls-2027-priyanka-akhilesh-hold-talks-to-break-congress-sp-seat-sharing-deadlock-4272120",
-   "https://www.dnaindia.com/india/report-sp-congress-alliance-deal-nears-finish-line-priyanka-gandhi-akhilesh-yadav-drop-positive-signals-3226191",
-   "https://www.dnaindia.com/india/report-akhilesh-yadav-drops-big-hint-on-people-s-alliance-as-seat-sharing-talks-with-congress-drag-on-3226186"
+   "https://www.thehansindia.com/news/cities/karimnagar/former-pm-pv-narasimha-raos-daughter-dr-k-saraswathi-passes-away-in-us-1157506",
+   "https://www.maalaimalar.com/news/national/bird-flu-outbreak-confirmed-in-kozhikode-health-department-maintains-strict-surveillance"
+  ],
+  [
+   "https://www.thehansindia.com/news/national/bihar-svu-conducts-raids-at-five-locations-linked-to-govt-official-in-disproportionate-assets-case-1157612",
+   "https://www.freepressjournal.in/india/bihar-special-vigilance-unit-launches-searches-against-rural-works-department-engineer-following-disproportionate-assets-complaint"
+  ],
+  [
+   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html",
+   "https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books"
+  ],
+  [
+   "https://www.thehansindia.com/tech/starlink-jio-and-oneweb-get-satellite-licences-in-india-1157616",
+   "https://www.freepressjournal.in/tech/starlink-granted-satellite-services-licence-in-india-centre-says-authorisation-process-is-fair-non-discriminatory"
   ]
  ]
 }
