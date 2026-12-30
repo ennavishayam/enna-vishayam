@@ -39,7 +39,7 @@ class Rounds(unittest.TestCase):
     def test_sad_news_has_no_character(s):
         s.items=[it('DT Next','Two killed in Chennai bus accident near Guindy','Two people were killed.'),it('NDTV','Two killed in bus accident near Guindy, Chennai','Two killed.')]
         s.ai=dict(GOOD,headline='Two killed in bus accident near Guindy',highlight=[],impact='Traffic is slow near Guindy.',caption='Paathu ponga.',character='bus',mood='happy',category='travel'); M.run()
-        d=s.st()['drafts'][0]; s.assertFalse(s.looks); s.assertIsNone(d['story']['look']['character']); s.assertEqual(d['story']['line'],'')
+        d=s.st()['drafts'][0]; s.assertEqual([l.get('object') for l in s.looks],['candle']); s.assertIsNone(d['story']['look']['character']); s.assertEqual(d['story']['line'],'')
     def test_evening_carousel_and_reel(s):
         s.ph.ev=['/auto']; M.run(); x=s.st(); x['posted']=[dict(x['posted'][0],t=0)]*3; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); s.hour=20; got=[]
         s.ig.carousel=lambda u,c:got.append(len(u)); s.ig.reel=lambda u,c:got.append(u); M.run(); M.run()
@@ -169,6 +169,9 @@ class Look(unittest.TestCase):
     def test_count_must_match(s):
         s.assertEqual(s.pick('5 new metro trains for Chennai',character='metro',count=5)['count'],5); s.assertEqual(s.pick('New metro trains cost ₹5 crore',character='metro',count=5)['count'],1)
     def test_unknown_character(s): s.assertEqual(s.pick('New app launched for students',character='dragon',category='tech')['character'],'phone')
+    def test_serious_news_gets_a_calm_object(s):
+        for t,o in(("Sabarimala temple doors open today for season","vilakku"),("Five killed as lorry hits car near Salem","candle"),("Bus accident near Trichy leaves many injured","cone"),("Madras high court quashes order on fees","gavel"),("Chief minister Stalin opens new bridge in Madurai","mic"),("Army foils terror attack, two killed","newspaper"),("Church marks its centenary in Nagapattinam","newspaper")):
+            k=s.pick(t); s.assertIsNone(k["character"]); s.assertEqual(k["object"],o,t)
 class Logic(unittest.TestCase):
     def test_grouping(s):
         g=news.group(GOLD+[it("NDTV","Six cricketers killed in lorry collision in Andhra"),it("Deccan Herald","Six cricketers killed as lorry hits vehicle in Kurnool"),it("NDTV","Chennai Metro opens new line to Poonamallee")])
