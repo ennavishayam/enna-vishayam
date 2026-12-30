@@ -98,6 +98,24 @@ class Rounds(unittest.TestCase):
         from agent import scenes, design
         s.assertEqual(set(scenes.SCENE),set(design.PALETTE)|{'serious'})
         for k in scenes.SCENE: s.assertIn('<svg',scenes.scene(k,design.PALETTE.get(k,design.SERIOUS),'x'))
+    def test_tap_right_after_a_draft_is_answered_at_once(s):
+        s.ig.on=False; n=[0]; up=s.ph.updates
+        def updates(o,w=0):
+            if w and s.ph.drafts and not n[0]: n[0]=1; s.ph.ev=['ok:'+s.ph.drafts[0][0]]
+            return up(o,w)
+        s.ph.updates=updates; M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'handed'); s.assertTrue(any('Approved' in x for x in s.ph.said)); s.assertTrue(s.ph.given)
+    def test_hand_posts_are_not_held_back(s):
+        s.ig.on=False; M.run(); x=s.st(); x['drafts']=[dict(x['drafts'][0],id=i,status='approved') for i in('a','b')]; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); M.run(); s.assertEqual([d['status'] for d in s.st()['drafts'][:2]],['handed','handed'])
+    def test_it_sleeps_when_nothing_is_new(s):
+        s.items=[]; M.run(); s.assertEqual(s.ph.clock[0],0)
+    def test_it_does_not_stay_awake_long(s): M.run(); s.assertLessEqual(s.ph.clock[0],C.CHAT_IDLE_MINUTES*60+30)
+    def test_chat_knows_what_its_draft_shows(s):
+        from agent import chat
+        d=dict(story=dict(headline='Over 35 lakh bedsheets stolen',look=dict(character=None,object='mic')),status='waiting',caption='x'); s.assertEqual(chat.drafts(dict(drafts=[d]))[0]['picture_shows'],'press microphones')
+    def test_reply_carries_the_message_he_replied_to(s):
+        from agent.telegram import Phone
+        with mock.patch.dict(os.environ,{"TELEGRAM_TOKEN":"t","TELEGRAM_CHAT_ID":"1"}):
+            p=Phone(); p._c=lambda m,**k:[dict(update_id=3,message={"from":{"id":1},"text":"why a mic","reply_to_message":{"caption":"Bedsheets stolen"}})]; e,_=p.updates(0); s.assertIn('Bedsheets stolen',e[0]); s.assertTrue(e[0].endswith('why a mic'))
     def test_person_must_be_in_the_source(s): s.star(); s.ai=dict(s.ai,person='Somebody Else'); M.run(); s.assertFalse(any('photo of' in x for x in s.ph.said))
     def test_disagreeing_sources_are_not_posted(s): s.ai=dict(GOOD,conflict='960 in one, 760 in the other'); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
     def test_headline_number_needs_two_sources(s):
