@@ -18,6 +18,7 @@ PALETTE={
  "jobs":     ("#dbe9e2","#c5dbd1","#a7c4b7","#10291f","#0c6b4f","#ffffff"),
  "health":   ("#f3e3e4","#ecd5d7","#d3b1b5","#341016","#b3202f","#ffffff"),
 }
+SERIOUS=("#1c2430","#2a3544","#121821","#f3f5f8","#e3b877","rgba(0,0,0,.34)")      # calm slate for serious news
 LABEL={"money":"Money","tech":"Tech","safety":"Stay safe","sports":"Sports","science":"Science","tamilnadu":"Tamil Nadu","travel":"Travel","cinema":"Cinema","weather":"Weather","india":"India","jobs":"Study & jobs","health":"Health"}
 
 @functools.lru_cache
@@ -41,7 +42,7 @@ def _headline(text, marks):
 def _sch(): return "@font-face{font-family:S;src:url(data:font/ttf;base64,"+base64.b64encode((HERE/"fonts"/"Schibsted.ttf").read_bytes()).decode()+");font-weight:400 900}@font-face{font-family:T;src:url(data:font/ttf;base64,"+base64.b64encode((HERE/"fonts"/"AnekTamil.ttf").read_bytes()).decode()+");font-weight:100 800}"
 def post_html(s, art=None, handle="@ennavishayam"):
     """Headline, one big number if there is one, a studio object, and நமக்கு என்ன?"""
-    cat=s.get("category") if s.get("category") in PALETTE else "india"; c0,c1,c2,fg,num,panel=PALETTE[cat]
+    cat=s.get("category") if s.get("category") in PALETTE else "india"; tone=(s.get("look") or {}).get("tone"); c0,c1,c2,fg,num,panel=SERIOUS if tone=="serious" else PALETTE["tamilnadu" if tone=="festive" else cat]
     q=lambda t:html.escape((t or "").replace("'","’")); fig=q(s.get("figure")); cap=q(s.get("figure_label"))
     fig=re.sub(r"^₹",'<span style="margin-right:.05em">₹</span>',fig)
     pic=f'<img src="data:image/webp;base64,{base64.b64encode(Path(art).read_bytes()).decode()}">' if art else ""
@@ -102,6 +103,11 @@ h.style.transform='translateX('+(-60*(1-E(t/.35)))+'px)';h.style.opacity=Math.mi
 const e=E((t-.15)/.5),w=Math.sin((t-.6)*5.2);const k=t>.65?1:0;a.style.transform='translateY('+(700*(1-e)-Math.abs(w)*16*k)+'px) scale('+(1+.012*w*k)+','+(1-.018*Math.cos((t-.6)*10.4)*k)+') rotate('+(1.1*Math.sin((t-.6)*2.6)*k)+'deg)';a.style.opacity=t<.15?0:1;
 if(s){{const q=E((t-.85)/.3);s.style.transform='scale('+(t<.85?0:q)+') rotate('+(1.5*Math.sin(t*3))+'deg)'}}}};</script>"""
 
+def still_html(image):
+    """A serious post inside the reel: shown calmly as it is, no character and no movement."""
+    b=base64.b64encode(Path(image).read_bytes()).decode()
+    return f"""<!doctype html><style>*{{margin:0}}body{{width:1080px;height:1920px;overflow:hidden;background:#0c1016;position:relative}}img{{position:absolute}}.b{{left:-200px;top:-140px;width:1480px;height:2200px;object-fit:cover;filter:blur(60px) brightness(.55)}}.f{{left:60px;top:260px;width:960px;height:1200px;border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.45)}}</style><img class=b src="data:image/jpeg;base64,{b}"><img class=f src="data:image/jpeg;base64,{b}">"""
+
 def cover_html(kind, line, handle="@ennavishayam", tall=False):
     s={"open":dict(headline="Innaiku enna vishayam?",highlight=["enna vishayam?"],look=dict(character="newspaper",bg="red")),"close":dict(headline="Naalaikku paakalaam!",highlight=["paakalaam!"],look=dict(character="moon",bg="night"))}[kind]
     return news_html(dict(s,line=line,sources=[]),HERE/"art"/(kind+".webp"),handle,tall)
@@ -116,7 +122,7 @@ class Renderer:
     def __exit__(self,*a): self.b.close(); self.p.stop()
     def film(self, doc, seconds, sink, fps=24):
         """Steps the card's own clock and hands JPEG frames to sink()."""
-        pg=self.b.new_page(viewport={"width":1080,"height":1920}); pg.set_content(doc); pg.evaluate("document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>r())))")
+        pg=self.b.new_page(viewport={"width":1080,"height":1920}); pg.set_content(doc); pg.evaluate("document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>r())))"); pg.evaluate("Promise.all([...document.images].map(i=>i.decode()))")
         moving=pg.evaluate("typeof at==='function'"); f=None
         for i in range(round(seconds*fps)):
             if moving: pg.evaluate("at(%f)"%(i/fps))

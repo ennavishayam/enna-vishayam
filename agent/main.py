@@ -2,7 +2,7 @@
 import json, os, subprocess, sys, time, datetime as dt, traceback
 from pathlib import Path
 from . import config as C, news, writer, look, chat as talk
-from .design import Renderer, news_html, post_html
+from .design import Renderer, post_html
 from .telegram import Phone
 from .instagram import Instagram, IGError, Unsure
 ROOT=Path(__file__).parent.parent; STATE=ROOT/"state.json"; POSTS=ROOT/"posts"
@@ -126,9 +126,9 @@ def find(s,ph,ch,make=True):
         p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])
         if not p["look"]["character"]: p["line"]=""
         obj=look.thing(p["look"]); art=ROOT/f"posts/{day}/{c['id']}.webp"
-        if obj and not look.render(obj,art): art=None          # Blender failed: same design without the picture
+        if not look.render(obj,art): art=None          # Blender failed: same design without the picture
         with Renderer() as r:
-            if not r.shot(post_html(p,art,C.HANDLE) if obj else news_html(p,None,C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); continue
+            if not r.shot(post_html(p,art,C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); continue
         flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
         d["why"]=[]
         if flags: d["why"].append("sensitive words: "+", ".join(flags[:5]))

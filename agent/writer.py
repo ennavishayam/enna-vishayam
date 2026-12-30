@@ -14,7 +14,7 @@ Rules:
 - Use your own words. Do not copy sentences.
 - If the source says "reportedly", "alleged" or "may", keep that doubt in the headline.
 - Neutral tone. No clickbait, no opinion on people, parties or religions.
-- headline: 5 to 11 words, plain English, the news itself. Use ₹ for rupees and commas in big numbers.
+- headline: 5 to 11 words, plain English, the news itself, in sentence case (capitals only for the first word and names). Use ₹ for rupees and commas in big numbers.
 - highlight: 1 or 2 short phrases copied exactly from your headline (the number or the key thing).
 - figure: the ONE number that is the news, short: "₹960", "8", "97", "3%", "28 Dec". At least two sources must give it. "" if no single number is the news.
 - figure_label: 1 to 4 plain words that finish the figure, like "down per sovereign" or "banks or more". No digits. "" if no figure.

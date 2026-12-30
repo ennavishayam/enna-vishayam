@@ -1,7 +1,7 @@
 """Evening round-up: a carousel of the day's posts, and a reel where the characters come alive."""
 import shutil, subprocess
 from . import config as C, look
-from .design import Renderer, news_html, post_html, cover_html, HERE
+from .design import Renderer, news_html, post_html, still_html, cover_html, HERE
 FPS=24
 def ffmpeg():
     try:
@@ -22,7 +22,7 @@ def build(stories, date, out, images):
             if im.exists(): q=out/f"c{i+1}.jpg"; shutil.copy(im,q); slides.append(q)
         ff=subprocess.Popen([ffmpeg(),"-y","-loglevel","error","-f","image2pipe","-c:v","mjpeg","-framerate",str(FPS),"-i","-","-f","lavfi","-i","anullsrc=r=44100:cl=stereo","-shortest","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-r","30","-c:a","aac","-b:a","96k","-movflags","+faststart",str(mp4)],stdin=subprocess.PIPE)
         r.film(cover_html("open",date,C.HANDLE,True),2.4,ff.stdin.write,FPS)
-        for s,a in zip(stories,arts): r.film(news_html(s if a else dict(s,look={}),a,C.HANDLE,True),4.6,ff.stdin.write,FPS)
+        for s,a,im in zip(stories,arts,images): r.film(news_html(s,a,C.HANDLE,True) if a else still_html(im) if im.exists() else news_html(dict(s,look={}),None,C.HANDLE,True),4.6,ff.stdin.write,FPS)
         r.film(cover_html("close","Follow pannunga!",C.HANDLE,True),2.2,ff.stdin.write,FPS)
         ff.stdin.close()
         if ff.wait(): raise RuntimeError("reel could not be made")
