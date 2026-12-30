@@ -28,21 +28,30 @@ class IG:
         s.posts.append((u,c)); return "m1"
 class Rounds(unittest.TestCase):
     def setUp(s):
-        s.d=tempfile.TemporaryDirectory(); r=Path(s.d.name); s.ph=Fake(); s.ig=IG(); s.items=GOLD; s.ai=GOOD; s.hour=12; s.looks=[]; s.broken=False; s.checks=[]; s.prompts=[]; s.talk=lambda p:dict(reply="ok",actions=[])
+        s.d=tempfile.TemporaryDirectory(); r=Path(s.d.name); s.ph=Fake(); s.ig=IG(); s.items=GOLD; s.ai=GOOD; s.hour=12; s.looks=[]; s.broken=False; s.nopic=False; s.used=[]; s.checks=[]; s.prompts=[]; s.talk=lambda p:dict(reply="ok",actions=[])
         for p in (mock.patch.multiple(M,ROOT=r,STATE=r/"state.json",POSTS=r/"posts",Phone=lambda:s.ph,Instagram=lambda:s.ig,push=lambda m:"abc",nowist=lambda:dt.datetime(2027,1,5,s.hour,0,tzinfo=M.IST)),
-                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda p,m=None:json.dumps(s.talk(p) if m else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
+                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(M.photos,'find',s.fakefind),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda p,m=None:json.dumps(s.talk(p) if m else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
+    def fakefind(s,p,used=(),count=lambda:None):
+        from PIL import Image
+        s.used=list(used)
+        return None if s.nopic else (Image.effect_noise((1280,850),70).convert('RGB'),dict(id='c:File:Gold %d.jpg'%len(s.used),title='Gold',by='Ravi',lic='CC BY-SA 4.0',site='Wikimedia Commons',page='https://c/1',focus=[.5,.5]))
     def fake3d(s,k,out,*a):
         from PIL import Image
         if s.broken: return False
         Path(out).parent.mkdir(parents=True,exist_ok=True); Image.new('RGBA',(1080,1350),(255,0,0,255)).save(out); s.looks.append(k); return True
-    def test_3d_look_and_fallback(s):
-        M.run(); s.assertEqual(s.looks[0]['object'],'gold'); s.assertEqual(s.st()['drafts'][0]['story']['look']['character'],'gold_slide')
-    def test_blender_broken_still_posts(s):
-        s.broken=True; s.ph.ev=['/auto']; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def test_every_post_has_a_credited_real_photo(s):
+        M.run(); d=s.st()['drafts'][0]; s.assertEqual(d['story']['photo']['id'],'c:File:Gold 0.jpg'); s.assertFalse(s.looks); s.assertTrue(d['caption'].endswith('File photo: Ravi, CC BY-SA 4.0, Wikimedia Commons (cropped)'))
+    def test_photos_do_not_repeat(s):
+        M.run(); s.items=[it('NDTV','ISRO launches new satellite from Sriharikota'),it('The Hindu','ISRO launches a new satellite from Sriharikota today')]; s.ai=dict(GOOD,agree=['NDTV','The Hindu'],headline='ISRO launches new satellite from Sriharikota',highlight=[],impact='',caption='Semma.',category='science'); M.run(); s.assertIn('c:File:Gold 0.jpg',s.used)
+    def test_no_photo_means_no_post_but_he_is_asked(s):
+        s.nopic=True; s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts); s.assertEqual(s.st()['drafts'][0]['status'],'needphoto'); s.assertTrue(any('no free photo' in x for x in s.ph.said))
+        s.ph.file=s.pic(); s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='Me',to=77))]; M.run(); d=s.st()['drafts'][0]; s.assertEqual(d['status'],'waiting'); s.assertEqual(len(s.ph.drafts),1); s.assertTrue(d['caption'].endswith('Photo: Me'))
+    def test_old_drafts_without_photos_are_dropped(s):
+        M.run(); x=s.st(); x['drafts'][0]['v']=2; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'expired')
     def test_sad_news_has_no_character(s):
         s.items=[it('DT Next','Two killed in Chennai bus accident near Guindy','Two people were killed.'),it('NDTV','Two killed in bus accident near Guindy, Chennai','Two killed.')]
         s.ai=dict(GOOD,headline='Two killed in bus accident near Guindy',highlight=[],impact='Traffic is slow near Guindy.',caption='Paathu ponga.',character='bus',mood='happy',category='travel'); M.run()
-        d=s.st()['drafts'][0]; s.assertEqual([l.get('object') for l in s.looks],['candle']); s.assertIsNone(d['story']['look']['character']); s.assertEqual(d['story']['line'],'')
+        d=s.st()['drafts'][0]; s.assertEqual(d['story']['look']['object'],'candle'); s.assertIsNone(d['story']['look']['character']); s.assertEqual(d['story']['line'],'')
     def test_evening_carousel_and_reel(s):
         s.ph.ev=['/auto']; M.run(); x=s.st(); x['posted']=[dict(x['posted'][0],t=0)]*3; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); s.hour=20; got=[]
         s.ig.carousel=lambda u,c:got.append(len(u)); s.ig.reel=lambda u,c:got.append(u); M.run(); M.run()
@@ -66,7 +75,7 @@ class Rounds(unittest.TestCase):
     def test_person_story_asks_for_photo_even_in_auto(s):
         s.star(); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts); s.assertTrue(any('photo of Kavin Kumar' in x for x in s.ph.said)); d=s.st()['drafts'][0]; s.assertNotIn('Namakku',d['caption'])
         im=Path(s.d.name)/d['image']; old=im.read_bytes(); s.ph.file=s.pic(); s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='Team Kavin',to=77))]; M.run()
-        d=s.st()['drafts'][0]; s.assertNotEqual(im.read_bytes(),old); s.assertIn('Photo: Team Kavin',d['caption']); s.assertEqual(len(s.ph.drafts),2); s.assertEqual([x.name for x in im.parent.glob('*.jpg')],[im.name])
+        d=s.st()['drafts'][0]; s.assertNotEqual(im.read_bytes(),old); s.assertIn('Photo: Team Kavin',d['caption']); s.assertEqual(len(s.ph.drafts),2); s.assertEqual([x.name for x in im.parent.glob('*.jpg')],[im.name]); s.assertNotIn('photo',d['story'])
         s.ph.ev=['ok:'+d['id']]; M.run(); s.assertEqual(len(s.ig.posts),1)
     def test_bad_or_stray_photos(s):
         s.ph.file=b'x'; s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='',to=5))]; M.run(); s.assertTrue(any('Which story' in x for x in s.ph.said))
@@ -220,6 +229,26 @@ class Sources(unittest.TestCase):
             return r
         with mock.patch.dict(os.environ,{'YOUTUBE_API_KEY':'k'}),mock.patch.object(news.requests,'get',get): o,dead=news.youtube()
         s.assertEqual([i['publisher'] for i in o],['Sun News']); s.assertEqual(o[0]['title'],'Gold rate falls again in Chennai'); s.assertEqual(len(dead),4)
+class Photos(unittest.TestCase):
+    def test_licences(s):
+        from agent.photos import licence as l
+        for t,o in(('CC BY-SA 4.0','CC BY-SA 4.0'),('CC BY 2.0','CC BY 2.0'),('CC0','CC0'),('Public domain','Public domain'),('by-sa 2.0','CC BY-SA 2.0'),('cc0 1.0','CC0'),('by 2.0','CC BY 2.0'),('pdm 1.0','Public domain')): s.assertEqual(l(t)[0],o,t)
+        for t in('CC BY-NC 2.0','CC BY-ND 4.0','CC BY-NC-SA 4.0','by-nc 2.0','GFDL','Fair use','','All rights reserved'): s.assertIsNone(l(t),t)
+    def setup_net(s,pick,meta=None):
+        import io; from PIL import Image; from agent import photos
+        b=io.BytesIO(); Image.effect_noise((1280,850),50).convert('RGB').save(b,'JPEG'); b=b.getvalue(); s.asked=[]
+        info=lambda n,lic,**k:dict(title=f'File:Pic {n}.jpg',index=n,imageinfo=[dict(url='https://u/x.jpg',thumburl='https://u/t.jpg',width=k.get('w',3000),height=2000,mime=k.get('mime','image/jpeg'),descriptionurl='https://c/p',extmetadata=dict(LicenseShortName=dict(value=lic),Artist=dict(value='<a href="x">Ravi &amp; Co</a>'),Restrictions=dict(value=k.get('r',''))))])
+        pages={str(i):v for i,v in enumerate([info(1,'CC BY-SA 4.0'),info(2,'CC BY-NC 2.0'),info(3,'CC BY 4.0',w=500),info(4,'CC0'),info(5,'CC BY 4.0',r='personality'),info(6,'CC0',mime='image/svg+xml')])}
+        def get(u,**k):
+            r=mock.Mock(); r.json=lambda:dict(query=dict(pages=pages)) if 'commons' in u else dict(results=[]); r.raw.read=lambda *a,**k:b; return r
+        def ask(p,m=None,images=()): s.asked.append((p,len(images))); return json.dumps(dict(pick=pick,why='fits',focus=[.4,2]))
+        for x in(mock.patch.object(photos.requests,'get',get),mock.patch.object(photos.writer,'ask',ask)): x.start(); s.addCleanup(x.stop)
+        return photos
+    def test_only_allowed_photos_reach_the_ai(s):
+        f=s.setup_net(1); im,i=f.find(dict(headline='x',category='money',photo_search=['gold jewellery'])); s.assertEqual(s.asked[0][1],2); s.assertEqual((i['id'],i['by'],i['lic'],i['focus']),('c:File:Pic 4.jpg','Ravi & Co','CC0',[.4,1.0]))
+        im,i=f.find(dict(headline='x',category='money',photo_search=['gold']),used=['c:File:Pic 1.jpg']) or (0,None); s.assertIsNone(i)
+    def test_ai_may_refuse_all(s): s.assertIsNone(s.setup_net(-1).find(dict(headline='x',category='money',photo_search=['gold'])))
+    def test_no_search_no_photo(s): s.assertIsNone(s.setup_net(0).find(dict(headline='x',category='money')))
 class Look(unittest.TestCase):
     def pick(s,title,**k):
         from agent import look
