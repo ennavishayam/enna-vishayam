@@ -32,13 +32,13 @@ GitHub's own timer can run hours late, so use cron-job.org (free).
    - Headers: `Authorization: Bearer YOUR_TIMER_TOKEN` and `Accept: application/vnd.github+json`
    A 200 or 204 answer means it works.
 
-## 5. Instagram
-1. Create the Instagram account, then switch it to a **Professional** account (Creator or Business)
-2. developers.facebook.com > create an app > add **Instagram** > API setup with Instagram login
-3. Add your page's account, allow `instagram_business_basic` and `instagram_business_content_publish`, generate a token
-4. Add secrets `IG_USER_ID` (the number shown there) and `IG_TOKEN`
-5. The token lasts 60 days. For automatic renewal make a second fine-grained token for this repository with
-   Secrets = Read and write, and save it as `GH_PAT`. Without it the agent reminds you from day 45.
+## 5. Instagram (Meta's setup since late 2026: "Unified login")
+1. Instagram account: Professional and public.
+2. developers.facebook.com/apps > **Create app** > use case **Manage messaging & content on Instagram** > connect or create a business portfolio.
+3. Use cases > **Customize** > **API setup with Unified login** > **Create new configuration** > Create from template. Expiry: never.
+4. **Generate access tokens** > Add account > add the page as **Instagram Tester**. Accept on instagram.com (computer): Settings > Website permissions > Apps and websites > Tester invites.
+5. **Generate token**, tick the page's account, copy the key and save it as the GitHub secret `IG_TOKEN`. Nothing else is needed: the agent finds the account itself and accepts only the one named in `HANDLE`.
+An older key that starts with `IG` also works, but lasts 60 days. For automatic renewal save a fine-grained token with Secrets = Read and write as `GH_PAT`.
 
 ## Talk to your agent
 Type anything to your bot, in English, Tamil or Tanglish: "what topics should we cover?", "more cinema, less gold price",
