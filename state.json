@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742463,
+ "offset": 636742464,
  "seen": [
   {
    "tk": [
@@ -1565,7 +1565,7 @@
    "id": "welcome2026",
    "v": 4,
    "t": 1798645000.3242774,
-   "status": "unsent",
+   "status": "waiting",
    "story": {
     "headline": "Welcome to Enna Vishayam",
     "highlight": [],
@@ -1586,7 +1586,8 @@
    "caption": "Vanakkam! 👋\n\nSomeone always walks in and asks \"Enna vishayam?\" This page is for that moment.\n\nWe'll bring you the stories people are talking about, from Tamil Nadu and the rest of India. Short, clear and easy to read.\n\nWe check every story with at least two news sources before we post it.\n\nSo, which city are you reading from? Tell us in the comments 👇\n\n#EnnaVishayam #TamilNadu #Chennai #TamilNews #IndiaNews",
    "links": [],
    "image": "posts/2026-12-30/welcome2026.jpg",
-   "why": []
+   "why": [],
+   "msg": 46
   }
  ],
  "posted": [
@@ -1679,7 +1680,7 @@
  },
  "checks": [],
  "chat_ai": {
-  "2026-12-30": 1
+  "2026-12-30": 2
  },
  "nophoto": {
   "2026-12-30": 3
