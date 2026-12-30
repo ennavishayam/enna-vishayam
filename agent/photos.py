@@ -4,10 +4,11 @@ The AI looks at the candidates and may refuse them all: no photo is better than 
 import base64, html, io, json, re, time, requests
 from . import config as C, writer
 UA={"User-Agent":"EnnaVishayamBot/1.0 (https://github.com/ennavishayam/enna-vishayam)"}
-_last={}
+_last={}; _busy={}; _closed=set()
 def _get(url, **k):
     """Polite download: at least a second between requests to one site, and it waits and tries again when told to slow down."""
     host=url.split("/")[2]
+    if host in _closed: raise requests.HTTPError("closed to us")
     for n in range(4):
         w=_last.get(host,0)+1.1-time.time()
         if w>0: time.sleep(w)
@@ -15,6 +16,8 @@ def _get(url, **k):
         if r.status_code==200 and "/api.php" in url: err=str((r.json().get("error") or {}).get("code",""))
         if r.status_code==200 and not err: return r
         print("photos:",host,r.status_code,err)
+        if r.status_code==403: _closed.add(host)                         # this site does not serve programs: respect it, ask no more
+        if "too-busy" in err and n>=1: _busy[host]=_busy.get(host,0)+1; break
         if n==3 or not(r.status_code in(429,500,502,503,504) or err): break
         try: w=int(r.headers.get("Retry-After",0))
         except (ValueError,TypeError): w=0
@@ -37,8 +40,17 @@ def licence(t):
     m=re.match(r"(?:cc[ -])?(by(?:-sa)?)[ -]*(\d\.\d)?",t)
     return ("CC "+m[1].upper()+(" "+m[2] if m[2] else ""),2 if "sa" in m[1] else 1) if m else None
 def _ok(w,h): return w>=1000 and h>=650 and .62<=w/h<=2.3
+_INFO=dict(action="query",format="json",prop="imageinfo",iiprop="url|size|mime|extmetadata",iiurlwidth=1280,iiextmetadatafilter="LicenseShortName|Artist|Restrictions|DateTimeOriginal|ImageDescription")
+COMMONS="https://commons.wikimedia.org/w/api.php"
 def commons(q):
-    r=_get("https://commons.wikimedia.org/w/api.php",params=dict(action="query",format="json",generator="search",gsrsearch=q+" filetype:bitmap",gsrnamespace=6,gsrlimit=15,prop="imageinfo",iiprop="url|size|mime|extmetadata",iiurlwidth=1280,iiextmetadatafilter="LicenseShortName|Artist|Restrictions|DateTimeOriginal|ImageDescription"))
+    if _busy.get("commons.wikimedia.org",0)>=2: return []              # its search is overloaded just now: use the other two
+    return _files(_get(COMMONS,params=dict(_INFO,generator="search",gsrsearch=q+" filetype:bitmap",gsrnamespace=6,gsrlimit=15)))
+def wikipedia(q):
+    """The main photo of the Wikipedia articles about this thing: usually a good, clear one. The licence is read from Wikimedia Commons."""
+    r=_get("https://en.wikipedia.org/w/api.php",params=dict(action="query",format="json",generator="search",gsrsearch=q,gsrlimit=6,prop="pageimages",piprop="name",pilicense="free"))
+    names=[p["pageimage"] for p in sorted((r.json().get("query") or {}).get("pages",{}).values(),key=lambda p:p.get("index",99)) if p.get("pageimage")]
+    return _files(_get(COMMONS,params=dict(_INFO,titles="|".join("File:"+n for n in dict.fromkeys(names))))) if names else []
+def _files(r):
     out=[]
     for p in sorted((r.json().get("query") or {}).get("pages",{}).values(),key=lambda p:p.get("index",99)):
         i=(p.get("imageinfo") or [{}])[0]; m={k:_plain((v or {}).get("value")) for k,v in (i.get("extmetadata") or {}).items()}; l=licence(m.get("LicenseShortName",""))
@@ -77,8 +89,8 @@ def find(p, used=(), count=lambda:None):
     seen=set(used); cand=[]
     for q in [q for q in (p.get("photo_search") or []) if isinstance(q,str) and len(q.strip())>2][:3]:
         q=" ".join(re.sub(r"[^\w\s]"," ",q).split())[:80]
-        for lib in(commons,openverse):
-            try: new=[c for c in lib(q) if c["id"] not in seen]
+        for lib in(commons,wikipedia,openverse):
+            try: new=[c for c in lib(q) if c["id"] not in seen and c["url"].split("/")[2] not in _closed]
             except Exception as e: print("photos:",lib.__name__,type(e).__name__); new=[]
             for c in new[:4]: seen.add(c["id"]); cand.append(c)
             if len(new)>=4: break
