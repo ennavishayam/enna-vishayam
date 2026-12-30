@@ -326,10 +326,10 @@ class Key(unittest.TestCase):
         def rq(meth,url,**k): seen.append(url); return mock.Mock(ok='error' not in reply,status_code=200,json=lambda:reply)
         with mock.patch.dict(os.environ,{'IG_TOKEN':key}),mock.patch.object(I.requests,'request',rq): return I.Instagram(),seen
     def test_both_kinds_of_key(s):
-        i,u=s.go('EAAx\n',dict(data=[dict(id='7',username='jjtraders'),dict(id='9',username='ennavishayam')])); s.assertEqual((i.on,i.id,i.short),(True,'9',False)); s.assertEqual(u,['https://graph.facebook.com/v26.0/me/assigned_instagram_accounts'])
+        i,u=s.go('EAAx\n',dict(data=[dict(id='7',username='someotherpage'),dict(id='9',username='ennavishayam')])); s.assertEqual((i.on,i.id,i.short),(True,'9',False)); s.assertEqual(u,['https://graph.facebook.com/v26.0/me/assigned_instagram_accounts'])
         i,u=s.go('IGx',dict(user_id='5',username='ennavishayam')); s.assertEqual((i.on,i.id,i.short),(True,'5',True)); s.assertEqual(u,['https://graph.instagram.com/me'])
     def test_never_a_wrong_account(s):
-        i,_=s.go('EAAx',dict(data=[dict(id='7',username='jjtraders')])); s.assertFalse(i.on); s.assertIn('@jjtraders',i.why); i,_=s.go('EAAx',dict(data=[])); s.assertFalse(i.on); s.assertIn('tick',i.why)
+        i,_=s.go('EAAx',dict(data=[dict(id='7',username='someotherpage')])); s.assertFalse(i.on); s.assertIn('@someotherpage',i.why); i,_=s.go('EAAx',dict(data=[])); s.assertFalse(i.on); s.assertIn('tick',i.why)
         i,_=s.go('EAAx',dict(error=dict(message='Session has expired'))); s.assertFalse(i.on); s.assertIn('expired',i.why); i,_=s.go('',{}); s.assertFalse(i.on or i.why)
 class Sources(unittest.TestCase):
     def feed(s,pub,items):
