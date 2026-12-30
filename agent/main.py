@@ -241,6 +241,7 @@ def find(s,ph,ch,make=True):
         d["why"]=[]
         if p["look"].get("object")=="gavel": p["person"]=""                 # never ask for a face in a crime or court story
         if p.get("person"): d["why"].append("about "+p["person"]+", you can add a photo")
+        if p.pop("unchecked",None): d["why"].append("the fact check gave no answer, please read the caption carefully")
         if flags: d["why"].append("sensitive words: "+", ".join(flags[:5]))
         if str(p.get("risk")).lower()!="low": d["why"].append("AI marked it risky")
         s["drafts"].append(d); made.append(d); talk.tidy(s,c)
@@ -256,7 +257,7 @@ def evening(s,ph,ig):
     out=POSTS/day/"digest"; imgs=[ROOT/f"posts/{day}/{p['id']}.jpg" for p in done]; slides,mp4=build(st,nowist().strftime("%d %B %Y"),out,imgs)
     cap="Today's news in one minute.\n\n"+"\n".join("• "+full(x)["headline"] for x in st)+"\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: "+", ".join(dict.fromkeys(z for x in st for z in x.get("sources",[])))
     sha=push("digest "+day)
-    if ig.on and sha:
+    if ig.on and sha and s["mode"]=="auto":              # without /auto the evening video comes to his phone first
         for name,go in (("carousel",lambda:ig.carousel([url(p,sha) for p in slides],cap)),("reel",lambda:ig.reel(url(mp4,sha,True),cap))):
             try: go(); ph.say(f"✅ Evening {name} posted")
             except IGError as e: ph.say(f"⚠️ Evening {name}: {e}. Check Instagram before posting it again.")
@@ -266,8 +267,12 @@ def evening(s,ph,ig):
 def token(s,ph,ig):
     """The Instagram key lasts 60 days. Renew weekly when GH_PAT is set, otherwise remind."""
     day=nowist().date(); last=dt.date.fromisoformat(s["token_day"]) if s["token_day"] else None
+    why=getattr(ig,"why","")
+    if why and s.get("ig_said")!=why+day.isoformat(): s["ig_said"]=why+day.isoformat(); ph.say("⚠️ Instagram is not connected: "+why+"\nUntil it is fixed I send you the posts here.")
     if not ig.on: return
+    if getattr(ig,"name","") and s.get("ig_said")!=ig.name: s["ig_said"]=ig.name; ph.say(f"✅ Instagram connected: @{ig.name}\nWhen you tap Post, I publish it myself now. For safe stories without your tap, send /auto. /review switches back, /stop stops everything.")
     if not last: s["token_day"]=day.isoformat(); return
+    if not getattr(ig,"short",True): return                 # this kind of key does not run out
     age=(day-last).days
     if os.getenv("GH_PAT") and age>=7:
         try:
