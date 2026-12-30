@@ -1,34 +1,38 @@
-1148 items, dead feeds: ['The Federal (HTTPError)', 'Deccan Chronicle (HTTPError)']
+1031 items, dead feeds: ['Deccan Chronicle (HTTPError)', 'The Hans India (HTTPError)', 'The Federal (HTTPError)']
 fact-checker not answering: BOOM HTTPError
-editor: 240 headlines, 7 told in different words, 10 good ones
+editor: 240 headlines, 10 told in different words, 15 good ones
 compared: zoho employee quit his job sold his emi car and built a rs 25 crore mi | 6 similar | none the same
+compared: Tamil Nadu caps personal cash carried by govt staff at Rs 10,000 while | 6 similar | none the same
+compared: new tool invented for the benefit of farmers 13 year old boy who overc | 3 similar | none the same
+compared: new deep sea fish discovered indian scientists identify indian mirror  | 6 similar | none the same
 compared: Cheetahs find footing in India as record 36 cubs lift population to 63 | 6 similar | none the same
-compared: Surat Diamond Firm HK Designs Gifts BMWs, 70 Cars And Gold Coins To Em | 5 similar | none the same
-compared: Kerala lottery Dhanalekshmi DL-84 result today 30/12/2026: ₹1 cr first | 6 similar | none the same
+compared: avalanche in kashmir 23 dead over 1000 rescued | 6 similar | none the same
+compared: Bank Of India To Discontinue Old Cheque Leaves From January 1, Custome | 4 similar | none the same
+compared: new rules for banks and nbfcs from january 1 reserve bank s new regula | 2 similar | none the same
 compared: plus 2 students to get 2 marks in public exams for growing trees | 4 similar | none the same
-search: Zoho employee milk | 0 found | 
-second source for: zoho employee quit his job sold his emi car and built a rs 25 crore milk busines | none yet
+compared: From Evolution to Periodic Table: NCERT brings back dropped topics in  | 6 similar | none the same
 search: 429
+search: govt cash limit | 1 found | macg.co
+second source for: Tamil Nadu caps personal cash carried by govt staff at Rs 10,000 while on duty | none yet
 3 cross-verified stories worth making
+skip: Four places in India to watch the first sunrise of 2027 | not verified: sources are not about the same event
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons HTTPError
-photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
-photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
-collage or symbol left out: Rapid Transit Map of Delhi
-12 free photos found, 8 usable
-photo choice: 7 clear QR code ticket gates at a train station.
-no fitting free photo: Man Says He Used ChatGPT Astra To Reconstruct Torn Delhi Metro QR Ticket, Claims Exit Gate Opened
+15 free photos found, 8 usable
+photo choice: 0 crowd Goa street scene with scooter and traffic.
+last look: False Generic Goa street scene, does not show Arijit Singh.
+no fitting free photo: Arijit Singh Ditches Car For Scooty To Reach Goa Concert Amid Heavy Traffic, Video Goes Viral
 would ask for a photo: 📷 Verified story, but I found no free photo that fits:
 
-Man says chatgpt rebuilt his torn metro ticket qr code
+Arijit Singh rides a scooter to reach his Goa concert
 
-Send me a photo as a reply to this message and I
+Send me a photo as a reply to this message and I'
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
-12 free photos found, 8 usable
-photo choice: 2 crowd Snow-blocked mountain road with vehicles and people.
-photo choice: 0 none Snow-covered road winding through northern mountains.
-last look: True Clear photo of a snow-covered road in Kashmir matching the headline.
-skip: Bengaluru Civic Polls: GBA Elections To Be Held Using Ballot Papers, Not EVMs | reply is not a JSON object
+photos: commons HTTPError
+collage or symbol left out: Rapid Transit Map of Delhi
+15 free photos found, 8 usable
+photo choice: 3 crowd Delhi Metro station scene relevant to metro ticket story.
+last look: True Relevant photo of Delhi metro station matching the headline context.
