@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742460,
+ "offset": 636742462,
  "seen": [
   {
    "tk": [
@@ -957,7 +957,7 @@
    "id": "03224a3123",
    "v": 3,
    "t": 1798624921.6158872,
-   "status": "needphoto",
+   "status": "waiting",
    "story": {
     "agree": [
      "Deccan Herald",
@@ -998,12 +998,14 @@
      "Daily Thanthi"
     ],
     "look": {
-     "character": "clapper",
+     "character": null,
      "mood": "excited",
      "effect": "sparkle",
      "count": 1,
-     "bg": "pink"
-    }
+     "bg": "pink",
+     "photo": true
+    },
+    "credit": ""
    },
    "caption": "Pazhaya magic, ipo thirumba varudhu!\n\n10 varushathukku apram namma fav jodi Kangana Ranautyum R. Madhavanum onna act panranga.\n\nIntha padam oru psychological thriller ah irukum nu solranga.\n\nIntha news keta odane ungalukku nyabagam varra friend-ku anuppunga.\n\n🎬 🍿\n\n#KanganaRanaut #RMadhavan #CinemaNews #Kollywood #TamilNadu\n\nSources: Deccan Herald, Daily Thanthi",
    "links": [
@@ -1012,7 +1014,8 @@
    ],
    "image": "posts/2026-12-30/03224a3123.jpg",
    "why": [],
-   "ask": 24
+   "ask": 24,
+   "msg": 29
   },
   {
    "id": "055e4a2641",
