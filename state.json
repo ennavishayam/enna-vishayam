@@ -58,6 +58,21 @@
     "six"
    ],
    "t": 1798605676.5337996
+  },
+  {
+   "tk": [
+    "35",
+    "4",
+    "64",
+    "bedsheet",
+    "lakh",
+    "minister",
+    "railway",
+    "stolen",
+    "towel",
+    "train"
+   ],
+   "t": 1798606279.0908928
   }
  ],
  "drafts": [
@@ -218,11 +233,69 @@
    ],
    "image": "posts/2026-12-30/4f7c228e09.jpg",
    "why": []
+  },
+  {
+   "id": "dac9fe222b",
+   "t": 1798606279.090894,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Over 35 lakh bedsheets stolen from trains in four years",
+    "highlight": [
+     "35 lakh bedsheets",
+     "stolen from trains"
+    ],
+    "figure": "35",
+    "figure_label": "lakh bedsheets",
+    "impact": "",
+    "person": "Ashwini Vaishnaw",
+    "caption": "Train la travel panrappo blanket-um towel-um eduthuttu porathu romba thappu pa!\n\nRailway minister parliament la sonna figures paartha shock aiduveenga. Last 4 years la mattum train la irunthu millions of bedsheets, towels, pillow covers kondu poiduvaanga.\n\nIntha habit ungalukku theriyuma, illa unga friends la yaarathu ipdi panvanga nu therinja tag pannunga.\n\n🚂",
+    "hashtags": [
+     "#IndianRailways",
+     "#AshwiniVaishnaw",
+     "#TrainTravel",
+     "#TamilNadu",
+     "#TamilNews"
+    ],
+    "category": "india",
+    "character": "bus",
+    "mood": "shocked",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "NDTV",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": null,
+     "object": "mic",
+     "tone": "serious"
+    }
+   },
+   "caption": "Train la travel panrappo blanket-um towel-um eduthuttu porathu romba thappu pa!\n\nRailway minister parliament la sonna figures paartha shock aiduveenga. Last 4 years la mattum train la irunthu millions of bedsheets, towels, pillow covers kondu poiduvaanga.\n\nIntha habit ungalukku theriyuma, illa unga friends la yaarathu ipdi panvanga nu therinja tag pannunga.\n\n🚂\n\n#IndianRailways #AshwiniVaishnaw #TrainTravel #TamilNadu #TamilNews\n\nSources: NDTV, Daily Thanthi",
+   "links": [
+    "https://www.ndtv.com/india-news/35-lakh-bedsheets-64-lakh-towels-stolen-from-trains-in-4-years-railway-minister-12528832#publisher=newsstand",
+    "https://www.dailythanthi.com/news/india/35-million-bedsheets-stolen-from-trains-over-the-last-4-years-minister-ashwini-vaishnaw-shares-information"
+   ],
+   "image": "posts/2026-12-30/dac9fe222b.jpg",
+   "why": [
+    "about Ashwini Vaishnaw, you can add a photo",
+    "sensitive words: minister, அமைச்சர்"
+   ],
+   "msg": 6,
+   "ask": 8
   }
  ],
  "posted": [],
  "ai": {
-  "2026-12-30": 5
+  "2026-12-30": 6
  },
  "digest": "",
  "warned": "2026-12-30",
