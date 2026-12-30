@@ -1,6 +1,6 @@
 """Live rehearsal, started by hand: does a full round with today's real news, the real AI and real photos, and saves the sample posts in posts/check.
 It sends nothing to the phone, posts nothing and leaves the agent's own memory (state.json) alone."""
-import json, shutil
+import contextlib, io, json, shutil
 from . import config as C, main as M, news
 class Quiet:
     """Stands in for the phone."""
@@ -12,7 +12,11 @@ def main():
     out=M.ROOT/"posts"/"check"; shutil.rmtree(out,ignore_errors=True); out.mkdir(parents=True)
     s=M.load(); s.update(seen=[],drafts=[],desk=dict(t=0,same=[],stars={},old={},n=0),found={},ai={},nophoto={}); s.setdefault("prefs",{})
     C.NEW_DRAFTS_PER_RUN,C.TRIES_PER_RUN,C.LOOKUPS_PER_RUN,C.ASK_PHOTO_PER_DAY=6,14,8,9
-    made=M.find(s,Quiet(),Notes()); log=[]
+    b=io.StringIO()
+    try:
+        with contextlib.redirect_stdout(b): made=M.find(s,Quiet(),Notes())
+    finally: print(b.getvalue()); (out/"run.txt").write_text(b.getvalue())
+    log=[]
     for n,d in enumerate(made):
         shutil.move(M.ROOT/d["image"],out/f"{n}.jpg"); log.append(dict(headline=d["story"]["headline"],highlight=d["story"]["highlight"],button=d["story"]["button"],sources=d["story"]["sources"],photo=d["story"]["photo"],links=d["links"],caption=d["caption"]))
     stars=sorted(((v[0],v[1],l) for l,v in s["desk"]["stars"].items() if v[0]),reverse=True)

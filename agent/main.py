@@ -131,7 +131,7 @@ def translate(s,items):
     for i in items:
         if not i.get("en") and i["link"] in old: i["en"]=old[i["link"]][0]
 
-def desk(s,cs):
+def desk(s,cs,old_ones=()):
     """The AI editor reads all headlines now and then. Its findings are kept by link, so they stay valid between rounds."""
     now=time.time(); k=s.setdefault("desk",dict(t=0,same=[],stars={},old={},n=0)); k["same"]=[x for x in k["same"] if now-x[1]<2*86400]
     for f in("stars","old"): k[f]={l:v for l,v in k[f].items() if now-v[-1]<2*86400}
@@ -147,7 +147,11 @@ def desk(s,cs):
                     l=c["items"][0]["link"]; k["stars"][l]=[*best.get(n,(0,"")),now]
                     if n in old: k["old"][l]=[now]
         except writer.QuotaError as e: print("editor unavailable:",e)
-    cs=news.merge(cs,[x[0] for x in k["same"]]); out=[]
+    return judge(s,news.merge(cs+old_ones,[x[0] for x in k["same"]]))
+
+def judge(s,cs):
+    """Puts the editor's stars on the stories."""
+    k=s["desk"]; now=time.time(); out=[]
     for c in cs:
         if any(i["link"] in k["old"] for i in c["items"]): continue
         st=[k["stars"][i["link"]] for i in c["items"] if i["link"] in k["stars"]]
@@ -156,15 +160,34 @@ def desk(s,cs):
         out.append(c)
     return out
 
+def confirm(s,cs,rank):
+    """Good stories with one source: the AI compares each with every similar report of the last two days in our own feeds."""
+    k=s["desk"]; asked=k.setdefault("asked",{}); now=time.time(); k["asked"]=asked={x:t for x,t in asked.items() if now-t<2*86400}; ask=[]
+    for c in sorted(cs,key=rank,reverse=True):
+        if news.ready(c) or c.get("stars",0)<2 or not c.get("live"): continue
+        a=c["items"][0]["link"]; new=[x for x in news.candidates(c,cs) if a+" "+x["items"][0]["link"] not in asked]
+        if new: ask.append((c,new))
+        if len(ask)>=12: break
+    if not ask: return cs
+    try: counter(s,"desk_ai",C.EDITOR_PER_DAY)(); got=writer.match([(c["title"],[x["title"] for x in new]) for c,new in ask])
+    except writer.QuotaError as e: print("matching unavailable:",e); return cs
+    for n,(c,new) in enumerate(ask):
+        for x in new: asked[c["items"][0]["link"]+" "+x["items"][0]["link"]]=now
+        hit=[new[m] for m in got.get(n,[])]
+        print("compared:",c["title"][:70],"|",len(new),"similar |",", ".join(x["publishers"][0]+": "+x["title"][:60] for x in hit) or "none the same")
+        if hit: k["same"].append([[c["items"][0]["link"]]+[x["items"][0]["link"] for x in hit],now])
+    return judge(s,news.merge(cs,[x[0] for x in k["same"]]))
+
 def second_source(s,cs,rank):
     """Good stories only one feed has: look for them in other trusted newsrooms. Each story is looked up at most 3 times, an hour apart."""
     now=time.time(); f=s["found"]={l:v for l,v in s.get("found",{}).items() if now-v["t"]<2*86400}; left=C.LOOKUPS_PER_RUN
     for c in sorted(cs,key=rank,reverse=True):
         l=c["items"][0]["link"]; v=next((f[i["link"]] for i in c["items"] if i["link"] in f),None)
         if not news.ready(c) and c.get("stars",0)>=2 and c.get("find") and left and not c["items"][0].get("confirm") and not(v and v["items"]) and (not v or v["n"]<3 and now-v["t"]>3600):
-            left-=1; got=[]
+            left-=1
             try: got=news.search(c["find"],c["tk"])
-            except Exception as e: print("search:",type(e).__name__)
+            except Exception as e: print("search:",type(e).__name__); got=None
+            if got is None: continue
             v=f[l]=dict(t=now,n=(v or {}).get("n",0)+1,items=got); print("second source for:",c["title"][:80],"|",", ".join(i["publisher"] for i in got) or "none yet")
         if v and v["items"]: news.add(c,[dict(i) for i in v["items"]])
 
@@ -172,12 +195,16 @@ def find(s,ph,ch,make=True):
     items,dead=news.fetch(); day=nowist().date().isoformat()
     print(f"{len(items)} items, dead feeds: {dead}")
     if len(dead)>=len(C.FEEDS)//2 and s["warned"]!=day: s["warned"]=day; ph.say("⚠️ Many news feeds are not answering: "+", ".join(dead))
-    items=news.fresh(items); translate(s,items)
+    now={i["link"] for i in news.fresh(items)}; items=sorted(news.usable(items),key=lambda i:-i["ts"]); translate(s,items)
     seen=[(set(x["tk"]),x.get("o")) for x in s["seen"]]; checks=facts(s,ph)
     talk.tidy(s); rank=lambda c:news.score(c)+talk.bonus(s,c)
     fresh=lambda c:not news.blocked(c) and not talk.muted(s,c) and not any(news.disputed(k,checks) for k in c["tks"]) and not any(news.same(k,x) and (o is None or len(c["origins"])<=o) for k in c["tks"] for x,o in seen)
-    cs=[c for c in news.group(items) if fresh(c)]
-    if make: cs=desk(s,cs); second_source(s,cs,rank); cs=[c for c in cs if fresh(c)]
+    live=lambda c:any(i["link"] in now for i in c["items"])
+    al=news.group(items); cs=[c for c in al if live(c) and fresh(c)]
+    if make:
+        cs=desk(s,cs,[c for c in al if not live(c)])
+        for c in cs: c["live"]=live(c)
+        cs=confirm(s,cs,rank); second_source(s,[c for c in cs if live(c)],rank); cs=[c for c in cs if live(c) and fresh(c)]
     cs.sort(key=rank,reverse=True); made=[]; ch.cands=[c["title"]+("" if news.ready(c) else " (only one source so far, waiting)") for c in cs[:15]]
     cs=[c for c in cs if news.ready(c) and (c.get("stars",1)>0 or talk.bonus(s,c)>=3)]; print(len(cs),"cross-verified stories worth making")
     if not make: return made

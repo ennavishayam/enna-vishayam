@@ -74,7 +74,7 @@ def _get(feed):
     pub,url,base,site,shift=feed
     r=requests.get(url,timeout=20,headers={"User-Agent":"EnnaVishayamBot/1.0 (news reader)"}); r.raise_for_status()
     out=[]
-    for e in feedparser.parse(r.content).entries[:60]:
+    for e in feedparser.parse(r.content).entries[:120]:
         t=e.get("published_parsed") or e.get("updated_parsed")
         if not t and e.get("published"):         # RBI gives no time zone
             try: t=time.strptime(e["published"].strip(),"%a, %d %b %Y %H:%M:%S")
@@ -106,6 +106,17 @@ def fresh(items, now=None):
     now=now or time.time()
     return [i for i in items if i["title"] and -900 < now-i["ts"] < C.SLOW_FEEDS.get(i["publisher"],C.MAX_AGE_HOURS)*3600]
 
+def usable(items, now=None):
+    """Fresh stories, and older reports that may confirm them."""
+    now=now or time.time(); return [i for i in items if i["title"] and -900 < now-i["ts"] < C.CONFIRM_HOURS*3600]
+def candidates(c, cs, most=6):
+    """Other newsrooms' stories that share a rare word (a name, a thing) or two ordinary ones with this story."""
+    n=_names(c); out=[]; rare={w for w in n if sum(any(w in k for k in y["tks"]) for y in cs)<=4}
+    for x in cs:
+        if x is c or not set(x["origins"])-set(c["origins"]): continue
+        both=n&_names(x)
+        if len(both)>=2 or both&rare: out.append((len(both),x))
+    return [x for _,x in sorted(out,key=lambda o:-o[0])[:most]]
 def group(items):
     """Every member must match the group's first (seed) headline, so topics can't chain together."""
     g=[]
@@ -143,7 +154,8 @@ _asked=[0,0]
 def search(q, tk):
     """Looks for other trusted newsrooms with the same story in GDELT, the open index of world news. At most one question every 6 seconds."""
     q=" ".join(re.findall(r"[A-Za-z0-9]{3,}",q)[:3])          # every word must match, so a few are enough
-    if len(q.split())<2 or _asked[1]>=2: return []                 # it said "too many questions" twice: leave it alone for this round
+    if len(q.split())<2: return []
+    if _asked[1]>=2: return None                                   # it said "too many questions" twice: leave it alone for this round
     for n in range(2):
         w=_asked[0]+6-time.time()
         if w>0: time.sleep(w)
@@ -151,7 +163,7 @@ def search(q, tk):
         if r.status_code!=429: break
         time.sleep(8)
     _asked[1]=_asked[1]+1 if r.status_code==429 else 0
-    if r.status_code!=200: print("search:",r.status_code); return []
+    if r.status_code!=200: print("search:",r.status_code); return None
     try: found=r.json().get("articles") or []
     except ValueError: print("search:",r.text[:80]); return []
     out={}; print('search:',q,'|',len(found),'found |',', '.join(sorted({str(a.get('domain')) for a in found})[:12]))
