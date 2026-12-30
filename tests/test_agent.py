@@ -8,7 +8,7 @@ from agent.instagram import Unsure, IGError
 T=time.time()
 def it(pub,title,text="",age=600,base=3): return dict(publisher=pub,base=base,title=title,link="https://x/"+pub,ts=T-age,text=text or title)
 GOLD=[it("DT Next","Chennai gold price falls by Rs 960 per sovereign","22-carat gold is Rs 92,360 per sovereign, down Rs 960."),it("Deccan Herald","Gold price in Chennai falls Rs 960 per sovereign today","Gold fell by Rs 960.")]
-GOOD=dict(agree=["DT Next","Deccan Herald","NDTV","Polimer News","Sun News"],conflict="",worth_posting=True,headline="Gold falls ₹960 a sovereign in Chennai",highlight=["₹960"],impact="A sovereign now costs ₹92,360.",caption="Gold rate fell by ₹960 in Chennai today.",hashtags=["Gold","Chennai"],category="money",character="coin",mood="happy",effect="down",count=1,line="Keezha varen!",risk="low")
+GOOD=dict(headline_ok=True,unsupported=[],agree=["DT Next","Deccan Herald","NDTV","Polimer News","Sun News"],conflict="",worth_posting=True,headline="Gold falls ₹960 a sovereign in Chennai",highlight=["₹960"],impact="A sovereign now costs ₹92,360.",caption="Gold rate fell by ₹960 in Chennai today.",hashtags=["Gold","Chennai"],category="money",character="coin",mood="happy",effect="down",count=1,line="Keezha varen!",risk="low")
 class Fake:
     def __init__(s): s.said=[];s.drafts=[];s.ev=[];s.on=True;s.clock=[0];s.me="1"
     def say(s,t): s.said.append(t)
@@ -79,7 +79,7 @@ class Rounds(unittest.TestCase):
     def test_caption_is_plain_human_english(s):
         n=[]
         def ask(prompt,models=None):
-            if "strict copy editor" in prompt: return "junk"
+            if "strict copy editor" in prompt or "strict fact-checker" in prompt: return "junk"
             n.append(prompt); return json.dumps(dict(GOOD,caption=["Thangam vilai kammi aagiduchu, romba nalla news.","Gold fell by ₹960 today \u2014 and shops were busy! \U0001F389"][min(len(n)-1,1)]))
         with mock.patch.object(writer,"ask",ask): p,_=writer.write(news.group(GOLD)[0])
         s.assertEqual(len(n),2); s.assertIn("plain English",n[1]); s.assertEqual(p["caption"],"Gold fell by ₹960 today, and shops were busy.")
@@ -276,6 +276,30 @@ class Rounds(unittest.TestCase):
         M.run(); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.acts(); n=len(s.ph.said)
         with mock.patch.object(M,"nowist",lambda:dt.datetime(2027,1,10,11,tzinfo=M.IST)): M.run(); M.run()
         s.assertEqual(sum("Sure" in x for x in s.ph.said[n:]),1)
+    def test_unsupported_sentences_are_taken_out(s):
+        def go(j,cap="Gold fell by ₹960 in Chennai today. Shoppers danced outside the shops. It is the lowest price this week in the city."):
+            with mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(j if "strict fact-checker" in prompt else dict(s.ai,caption=cap))): return writer.write(news.group(GOLD)[0])
+        p,_=go(dict(headline_ok=True,unsupported=["Shoppers danced outside the shops."])); s.assertEqual(p["caption"],"Gold fell by ₹960 in Chennai today. It is the lowest price this week in the city.")
+        p,why=go(dict(headline_ok=False,unsupported=[])); s.assertIsNone(p); s.assertIn("fact check",why)
+    def test_auto_waits_when_the_fact_check_is_silent(s):
+        s.ai={k:v for k,v in GOOD.items() if k!="headline_ok"}; s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.ig.posts); s.assertIn("fact check",s.ph.drafts[0][1])
+    def test_evening_video_waits_for_auto(s):
+        s.ph.ev=['/auto']; M.run(); x=s.st(); x['posted']=[dict(x['posted'][0],t=0)]*3; x['mode']='review'; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); s.hour=20; got=[]; s.ph._c=lambda m,**k:got.append(m)
+        s.ig.carousel=s.ig.reel=lambda *a:s.fail('posted without asking'); M.run(); s.assertIn('sendVideo',got)
+    def test_he_is_told_once_when_instagram_connects_or_fails(s):
+        s.items=[]; s.ig.name='ennavishayam'; M.run(); M.run(); s.assertEqual(sum('Instagram connected' in x for x in s.ph.said),1)
+        s.ig=mock.Mock(on=False,why='this key does not open @ennavishayam'); M.run(); M.run(); s.assertEqual(sum('not connected' in x for x in s.ph.said),1)
+class Key(unittest.TestCase):
+    def go(s,key,reply):
+        from agent import instagram as I; seen=[]
+        def rq(meth,url,**k): seen.append(url); return mock.Mock(ok='error' not in reply,status_code=200,json=lambda:reply)
+        with mock.patch.dict(os.environ,{'IG_TOKEN':key}),mock.patch.object(I.requests,'request',rq): return I.Instagram(),seen
+    def test_both_kinds_of_key(s):
+        i,u=s.go('EAAx\n',dict(data=[dict(id='7',username='jjtraders'),dict(id='9',username='ennavishayam')])); s.assertEqual((i.on,i.id,i.short),(True,'9',False)); s.assertEqual(u,['https://graph.facebook.com/v26.0/me/assigned_instagram_accounts'])
+        i,u=s.go('IGx',dict(user_id='5',username='ennavishayam')); s.assertEqual((i.on,i.id,i.short),(True,'5',True)); s.assertEqual(u,['https://graph.instagram.com/me'])
+    def test_never_a_wrong_account(s):
+        i,_=s.go('EAAx',dict(data=[dict(id='7',username='jjtraders')])); s.assertFalse(i.on); s.assertIn('@jjtraders',i.why); i,_=s.go('EAAx',dict(data=[])); s.assertFalse(i.on); s.assertIn('tick',i.why)
+        i,_=s.go('EAAx',dict(error=dict(message='Session has expired'))); s.assertFalse(i.on); s.assertIn('expired',i.why); i,_=s.go('',{}); s.assertFalse(i.on or i.why)
 class Sources(unittest.TestCase):
     def feed(s,pub,items):
         x='<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>'+''.join(f'<item><title>{t}</title><link>{l}</link><pubDate>{d}</pubDate><dc:creator>{a}</dc:creator><description>{b}</description></item>' for t,l,d,a,b in items)+'</channel></rss>'
