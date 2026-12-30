@@ -50,6 +50,7 @@ MAX_POSTS_DAY   = 8      # raise to 10-15 after two good weeks
 MIN_GAP_MINUTES = 25
 QUIET_HOURS     = (23, 6)     # no posts from 11 pm to 6 am
 DRAFT_EXPIRES_HOURS = 5
+ASK_PHOTO_PER_DAY   = 4       # verified stories without a free photo: how often it may ask you for one
 NEW_DRAFTS_PER_RUN  = 1
 TRANSLATE_PER_DAY   = 90      # Tamil video titles turned into English so stories can be matched
 AI_CALLS_PER_DAY    = 120     # stays well inside the free quota

@@ -14,7 +14,7 @@ Rules:
 - Use your own words. Do not copy sentences.
 - If the source says "reportedly", "alleged" or "may", keep that doubt in the headline.
 - Neutral tone. No clickbait, no opinion on people, parties or religions.
-- headline: 5 to 11 words, plain English, the news itself, in sentence case (capitals only for the first word and names). Use ₹ for rupees and commas in big numbers.
+- headline: 5 to 11 words, plain lively English, the most striking true detail first, in sentence case (capitals only for the first word and names). An exclamation mark is fine for happy or wow news, never for serious news. Use ₹ for rupees and commas in big numbers.
 - highlight: 1 or 2 short phrases copied exactly from your headline (the number or the key thing).
 - figure: the ONE number that is the news, short: "₹960", "8", "97", "3%", "28 Dec". At least two sources must give it. "" if no single number is the news.
 - figure_label: 1 to 4 plain words that finish the figure, like "down per sovereign" or "banks or more". No digits. "" if no figure.
@@ -29,15 +29,16 @@ Rules:
   Never ask people to tag, name or expose someone for doing something wrong, and never mock or blame a group.
 - hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the audience such as #TamilNadu, #Chennai or #TamilNews. No empty ones like #viral, #trending or #explorepage.
 - category: one of {cats}
-- The post shows a realistic studio picture of the THING in the news. In the evening reel the same thing comes alive as a funny character and says one line.
+- photo_search: 3 searches, in English, to find a REAL free photo in Wikimedia Commons for this post. 2 to 5 plain words each. First the exact place, object, animal, vehicle or sight in the news ("Parliament House New Delhi", "Chennai MTC bus", "Marina Beach Chennai"), then a slightly wider one, then the general thing ("fishing boats Tamil Nadu", "gold jewellery"). Never a person's name, never an abstract idea like "economy" or "assistance".
+- In the evening reel the thing in the news comes alive as a funny character and says one line.
 - character: the thing, one of {chars}. Pick the thing the story is about. Use newspaper only if nothing fits. gold_slide = gold price fell; bank_hack = cyber trouble at banks; moon_secret = a Moon discovery.
 - mood: one of {moods}, how that thing would feel about this news.
 - effect: one of {effects}. up/down only if a price or number really rose/fell.
 - count: 2 to 9 only if the headline says exactly that many of this thing, else 1.
 - line: what the character says, in Tanglish, 2 to 5 words, under 30 characters. Funny, friendly, instantly understood. No numbers, no new facts, no insults, nothing about any real person, party, religion, caste, gender or body.
 - risk: "high" if it involves crime, death, injury, politics, religion, caste, courts, health claims, war, or an accusation against anyone. Otherwise "low".
-- worth_posting: false if it is an advert, opinion piece, gossip, stale, unclear, or not interesting to this audience.
-Reply with one JSON object with exactly these keys: agree, conflict, worth_posting, headline, highlight, figure, figure_label, impact, person, caption, hashtags, category, character, mood, effect, count, line, risk.
+- worth_posting: true only if a 20-year-old in Tamil Nadu would stop scrolling or send it to a friend: surprising, useful, funny, beautiful, a first or a record, money or rules that touch daily life, Chennai and Tamil Nadu life, films, cricket, space, animals, nature, food, travel, tech, serious public safety. false for adverts, opinion, gossip, stale or unclear news, and for routine official news: a leader visits, inaugurates, reviews, meets, greets or pays tribute; a session begins or ends; statements, condemnations, letters, appointments, transfers, committees.
+Reply with one JSON object with exactly these keys: agree, conflict, worth_posting, headline, highlight, figure, figure_label, impact, person, caption, hashtags, photo_search, category, character, mood, effect, count, line, risk.
 {fix}
 <source>
 {src}
@@ -53,19 +54,19 @@ def translate(titles):
     except (ValueError,KeyError,TypeError): return []
     return [str(x)[:200] for x in t] if isinstance(t,list) and len(t)==len(titles) else []
 
-def ask(prompt, models=None):
+def ask(prompt, models=None, images=()):
     err=[]
     key=os.getenv("GEMINI_API_KEY")
     if key:
         for m in models or C.GEMINI_MODELS:
             try:
                 r=requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",headers={"x-goog-api-key":key},timeout=60,
-                    json={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json","temperature":.5}})
+                    json={"contents":[{"parts":[{"text":prompt}]+[{"inline_data":{"mime_type":"image/jpeg","data":b}} for b in images]}],"generationConfig":{"responseMimeType":"application/json","temperature":.5}})
                 if r.ok: return "".join(p.get("text","") for p in r.json()["candidates"][0]["content"]["parts"])
                 err.append(f"{m}: {r.status_code}")
             except Exception as e: err.append(f"{m}: {type(e).__name__}")
     key=os.getenv("GROQ_API_KEY")
-    if key:
+    if key and not images:
         try:
             r=requests.post("https://api.groq.com/openai/v1/chat/completions",headers={"Authorization":"Bearer "+key},timeout=60,
                 json={"model":C.GROQ_MODEL,"messages":[{"role":"user","content":prompt}],"response_format":{"type":"json_object"},"temperature":.5})
@@ -133,6 +134,7 @@ def write(cluster, count=lambda:None, notes=()):
         if not bad:
             p["highlight"]=[h for h in (p.get("highlight") or []) if isinstance(h,str)][:2]
             p["hashtags"]=["#"+re.sub(r"\W","",h) for h in (p.get("hashtags") or []) if isinstance(h,str) and not re.search(r"viral|trending|explore|fyp|follow|like4",h,re.I)][:5]
+            p["photo_search"]=[q for q in (p.get("photo_search") if isinstance(p.get("photo_search"),list) else []) if isinstance(q,str)][:3]
             p["headline"]=clean(p["headline"]).rstrip("."); p["figure"]=clean(str(p.get("figure") or "")); p["figure_label"]=clean(str(p.get("figure_label") or "")).rstrip(".") if p["figure"] else ""; p["impact"]=clean(p["impact"])
             p["line"]=p["line"].strip() if line_ok(p.get("line")) else ""
             who=clean(str(p.get("person") or "")); p["person"]=who if 2<len(who)<=40 and not re.search(r"\d",who) and set(words(who))<=set(words(src)) and set(words(who))&set(words(p["headline"])) else ""
@@ -142,5 +144,5 @@ def write(cluster, count=lambda:None, notes=()):
     return None,(UNVERIFIED if bad[0].startswith("only one source") else "")+"; ".join(bad)
 
 def caption(p):
-    why=f"Namakku enna? {p['impact']}\n\n" if p.get("impact") else ""; pic=f"\nPhoto: {p['credit']}" if p.get("credit") else ""
+    why=f"Namakku enna? {p['impact']}\n\n" if p.get("impact") else ""; pic=("\nFile photo: " if p.get("photo") else "\nPhoto: ")+p["credit"] if p.get("credit") else ""
     return f"{p['caption'].strip()}\n\n{why}{' '.join(p['hashtags'])}{chr(10)*2 if p['hashtags'] else ''}Sources: {', '.join(p['sources'])}{pic}"

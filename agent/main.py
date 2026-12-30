@@ -1,8 +1,8 @@
 """One run = one round of work. A timer starts it every 10 minutes."""
 import json, os, subprocess, sys, time, datetime as dt, traceback
 from pathlib import Path
-from . import config as C, news, writer, look, chat as talk
-from .design import Renderer, post_html, photo_html
+from . import config as C, news, writer, look, photos, chat as talk
+from .design import Renderer, real_html, photo_html
 from .telegram import Phone
 from .instagram import Instagram, IGError, Unsure
 ROOT=Path(__file__).parent.parent; STATE=ROOT/"state.json"; POSTS=ROOT/"posts"
@@ -52,19 +52,23 @@ def picture(s,ph,e):
     """He sent a photo: put it in the draft he replied to, or the newest one that asked for a photo."""
     from PIL import Image, ImageOps
     import io, tempfile
-    w=[d for d in s["drafts"] if d["status"]=="waiting"]
+    w=[d for d in s["drafts"] if d["status"] in("waiting","needphoto")]
     d=next((d for d in w if e.get("to") and e["to"] in (d.get("msg"),d.get("ask"))),None) or (None if e.get("to") else next((d for d in reversed(w) if d.get("ask")),None))
     if not d: ph.say("Which story is this photo for? Please send it again as a reply to that draft. It must still be waiting for your OK."); return
     raw=ph.fetch(e["file"])
     try: im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw or b""))).convert("RGB")
     except Exception: ph.say("I couldn't open that photo. Please send it again as a normal photo."); return
     if min(im.size)<400: ph.say("That photo is too small and would look blurry. Please send a bigger one."); return
-    im.thumbnail((1800,1800)); p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); art=ROOT/d["image"].replace(".jpg",".webp")
+    im.thumbnail((1800,1800)); p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); p.pop("photo",None); art=ROOT/d["image"].replace(".jpg",".webp"); ob=(p.get("look") or {}).get("object")
+    if p.get("person") and ob=="candle" and not art.exists(): look.render({"object":"candle","count":1},art)
     with tempfile.TemporaryDirectory() as t:                                  # only the finished post is saved, not his original
         f=Path(t)/"p.jpg"; im.save(f,quality=92)
         with Renderer() as r:
-            if not r.shot(photo_html(p,f,art if art.exists() else None,C.HANDLE),ROOT/d["image"]): ph.say("The headline doesn't fit with this photo, so I kept the earlier design."); r.shot(post_html(d["story"],art if art.exists() else None,C.HANDLE),ROOT/d["image"]); return
-    p["look"]=dict(p.get("look") or {},character=None,photo=True); d["story"]=p; d["caption"]=writer.caption(p)
+            doc=photo_html(p,f,art if art.exists() else None,C.HANDLE) if p.get("person") and im.height>=im.width*.95 else real_html(p,f,(.5,.35),C.HANDLE)
+            new=Path(t)/"n.jpg"
+            if not r.shot(doc,new): ph.say("The headline doesn't fit with this photo. Please try another one."); return
+            (ROOT/d["image"]).parent.mkdir(parents=True,exist_ok=True); (ROOT/d["image"]).write_bytes(new.read_bytes())
+    p["look"]=dict(p.get("look") or {},character=None,photo=True); d["story"]=p; d["caption"]=writer.caption(p); d["status"]="waiting"
     send(ph,d,"With your photo."+("" if p["credit"] else " To add a photo credit, send the photo again with the photographer's or owner's name as its caption."),again=True)
 
 def send(ph,d,why,again=False):
@@ -72,7 +76,7 @@ def send(ph,d,why,again=False):
     if not r: return False
     if isinstance(r,dict): d["msg"]=r.get("message_id")
     who=d["story"].get("person")
-    if who and not again: d["ask"]=ph.ask(f"📷 This story is about {who}. Send me a photo of {who} and I'll put it in the post. Use one you're allowed to use (a press photo from their team, or your own) and write the owner's name as its caption.\nNo photo? Just tap ✅ and it goes with the picture above.") or 1
+    if who and not again: d["ask"]=ph.ask(f"📷 This story is about {who}. Send me a photo of {who} and I'll put it in the post. Use one you're allowed to use (a press photo from their team, or your own) and write the owner's name as its caption.\nHappy with the photo above? Just tap ✅.") or 1
     return True
 
 def orders(s,ph,ch,wait=0):
@@ -150,13 +154,23 @@ def find(s,ph,ch,make=True):
         if not p and why.startswith(writer.UNVERIFIED): mark["o"]=len(c["origins"])      # look again only when one more source reports it
         s["seen"].append(mark)
         if not p: print("skip:",c["title"],"|",why); continue
-        d=dict(id=c["id"],v=2,t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
+        d=dict(id=c["id"],v=3,t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
         p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])
         if not p["look"]["character"]: p["line"]=""
-        obj=look.thing(p["look"]); art=ROOT/f"posts/{day}/{c['id']}.webp"
-        if not look.render(obj,art): art=None          # Blender failed: same design without the picture
-        with Renderer() as r:
-            if not r.shot(post_html(p,art,C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); continue
+        used=[(x["story"].get("photo") or {}).get("id") for x in s["posted"][-80:]+s["drafts"]]
+        try: got=photos.find(p,used,count)
+        except writer.QuotaError as e: print("AI unavailable for photos:",e); got=None
+        if not got:                                    # every post needs a real photo: ask him for one, but not all day long
+            asked=s.setdefault("nophoto",{}); n=asked.get(day,0); print("no fitting free photo:",c["title"])
+            if n<C.ASK_PHOTO_PER_DAY and ph.on:
+                s["nophoto"]={day:n+1}; d.update(status="needphoto",why=[]); d["ask"]=ph.ask(f"📷 Verified story, but I found no free photo that fits:\n\n{p['headline']}\n\nSend me a photo as a reply to this message and I'll make the post. Use one you're allowed to use, with the owner's name as its caption. If you don't want this story, ignore it.\n\nSources: {', '.join(p['sources'])}") or 1
+                s["drafts"].append(d)
+            continue
+        im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]=f"{info['by']} / {info['lic']}"; p["credit"]=f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
+        import tempfile
+        with tempfile.TemporaryDirectory() as t, Renderer() as r:
+            f=Path(t)/"p.jpg"; im.save(f,quality=92)
+            if not r.shot(real_html(p,f,info["focus"],C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); continue
         flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
         d["why"]=[]
         if p["look"].get("object")=="gavel": p["person"]=""                 # never ask for a face in a crime or court story
@@ -216,11 +230,13 @@ def weekly(s,ph,ch):
 def work(s,ph,ig,ch):
     token(s,ph,ig)
     for d in s["drafts"]:
-        if d["status"] in("waiting","approved") and time.time()-d["t"]>C.DRAFT_EXPIRES_HOURS*3600: d["status"]="expired"
+        if d["status"] in("waiting","approved","needphoto") and time.time()-d["t"]>C.DRAFT_EXPIRES_HOURS*3600: d["status"]="expired"
+    for d in s["drafts"]:                                # drafts from before every post had a real photo
+        if d["status"] in("waiting","unsent") and d.get("v",0)<3: d["status"]="expired"
     release(s,ph,ig)
     evening(s,ph,ig); weekly(s,ph,ch)
     for d in s["drafts"]:                                # a draft that never reached his phone: send it now
-        if d["status"]=="unsent" and d.get("v")==2 and ph.on and time.time()-d["t"]<C.DRAFT_EXPIRES_HOURS*3600 and (ROOT/d["image"]).exists() and send(ph,d,f"Verified by {', '.join(d['story']['sources'])}. Needs your OK."): d["status"]="waiting"
+        if d["status"]=="unsent" and d.get("v")==3 and ph.on and time.time()-d["t"]<C.DRAFT_EXPIRES_HOURS*3600 and (ROOT/d["image"]).exists() and send(ph,d,f"Verified by {', '.join(d['story']['sources'])}. Needs your OK."): d["status"]="waiting"
     waiting=sum(d["status"] in("waiting","approved") for d in s["drafts"])
     why=slot(s)
     if why in("quiet hours","daily limit reached") or waiting>=4: print("not searching:",why or "enough drafts waiting"); return
