@@ -218,6 +218,33 @@
    ],
    "t": 1798621322.6154602,
    "o": 2
+  },
+  {
+   "tk": [
+    "engineer",
+    "found",
+    "hostel",
+    "inside",
+    "jnu",
+    "murder",
+    "student",
+    "third"
+   ],
+   "t": 1798622489.0551353
+  },
+  {
+   "tk": [
+    "cop",
+    "duty",
+    "hanuman",
+    "hymn",
+    "jayanti",
+    "karnataka",
+    "procession",
+    "sing",
+    "suspend"
+   ],
+   "t": 1798622542.5917974
   }
  ],
  "drafts": [
@@ -747,6 +774,66 @@
    "image": "posts/2026-12-30/1ff8904db1.jpg",
    "why": [],
    "msg": 20
+  },
+  {
+   "id": "022d90f3d3",
+   "v": 3,
+   "t": 1798622489.0551379,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Deccan Herald"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Jawaharlal Nehru University engineering student found murdered inside hostel room",
+    "highlight": [
+     "Jawaharlal Nehru University"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Oru nalla manusharukku nadantha ithu romba varuthamanathu.\n\nDelhi JNU hostel-la third-year engineering student oruthar kolai seiyappattu irukkaru. Police ithu patri visarikkuranga.\n\nIntha seithiyai ungal friends-ku share pannunga.",
+    "hashtags": [
+     "#JNU",
+     "#DelhiNews",
+     "#CrimeNews",
+     "#India",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "Jawaharlal Nehru University gate",
+     "JNU campus Delhi",
+     "university hostel building"
+    ],
+    "category": "safety",
+    "character": "newspaper",
+    "mood": "sad",
+    "effect": "none",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "NDTV",
+     "Deccan Herald"
+    ],
+    "look": {
+     "character": null,
+     "object": "candle",
+     "tone": "serious"
+    }
+   },
+   "caption": "Oru nalla manusharukku nadantha ithu romba varuthamanathu.\n\nDelhi JNU hostel-la third-year engineering student oruthar kolai seiyappattu irukkaru. Police ithu patri visarikkuranga.\n\nIntha seithiyai ungal friends-ku share pannunga.\n\n#JNU #DelhiNews #CrimeNews #India #TamilNadu\n\nSources: NDTV, Deccan Herald",
+   "links": [
+    "https://www.ndtv.com/india-news/jnu-third-year-engineering-student-found-murdered-inside-hostel-12529901#publisher=newsstand",
+    "https://www.ndtv.com/india-news/jnu-third-year-engineering-student-found-murdered-inside-hostel-12529901#publisher=newsstand",
+    "https://www.deccanherald.com/india/delhi/jnu-student-found-murdered-inside-hostel-room-police-launch-probe-4272247"
+   ],
+   "image": "posts/2026-12-30/022d90f3d3.jpg",
+   "why": [],
+   "ask": 22
   }
  ],
  "posted": [
@@ -799,7 +886,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 19
+  "2026-12-30": 22
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -826,6 +913,9 @@
  "tr": {},
  "checks": [],
  "chat_ai": {
+  "2026-12-30": 1
+ },
+ "nophoto": {
   "2026-12-30": 1
  }
 }
