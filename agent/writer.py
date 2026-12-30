@@ -39,7 +39,7 @@ The corporation says the money goes into fixing the footpaths. Bikes stay at Rs 
   No sources, no links and no hashtags inside the caption. If the story involves death, injury, illness, crime, religion, courts, politics, or people losing money, homes, crops or work: only calm facts, and never a question at the end.
   Never ask people to tag, name or expose someone for doing something wrong, and never mock or blame a group.
 - button: what the reader should do, one of: caption (the normal choice, and always for death, crime, disaster, religion, courts or politics), save (ONLY practical information people will look up again: new rules, dates, routes, steps, prices), send (ONLY if it is fun, or useful for one kind of person), think (ONLY if ordinary people would really disagree about it in a harmless way).
-- hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the audience such as #TamilNadu, #Chennai or #TamilNews. No empty ones like #viral, #trending or #explorepage.
+- hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the place: #TamilNadu, #Chennai or #TamilNews ONLY if the story is about Tamil Nadu, otherwise the state, #India or #IndiaNews. No empty ones like #viral, #trending or #explorepage.
 - category: one of {cats}
 - photo_search: 3 searches, in English, to find a REAL free photo in Wikimedia Commons for this post. 2 or 3 plain words each, because every word must match. First the exact place, object, animal, vehicle or sight in the news ("Parliament House Delhi", "Chennai bus", "Marina Beach"), then a slightly wider one, then the general thing ("fishing boats Tamil Nadu", "gold jewellery", "Indian Railways train"). For a problem, search for the problem itself, not the place ("cracked dry lake bed", "dry paddy field India", not "Thanjavur"). Never a whole state, district or city alone. Never a person's name, never an abstract idea like "economy" or "assistance".
 - In the evening reel the thing in the news comes alive as a funny character and says one line.
@@ -138,6 +138,7 @@ def names(t, src):
     for w in set(mid):
         if mid.count(w)>1 and w.lower() not in low: form.setdefault(w.lower(),w)          # Reddit, Goa
     return re.sub(r"\b[A-Za-z]{2,}\b",lambda m:form[m[0].lower()] if m[0].lower() in form and m[0].lower() not in low and not re.search("[A-Z].*[A-Z]",m[0]) else m[0],t)
+DIGIT={w:str(n) for n,w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
 def human(t, src):
     """What still sounds wrong in a caption: Tamil words, or phrases that people only read in AI text and adverts."""
     bad=[w for w in dict.fromkeys(words(t)) if w in TAMIL and w not in words(src)]
@@ -240,10 +241,11 @@ def write(cluster, count=lambda:None, notes=()):
             p["highlight"]=keep; p["button"]=p.get("button") if p.get("button") in ("send","think") or p.get("button")=="save" and p["impact"] else "caption"
             if isinstance(p.get("hashtags"),str): p["hashtags"]=re.findall(r"\w+",p["hashtags"])
             p["hashtags"]=["#"+re.sub(r"\W","",h) for h in (p.get("hashtags") or []) if isinstance(h,str) and not re.search(r"viral|trending|explore|fyp|follow|like4",h,re.I)][:5]
+            if not set(words(src))&set(C.LOCAL_WORDS) and "தமிழ" not in src: p["hashtags"]=[h for h in p["hashtags"] if not re.search(r"tamil|chennai|kollywood",h,re.I)]      # no #TamilNadu on a story from Ladakh
             p["photo_search"]=[q for q in (p.get("photo_search") if isinstance(p.get("photo_search"),list) else []) if isinstance(q,str)][:3]
             p["headline"]=names(p["headline"],src); low=p["headline"].lower(); p["highlight"]=[p["headline"][low.index(h.strip().lower()):][:len(h.strip())] for h in p["highlight"] if h.strip().lower() in low]; p["caption"]=names(p["caption"],src)
             p["headline"]=clean(p["headline"]).rstrip("."); p["figure"]=clean(str(p.get("figure") or "")); p["figure_label"]=clean(str(p.get("figure_label") or "")).rstrip(".") if p["figure"] else ""; p["impact"]=clean(p["impact"])
-            if p["figure"] and numbers(p["figure"])&numbers(p["headline"]): p["figure"]=p["figure_label"]=""          # the same number twice looks careless
+            if p["figure"] and numbers(p["figure"])&numbers(re.sub(r"[a-z]+",lambda m:DIGIT.get(m[0],m[0]),p["headline"].lower())): p["figure"]=p["figure_label"]=""          # the same number twice looks careless
             p["line"]=p["line"].strip() if line_ok(p.get("line")) else ""
             who=clean(str(p.get("person") or "")); p["person"]=who if 2<len(who)<=40 and not re.search(r"\d",who) and set(words(who))<=set(words(src)) and set(words(who))&set(words(p["headline"])) else ""
             p["sources"]=list(dict.fromkeys(i["publisher"] for i in yes))[:5]

@@ -26,7 +26,7 @@ def _get(url, **k):
 def _plain(x): return " ".join(html.unescape(re.sub(r"<[^>]+>"," ",str(x or ""))).split())
 def author(t):
     """A clean photographer's name out of the free text people write."""
-    t=re.sub(r"(?i)^(this )?(photo|photograph|picture|image|file)?\s*(was |is )?(taken |made |created |shot |uploaded )?by:?\s+","",_plain(t)); t=re.sub(r"(?i)^user:","",t); t=re.sub(r"\s*[\[(<]?\s*(https?://|www\.)\S*.*$","",t); t=re.split(r"\s*(?:\(|\[|\||;| - | from |, |(?<=[a-z]{3})\. )",t)[0].strip(" .,:-[]")
+    t=re.sub(r"(?i)^(this )?(photo|photograph|picture|image|file)?\s*(was |is )?(taken |made |created |shot |uploaded )?by:?\s+","",_plain(t)); t=re.sub(r"(?i)^user:","",t); t=re.sub(r"\s*[\[(<]?\s*(https?://|www\.)\S*.*$","",t); t=re.split(r"\s*(?:\(|\[|\||;| - | from |, |(?<=[a-z]{3})\s*\. )",t)[0].strip(" .,:-[]")
     return t if len(t)<=38 else t[:38].rsplit(" ",1)[0]
 def dull(im):
     """Too dark, washed out or nearly without contrast: it would look weak on a post."""
