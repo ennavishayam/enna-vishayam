@@ -1,13 +1,40 @@
 {
  "posts": [
   {
-   "headline": "Man says AI reconstructed torn metro ticket for exit",
+   "headline": "All 38 districts declared drought-hit with relief fund",
    "highlight": [
-    "reconstructed",
-    "torn metro",
-    "ticket"
+    "38 districts",
+    "relief fund"
    ],
    "button": "send",
+   "sources": [
+    "OneIndia",
+    "Polimer News",
+    "The Hans India"
+   ],
+   "photo": {
+    "id": "c:File:Lac de l'Entonnoir - img 49473.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lac_de_l%27Entonnoir_-_img_49473.jpg",
+    "lic": "CC BY-SA 4.0",
+    "title": "Lac de l'Entonnoir - img 49473",
+    "short": "Pmau / CC BY-SA 4.0"
+   },
+   "links": [
+    "https://www.oneindia.com/chennai/tamil-nadu-declares-all-38-districts-drought-hit-cm-vijay-announces-rs-6-000-crore-relief-8302901.html",
+    "https://www.polimernews.com/tamilnadunews/tamil-nadu-all-districts-drought-declared-6000-crore-relief-fund-12960496",
+    "https://www.polimernews.com/politicsnews/eps-criticizes-tamil-nadu-drought-relief-fund-12960529",
+    "https://www.thehansindia.com/news/cities/chennai/tn-govt-declares-all-38-districts-drought-hit-1157481"
+   ],
+   "caption": "Ella district-um drought list-la vanthachu, romba kashtamanadhu!\n\nDue to poor rainfall during the northeast monsoon, the Tamil Nadu government has officially declared all 38 districts in the state as drought-affected. A massive relief package has been announced to help farmers and rural workers.\n\nPrabhu, farmers and rural workers who need help with crop loss and drinking water support can look out for district administration updates.\n\nKattana vayarukku ennatha solla, indha news-a friends-ku share pannunga!\n\nNamakku enna? Farmers and rural workers can look for relief measures and crop compensation from the state government.\n\n#TamilNadu #DroughtRelief #TNNews #Farmers #TamilNews\n\nSources: OneIndia, Polimer News, The Hans India\nFile photo: Pmau, CC BY-SA 4.0, Wikimedia Commons (cropped)"
+  },
+  {
+   "headline": "Man says AI reconstructed his torn Delhi Metro ticket",
+   "highlight": [
+    "A",
+    "I",
+    "r"
+   ],
+   "button": "think",
    "sources": [
     "NDTV",
     "Gadgets 360",
@@ -25,81 +52,135 @@
     "https://www.gadgets360.com/ai/news/delhi-metro-commuter-chatgpt-ai-regenerate-ticket-qr-code-12526011",
     "https://www.oneindia.com/new-delhi/chatgpt-astra-passes-delhi-metro-test-man-claims-ai-recreated-torn-ticket-qr-code-successfully-8303977.html"
    ],
-   "caption": "Kizhinchina ticket-ai vechu ippadiyum yosikkalama!\n\nA Delhi commuter managed to exit a metro station after using artificial intelligence to recreate the QR code from his torn paper ticket. He shared online that the tool helped piece together the missing patterns in minutes. Experts note that QR codes have built-in error correction which likely helped the scanner read the regenerated pattern.\n\nMetro la pora friend-ku anuppunga!\n\n#DelhiMetro #ChatGPT #ArtificialIntelligence #TechNews #TamilNadu\n\nSources: NDTV, Gadgets 360, OneIndia\nFile photo: WillaMissionary, CC0, Wikimedia Commons (cropped)"
+   "caption": "Kizhinja ticket-a vechu gate-a open panna mudiyuma nu yosichu irukeengala?\n\nA Delhi commuter faced a tough situation when his Metro ticket got torn. Instead of giving up, he used ChatGPT Astra to reconstruct the damaged QR code. The AI successfully generated a readable code, allowing him to exit the station. Experts suggest this worked because QR codes have built-in error correction for missing pieces. \n\nIdhu namba ooru metro-la work aaguma nu therila, aana AI sema mass! 🤖\n\n#DelhiMetro #ChatGPT #ArtificialIntelligence #TechNews #TamilNadu\n\nSources: NDTV, Gadgets 360, OneIndia\nFile photo: WillaMissionary, CC0, Wikimedia Commons (cropped)"
+  },
+  {
+   "headline": "Arijit Singh ditches his car for a scooter to reach a Goa concert",
+   "highlight": [
+    "Arijit Singh",
+    "scooter",
+    "Goa concert"
+   ],
+   "button": "send",
+   "sources": [
+    "OneIndia",
+    "DT Next",
+    "Maalaimalar"
+   ],
+   "photo": {
+    "id": "c:File:TVS Scooty Streak.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:TVS_Scooty_Streak.jpg",
+    "lic": "CC BY-SA 2.0",
+    "title": "TVS Scooty Streak",
+    "short": "Girish Gopi / CC BY-SA 2.0"
+   },
+   "links": [
+    "https://www.oneindia.com/entertainment/arijit-singh-ditches-car-for-scooty-to-reach-goa-concert-amid-heavy-traffic-video-goes-viral-8303789.html",
+    "https://www.dtnext.in/entertainment/cinema/jam-session-stuck-in-traffic-arijit-singh-rides-scooter-to-reach-goa-concert-venue",
+    "https://www.maalaimalar.com/cinema/cinemanews/arijit-singh-goa-traffic-jam-helmet-controversy"
+   ],
+   "caption": "Traffic la mattikitom-na edhachum oru vazhi pannanum, anga singer irundha enna panradhu!\n\nArijit Singh hopped on a fan's scooter to beat a heavy traffic jam and reach his concert venue in Goa on time.\n\nVideos of his unexpected two-wheeler ride quickly went viral online.\n\nConcert poren nu sonna ivlo dhoorathuku porana, indha video-va unga music lover friend-ku anuppunga! 🛵🎶\n\n#ArijitSingh #GoaConcert #TamilNadu #TamilNews\n\nSources: OneIndia, DT Next, Maalaimalar\nFile photo: Girish Gopi, CC BY-SA 2.0, Wikimedia Commons (cropped)"
   }
  ],
  "no_photo": [
-  "All districts in Tamil Nadu declared drought-hit with massive relief",
-  "DRDO successfully test-fires advanced long-range Pinaka guided rocket"
+  "Heavy snow and avalanches hit Himachal Pradesh, shutting down roads"
  ],
  "good": [
   [
    3,
-   "Zoho employee milk business Chennai",
+   "zoho employee sold car milk business chennai",
    "https://tamil.oneindia.com/news/business/zoho-employee-quit-his-job-sold-his-emi-car-and-built-a-rs-25-crore-milk-business-in-chennai-857423.html"
   ],
   [
    3,
-   "Varanasi gardener spinach coriander home",
+   "varanasi gardener grow spinach coriander home",
    "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579"
   ],
   [
    3,
-   "Tamil Nadu drought relief Rs 6000 crore",
+   "tamil nadu drought relief cm vijay",
    "https://www.oneindia.com/chennai/tamil-nadu-declares-all-38-districts-drought-hit-cm-vijay-announces-rs-6-000-crore-relief-8302901.html"
   ],
   [
    3,
-   "Surat diamond firm gifts BMW cars employees",
+   "surat diamond firm gifts bmws cars employees",
    "https://www.thehansindia.com/business/surat-diamond-firm-hk-designs-gifts-bmws-70-cars-and-gold-coins-to-employees-on-25th-anniversary-1157585"
   ],
   [
    3,
-   "Starlink satellite services licence India",
-   "https://www.freepressjournal.in/tech/starlink-granted-satellite-services-licence-in-india-centre-says-authorisation-process-is-fair-non-discriminatory"
+   "plus 2 students marks public exams growing trees",
+   "https://www.vikatan.com/government-and-politics/governance/plus-2-students-to-get-2-marks-in-public-exams-for-growing-trees"
   ],
   [
    3,
-   "Rare black leopard cub Bandipur forest",
-   "https://www.dailythanthi.com/news/india/rare-black-leopard-cub-found-in-bandipur-forest"
-  ],
-  [
-   3,
-   "Indian mirror dory deep sea fish Arabian Sea",
+   "new deep sea fish indian mirror dory arabian sea",
    "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea"
   ],
   [
    3,
-   "India Sri Lanka sea bridge project",
-   "https://www.dailythanthi.com/shorts/18000-flight-4-hour-ship-sri-lanka-in-35-minutes-will-the-bridge-come-dailythanthi"
-  ],
-  [
-   3,
-   "IIT Madras quantum diamond technology",
+   "iit madras quantum diamond technology",
    "https://www.dtnext.in/news/chennai/iit-madras-advances-indias-push-for-indigenous-quantum-diamond-technology"
   ],
   [
    3,
-   "DRDO Pinaka long range guided rocket",
-   "https://www.thehansindia.com/news/national/drdo-test-fires-advanced-version-of-pinaka-long-range-guided-rocket-mod-calls-it-major-milestone-1157499"
-  ],
-  [
-   3,
-   "Cheetah population India record cubs",
+   "cheetah population rise india 2026",
    "https://www.deccanherald.com/india/cheetahs-find-footing-in-india-as-record-36-cubs-lift-population-to-63-in-2026-highest-in-asia-4272209"
   ],
   [
    3,
-   "ChatGPT Astra Delhi Metro QR ticket",
+   "chatgpt astra reconstruct torn metro qr ticket",
    "https://www.ndtv.com/offbeat/reddit-user-says-he-used-chatgpt-astra-to-reconstruct-torn-delhi-metro-qr-ticket-claims-exit-gate-opened-12525870#publisher=newsstand"
   ],
   [
-   3,
-   "CERT In iOS data breach warning",
-   "https://www.deccanherald.com/technology/update-your-iphones-to-ios-2731-now-or-risk-a-data-breach-warns-cert-in-4272143"
+   2,
+   "starlink satellite services licence india",
+   "https://www.freepressjournal.in/tech/starlink-granted-satellite-services-licence-in-india-centre-says-authorisation-process-is-fair-non-discriminatory"
+  ],
+  [
+   2,
+   "nitin gadkari announces no more toll plaza stops",
+   "https://www.ndtv.com/india-news/no-more-toll-plaza-stops-nitin-gadkari-announces-big-highway-plan-12529690#publisher=newsstand"
+  ],
+  [
+   2,
+   "new year celebrations tamil nadu police security 1 am",
+   "https://www.dailythanthi.com/news/tamilnadu/new-year-celebrations-permitted-only-until-1-am-100000-police-personnel-deployed-for-security-across-tamil-nadu"
+  ],
+  [
+   2,
+   "gold hits 123 lakh silver bullion prices",
+   "https://www.freepressjournal.in/business/gold-hits-123-lakh-silver-tops-147-lakh-year-end-buying-adds-sparkle-to-bullion"
+  ],
+  [
+   2,
+   "delhi coldest morning temperature cold wave",
+   "https://www.freepressjournal.in/india/delhi-wakes-up-to-seasons-coldest-morning-at-28c-as-imd-declares-cold-wave"
+  ],
+  [
+   2,
+   "bank of india cyberattack hackers drain accounts",
+   "https://www.ndtv.com/business-news/bank-of-india-hit-by-cyberattack-hackers-drain-67-accounts-of-rs-5-22-crore-12529771#publisher=newsstand"
+  ],
+  [
+   2,
+   "avalanches himachal pradesh uttarakhand heavy snowfall",
+   "https://www.thehansindia.com/news/national/avalanches-hit-himachal-pradesh-uttarakhand-amid-heavy-snowfall-hundreds-of-roads-closed-schools-shut-1157513"
+  ],
+  [
+   2,
+   "arijit singh ditches car scooty goa concert",
+   "https://www.oneindia.com/entertainment/arijit-singh-ditches-car-for-scooty-to-reach-goa-concert-amid-heavy-traffic-video-goes-viral-8303789.html"
+  ],
+  [
+   1,
+   "irandu vaanam box office collection",
+   "https://www.freepressjournal.in/entertainment/irandu-vaanam-box-office-collection-day-5-vishnu-vishal-mamitha-baijus-tamil-film-earns-rs-1210-crore-on-tuesday-gives-king-tough-competition"
   ]
  ],
- "search": {},
+ "search": {
+  "https://tamil.oneindia.com/news/business/zoho-employee-quit-his-job-sold-his-emi-car-and-built-a-rs-25-crore-milk-business-in-chennai-857423.html": [],
+  "https://www.deccanherald.com/india/cheetahs-find-footing-in-india-as-record-36-cubs-lift-population-to-63-in-2026-highest-in-asia-4272209": []
+ },
  "same": [
   [
    "https://www.deccanherald.com/india/delhi/jnu-student-found-murdered-inside-hostel-room-police-launch-probe-4272247",
@@ -107,20 +188,18 @@
    "https://www.oneindia.com/india/third-year-b-tech-student-found-dead-at-jnu-barak-hostel-injury-marks-on-head-raise-questions-8303955.html"
   ],
   [
-   "https://www.freepressjournal.in/entertainment/kangana-ranaut-reunites-with-r-madhavan-for-circle-psychological-thriller-to-release-8-days-after-alia-bhatt-vicky-kaushal-ranbir-kapoors-love-and-war",
-   "https://www.dailythanthi.com/cinema/cinemanews/kangana-and-r-madhavan-to-reunite-after-10-years"
+   "https://www.dailythanthi.com/news/tamilnadu/coimbatore-110kg-marijuana-seized-3-arrested",
+   "https://www.dailythanthi.com/shorts/coimbatore-murder-public-reaction-daily-thanthi",
+   "https://www.polimernews.com/districtnews/it-employee-swathi-sustained-10-incised-wounds-on-her-head-12963506"
   ],
   [
-   "https://www.freepressjournal.in/sports/we-are-greatly-anticipating-his-1000th-goal-djokovic-hails-ronaldos-record-chase-as-alcaraz-hopes-to-watch-him-in-riyadh-derby-video",
-   "https://www.maalaimalar.com/sports/cricket/match-drawn-in-third-test-in-austarlia-newzealand"
+   "https://tamil.oneindia.com/news/international/benjamin-netanyahu-refuses-to-vacate-state-residence-due-to-this-israel-pm-gadi-eisankot-stays-in-ho-857293.html",
+   "https://www.puthiyathalaimurai.com/world/netanyahu-refuses-to-back-down-house-controversy-rocks-israel"
   ],
   [
-   "https://www.dailythanthi.com/sports/cricket/melbourne-test-draw-due-to-rain",
-   "https://www.thehansindia.com/sports/mother-nature-got-in-the-way-says-latham-as-rain-ruins-mcg-thriller-1157597"
-  ],
-  [
-   "https://www.deccanherald.com/india/maldivian-presidential-aide-says-denied-entry-to-india-held-at-chennai-airport-for-six-hours-4271810",
-   "https://www.freepressjournal.in/india/maldives-presidents-aide-turned-away-at-chennai-airport-after-arriving-for-family-holiday-in-india-mea-says-looking-into-the-matter"
+   "https://www.dailythanthi.com/cinema/cinemanews/divorce-is-the-only-way-selvaraghavan-announces-the-end-of-his-marital-relationship",
+   "https://www.maalaimalar.com/cinema/cinemanews/another-divorce-fans-shocked-by-selvaraghavans-post",
+   "https://www.freepressjournal.in/entertainment/dhanushs-brother-selvaraghavan-confirms-divorce-from-second-wife-gitanjali-after-15-years-of-marriage-sometimes-we-bump-into-wrong-people"
   ],
   [
    "https://www.dailythanthi.com/shorts/18000-flight-4-hour-ship-sri-lanka-in-35-minutes-will-the-bridge-come-dailythanthi",
