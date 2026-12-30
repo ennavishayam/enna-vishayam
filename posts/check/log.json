@@ -1,35 +1,34 @@
 {
  "posts": [
   {
-   "headline": "Man says ChatGPT fixed his torn metro ticket to exit the station",
+   "headline": "Hundreds of roads closed in north India due to avalanches and heavy snow",
    "highlight": [
-    "ChatGPT fixed",
-    "torn metro ticket"
+    "Hundreds of roads",
+    "north India"
    ],
-   "button": "send",
+   "button": "caption",
    "sources": [
-    "NDTV",
-    "Gadgets 360",
-    "OneIndia"
+    "The Hans India",
+    "Free Press Journal",
+    "Maalaimalar"
    ],
    "photo": {
-    "id": "c:File:Delhi Metro Station (P1140769).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Delhi_Metro_Station_(P1140769).jpg",
+    "id": "c:File:Snow covered road to sonmarg kashmir.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Snow_covered_road_to_sonmarg_kashmir.jpg",
     "lic": "CC BY-SA 4.0",
-    "title": "Delhi Metro Station (P1140769)",
-    "short": "Celestinesucess / CC BY-SA 4.0"
+    "title": "Snow covered road to sonmarg kashmir",
+    "short": "Gayatri Priyadarshini / CC BY-SA 4.0"
    },
    "links": [
-    "https://www.ndtv.com/offbeat/reddit-user-says-he-used-chatgpt-astra-to-reconstruct-torn-delhi-metro-qr-ticket-claims-exit-gate-opened-12525870#publisher=newsstand",
-    "https://www.gadgets360.com/ai/news/delhi-metro-commuter-chatgpt-ai-regenerate-ticket-qr-code-12526011",
-    "https://www.oneindia.com/new-delhi/chatgpt-astra-passes-delhi-metro-test-man-claims-ai-recreated-torn-ticket-qr-code-successfully-8303977.html"
+    "https://www.thehansindia.com/news/national/avalanches-hit-himachal-pradesh-uttarakhand-amid-heavy-snowfall-hundreds-of-roads-closed-schools-shut-1157513",
+    "https://www.freepressjournal.in/india/at-least-23-dead-as-avalanches-heavy-snowfall-hit-north-india-5-labourers-missing-in-himachal-pradesh",
+    "https://www.maalaimalar.com/news/national/red-alert-in-himachal-due-to-heavy-snowfall-326-roads-closed"
    ],
-   "caption": "AI magic for a torn ticket?\n\nA Delhi commuter used an AI tool to repair his torn metro ticket and exited the station. He shared the process online, demonstrating how the repaired barcode worked at the gates.\n\nTag a friend who experiments with tech tricks.\n\n📱\n\n#ChatGPT #DelhiMetro #TechNews #ArtificialIntelligence #TamilNadu\n\nSources: NDTV, Gadgets 360, OneIndia\nFile photo: Celestinesucess, CC BY-SA 4.0, Wikimedia Commons (cropped)"
+   "caption": "Heavy snowfall and avalanches have disrupted life in Himachal Pradesh and Uttarakhand. Authorities closed hundreds of roads for public safety because of the weather. Schools in these regions are shut. Tourists should avoid high-risk areas until conditions improve. Officials issued a red alert for parts of Himachal Pradesh as snow continues to fall.\n\n#HimachalPradesh #Uttarakhand #Snowfall #WeatherUpdate #India\n\nSources: The Hans India, Free Press Journal, Maalaimalar\nFile photo: Gayatri Priyadarshini, CC BY-SA 4.0, Wikimedia Commons (cropped)"
   }
  ],
  "no_photo": [
-  "Kangana Ranaut and R Madhavan reunite for new thriller movie",
-  "Arijit Singh hops on a scooter to dodge Goa traffic!"
+  "Man says chatgpt rebuilt his torn metro ticket qr code"
  ],
  "good": [
   [
@@ -39,68 +38,33 @@
   ],
   [
    3,
-   "Tamil Nadu drought relief package",
+   "Tamil Nadu drought relief 6000",
    "https://www.oneindia.com/chennai/tamil-nadu-declares-all-38-districts-drought-hit-cm-vijay-announces-rs-6-000-crore-relief-8302901.html"
   ],
   [
    3,
-   "Surat diamond firm gifts cars",
+   "Surat diamond firm gifts BMW cars",
    "https://www.thehansindia.com/business/surat-diamond-firm-hk-designs-gifts-bmws-70-cars-and-gold-coins-to-employees-on-25th-anniversary-1157585"
   ],
   [
    3,
-   "JNU student dead Barak hostel",
+   "JNU student found dead hostel",
    "https://www.oneindia.com/india/third-year-b-tech-student-found-dead-at-jnu-barak-hostel-injury-marks-on-head-raise-questions-8303955.html"
   ],
   [
    3,
-   "Indian mirror dory Arabian Sea",
-   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea"
-  ],
-  [
-   3,
-   "IIT Madras quantum diamond technology",
-   "https://www.dtnext.in/news/chennai/iit-madras-advances-indias-push-for-indigenous-quantum-diamond-technology"
-  ],
-  [
-   3,
-   "Himachal Uttarakhand avalanches snowfall",
-   "https://www.thehansindia.com/news/national/avalanches-hit-himachal-pradesh-uttarakhand-amid-heavy-snowfall-hundreds-of-roads-closed-schools-shut-1157513"
-  ],
-  [
-   3,
-   "Cheetahs population record India",
+   "Cheetah population India record 2026",
    "https://www.deccanherald.com/india/cheetahs-find-footing-in-india-as-record-36-cubs-lift-population-to-63-in-2026-highest-in-asia-4272209"
   ],
   [
    3,
-   "ChatGPT Astra Delhi Metro ticket",
+   "ChatGPT Astra Delhi Metro QR",
    "https://www.ndtv.com/offbeat/reddit-user-says-he-used-chatgpt-astra-to-reconstruct-torn-delhi-metro-qr-ticket-claims-exit-gate-opened-12525870#publisher=newsstand"
   ],
   [
-   3,
-   "Bank of India cyberattack hacked",
-   "https://www.ndtv.com/business-news/bank-of-india-hit-by-cyberattack-hackers-drain-67-accounts-of-rs-5-22-crore-12529771#publisher=newsstand"
-  ],
-  [
    2,
-   "TNPSC Group 4 hall tickets",
-   "https://www.maalaimalar.com/news/tamilnadu/hall-tickets-released-for-the-tnpsc-group-4-examination"
-  ],
-  [
-   2,
-   "Starlink satellite services licence India",
-   "https://www.freepressjournal.in/tech/starlink-granted-satellite-services-licence-in-india-centre-says-authorisation-process-is-fair-non-discriminatory"
-  ],
-  [
-   2,
-   "RBI new rules money abroad",
-   "https://www.dailythanthi.com/news/sirappukatturaigal/rbi-new-rules-for-sending-money-abroad"
-  ],
-  [
-   2,
-   "New rules banks NBFCs January 1",
-   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html"
+   "plus 2 students marks growing trees",
+   "https://www.vikatan.com/government-and-politics/governance/plus-2-students-to-get-2-marks-in-public-exams-for-growing-trees"
   ],
   [
    2,
@@ -109,47 +73,48 @@
   ],
   [
    2,
-   "Kangana Ranaut R Madhavan Circle",
-   "https://www.freepressjournal.in/entertainment/kangana-ranaut-reunites-with-r-madhavan-for-circle-psychological-thriller-to-release-8-days-after-alia-bhatt-vicky-kaushal-ranbir-kapoors-love-and-war"
+   "Bengaluru Civic Polls ballot papers",
+   "https://www.oneindia.com/bengaluru/bengaluru-civic-polls-gba-elections-to-be-held-using-ballot-papers-not-evms-8303811.html"
   ],
   [
    2,
-   "India green fuel international flights",
-   "https://www.ndtv.com/india-news/india-proposes-5-green-fuel-blend-on-international-flights-by-2030-12529850#publisher=newsstand"
-  ],
-  [
-   2,
-   "GCCs tech job market India",
-   "https://www.freepressjournal.in/business/gccs-set-to-shake-up-indias-tech-job-market-up-to-145-lakh-new-opportunities-in-2027"
-  ],
-  [
-   2,
-   "Arijit Singh scooty Goa concert",
-   "https://www.oneindia.com/entertainment/arijit-singh-ditches-car-for-scooty-to-reach-goa-concert-amid-heavy-traffic-video-goes-viral-8303789.html"
-  ],
-  [
-   2,
-   "2027 holiday calendar long weekends",
-   "https://www.thehansindia.com/andhra-pradesh/2027-holiday-calendar-check-out-all-the-long-weekends-and-festival-holidays-1157602"
+   "Avalanches Himachal Uttarakhand snowfall",
+   "https://www.thehansindia.com/news/national/avalanches-hit-himachal-pradesh-uttarakhand-amid-heavy-snowfall-hundreds-of-roads-closed-schools-shut-1157513"
   ]
  ],
  "search": {
-  "https://tamil.oneindia.com/news/business/zoho-employee-quit-his-job-sold-his-emi-car-and-built-a-rs-25-crore-milk-business-in-chennai-857423.html": [],
-  "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea": []
+  "https://tamil.oneindia.com/news/business/zoho-employee-quit-his-job-sold-his-emi-car-and-built-a-rs-25-crore-milk-business-in-chennai-857423.html": []
  },
  "same": [
+  [
+   "https://www.freepressjournal.in/entertainment/irandu-vaanam-box-office-collection-day-5-vishnu-vishal-mamitha-baijus-tamil-film-earns-rs-1210-crore-on-tuesday-gives-king-tough-competition",
+   "https://www.freepressjournal.in/entertainment/king-actor-shah-rukh-khan-to-team-up-with-jailer-2-director-nelson-dilipkumar-heres-what-we-know"
+  ],
+  [
+   "https://www.oneindia.com/chennai/tamil-nadu-declares-all-38-districts-drought-hit-cm-vijay-announces-rs-6-000-crore-relief-8302901.html",
+   "https://www.dailythanthi.com/news/tamilnadu/severe-drought-in-30-districts-moderate-impact-in-8-districts-including-chennai-tamil-nadu-government-releases-report",
+   "https://www.dtnext.in/news/tamilnadu/bleak-future-entire-tamil-nadu-declared-drought-hit-kharif-cultivation-area-contracts-by-25-per-cent"
+  ],
+  [
+   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-caps-personal-cash-carried-by-govt-staff-at-rs-10000-while-on-duty",
+   "https://www.maalaimalar.com/news/tamilnadu/how-much-cash-can-government-employees-carry-while-on-duty-tamil-nadu-government-issues-guidelines"
+  ],
   [
    "https://www.oneindia.com/india/third-year-b-tech-student-found-dead-at-jnu-barak-hostel-injury-marks-on-head-raise-questions-8303955.html",
    "https://www.dtnext.in/news/national/jawaharlal-nehru-university-b-tech-student-found-murdered-in-hostel-room-police-launch-probe",
    "https://www.maalaimalar.com/news/national/engineering-student-murdered-on-jnu-campus-police-investigation-underway"
   ],
   [
-   "https://www.oneindia.com/chennai/tamil-nadu-declares-all-38-districts-drought-hit-cm-vijay-announces-rs-6-000-crore-relief-8302901.html",
-   "https://www.dtnext.in/news/tamilnadu/bleak-future-entire-tamil-nadu-declared-drought-hit-kharif-cultivation-area-contracts-by-25-per-cent"
+   "https://www.freepressjournal.in/entertainment/kangana-ranaut-reunites-with-r-madhavan-for-circle-psychological-thriller-to-release-8-days-after-alia-bhatt-vicky-kaushal-ranbir-kapoors-love-and-war",
+   "https://www.dailythanthi.com/cinema/cinemanews/kangana-and-r-madhavan-to-reunite-after-10-years"
   ],
   [
-   "https://www.thehansindia.com/news/national/avalanches-hit-himachal-pradesh-uttarakhand-amid-heavy-snowfall-hundreds-of-roads-closed-schools-shut-1157513",
-   "https://www.dtnext.in/news/national/himachal-339-roads-closed-schools-shut-following-avalanche-alert-in-lahaul-spiti"
+   "https://www.dailythanthi.com/news/tamilnadu/john-arokiasamy-and-vishnu-reddy-appointed-as-special-advisors-to-the-chief-minister-information-revealed-via-rti",
+   "https://www.dtnext.in/news/tamilnadu/orders-appointing-tn-cm-vijays-special-advisers-surface-after-seven-months-udhayanidhi-hits-out"
+  ],
+  [
+   "https://www.freepressjournal.in/india/srinagar-airport-suspends-all-night-flight-operations-as-snow-obscures-runway-lights-issues-passenger-advisory",
+   "https://www.thehansindia.com/news/national/avalanches-hit-himachal-pradesh-uttarakhand-amid-heavy-snowfall-hundreds-of-roads-closed-schools-shut-1157513"
   ]
  ]
 }
