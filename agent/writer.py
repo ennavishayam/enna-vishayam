@@ -22,10 +22,10 @@ Rules:
 - impact: answers "namakku enna?" (what does it mean for us?) in 1 or 2 short sentences, under 130 characters. Only what follows from the source. Fill it ONLY when the news changes something an ordinary reader pays, does, plans, applies for or must watch out for. Otherwise give "". Never write a general remark just to fill it.
 - person: the full name, as in the source, of the ONE adult public figure (actor, singer, sportsperson, politician, business leader) this story is mainly about, whose name is in your headline. "" if the person only announced or commented on something, if there is none, if you are unsure, or if it is a private person, a victim, someone accused of a crime, or anyone under 18.
 - caption: written fresh for this story, a Tanglish opening and then very simple English. 300 to 650 characters, in short lines separated by \n\n:
-  1. A hook in Tanglish (Tamil in English letters, the way friends in Chennai really talk): one short line that makes people stop scrolling. Use a surprise, a contrast, a relatable everyday moment or a playful comparison about THIS story. Never "Did you know", "Breaking", "Guys" or a repeat of the headline.
+  1. A hook in Tanglish (Tamil in English letters, the way friends in Chennai really talk): one short line that makes people stop scrolling. Use a surprise, a contrast, a relatable everyday moment or a playful comparison about THIS story. Never "Did you know", "Breaking", "Guys" or a repeat of the headline. Natural and correct, like "Traffic-la maattina namakku auto, Arijit Singh-ku scooter!" or "Bedsheet-a paathe innaiku enna kizhamai-nu sollidalaam!"
   2. The story in simple, warm English, 3 or 4 short sentences like telling a friend: who, what happened, where, and the most interesting details that are not in the headline. For a human story, say what the person went through or did, only as the sources tell it.
   3. Exactly one closing line that fits button: a reason to send this to a certain friend ("Daily bus la pora friend-ku anuppunga"), a reason to save it, or one specific question people will want to answer.
-  1 to 3 fitting emojis. No sources, no links and no hashtags inside the caption. Creative wording is welcome, invented facts are not. If the story involves death, injury, crime, religion, courts or politics: no emojis, jokes or playful hook, just warm, respectful, simple words.
+  1 to 3 fitting emojis, always at the end of a sentence, never alone on a line. No sources, no links and no hashtags inside the caption. Creative wording is welcome, invented facts are not. If the story involves death, injury, crime, religion, courts or politics: no emojis, jokes or playful hook, just warm, respectful, simple words in English from start to end, and the last line is a calm fact (what happens next, a helpline or advice given in the sources), never "share this" or a question.
   Never ask people to tag, name or expose someone for doing something wrong, and never mock or blame a group.
 - button: what the reader should do, one of: save (useful later: rules, dates, routes, tips), send (a friend would love or need it), think (people will have different, harmless opinions), caption (everything else, and always for death, crime, religion, courts or politics).
 - hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the audience such as #TamilNadu, #Chennai or #TamilNews. No empty ones like #viral, #trending or #explorepage.
@@ -62,6 +62,7 @@ Do three things:
 2. best: up to 25 headlines people would stop for or send to a friend, each with stars 3, 2 or 1.
    3 = a moving human story, a clever simple idea that solves a daily problem, a kind or brave act, a real first or record, an amazing animal, sky, place or discovery, or something that changes daily life in Chennai or Tamil Nadu.
    2 = really useful (new rules, prices, routes, exams, jobs, weather warnings), big cinema or cricket moments, big tech changes.
+   Also 3 or 2 = the very big news of the day that everybody in India or Tamil Nadu is talking about, even if it is sad (a disaster, a historic decision, the death of a much-loved person).
    1 = mildly interesting.
    Leave out: leaders visiting, meeting, greeting, inaugurating, criticising or paying tribute; sessions, committees, statements; routine scores and markets; ordinary crime and accidents; gossip; adverts.
    find: 3 or 4 plain English words that would find this exact story in other newspapers (names, place, the unusual thing), without words like "man" or "news".
@@ -162,7 +163,12 @@ def write(cluster, count=lambda:None, notes=()):
             if once: bad=["only one source gives this number, so leave it out of the headline and figure: "+", ".join(once)]
         if not bad:
             p["highlight"]=[h for h in (p.get("highlight") or []) if isinstance(h,str) and h.strip() and h.strip().lower() in p["headline"].lower()][:3]
-            p["button"]=p.get("button") if p.get("button") in ("save","send","think") else "caption"
+            most=len(p["headline"].split())*.6; n=0; keep=[]
+            for h in p["highlight"]:                               # colour everywhere is colour nowhere
+                n+=len(h.split())
+                if n<=most: keep.append(h)
+                else: n-=len(h.split())
+            p["highlight"]=keep; p["button"]=p.get("button") if p.get("button") in ("save","send","think") else "caption"
             p["hashtags"]=["#"+re.sub(r"\W","",h) for h in (p.get("hashtags") or []) if isinstance(h,str) and not re.search(r"viral|trending|explore|fyp|follow|like4",h,re.I)][:5]
             p["photo_search"]=[q for q in (p.get("photo_search") if isinstance(p.get("photo_search"),list) else []) if isinstance(q,str)][:3]
             p["headline"]=clean(p["headline"]).rstrip("."); p["figure"]=clean(str(p.get("figure") or "")); p["figure_label"]=clean(str(p.get("figure_label") or "")).rstrip(".") if p["figure"] else ""; p["impact"]=clean(p["impact"])

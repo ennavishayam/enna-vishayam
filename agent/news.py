@@ -121,10 +121,13 @@ def _done(c):
     c["items"].sort(key=lambda i:bool(i.get("confirm"))); c["title"]=en(c["items"][0]); c["origins"]=origins(c["items"])
     c["id"]=hashlib.sha1(c["title"].encode()).hexdigest()[:10]; c["tks"]=[k for k in [c["tk"]]+[tokens(en(i)) for i in c["items"]] if len(k)>=3]
     return c
+_PLAIN=set(w for x in 'worth team company family rupees cost made make big best crores lakhs crore lakh million india indian chennai tamil nadu state central government minister police people actor movie trailer release first after before during price world national district'.split() for w in (x,_stem(x)))
+def _names(c): return {w for k in c['tks'] for w in k if len(w)>=4 and not w.isdigit()}-_PLAIN
 def merge(cs, same_links):
     """Joins groups the AI editor found to be one event told in different words. The writer cross-checks them again before anything is made."""
     for links in same_links:
         links=set(links); hit=[c for c in cs if any(i["link"] in links for i in c["items"])]
+        hit=hit[:1]+[c for c in hit[1:] if set(c["origins"])-set(hit[0]["origins"]) and _names(c)&_names(hit[0])]      # must add a newsroom, and share a real name or thing
         if len(hit)<2: continue
         for c in hit[1:]: hit[0]["items"]+=c["items"]; cs=[x for x in cs if x is not c]
         _done(hit[0])
@@ -151,7 +154,7 @@ def search(q, tk):
     if r.status_code!=200: print("search:",r.status_code); return []
     try: found=r.json().get("articles") or []
     except ValueError: print("search:",r.text[:80]); return []
-    out={}
+    out={}; print('search:',q,'|',len(found),'found |',', '.join(sorted({str(a.get('domain')) for a in found})[:12]))
     for a in found:
         d=str(a.get("domain","")).lower(); name=next((v for k,v in C.CONFIRM.items() if d==k or d.endswith("."+k)),None); t=clean(a.get("title"))
         if not name or name in out or len(tokens(t)&set(tk))<2: continue

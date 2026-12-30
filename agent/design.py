@@ -36,6 +36,7 @@ def _headline(text, marks):
     for m in sorted(set(marks or []),key=len,reverse=True):
         e=html.escape(m.strip())
         if e: out=re.sub(r"(?<![\w>])"+re.escape(e)+r"(?![\w<])",lambda x:f"\0{x.group(0)}\1",out,count=1)
+    out=re.sub(r"\b\w{1,9}(?:-\w{1,9}){1,2}\b",r"<span style=white-space:nowrap>\g<0></span>",out)      # never break a line inside long-range
     return out.replace("\0","<b>").replace("\1","</b>")
 
 # ---------- the professional post ----------

@@ -141,7 +141,7 @@ def desk(s,cs):
         try:
             counter(s,"desk_ai",C.EDITOR_PER_DAY)(); r=writer.editor([(", ".join(c["publishers"][:3]),c["title"]) for c in top],[d["story"]["headline"] for d in s["drafts"] if d["status"]!="needphoto"][-25:]); k["t"]=now
             if r:
-                same,best,old=r; print(f"editor: {len(top)} headlines, {len(same)} told in different words, {len(best)} good ones")
+                k["ok"]=now; same,best,old=r; print(f"editor: {len(top)} headlines, {len(same)} told in different words, {len(best)} good ones")
                 k["same"]+=[[[top[n]["items"][0]["link"] for n in g],now] for g in same]
                 for n,c in enumerate(top):
                     l=c["items"][0]["link"]; k["stars"][l]=[*best.get(n,(0,"")),now]
@@ -152,6 +152,7 @@ def desk(s,cs):
         if any(i["link"] in k["old"] for i in c["items"]): continue
         st=[k["stars"][i["link"]] for i in c["items"] if i["link"] in k["stars"]]
         if st: b=max(st,key=lambda x:x[0]); c["stars"]=b[0]; c["find"]=b[1]
+        elif now-k.get("ok",0)<2*3600: c["stars"]=-1                 # came in after the editor last looked: it waits for the next look
         out.append(c)
     return out
 
@@ -178,7 +179,7 @@ def find(s,ph,ch,make=True):
     cs=[c for c in news.group(items) if fresh(c)]
     if make: cs=desk(s,cs); second_source(s,cs,rank); cs=[c for c in cs if fresh(c)]
     cs.sort(key=rank,reverse=True); made=[]; ch.cands=[c["title"]+("" if news.ready(c) else " (only one source so far, waiting)") for c in cs[:15]]
-    cs=[c for c in cs if news.ready(c)]; print(len(cs),"cross-verified stories")
+    cs=[c for c in cs if news.ready(c) and (c.get("stars",1)>0 or talk.bonus(s,c)>=3)]; print(len(cs),"cross-verified stories worth making")
     if not make: return made
     count=counter(s)
     for c in cs[:C.TRIES_PER_RUN]:
