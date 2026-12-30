@@ -1,0 +1,26 @@
+{
+ "mode": "review",
+ "stopped": false,
+ "offset": 0,
+ "seen": [],
+ "drafts": [],
+ "posted": [],
+ "ai": {
+  "2026-12-30": 1
+ },
+ "digest": "",
+ "warned": "2026-12-30",
+ "token_day": "",
+ "prefs": {
+  "topics": {},
+  "follow": [],
+  "mute": [],
+  "notes": [],
+  "wants": [],
+  "per_day": 8,
+  "gap": 25,
+  "taps": {}
+ },
+ "tr": {},
+ "checks": []
+}
