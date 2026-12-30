@@ -31,6 +31,18 @@
     "version"
    ],
    "t": 1798600227.233336
+  },
+  {
+   "tk": [
+    "ayyappa",
+    "door",
+    "makaravilakku",
+    "open",
+    "pooja",
+    "sabarimala",
+    "temple"
+   ],
+   "t": 1798605117.505436
   }
  ],
  "drafts": [
@@ -88,11 +100,62 @@
    "why": [
     "sensitive words: fire, minister"
    ]
+  },
+  {
+   "id": "9444cddfd3",
+   "t": 1798605117.5054371,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Daily Thanthi",
+     "OneIndia Tamil"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Sabarimala Temple Doors Open Today For Makaravilakku Season",
+    "highlight": [
+     "Sabarimala Temple Doors Open",
+     "Makaravilakku Season"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "Only pilgrims with prior bookings are allowed for the rituals today.",
+    "caption": "Sabarimala temple indru Makaravilakku pooja kaga open aguthu! Aanal online booking pannavanga mattum dhan inside anumaru. Neenga inga poka plan pannirukingala?",
+    "hashtags": [
+     "#Sabarimala",
+     "#Ayyappa",
+     "#TamilNadu",
+     "#Devotional"
+    ],
+    "category": "tamilnadu",
+    "character": "building",
+    "mood": "excited",
+    "effect": "none",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "Daily Thanthi",
+     "OneIndia Tamil"
+    ],
+    "look": {
+     "character": null
+    }
+   },
+   "caption": "Sabarimala temple indru Makaravilakku pooja kaga open aguthu! Aanal online booking pannavanga mattum dhan inside anumaru. Neenga inga poka plan pannirukingala?\n\nNamakku enna? Only pilgrims with prior bookings are allowed for the rituals today.\n\nSources: Daily Thanthi, OneIndia Tamil\n\n#Sabarimala #Ayyappa #TamilNadu #Devotional",
+   "links": [
+    "https://www.dailythanthi.com/devotional/sabarimala-ayyappa-temple-doors-open-today-for-the-makaravilakku-pooja",
+    "https://tamil.oneindia.com/news/india/sabarimala-temple-opens-today-for-makaravilakku-season-only-pre-booked-pilgrims-allowed-857333.html"
+   ],
+   "image": "posts/2026-12-30/9444cddfd3.jpg",
+   "why": [
+    "sensitive words: temple, கோவில்"
+   ]
   }
  ],
  "posted": [],
  "ai": {
-  "2026-12-30": 3
+  "2026-12-30": 4
  },
  "digest": "",
  "warned": "2026-12-30",
