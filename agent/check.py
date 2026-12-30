@@ -11,7 +11,7 @@ class Notes: cands=[]
 def main():
     out=M.ROOT/"posts"/"check"; shutil.rmtree(out,ignore_errors=True); out.mkdir(parents=True)
     s=M.load(); s.update(seen=[],drafts=[],desk=dict(t=0,same=[],stars={},old={},n=0),found={},ai={},nophoto={}); s.setdefault("prefs",{})
-    C.NEW_DRAFTS_PER_RUN,C.TRIES_PER_RUN,C.LOOKUPS_PER_RUN,C.ASK_PHOTO_PER_DAY=6,14,8,9
+    C.NEW_DRAFTS_PER_RUN,C.TRIES_PER_RUN,C.LOOKUPS_PER_RUN,C.ASK_PHOTO_PER_DAY=4,12,2,9
     b=io.StringIO()
     try:
         with contextlib.redirect_stdout(b): made=M.find(s,Quiet(),Notes())

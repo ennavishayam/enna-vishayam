@@ -30,7 +30,7 @@ Rules:
 - button: what the reader should do, one of: save (only practical information people will look up again: rules, dates, routes, steps), send (a friend would love or need it), think (people will have different, harmless opinions), caption (everything else, and always for death, crime, religion, courts or politics).
 - hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the audience such as #TamilNadu, #Chennai or #TamilNews. No empty ones like #viral, #trending or #explorepage.
 - category: one of {cats}
-- photo_search: 3 searches, in English, to find a REAL free photo in Wikimedia Commons for this post. 2 or 3 plain words each, because every word must match. First the exact place, object, animal, vehicle or sight in the news ("Parliament House Delhi", "Chennai bus", "Marina Beach"), then a slightly wider one, then the general thing ("fishing boats Tamil Nadu", "gold jewellery", "Indian Railways train"). Never a person's name, never an abstract idea like "economy" or "assistance".
+- photo_search: 3 searches, in English, to find a REAL free photo in Wikimedia Commons for this post. 2 or 3 plain words each, because every word must match. First the exact place, object, animal, vehicle or sight in the news ("Parliament House Delhi", "Chennai bus", "Marina Beach"), then a slightly wider one, then the general thing ("fishing boats Tamil Nadu", "gold jewellery", "Indian Railways train"). For a problem, search for the problem itself, not the place ("cracked dry lake bed", "dry paddy field India", not "Thanjavur"). Never a whole state, district or city alone. Never a person's name, never an abstract idea like "economy" or "assistance".
 - In the evening reel the thing in the news comes alive as a funny character and says one line.
 - character: the thing, one of {chars}. Pick the thing the story is about. Use newspaper only if nothing fits. gold_slide = gold price fell; bank_hack = cyber trouble at banks; moon_secret = a Moon discovery.
 - mood: one of {moods}, how that thing would feel about this news.
@@ -194,7 +194,7 @@ def write(cluster, count=lambda:None, notes=()):
         if not bad:
             p=polish(p,src,count)
             if isinstance(p.get("highlight"),str): p["highlight"]=re.split(r"\s*[,;|]\s*",p["highlight"])
-            p["highlight"]=[h for h in (p.get("highlight") or []) if isinstance(h,str) and h.strip() and h.strip().lower() in p["headline"].lower()][:3]
+            p["highlight"]=[h for h in (p.get("highlight") or []) if isinstance(h,str) and h.strip() and h.strip().lower() in p["headline"].lower() and h.strip().lower() not in ("man","woman","people","says","a","the")][:3]
             most=len(p["headline"].split())*.6; n=0; keep=[]
             for h in p["highlight"]:                               # colour everywhere is colour nowhere
                 n+=len(h.split())
@@ -205,6 +205,7 @@ def write(cluster, count=lambda:None, notes=()):
             p["hashtags"]=["#"+re.sub(r"\W","",h) for h in (p.get("hashtags") or []) if isinstance(h,str) and not re.search(r"viral|trending|explore|fyp|follow|like4",h,re.I)][:5]
             p["photo_search"]=[q for q in (p.get("photo_search") if isinstance(p.get("photo_search"),list) else []) if isinstance(q,str)][:3]
             p["headline"]=clean(p["headline"]).rstrip("."); p["figure"]=clean(str(p.get("figure") or "")); p["figure_label"]=clean(str(p.get("figure_label") or "")).rstrip(".") if p["figure"] else ""; p["impact"]=clean(p["impact"])
+            if p["figure"] and numbers(p["figure"])&numbers(p["headline"]): p["figure"]=p["figure_label"]=""          # the same number twice looks careless
             p["line"]=p["line"].strip() if line_ok(p.get("line")) else ""
             who=clean(str(p.get("person") or "")); p["person"]=who if 2<len(who)<=40 and not re.search(r"\d",who) and set(words(who))<=set(words(src)) and set(words(who))&set(words(p["headline"])) else ""
             p["sources"]=list(dict.fromkeys(i["publisher"] for i in yes))[:5]

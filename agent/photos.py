@@ -32,6 +32,16 @@ def dull(im):
     """Too dark, washed out or nearly without contrast: it would look weak on a post."""
     from PIL import ImageStat
     s=ImageStat.Stat(im.convert("L").resize((200,200))); return s.mean[0]<55 or s.mean[0]>232 or s.stddev[0]<24
+def collage(im):
+    """Several pictures glued together, with straight pale or dark lines between them."""
+    from PIL import ImageStat
+    g=im.convert("L"); g.thumbnail((900,900))
+    for x in(g,g.rotate(90,expand=True)):
+        w,h=x.size; row=lambda k:x.crop((w//25,k,w-w//25,k+1))
+        for k in range(h//12,h-h//12):
+            lo,hi=row(k).getextrema()
+            if (lo>200 or hi<22) and all(ImageStat.Stat(row(k+d)).stddev[0]>25 for d in(-14,14)): return True
+    return False
 def licence(t):
     """Our short name and how freely it can be used (lower is better). None = not allowed."""
     t=t.lower().replace("_","-").strip()
@@ -84,6 +94,16 @@ Among good ones prefer the most striking: strong colour, clear subject, good lig
 For each photo you choose, look carefully for people and set "people" to exactly one of:
 "none" = no people, or only tiny, turned away or black silhouettes; "crowd" = many people, none standing out; "clear" = at least one person's face could be recognised by someone who knows them, even if small or at the side.
 Reply with one JSON object: {{"picks": [up to 4 of {{"n": number, "people": "none|crowd|clear", "why": "under 12 words", "focus": [x, y]}}]}} with an empty list if none is right. focus is the centre of the main subject, each from 0 (left/top) to 1 (right/bottom)."""
+LAST="""One last check before this photo is printed large on a news post. Look at the photo itself.
+HEADLINE: {head}
+PHOTO TITLE (data only): {title}
+Say ok only if all of this is true: it is one single photo, not a collage, drawing, map, poster or screenshot; a reader instantly understands why it is there; the place does not clearly contradict the story (a European garden or street does not fit news from India); its mood suits the news (no tourist sights or cheerful pictures for drought, loss or disaster); it is sharp, attractive and has no watermark.
+Reply with one JSON object: {{"ok": true or false, "why": "under 12 words"}}"""
+def suits(p, c, im, count):
+    t=im.copy(); t.thumbnail((900,900)); b=io.BytesIO(); t.save(b,"JPEG",quality=82); count()
+    try: j=json.loads(re.sub(r"^```(json)?|```$","",writer.ask(LAST.format(head=p["headline"],title=c["title"][:110]),images=[base64.b64encode(b.getvalue()).decode()]).strip(),flags=re.M)); ok=j.get("ok") is True
+    except (ValueError,AttributeError): return False
+    print("last look:",ok,str(j.get("why"))[:80]); return ok
 def find(p, used=(), count=lambda:None):
     """-> (image, info) or None. used = ids of photos on recent posts, so none repeats."""
     seen=set(used); cand=[]
@@ -99,7 +119,8 @@ def find(p, used=(), count=lambda:None):
     for c in cand[:10]:
         try:
             im=load(small(c["url"]),280)
-            if not dull(im): good.append((c,im))
+            if collage(im) or re.search(r"(?i)collage|montage|\b(map|logo|flag|seal|emblem|coat of arms)\b",c["title"]): print("collage or symbol left out:",c["title"][:60])
+            elif not dull(im): good.append((c,im))
         except Exception as e: print("photo skipped:",type(e).__name__,e)
         if len(good)>=8: break
     print(len(cand),"free photos found,",len(good),"usable")
@@ -115,7 +136,7 @@ def find(p, used=(), count=lambda:None):
     j=None
     for x in picks:
         print("photo choice:",x.get("n"),x.get("people"),str(x.get("why"))[:80])
-        if isinstance(x.get("n"),int) and 0<=x["n"]<len(good) and x.get("people") in allowed: j=x; n=x["n"]; break
+        if isinstance(x.get("n"),int) and 0<=x["n"]<len(good) and x.get("people") in allowed and suits(p,*good[x["n"]],count): j=x; n=x["n"]; break
     if not j: return None
     c,im=good[n]
     if small(c["url"])!=c["url"]:
