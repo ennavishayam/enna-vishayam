@@ -2,11 +2,97 @@
  "mode": "review",
  "stopped": false,
  "offset": 0,
- "seen": [],
- "drafts": [],
+ "seen": [
+  {
+   "tk": [
+    "16",
+    "catch",
+    "collide",
+    "fighter",
+    "fire",
+    "jets",
+    "runway",
+    "two"
+   ],
+   "t": 1798600225.6871872,
+   "o": 3
+  },
+  {
+   "tk": [
+    "advanc",
+    "drdo",
+    "fire",
+    "guid",
+    "long",
+    "pinaka",
+    "range",
+    "rocket",
+    "test",
+    "version"
+   ],
+   "t": 1798600227.233336
+  }
+ ],
+ "drafts": [
+  {
+   "id": "75be3b7e36",
+   "t": 1798600227.2333384,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "NDTV",
+     "The Hans India"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "DRDO test fires advanced version of Pinaka rocket",
+    "highlight": [
+     "Pinaka rocket"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "Indigenously developed rocket systems strengthen national security and deep striking capabilities.",
+    "caption": "DRDO pudhu version Pinaka guided rocket test-fire pannirkaanga, guys. Odisha la irundhu indha test successful ah nadanthrukku. Ivlo powerfullana technology namma country la develop panradhu romba periya vishayam la. Ungalukku indha defence updates la lam interest irukka?",
+    "hashtags": [
+     "#DRDO",
+     "#PinakaRocket",
+     "#IndiaDefence",
+     "#EnnaVishayam"
+    ],
+    "category": "india",
+    "character": "rocket",
+    "mood": "excited",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "Semma flight pa!",
+    "risk": "low",
+    "sources": [
+     "NDTV",
+     "The Hans India"
+    ],
+    "look": {
+     "character": "rocket",
+     "mood": "excited",
+     "effect": "sparkle",
+     "count": 1,
+     "bg": "night"
+    }
+   },
+   "caption": "DRDO pudhu version Pinaka guided rocket test-fire pannirkaanga, guys. Odisha la irundhu indha test successful ah nadanthrukku. Ivlo powerfullana technology namma country la develop panradhu romba periya vishayam la. Ungalukku indha defence updates la lam interest irukka?\n\nNamakku enna? Indigenously developed rocket systems strengthen national security and deep striking capabilities.\n\nSources: NDTV, The Hans India\n\n#DRDO #PinakaRocket #IndiaDefence #EnnaVishayam",
+   "links": [
+    "https://www.ndtv.com/india-news/drdo-test-fires-advanced-version-of-pinaka-long-range-guided-rocket-12528431#publisher=newsstand",
+    "https://www.ndtv.com/india-news/drdo-test-fires-advanced-version-of-pinaka-long-range-guided-rocket-12528431#publisher=newsstand",
+    "https://www.thehansindia.com/news/national/drdo-test-fires-advanced-version-of-pinaka-long-range-guided-rocket-mod-calls-it-major-milestone-1157499"
+   ],
+   "image": "posts/2026-12-30/75be3b7e36.jpg",
+   "why": [
+    "sensitive words: fire, minister"
+   ]
+  }
+ ],
  "posted": [],
  "ai": {
-  "2026-12-30": 1
+  "2026-12-30": 3
  },
  "digest": "",
  "warned": "2026-12-30",
