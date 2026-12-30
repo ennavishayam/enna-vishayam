@@ -17,6 +17,8 @@ class Fake:
         if w and not s.ev: s.clock[0]+=w
         e,s.ev=s.ev,[]; return e,o+len(e)
     def _c(s,*a,**k): pass
+    def ask(s,t): s.said.append(t); return 77
+    def fetch(s,f): return s.file
 class IG:
     on=True
     def __init__(s,err=None): s.posts=[];s.err=err
@@ -54,6 +56,39 @@ class Rounds(unittest.TestCase):
         src='x 960'; s.assertTrue(any('label' in e for e in writer.problems(dict(GOOD,figure='₹960',impact='ok fine.'),src))); s.assertTrue(any('not in the source' in e for e in writer.problems(dict(GOOD,figure='₹961',figure_label='down',impact='ok fine.'),src)))
     def test_figure_post(s):
         s.ai=dict(GOOD,headline='Gold price falls in Chennai',figure='₹960',figure_label='down per sovereign'); s.ph.ev=['/auto']; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def pic(s,w=900,h=1200):
+        import io; from PIL import Image
+        b=io.BytesIO(); Image.effect_noise((w,h),60).convert('RGB').save(b,'JPEG'); return b.getvalue()
+    def star(s):
+        s.items=[it('DT Next','Actor Kavin Kumar begins shooting for new Chennai film','Actor Kavin Kumar began work today.'),it('NDTV','Kavin Kumar begins shooting for new film in Chennai','The actor began the film.')]
+        s.ai=dict(GOOD,headline='Kavin Kumar begins shooting for new film',highlight=[],impact='',caption='Pudhu padam start.',character='clapper',category='cinema',person='Kavin Kumar')
+    def test_person_story_asks_for_photo_even_in_auto(s):
+        s.star(); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts); s.assertTrue(any('photo of Kavin Kumar' in x for x in s.ph.said)); d=s.st()['drafts'][0]; s.assertNotIn('Namakku',d['caption'])
+        im=Path(s.d.name)/d['image']; old=im.read_bytes(); s.ph.file=s.pic(); s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='Team Kavin',to=77))]; M.run()
+        d=s.st()['drafts'][0]; s.assertNotEqual(im.read_bytes(),old); s.assertIn('Photo: Team Kavin',d['caption']); s.assertEqual(len(s.ph.drafts),2); s.assertEqual([x.name for x in im.parent.glob('*.jpg')],[im.name])
+        s.ph.ev=['ok:'+d['id']]; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def test_bad_or_stray_photos(s):
+        s.ph.file=b'x'; s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='',to=5))]; M.run(); s.assertTrue(any('Which story' in x for x in s.ph.said))
+        s.star(); M.run(); s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='',to=None))]; M.run(); s.assertTrue(any("couldn't open" in x for x in s.ph.said)); s.ph.file=s.pic(200,200); s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='',to=None))]; M.run(); s.assertTrue(any('too small' in x for x in s.ph.said))
+    def test_caption_ends_with_sources(s):
+        c=writer.caption(dict(GOOD,sources=['NDTV','DT Next'],credit='Team K')); s.assertTrue(c.endswith('Sources: NDTV, DT Next\nPhoto: Team K')); s.assertLess(c.index('Gold'),c.index('Sources'))
+        s.ai=dict(GOOD,hashtags=['Gold','viral','Chennai','trending','GoldRate','TamilNadu','TamilNews','Extra']); M.run(); s.assertEqual(s.st()['drafts'][0]['story']['hashtags'],['#Gold','#Chennai','#GoldRate','#TamilNadu','#TamilNews'])
+    def test_invented_place_is_dropped(s):
+        src='Maldivian presidential aide says he was denied entry to India and held at Chennai airport for six hours'
+        p=dict(GOOD,headline='Maldivian presidential aide denied entry at Chennai airport',impact='Indira Gandhi International or other flights might see checks.',caption='Enna aachu nu theriyala.'); s.assertEqual(writer.problems(p,src),[]); s.assertEqual(p['impact'],'')
+        s.assertTrue(any('names' in e for e in writer.problems(dict(p,caption='Idha Rahul Sharma sonnaaru.'),src)))
+        p=dict(p,impact='Travellers from Chennai should carry their visa papers.'); writer.problems(p,src); s.assertTrue(p['impact'])
+    def test_unsent_draft_is_sent_next_round(s):
+        ok=s.ph.draft; s.ph.draft=lambda *a:None; M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'unsent'); s.ph.draft=ok; M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'waiting'); s.assertEqual(len(s.ph.drafts),1)
+    def test_telegram_retries_after_a_lost_line(s):
+        from agent.telegram import Phone
+        import requests as rq; n=[]
+        def post(*a,**k):
+            n.append(1)
+            if len(n)<3: raise rq.exceptions.ConnectionError()
+            return mock.Mock(json=lambda:dict(ok=True,result=dict(message_id=4)))
+        with mock.patch.dict(os.environ,{"TELEGRAM_TOKEN":"t","TELEGRAM_CHAT_ID":"1"}),mock.patch('agent.telegram.requests.post',post),mock.patch('agent.telegram.time.sleep'): s.assertEqual(Phone().ask('hi'),4)
+    def test_person_must_be_in_the_source(s): s.star(); s.ai=dict(s.ai,person='Somebody Else'); M.run(); s.assertFalse(any('photo of' in x for x in s.ph.said))
     def test_disagreeing_sources_are_not_posted(s): s.ai=dict(GOOD,conflict='960 in one, 760 in the other'); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
     def test_headline_number_needs_two_sources(s):
         s.items=[GOLD[0],dict(GOLD[1],title='Gold price in Chennai falls per sovereign today',text='Gold fell again.')]; s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
