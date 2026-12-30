@@ -1,0 +1,126 @@
+"""Turns a story into a finished card (JPEG)."""
+import base64, html, re, functools
+from pathlib import Path
+HERE=Path(__file__).parent
+#            bg        text      accent    dark      mid       default scene
+#            background (top, middle, bottom)     text      number    panel
+PALETTE={
+ "money":    ("#0f4a37","#176449","#0b3b2b","#ffffff","#f4c25b","rgba(0,0,0,.34)"),
+ "tech":     ("#16181e","#282c37","#0f1115","#ffffff","#7cc4ff","rgba(0,0,0,.4)"),
+ "safety":   ("#dfe5ee","#c9d2df","#aeb9ca","#101a30","#d5202c","#ffffff"),
+ "sports":   ("#a23607","#bd4712","#7c2803","#ffffff","#ffe08a","rgba(0,0,0,.32)"),
+ "science":  ("#0c1331","#1a2759","#070b1f","#ffffff","#ffc56b","rgba(0,0,0,.36)"),
+ "tamilnadu":("#6d2716","#873621","#4d190c","#ffffff","#ffc765","rgba(0,0,0,.34)"),
+ "travel":   ("#0b4a5a","#0f6274","#073642","#ffffff","#ffd25e","rgba(0,0,0,.34)"),
+ "cinema":   ("#4c0c20","#66152f","#330613","#ffffff","#f5bd8d","rgba(0,0,0,.36)"),
+ "weather":  ("#d9e6f1","#c3d6e6","#a3bcd1","#0d2238","#0b5cad","#ffffff"),
+ "india":    ("#10294f","#18396b","#0a1c39","#ffffff","#ff9d42","rgba(0,0,0,.36)"),
+ "jobs":     ("#dbe9e2","#c5dbd1","#a7c4b7","#10291f","#0c6b4f","#ffffff"),
+ "health":   ("#f3e3e4","#ecd5d7","#d3b1b5","#341016","#b3202f","#ffffff"),
+}
+LABEL={"money":"Money","tech":"Tech","safety":"Stay safe","sports":"Sports","science":"Science","tamilnadu":"Tamil Nadu","travel":"Travel","cinema":"Cinema","weather":"Weather","india":"India","jobs":"Study & jobs","health":"Health"}
+
+@functools.lru_cache
+def _fonts():
+    css=""
+    for n,f in (("Anek Latin","AnekLatin.ttf"),("Anek Tamil","AnekTamil.ttf")):
+        b=base64.b64encode((HERE/"fonts"/f).read_bytes()).decode()
+        css+=f"@font-face{{font-family:'{n}';src:url(data:font/ttf;base64,{b});font-weight:100 800;font-stretch:75% 125%}}"
+    return css
+
+def _headline(text, marks):
+    text=text.replace("'","’"); marks=[m.replace("'","’") for m in (marks or [])]
+    out=html.escape(text)
+    for m in sorted(set(marks or []),key=len,reverse=True):
+        e=html.escape(m.strip())
+        if e: out=re.sub(r"(?<![\w>])"+re.escape(e)+r"(?![\w<])",lambda x:f"\0{x.group(0)}\1",out,count=1)
+    return out.replace("\0","<b>").replace("\1","</b>")
+
+# ---------- the professional post ----------
+@functools.lru_cache
+def _sch(): return "@font-face{font-family:S;src:url(data:font/ttf;base64,"+base64.b64encode((HERE/"fonts"/"Schibsted.ttf").read_bytes()).decode()+");font-weight:400 900}@font-face{font-family:T;src:url(data:font/ttf;base64,"+base64.b64encode((HERE/"fonts"/"AnekTamil.ttf").read_bytes()).decode()+");font-weight:100 800}"
+def post_html(s, art=None, handle="@ennavishayam"):
+    """Headline, one big number if there is one, a studio object, and நமக்கு என்ன?"""
+    cat=s.get("category") if s.get("category") in PALETTE else "india"; c0,c1,c2,fg,num,panel=PALETTE[cat]
+    q=lambda t:html.escape((t or "").replace("'","’")); fig=q(s.get("figure")); cap=q(s.get("figure_label"))
+    fig=re.sub(r"^₹",'<span style="margin-right:.05em">₹</span>',fig)
+    pic=f'<img src="data:image/webp;base64,{base64.b64encode(Path(art).read_bytes()).decode()}">' if art else ""
+    hh=210 if fig else 470 if art else 760
+    return f"""<!doctype html><meta charset=utf-8><style>{_sch()}*{{margin:0;box-sizing:border-box}}
+body{{width:1080px;height:1350px;background:linear-gradient({c0},{c1} 62%,{c2});color:{fg};font-family:S,T;position:relative;overflow:hidden}}body>*{{position:absolute}}
+.t{{left:64px;right:64px;top:50px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600}}.t b{{font:700 38px/1.2 T}}
+.h{{left:64px;right:60px;top:126px;height:{hh}px}}h1{{line-height:1;font-weight:800;letter-spacing:-.035em;text-wrap:balance}}h1 b{{color:{num};font-weight:800}}
+.g{{left:54px;top:338px;height:270px;line-height:270px;font-weight:900;letter-spacing:-.045em;color:{num};white-space:nowrap}}.c{{left:64px;top:606px;font-size:42px;letter-spacing:-.015em;font-weight:700;line-height:1.1}}
+img{{left:0;top:0;width:1080px;height:1350px}}.p{{left:0;right:0;bottom:0;height:226px;background:{panel};padding:30px 64px}}.p i{{font:700 34px/1.2 T;color:{num};display:block;margin-bottom:9px}}.p p{{font-size:36px;font-weight:600;line-height:1.2;height:88px;overflow:hidden}}.p div{{font-size:25px;font-weight:500;margin-top:10px;opacity:.8;text-align:right}}</style>
+<div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],[] if fig else s.get('highlight'))}</h1></div>
+{f'<div class=g id=g>{fig}</div><div class=c>{cap}</div>' if fig else ''}{pic}<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(s.get('impact'))}</p><div>{handle}</div></div>
+<script>document.fonts.ready.then(()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p'),g=e('g');let z={96 if fig else 132 if art else 150};h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>52)h.style.fontSize=(z-=2)+'px';
+if(g){{let y=270;g.style.fontSize=y+'px';while(g.offsetWidth>930&&y>120)g.style.fontSize=(y-=4)+'px'}}let q=36;while(p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';
+document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&p.scrollHeight<=p.clientHeight+3)?'1':'0'}})</script>"""
+
+# ---------- the evening reel, with characters ----------
+from .look import BG
+_SPOT={"gold_slide":("left:700px;top:772px","l"),"bank_hack":("left:90px;top:508px","r"),"moon_secret":("left:44px;top:690px","r")}
+@functools.lru_cache
+def _baloo(): return "@font-face{font-family:B;src:url(data:font/ttf;base64,"+base64.b64encode((HERE/"fonts"/"Baloo.ttf").read_bytes()).decode()+");font-weight:400 800}"
+
+def news_html(s, art=None, handle="@ennavishayam", tall=False, motion=False):
+    """art = path of the character picture. Without a character: the quiet card for serious news."""
+    k=s.get("look") or {}; ch=k.get("character"); H=1920 if tall else 1350; off=230 if tall else 0
+    src=html.escape(", ".join(s.get("sources",[])))
+    if not ch or not art:
+        return f"""<!doctype html><meta charset=utf-8><style>{_baloo()}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:{H}px;background:#1b1a1f;color:#f4f2ee;font-family:B;position:relative;overflow:hidden}}
+.t,.f{{position:absolute;left:70px;right:70px;display:flex;justify-content:space-between;font-weight:600;color:#b9b5ae}}.t{{top:{off+52}px;font-size:36px}}.f{{top:{off+1270}px;font-size:28px}}
+.m{{position:absolute;left:70px;right:70px;top:{off+190}px;height:1000px;display:flex;flex-direction:column;justify-content:center}}h1{{font-weight:700;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}}p{{font-size:44px;line-height:1.25;font-weight:500;color:#cfcbc4;margin-top:44px}}</style>
+<div class=t><span>என்ன விஷயம்</span><span>{handle}</span></div><div class=m id=m><h1 id=h>{_headline(s['headline'],[])}</h1><p>{html.escape(s.get('impact',''))}</p></div>
+<script>document.fonts.ready.then(()=>{{const h=document.getElementById('h'),m=document.getElementById('m');let z=124;h.style.fontSize=z+'px';while((m.scrollHeight>m.clientHeight||h.scrollWidth>h.clientWidth)&&z>56)h.style.fontSize=(z-=2)+'px';document.body.dataset.ok=m.scrollHeight<=m.clientHeight+3?'1':'0'}})</script>"""
+    c0,c1,c2=BG[k["bg"]]; ink=k["bg"] in("yellow","lilac"); fg="#1d1020" if ink else "#fff"; hl="#d4003c" if k["bg"]=="yellow" else "#5a12c9" if ink else "#FFD93B"
+    pos,tail=_SPOT.get(ch,(f"left:52px;top:{508 if k.get('count',1)==1 else 484}px","d")); T="border-top:24px solid transparent;border-bottom:24px solid transparent;"
+    tl={"l":T+"left:-34px;top:26px;border-right:44px solid #fff","r":T+"right:-36px;top:58px;border-left:44px solid #fff","d":"right:46px;bottom:-34px;border-left:46px solid transparent;border-top:44px solid #fff"}[tail]
+    line=html.escape((s.get("line") or "").strip()).replace("'","’"); big=54 if ch!="gold_slide" else 43; mw={"gold_slide":330,"bank_hack":420,"moon_secret":330}.get(ch,430)
+    bubble=f'<div class=s id=s><i></i><span>{line}</span></div>' if line else ""
+    art64=base64.b64encode(Path(art).read_bytes()).decode()
+    return f"""<!doctype html><meta charset=utf-8><style>{_baloo()}*{{margin:0;box-sizing:border-box}}
+body{{width:1080px;height:{H}px;background:radial-gradient(circle at 58% 62%,{c0} 0,{c1} 48%,{c2} 100%);font-family:B;color:{fg};position:relative;overflow:hidden}}
+.stage{{position:absolute;left:0;top:{off}px;width:1080px;height:1350px}}
+.t{{position:absolute;left:60px;right:60px;top:40px;display:flex;justify-content:space-between;font-size:38px;font-weight:700;line-height:1.2}}
+.b{{position:absolute;left:58px;right:44px;top:110px;height:368px}}h1{{font-weight:800;line-height:.93;letter-spacing:-.02em;text-wrap:balance}}h1 b{{color:{hl};font-weight:800}}
+img{{position:absolute;inset:0;width:1080px;height:1350px;-webkit-mask-image:linear-gradient(#000 90%,transparent 99.5%);mask-image:linear-gradient(#000 90%,transparent 99.5%);transform-origin:{'62%' if tail=='d' else '50%'} 92%}}
+.s{{position:absolute;{pos};max-width:{mw}px;background:#fff;color:#1d1020;font-size:{big}px;line-height:1.02;font-weight:800;padding:26px 36px 18px;border-radius:44px;transform-origin:{'100% 100%' if tail!='l' else '0 50%'}}}.s span{{display:block;text-wrap:balance}}
+.s i{{position:absolute;width:0;height:0;{tl}}}.f{{position:absolute;left:60px;top:1288px;font-size:28px;font-weight:600}}</style>
+<div class=stage><div class=t><span>என்ன விஷயம்</span><span>{handle}</span></div><div class=b id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div><img id=a src="data:image/webp;base64,{art64}">{bubble}</div>
+<script>document.fonts.ready.then(()=>{{const h=document.getElementById('h'),b=document.getElementById('b');let z=132;h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>60)h.style.fontSize=(z-=2)+'px';const q=document.getElementById('s');if(q){{const t=q.querySelector('span'),g=document.createRange();g.selectNodeContents(t);let f={big};while(t.scrollWidth>t.clientWidth+1&&f>30)q.style.fontSize=(f-=1)+'px';q.style.width=Math.ceil(g.getBoundingClientRect().width+76)+'px'}}document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2)?'1':'0'}});
+const E=t=>{{t=Math.min(1,Math.max(0,t));return 1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2)}};
+window.at=t=>{{const h=document.getElementById('h'),a=document.getElementById('a'),s=document.getElementById('s');
+h.style.transform='translateX('+(-60*(1-E(t/.35)))+'px)';h.style.opacity=Math.min(1,t/.2);
+const e=E((t-.15)/.5),w=Math.sin((t-.6)*5.2);const k=t>.65?1:0;a.style.transform='translateY('+(700*(1-e)-Math.abs(w)*16*k)+'px) scale('+(1+.012*w*k)+','+(1-.018*Math.cos((t-.6)*10.4)*k)+') rotate('+(1.1*Math.sin((t-.6)*2.6)*k)+'deg)';a.style.opacity=t<.15?0:1;
+if(s){{const q=E((t-.85)/.3);s.style.transform='scale('+(t<.85?0:q)+') rotate('+(1.5*Math.sin(t*3))+'deg)'}}}};</script>"""
+
+def cover_html(kind, line, handle="@ennavishayam", tall=False):
+    s={"open":dict(headline="Innaiku enna vishayam?",highlight=["enna vishayam?"],look=dict(character="newspaper",bg="red")),"close":dict(headline="Naalaikku paakalaam!",highlight=["paakalaam!"],look=dict(character="moon",bg="night"))}[kind]
+    return news_html(dict(s,line=line,sources=[]),HERE/"art"/(kind+".webp"),handle,tall)
+
+class Renderer:
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright
+        self.p=sync_playwright().start()
+        try: self.b=self.p.chromium.launch()
+        except Exception: self.b=self.p.chromium.launch(channel="chrome")
+        return self
+    def __exit__(self,*a): self.b.close(); self.p.stop()
+    def film(self, doc, seconds, sink, fps=24):
+        """Steps the card's own clock and hands JPEG frames to sink()."""
+        pg=self.b.new_page(viewport={"width":1080,"height":1920}); pg.set_content(doc); pg.evaluate("document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>r())))")
+        moving=pg.evaluate("typeof at==='function'"); f=None
+        for i in range(round(seconds*fps)):
+            if moving: pg.evaluate("at(%f)"%(i/fps))
+            if moving or f is None: f=pg.screenshot(type="jpeg",quality=88)
+            sink(f)
+        pg.close()
+    def shot(self, doc, path, tall=False):
+        pg=self.b.new_page(viewport={"width":1080,"height":1920 if tall else 1350})
+        pg.set_content(doc); pg.evaluate("document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>r())))")
+        ok=pg.evaluate("document.body.dataset.ok")!="0"
+        Path(path).parent.mkdir(parents=True,exist_ok=True)
+        pg.screenshot(path=str(path),type="jpeg",quality=92); pg.close()
+        return ok

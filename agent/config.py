@@ -1,0 +1,101 @@
+"""All the settings you may want to change are in this one file."""
+HANDLE = "@ennavishayam"
+
+# RULE: a story is posted ONLY if at least two unconnected sources report the same event.
+# The chat can't add or remove sources: change these lists by hand.
+# (name, feed address, base score, real website, hours to subtract if the feed writes Indian time without saying so)
+FEEDS = [
+    # Tamil channels and papers
+    ("Polimer News",         "https://www.polimernews.com/rss", 3, "polimernews.com", 0),
+    ("Puthiya Thalaimurai",  "https://www.puthiyathalaimurai.com/stories.rss", 3, "puthiyathalaimurai.com", 0),
+    ("Daily Thanthi",        "https://www.dailythanthi.com/stories.rss", 3, "dailythanthi.com", 0),
+    ("OneIndia Tamil",       "https://tamil.oneindia.com/rss/feeds/tamil-news-fb.xml", 2, "oneindia.com", 0),
+    # English newsrooms
+    ("DT Next",          "https://www.dtnext.in/stories.rss", 3, "dtnext.in", 0),
+    ("NDTV",             "https://feeds.feedburner.com/ndtvnews-south", 3, "ndtv.com", 0),
+    ("NDTV",             "https://feeds.feedburner.com/ndtvnews-top-stories", 1, "ndtv.com", 0),
+    ("NDTV",             "https://feeds.feedburner.com/ndtvnews-india-news", 1, "ndtv.com", 0),
+    ("Deccan Herald",    "https://www.deccanherald.com/stories.rss", 1, "deccanherald.com", 0),
+    ("Deccan Chronicle", "https://www.deccanchronicle.com/google_feeds.xml", 1, "deccanchronicle.com", 0),
+    ("The Hans India",   "https://www.thehansindia.com/feeds.xml", 0, "thehansindia.com", 0),
+    ("The Federal",      "https://thefederal.com/feeds.xml", 1, "thefederal.com", 0),
+    ("Gadgets 360",      "https://feeds.feedburner.com/gadgets360-latest", 0, "gadgets360.com", 0),
+    ("ScienceDaily",     "https://www.sciencedaily.com/rss/top/science.xml", 0, "sciencedaily.com", 0),
+    # official
+    ("RBI",              "https://www.rbi.org.in/pressreleases_rss.xml", 3, "rbi.org.in", 5.5),
+    ("NASA",             "https://www.nasa.gov/news-release/feed/", 0, "nasa.gov", 0),
+]
+# Read through YouTube's official free API (needs the free key YOUTUBE_API_KEY). Used only to CONFIRM a story: we see the video title, not the report.
+# (name, YouTube handle, words the channel's own name must contain)
+YOUTUBE = [
+    ("Sun News",        "@sunnewstamil",   "sun news"),
+    ("BBC News Tamil",  "@bbcnewstamil",   "bbc"),
+    ("BBC News",        "@BBCNews",        "bbc"),
+    ("Hindustan Times", "@hindustantimes", "hindustan times"),
+    ("Times of India",  "@timesofindia",   "times of india"),
+]
+NEED_TEXT = {"RBI", "NASA"}      # skip their items that have no text
+# Same company = one source, not two.
+OWNER = {"Gadgets 360": "NDTV", "DT Next": "Thanthi group", "Daily Thanthi": "Thanthi group", "BBC News Tamil": "BBC", "BBC News": "BBC"}
+AGENCIES = ("PTI", "ANI", "IANS", "UNI", "Reuters", "AFP", "AP", "Bloomberg")
+# Fact-checkers. If they call something false, the agent won't post it, and warns you if it already did.
+FACT_CHECKERS = [("BOOM", "https://www.boomlive.in/feeds.xml")]
+# Weak stories, even from a good source: never drafted.
+WEAK_TITLE = r"(?i)\b(viral(?! (fever|infections?|disease|flu|hepatitis|load|outbreak))|netizens?|internet (reacts|can't|is)|social media (reacts|users?|buzz)|reddit|horoscope|astrolog\w+|numerology|zodiac|opinion|editorial|column|sponsored|advertorial|partner(ed)? content|brand ?(connect|studio|spotlight)|press release|quiz|(best|top) deals|deals on|coupon|discount|best \d+|top \d+|rumou?rs?|gossip|spotted|buzz)\b|^APOD|^Money Market Operations|\bauction\b.*\b(cut-?off|repo|treasury|state government securities)\b|^Weekly Statistical"
+WEAK_LINK = r"(?i)/(opinion|editorials?|columns?|blogs?|brand[\w-]*|partner[\w-]*|sponsored|press-release|astrology|horoscope|web-?stories|ampstories|deals|offbeat|trending|cryptocurrency)/"
+
+MAX_AGE_HOURS   = 6      # older than this is not news any more
+SLOW_FEEDS      = {"NASA": 30, "ScienceDaily": 36, "RBI": 12}
+MAX_POSTS_DAY   = 8      # raise to 10-15 after two good weeks
+MIN_GAP_MINUTES = 25
+QUIET_HOURS     = (23, 6)     # no posts from 11 pm to 6 am
+DRAFT_EXPIRES_HOURS = 5
+NEW_DRAFTS_PER_RUN  = 1
+TRANSLATE_PER_DAY   = 90      # Tamil video titles turned into English so stories can be matched
+AI_CALLS_PER_DAY    = 120     # stays well inside the free quota
+DIGEST_HOUR     = 20          # evening round-up (24h clock)
+
+GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+CHAT_MODELS   = ["gemini-3.8-flash"] + GEMINI_MODELS   # smarter one first for talking
+CHAT_IDLE_MINUTES = 5     # after your last message it stays awake this long
+CHAT_MAX_MINUTES  = 20
+IDEAS_WEEKDAY     = 6     # Sunday: it sends its plan for the week
+GROQ_MODEL    = "openai/gpt-oss-120b"
+
+LOCAL_WORDS = """chennai tamil tamilnadu nadu coimbatore madurai trichy tiruchi tiruchirappalli salem tirunelveli
+vellore thanjavur kancheepuram chengalpattu tambaram guindy adyar kovai hosur ooty nilgiris kanyakumari rameswaram puducherry
+thoothukudi erode tiruppur kollywood cmrl mtc tnpsc tneb jallikattu pongal""".split()
+USEFUL_WORDS = """price prices gold petrol fare fee holiday exam results result recruitment jobs vacancy deadline alert
+warning rain cyclone metro train trains bus flight closed diverted launch launched free scheme apply upi isro wins win record release""".split()
+
+# If any of these appear, the post ALWAYS waits for your tap, even in auto mode.
+SENSITIVE = """murder murdered kill killed kills killing dead death deaths dies died die suicide rape raped assault molest abuse
+arrest arrested accused crash accident stampede fire blast bomb terror attack attacked riot communal caste temple mosque church hindu muslim christian
+dalit religion religious election elections polls minister cm mla mp party bjp dmk aiadmk congress tvk aap modi stalin vijay gandhi
+court judge judgment verdict lawsuit scam fraud virus vaccine disease cancer cure drug drugs hospital medicine victim body missing
+protest strike war missile army border pakistan bangladesh china israel iran shooting shot injured minor harassment alleged alleges allegedly""".split()
+# The same for Tamil text (any word containing these).
+SENSITIVE_TAMIL = """கொலை மரண உயிரிழ பலி கைது விபத்து தற்கொலை பாலியல் முதலமைச்சர் முதல்வர் அமைச்சர் திமுக அதிமுக பாஜக தவெக காங்கிரஸ் நாம்தமிழர் நீதிமன்ற கோவில் கோயில் மசூதி தேவாலய சாதி மதம் போராட்ட தாக்குதல் வெடிகுண்டு காவல்துறை போலீஸ் தேர்தல்""".split()
+# Never drafted at all.
+BLOCKED = "suicide rape raped molest gurdwara-shooting".split()
+
+# Used to match stories to topics before the AI reads them.
+TOPIC_WORDS = {
+ "money":"gold silver price prices rupee tax gst bank banks loan stock market sensex upi salary budget petrol",
+ "tech":"phone smartphone ai app whatsapp instagram google apple samsung laptop gadget software chip launch launched robot",
+ "safety":"scam fraud cyber cyberattack hack password alert warning",
+ "sports":"cricket ipl odi t20 test match football chess kabaddi hockey tennis olympics csk trophy wicket innings medal",
+ "science":"space isro nasa moon mars planet scientists study research telescope satellite rocket fossil",
+ "tamilnadu":" ".join(LOCAL_WORDS),
+ "travel":"metro train trains bus buses flight airport railway road traffic toll highway flyover",
+ "cinema":"film movie actor actress director trailer teaser ott box kollywood song album",
+ "weather":"rain rains cyclone monsoon heat heatwave temperature flood imd storm reservoir",
+ "india":"india government parliament scheme passport aadhaar census",
+ "jobs":"exam exams result results recruitment jobs vacancy admission neet jee gate upsc tnpsc cbse college students internship",
+ "health":"health hospital dengue vaccine diet sleep doctor doctors",
+}
+
+# 3D pictures
+BPY            = "bpy==5.3.1"
+RENDER_SCALE   = 1.0      # 0.7 = faster, a bit softer
+RENDER_SAMPLES = 40

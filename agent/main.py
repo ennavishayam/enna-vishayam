@@ -1,0 +1,216 @@
+"""One run = one round of work. A timer starts it every 10 minutes."""
+import json, os, subprocess, sys, time, datetime as dt, traceback
+from pathlib import Path
+from . import config as C, news, writer, look, chat as talk
+from .design import Renderer, news_html, post_html
+from .telegram import Phone
+from .instagram import Instagram, IGError, Unsure
+ROOT=Path(__file__).parent.parent; STATE=ROOT/"state.json"; POSTS=ROOT/"posts"
+IST=dt.timezone(dt.timedelta(hours=5,minutes=30))
+def nowist(): return dt.datetime.now(IST)
+
+def load():
+    s=dict(mode="review",stopped=False,offset=0,seen=[],drafts=[],posted=[],ai={},digest="",warned="",token_day="")
+    if STATE.exists(): s.update(json.loads(STATE.read_text()))
+    return s
+def save(s):
+    cut=time.time()-4*86400
+    s["seen"]=[x for x in s["seen"] if x["t"]>cut]; s["posted"]=s["posted"][-300:]
+    s["drafts"]=[d for d in s["drafts"] if d["status"] in("waiting","approved","publishing") or d["t"]>cut]
+    STATE.write_text(json.dumps(s,ensure_ascii=False,indent=1))
+
+def push(msg):
+    """Save state + pictures to GitHub, return the commit id (None when run on a PC)."""
+    if not os.getenv("GITHUB_ACTIONS"): return None
+    g=lambda *a:subprocess.run(["git",*a],cwd=ROOT,check=True,capture_output=True,text=True).stdout.strip()
+    POSTS.mkdir(exist_ok=True); (POSTS/".gitkeep").touch()      # git needs the folder to exist
+    g("add","-A","state.json","posts")
+    if g("status","--porcelain","--untracked-files=no"): g("commit","-m",msg); g("pull","--rebase","-q"); g("push")
+    return g("rev-parse","HEAD")
+def url(path,sha,video=False):
+    repo=os.environ["GITHUB_REPOSITORY"]; rel=Path(path).relative_to(ROOT).as_posix()
+    return f"https://cdn.jsdelivr.net/gh/{repo}@{sha}/{rel}" if video else f"https://raw.githubusercontent.com/{repo}/{sha}/{rel}"
+
+def today(s): return [p for p in s["posted"] if p["day"]==nowist().date().isoformat()]
+def slot(s):
+    h=nowist().hour; a,b=C.QUIET_HOURS
+    if h>=a or h<b: return "quiet hours"
+    if len(today(s))>=talk.prefs(s)["per_day"]: return "daily limit reached"
+    if s["posted"] and time.time()-s["posted"][-1]["t"]<talk.prefs(s)["gap"]*60: return "too soon after last post"
+
+def counter(s,kind="ai",limit=None):
+    def count():
+        day=nowist().date().isoformat(); d=s.setdefault(kind,{})
+        if d.get(day,0)>=(limit or C.AI_CALLS_PER_DAY): raise writer.QuotaError("daily AI limit")
+        s[kind]={day:d.get(day,0)+1}
+    return count
+def reply(s,ph,ch,text):
+    try: ph.say(ch.talk(s,today(s),text,counter(s,"chat_ai",80)))
+    except writer.QuotaError: ph.say("My free AI is busy right now, so I can't chat. Please try again in a while. /status, /stop and the buttons still work.")
+
+def orders(s,ph,ch,wait=0):
+    """Returns True if he said something, so the agent stays awake to chat."""
+    ev,s["offset"]=ph.updates(s["offset"],wait); said=False
+    for e in ev:
+        if e=="/stop": s["stopped"]=True; ph.say("🛑 Stopped. Nothing will be posted. Send /start to continue.")
+        elif e=="/start": s["stopped"]=False; ph.say(f"▶️ Running in {s['mode']} mode.\n/stop  /status\n/auto = safe topics post by themselves\n/review = you approve everything\n/ideas = my suggestions\n/plan = your saved settings\nOr just type anything and we can discuss it.")
+        elif e in("/auto","/review"): s["mode"]=e[1:]; ph.say(f"Mode is now: {s['mode']}")
+        elif e=="/status": ph.say(f"{'🛑 Stopped' if s['stopped'] else '▶️ Running'}, {s['mode']} mode\nPosted today: {len(today(s))}/{talk.prefs(s)["per_day"]}\nWaiting for you: {sum(d['status']=='waiting' for d in s['drafts'])}\nAI calls today: {s['ai'].get(nowist().date().isoformat(),0)}")
+        elif e=="/ideas": said=True; reply(s,ph,ch,talk.IDEAS)
+        elif e=="/plan":
+            p=talk.prefs(s); ph.say(f"Topics: {p['topics'] or 'normal'}\nFollowing: {', '.join(p['follow']) or '-'}\nMuted: {', '.join(p['mute']) or '-'}\nLooking for: {', '.join(w['q'] for w in p['wants']) or '-'}\nStyle notes: {' | '.join(p['notes']) or '-'}\nMax posts a day: {p['per_day']}, gap {p['gap']} min")
+        elif e.startswith("txt:"): said=True; reply(s,ph,ch,e[4:])
+        elif e[:3] in("ok:","no:"):
+            for d in s["drafts"]:
+                if d["id"]==e[3:] and d["status"]=="waiting": d["status"]="approved" if e[:2]=="ok" else "skipped"; talk.tap(s,d["story"]["category"],e[:2]=="ok")
+    return said
+
+def publish(s,d,ph,ig):
+    if not ig.on:
+        d["status"]="handed"; ph.say("Instagram is not connected yet, so post this one by hand: save the picture above and copy the caption."); 
+        s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],manual=True)); return
+    d["status"]="publishing"; save(s); sha=push("ready "+d["id"])
+    if not sha: d["status"]="approved"; ph.say("Can't post from a PC run: pictures need the GitHub link."); return
+    try: mid=ig.photo(url(ROOT/d["image"],sha),d["caption"],d["story"]["headline"]+". "+d["story"]["impact"])
+    except Unsure: d["status"]="unsure"; ph.say(f"⚠️ Not sure this went out, please check Instagram: {d['story']['headline']}"); mid=None
+    except IGError as e: d["status"]="failed"; ph.say(f"❌ Instagram refused: {d['story']['headline']}\n{e}"); return
+    else: d["status"]="posted"; ph.say(f"✅ Posted: {d['story']['headline']}")
+    s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],media=mid)); save(s); push("posted "+d["id"])
+
+def facts(s,ph):
+    """Remembers fact-checks for 7 days and warns about anything we already posted."""
+    old={c["link"]:c for c in s.get("checks",[]) if time.time()-c["t"]<7*86400}
+    for c in news.fact_checks(): old.setdefault(c["link"],dict(c,t=time.time()))
+    s["checks"]=list(old.values())[-200:]
+    for c in s["checks"]:
+        for p in s["posted"][-60:]:
+            if not c.get("told") and (news.same(news.tokens(p["story"]["headline"]),set(c["tk"]))): c["told"]=True; ph.say(f"⚠️ {c['by']} published a fact-check that looks close to our post:\n{p['story']['headline']}\n{c['link']}\nPlease read it. If we were wrong, post a correction.")
+    return s["checks"]
+
+def translate(s,items):
+    """Only titles that have no English in them or in their link."""
+    old=s.setdefault("tr",{}); now=time.time(); s["tr"]=old={k:v for k,v in old.items() if now-v[1]<43200}
+    need=[i for i in items if not i.get("en") and any("஀"<=ch<="௿" for ch in i["title"]) and i["link"] not in old][:25]
+    if need:
+        try:
+            counter(s,"tr_ai",C.TRANSLATE_PER_DAY)()
+            for i,t in zip(need,writer.translate([i["title"] for i in need])): old[i["link"]]=[t,now]
+        except writer.QuotaError: pass
+    for i in items:
+        if not i.get("en") and i["link"] in old: i["en"]=old[i["link"]][0]
+
+def find(s,ph,ch,make=True):
+    items,dead=news.fetch(); day=nowist().date().isoformat()
+    print(f"{len(items)} items, dead feeds: {dead}")
+    if len(dead)>=len(C.FEEDS)//2 and s["warned"]!=day: s["warned"]=day; ph.say("⚠️ Many news feeds are not answering: "+", ".join(dead))
+    items=news.fresh(items); translate(s,items)
+    seen=[(set(x["tk"]),x.get("o")) for x in s["seen"]]; checks=facts(s,ph)
+    cs=[c for c in news.group(items) if not news.blocked(c) and not talk.muted(s,c) and not news.disputed(c["tk"],checks) and not any(news.same(c["tk"],x) and (o is None or len(c["origins"])<=o) for x,o in seen)]
+    talk.tidy(s); rank=lambda c:news.score(c)+talk.bonus(s,c)
+    cs.sort(key=rank,reverse=True); made=[]; ch.cands=[c["title"]+("" if news.ready(c) else " (only one source so far, waiting)") for c in cs[:15]]
+    cs=[c for c in cs if news.ready(c)]; print(len(cs),"cross-verified stories")
+    if not make: return made
+    count=counter(s)
+    for c in cs[:4]:
+        if len(made)>=C.NEW_DRAFTS_PER_RUN or rank(c)<3: break
+        try: p,why=writer.write(c,count,talk.prefs(s)["notes"])
+        except writer.QuotaError as e:
+            print("AI unavailable:",e)
+            if s["warned"]!=day: s["warned"]=day; ph.say(f"⚠️ The free AI is not available right now ({e}). I'll keep trying.")
+            break
+        mark=dict(tk=sorted(c["tk"]),t=time.time())
+        if not p and why.startswith(writer.UNVERIFIED): mark["o"]=len(c["origins"])      # look again only when one more source reports it
+        s["seen"].append(mark)
+        if not p: print("skip:",c["title"],"|",why); continue
+        d=dict(id=c["id"],t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
+        p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])
+        if not p["look"]["character"]: p["line"]=""
+        obj=look.thing(p["look"]); art=ROOT/f"posts/{day}/{c['id']}.webp"
+        if obj and not look.render(obj,art): art=None          # Blender failed: same design without the picture
+        with Renderer() as r:
+            if not r.shot(post_html(p,art,C.HANDLE) if obj else news_html(p,None,C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); continue
+        flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
+        d["why"]=[]
+        if flags: d["why"].append("sensitive words: "+", ".join(flags[:5]))
+        if str(p.get("risk")).lower()!="low": d["why"].append("AI marked it risky")
+        s["drafts"].append(d); made.append(d); talk.tidy(s,c)
+    return made
+
+def evening(s,ph,ig):
+    day=nowist().date().isoformat()
+    if nowist().hour<C.DIGEST_HOUR or nowist().hour>=C.QUIET_HOURS[0] or s["digest"]==day: return
+    done=today(s)[-5:]; st=[p["story"] for p in done]
+    if len(st)<3: return
+    s["digest"]=day; save(s)
+    from .digest import build, full
+    out=POSTS/day/"digest"; imgs=[ROOT/f"posts/{day}/{p['id']}.jpg" for p in done]; slides,mp4=build(st,nowist().strftime("%d %B %Y"),out,imgs)
+    cap="Innaiku enna vishayam? Quick-ah paakalaam.\n\n"+"\n".join("• "+full(x)["headline"] for x in st)+"\n\nSources: "+", ".join(dict.fromkeys(z for x in st for z in x.get("sources",[])))+"\n\n#TamilNadu #Chennai #India #NewsInShort"
+    sha=push("digest "+day)
+    if ig.on and sha:
+        for name,go in (("carousel",lambda:ig.carousel([url(p,sha) for p in slides],cap)),("reel",lambda:ig.reel(url(mp4,sha,True),cap))):
+            try: go(); ph.say(f"✅ Evening {name} posted")
+            except IGError as e: ph.say(f"⚠️ Evening {name}: {e}. Check Instagram before posting it again.")
+    elif ph.on:
+        with open(mp4,"rb") as f: ph._c("sendVideo",files={"video":f},chat_id=ph.me,caption=cap[:1000])
+
+def token(s,ph,ig):
+    """The Instagram key lasts 60 days. Renew weekly when GH_PAT is set, otherwise remind."""
+    day=nowist().date(); last=dt.date.fromisoformat(s["token_day"]) if s["token_day"] else None
+    if not ig.on: return
+    if not last: s["token_day"]=day.isoformat(); return
+    age=(day-last).days
+    if os.getenv("GH_PAT") and age>=7:
+        try:
+            new=ig.refresh().get("access_token")
+            if new:
+                print("::add-mask::"+new)
+                subprocess.run(["gh","secret","set","IG_TOKEN","--repo",os.environ["GITHUB_REPOSITORY"]],input=new,text=True,check=True,env={**os.environ,"GH_TOKEN":os.environ["GH_PAT"]})
+                s["token_day"]=day.isoformat(); return
+        except Exception as e: print("token refresh:",type(e).__name__)
+    if age>=45 and s["warned"]!="tok"+day.isoformat(): s["warned"]="tok"+day.isoformat(); ph.say(f"⚠️ Instagram key is {age} days old and dies at 60. Please renew IG_TOKEN.")
+
+def release(s,ph,ig):
+    for d in [d for d in s["drafts"] if d["status"]=="approved"]:
+        if slot(s): print("hold:",slot(s)); break
+        publish(s,d,ph,ig)
+
+def weekly(s,ph,ch):
+    n=nowist(); day=n.date().isoformat()
+    if n.weekday()!=C.IDEAS_WEEKDAY or n.hour<10 or s.get("ideas")==day or not ph.on or not s["posted"]: return
+    s["ideas"]=day; find(s,ph,ch,make=False); reply(s,ph,ch,talk.IDEAS)
+
+def work(s,ph,ig,ch):
+    token(s,ph,ig)
+    for d in s["drafts"]:
+        if d["status"] in("waiting","approved") and time.time()-d["t"]>C.DRAFT_EXPIRES_HOURS*3600: d["status"]="expired"
+    release(s,ph,ig)
+    evening(s,ph,ig); weekly(s,ph,ch)
+    waiting=sum(d["status"] in("waiting","approved") for d in s["drafts"])
+    why=slot(s)
+    if why in("quiet hours","daily limit reached") or waiting>=4: print("not searching:",why or "enough drafts waiting"); return
+    for d in find(s,ph,ch):
+        if s["mode"]=="auto" and not d["why"]:
+            d["status"]="approved"
+            if not slot(s): publish(s,d,ph,ig)
+        elif ph.draft(d,ROOT/d["image"],f"Verified by {', '.join(d['story']['sources'])}. Needs your OK: "+("; ".join(d["why"]) or "review mode")): d["status"]="waiting"
+        else: d["status"]="unsent"; print("draft made, phone not connected:",d["image"])
+
+def converse(s,ph,ig,ch,said):
+    """He wrote something: stay awake and answer quickly until he goes quiet."""
+    start=last=time.time()
+    while said and time.time()-last<C.CHAT_IDLE_MINUTES*60 and time.time()-start<C.CHAT_MAX_MINUTES*60:
+        if orders(s,ph,ch,25): last=time.time()
+        if not s["stopped"]: release(s,ph,ig)
+
+def run():
+    s=load(); ph=Phone(); ig=Instagram(); ch=talk.Chat(); talk.prefs(s); said=False
+    try:
+        for d in s["drafts"]:   # a crash mid-post: never post twice
+            if d["status"]=="publishing": d["status"]="unsure"; ph.say("⚠️ Last run stopped while posting. Please check Instagram: "+d["story"]["headline"])
+        said=orders(s,ph,ch)
+        if not s["stopped"]: work(s,ph,ig,ch)
+        converse(s,ph,ig,ch,said)
+    except Exception:
+        traceback.print_exc(); ph.say("⚠️ The agent hit an error: "+traceback.format_exc().strip().splitlines()[-1][:200]); raise
+    finally: save(s); push("round")
+if __name__=="__main__": run()
