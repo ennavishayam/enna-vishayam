@@ -154,6 +154,24 @@
     "vacate"
    ],
    "t": 1798615283.8157299
+  },
+  {
+   "tk": [
+    "advisor",
+    "appoint",
+    "arokiasamy",
+    "chief",
+    "information",
+    "john",
+    "minister",
+    "reddy",
+    "reveal",
+    "rti",
+    "special",
+    "via",
+    "vishnu"
+   ],
+   "t": 1798617741.498353
   }
  ],
  "drafts": [
@@ -665,7 +683,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 14
+  "2026-12-30": 15
  },
  "digest": "",
  "warned": "2026-12-30",
