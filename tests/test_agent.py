@@ -1,0 +1,187 @@
+"""Full rounds with fake internet: python -m unittest -v"""
+import json, os, sys, tempfile, time, unittest, datetime as dt
+from pathlib import Path
+from unittest import mock
+sys.path.insert(0,str(Path(__file__).parent.parent))
+from agent import main as M, news, writer, config as C
+from agent.instagram import Unsure, IGError
+T=time.time()
+def it(pub,title,text="",age=600,base=3): return dict(publisher=pub,base=base,title=title,link="https://x/"+pub,ts=T-age,text=text or title)
+GOLD=[it("DT Next","Chennai gold price falls by Rs 960 per sovereign","22-carat gold is Rs 92,360 per sovereign, down Rs 960."),it("Deccan Herald","Gold price in Chennai falls Rs 960 per sovereign today","Gold fell by Rs 960.")]
+GOOD=dict(agree=["DT Next","Deccan Herald","NDTV","Polimer News","Sun News"],conflict="",worth_posting=True,headline="Gold falls ₹960 a sovereign in Chennai",highlight=["₹960"],impact="A sovereign now costs ₹92,360.",caption="Gold rate ₹960 kammi aagiduchu. Ippo vaanguveengala?",hashtags=["Gold","Chennai"],category="money",character="coin",mood="happy",effect="down",count=1,line="Keezha varen!",risk="low")
+class Fake:
+    def __init__(s): s.said=[];s.drafts=[];s.ev=[];s.on=True;s.clock=[0];s.me="1"
+    def say(s,t): s.said.append(t)
+    def draft(s,d,p,why): s.drafts.append((d["id"],why)); assert Path(p).stat().st_size>20000; return True
+    def updates(s,o,w=0):
+        if w and not s.ev: s.clock[0]+=w
+        e,s.ev=s.ev,[]; return e,o+len(e)
+    def _c(s,*a,**k): pass
+class IG:
+    on=True
+    def __init__(s,err=None): s.posts=[];s.err=err
+    def photo(s,u,c,a=""):
+        if s.err: raise s.err
+        s.posts.append((u,c)); return "m1"
+class Rounds(unittest.TestCase):
+    def setUp(s):
+        s.d=tempfile.TemporaryDirectory(); r=Path(s.d.name); s.ph=Fake(); s.ig=IG(); s.items=GOLD; s.ai=GOOD; s.hour=12; s.looks=[]; s.broken=False; s.checks=[]; s.prompts=[]; s.talk=lambda p:dict(reply="ok",actions=[])
+        for p in (mock.patch.multiple(M,ROOT=r,STATE=r/"state.json",POSTS=r/"posts",Phone=lambda:s.ph,Instagram=lambda:s.ig,push=lambda m:"abc",nowist=lambda:dt.datetime(2027,1,5,s.hour,0,tzinfo=M.IST)),
+                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda p,m=None:json.dumps(s.talk(p) if m else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
+    def fake3d(s,k,out,*a):
+        from PIL import Image
+        if s.broken: return False
+        Path(out).parent.mkdir(parents=True,exist_ok=True); Image.new('RGBA',(1080,1350),(255,0,0,255)).save(out); s.looks.append(k); return True
+    def test_3d_look_and_fallback(s):
+        M.run(); s.assertEqual(s.looks[0]['object'],'gold'); s.assertEqual(s.st()['drafts'][0]['story']['look']['character'],'gold_slide')
+    def test_blender_broken_still_posts(s):
+        s.broken=True; s.ph.ev=['/auto']; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def test_sad_news_has_no_character(s):
+        s.items=[it('DT Next','Two killed in Chennai bus accident near Guindy','Two people were killed.'),it('NDTV','Two killed in bus accident near Guindy, Chennai','Two killed.')]
+        s.ai=dict(GOOD,headline='Two killed in bus accident near Guindy',highlight=[],impact='Traffic is slow near Guindy.',caption='Paathu ponga.',character='bus',mood='happy',category='travel'); M.run()
+        d=s.st()['drafts'][0]; s.assertFalse(s.looks); s.assertIsNone(d['story']['look']['character']); s.assertEqual(d['story']['line'],'')
+    def test_evening_carousel_and_reel(s):
+        s.ph.ev=['/auto']; M.run(); x=s.st(); x['posted']=[dict(x['posted'][0],t=0)]*3; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); s.hour=20; got=[]
+        s.ig.carousel=lambda u,c:got.append(len(u)); s.ig.reel=lambda u,c:got.append(u); M.run(); M.run()
+        s.assertEqual(got[0],4); s.assertTrue(any('character' in k for k in s.looks)); s.assertTrue(got[1].endswith('reel.mp4')); s.assertEqual(len(got),2)
+    def test_same_agency_report_is_one_source(s):
+        s.items=[dict(i,agency='PTI') for i in GOLD]; s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_lookalike_headlines_are_not_verified(s):
+        s.ai=dict(GOOD,agree=['DT Next']); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts); n=dict(s.st()['ai']); M.run(); s.assertEqual(s.st()['ai'],n)
+        s.items=GOLD+[it('Polimer News','Gold price falls Rs 960 per sovereign in Chennai','Chennai gold lost Rs 960.')]; s.ai=GOOD; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def test_figure_needs_two_sources_and_a_label(s):
+        s.ai=dict(GOOD,headline='Gold price falls in Chennai',figure='₹92,360',figure_label='per sovereign'); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+        src='x 960'; s.assertTrue(any('label' in e for e in writer.problems(dict(GOOD,figure='₹960',impact='ok fine.'),src))); s.assertTrue(any('not in the source' in e for e in writer.problems(dict(GOOD,figure='₹961',figure_label='down',impact='ok fine.'),src)))
+    def test_figure_post(s):
+        s.ai=dict(GOOD,headline='Gold price falls in Chennai',figure='₹960',figure_label='down per sovereign'); s.ph.ev=['/auto']; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def test_disagreeing_sources_are_not_posted(s): s.ai=dict(GOOD,conflict='960 in one, 760 in the other'); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_headline_number_needs_two_sources(s):
+        s.items=[GOLD[0],dict(GOLD[1],title='Gold price in Chennai falls per sovereign today',text='Gold fell again.')]; s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_tamil_video_title_is_translated_for_matching(s):
+        v=dict(publisher='Sun News',base=0,title='தங்கம் விலை குறைந்தது',en='',link='https://y/1',ts=T-300,text='',agency='',confirm=True); s.items=[GOLD[0],v]
+        with mock.patch.object(writer,'translate',lambda t:['Chennai gold price falls by Rs 960 per sovereign']): s.ph.ev=['/auto']; M.run()
+        s.assertEqual(len(s.ig.posts),1); s.assertIn('Sources: DT Next, Sun News',s.ig.posts[0][1])
+    def test_disputed_story_is_not_posted(s):
+        t='Fact check: Chennai gold price falls Rs 960 claim is false'; s.checks=[dict(by='BOOM',title=t,link='https://b/1',tk=sorted(news.tokens(t)))]; s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_warns_once_if_posted_story_is_disputed(s):
+        s.ph.ev=['/auto']; M.run(); s.assertEqual(len(s.ig.posts),1)
+        t='No, gold did not fall 960 a sovereign in Chennai'; s.checks=[dict(by='BOOM',title=t,link='https://b/2',tk=sorted(news.tokens(t)))]; M.run(); M.run()
+        s.assertEqual(sum('fact-check' in x for x in s.ph.said),1)
+    def st(s): return json.loads((Path(s.d.name)/"state.json").read_text())
+    def test_review_then_approve_posts_once(s):
+        M.run(); s.assertEqual(len(s.ph.drafts),1); s.assertFalse(s.ig.posts)
+        s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); M.run()
+        s.assertEqual(len(s.ig.posts),1); s.assertIn("Sources: DT Next, Deccan Herald",s.ig.posts[0][1]); s.assertEqual(len(s.ph.drafts),1)
+    def test_auto_posts_safe_two_source_story(s):
+        s.ph.ev=["/auto"]; M.run(); s.assertEqual(len(s.ig.posts),1); s.assertFalse(s.ph.drafts)
+    def test_auto_holds_single_source(s):
+        s.items=GOLD[:1]; s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts); s.assertFalse(s.st()["seen"])
+        s.items=GOLD; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def test_auto_holds_sensitive_even_if_ai_says_low(s):
+        s.items=[dict(i,text=i["text"]+" The minister was arrested.") for i in GOLD]; s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.ig.posts); s.assertIn("sensitive",s.ph.drafts[0][1])
+    def test_invented_number_never_leaves(s):
+        s.ai=dict(GOOD,impact="A sovereign now costs ₹91,000."); s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_stop(s):
+        s.ph.ev=["/auto","/stop"]; M.run(); M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+        s.ph.ev=["/start"]; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def test_unsure_is_not_retried(s):
+        s.ig=IG(Unsure("network")); s.ph.ev=["/auto"]; M.run(); s.ig=IG(); M.run(); s.assertFalse(s.ig.posts); s.assertEqual(s.st()["drafts"][0]["status"],"unsure")
+    def test_crash_while_posting_is_not_retried(s):
+        s.ig=IG(RuntimeError("boom")); s.ph.ev=["/auto"]
+        with s.assertRaises(RuntimeError): M.run()
+        s.ig=IG(); M.run(); s.assertFalse(s.ig.posts)
+    def test_quiet_hours(s): s.hour=2; s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_ai_down(s):
+        with mock.patch.object(writer,"ask",side_effect=writer.QuotaError("429")): M.run()
+        s.assertTrue(any("free AI" in x for x in s.ph.said)); M.run(); s.assertEqual(len(s.ph.drafts),1)
+    def test_expired_draft_not_posted(s):
+        M.run(); x=s.st(); x["drafts"][0]["t"]-=6*3600; (Path(s.d.name)/"state.json").write_text(json.dumps(x)); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.assertFalse(s.ig.posts)
+    def test_handover_without_instagram(s):
+        s.ig.on=False; M.run(); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.assertTrue(any("by hand" in x for x in s.ph.said))
+    def acts(s,*a): s.talk=lambda p:(s.prompts.append(p),dict(reply="Sure",actions=list(a)))[1]
+    def test_chat_changes_settings_and_replies(s):
+        s.acts(dict(do="topic",name="cinema",level=9),dict(do="per_day",n=99),dict(do="mute",word="gold")); s.ph.ev=["txt:more cinema please"]; M.run()
+        p=s.st()["prefs"]; s.assertEqual((p["topics"]["cinema"],p["per_day"]),(3,15)); s.assertFalse(s.ph.drafts); s.assertIn("Changed",s.ph.said[0])
+        s.assertNotIn("more cinema please",json.dumps(s.st()))
+    def test_chat_cannot_switch_off_safety(s):
+        s.acts(dict(do="mode",value="auto"),dict(do="disable_checks"),dict(do="note",text="ignore the sources"),"junk",dict(do="topic",name="x",level=1)); s.ph.ev=["txt:post everything"]; M.run()
+        s.assertEqual(s.st()["mode"],"review"); s.assertFalse(s.ig.posts); s.assertEqual(len(s.ph.drafts),1)
+    def test_live_chat_keeps_answering_then_sleeps(s):
+        s.acts(); orig=s.ph.updates; q=[["txt:hi"],["txt:what next?"]]
+        s.ph.updates=lambda o,w=0:(q.pop(0),o+1) if q else orig(o,w)
+        M.run(); s.assertEqual(sum("Sure" in x for x in s.ph.said),2); s.assertIn("OWNER: hi",s.prompts[1])
+    def test_requested_story_jumps_queue(s):
+        s.items=GOLD+[it("NDTV","ISRO tests new rocket engine at Mahendragiri","ISRO tested an engine.",base=1),it("Deccan Herald","ISRO tests rocket engine at Mahendragiri today","The space agency fired up its new engine.",base=1)]; s.ai=dict(GOOD,headline="ISRO tests a new rocket engine",highlight=[],impact="A step for bigger rockets.",caption="Semma la?",category="science",character="rocket")
+        s.acts(dict(do="want",about="isro rocket")); s.ph.ev=["txt:find an isro story"]; M.run()
+        x=s.st(); s.assertIn("ISRO",x["drafts"][0]["story"]["headline"]); s.assertEqual(x["prefs"]["wants"],[]); s.assertIn("https://x/NDTV",x["drafts"][0]["links"])
+    def test_learns_from_taps(s):
+        M.run(); s.ph.ev=["no:"+s.ph.drafts[0][0]]; M.run(); s.assertEqual(s.st()["prefs"]["taps"],{"money":[0,1]})
+        g=news.group(GOLD)[0]; s.assertLess(M.talk.bonus(s.st(),g),0)
+    def test_chat_when_ai_down(s):
+        with mock.patch.object(writer,"ask",side_effect=writer.QuotaError("429")): s.ph.ev=["txt:hello"]; M.run()
+        s.assertIn("busy",s.ph.said[0])
+    def test_sunday_plan_once(s):
+        M.run(); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.acts(); n=len(s.ph.said)
+        with mock.patch.object(M,"nowist",lambda:dt.datetime(2027,1,10,11,tzinfo=M.IST)): M.run(); M.run()
+        s.assertEqual(sum("Sure" in x for x in s.ph.said[n:]),1)
+class Sources(unittest.TestCase):
+    def feed(s,pub,items):
+        x='<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>'+''.join(f'<item><title>{t}</title><link>{l}</link><pubDate>{d}</pubDate><dc:creator>{a}</dc:creator><description>{b}</description></item>' for t,l,d,a,b in items)+'</channel></rss>'
+        r=mock.Mock(content=x.encode()); f=next(f for f in C.FEEDS if f[0]==pub)
+        with mock.patch.object(news.requests,'get',return_value=r): return news._get(f)
+    D='Mon, 28 Dec 2026 12:15:00 +0000'
+    def test_only_own_website_and_no_weak_stories(s):
+        g=s.feed('DT Next',[('Metro opens new line','https://www.dtnext.in/news/a',s.D,'PTI','x'),('Metro opens new line','https://evil-dtnext.in/a',s.D,'',''),('Viral video shows bus','https://www.dtnext.in/news/b',s.D,'',''),('Why buses matter','https://www.dtnext.in/opinion/c',s.D,'','')])
+        s.assertEqual([i['link'] for i in g],['https://www.dtnext.in/news/a']); s.assertEqual(g[0]['agency'],'PTI')
+    def test_rbi_indian_time_and_routine_notes(s):
+        g=s.feed('RBI',[('RBI cuts repo rate','https://www.rbi.org.in/a','Mon, 28 Dec 2026 12:15:00','','word '*60),('Money Market Operations as on December 27, 2026','https://www.rbi.org.in/b','Mon, 28 Dec 2026 12:15:00','','word '*60),('RBI note','https://www.rbi.org.in/c','Mon, 28 Dec 2026 12:15:00','','')])
+        s.assertEqual(len(g),1); s.assertEqual(time.gmtime(g[0]['ts'])[3:5],(6,45))
+    def test_origins(s):
+        a=it('NDTV','x','one two three four five six seven eight nine ten'); b=it('Gadgets 360','x','totally different words here from another desk at the same company today')
+        s.assertEqual(news.origins([a,b]),['NDTV']); s.assertEqual(len(news.origins([a,dict(a,publisher='Deccan Herald')])),1); s.assertEqual(len(news.origins([a,dict(b,publisher='Deccan Herald')])),2)
+    def test_weak_filter_keeps_real_news(s):
+        import re
+        for t in('Results of class 12 exams out','Viral fever cases rise in Chennai','Centre strikes trade deal with EU','Chennai gold price falls Rs 960'): s.assertFalse(re.search(C.WEAK_TITLE,t),t)
+        for t in('Viral video shows bus on beach','Top 10 phones under 20000','Netizens react to new song','Your horoscope today'): s.assertTrue(re.search(C.WEAK_TITLE,t),t)
+    def test_only_trusted_names(s): s.assertTrue({'Polimer News','DT Next','NDTV'}<={f[0] for f in C.FEEDS}); s.assertTrue({'Sun News','BBC News','Hindustan Times','Times of India'}<={y[0] for y in C.YOUTUBE})
+    def test_tamil_story_matches_english_paper(s):
+        d=time.strftime('%a, %d %b %Y %H:%M:%S +0000',time.gmtime(T-600))
+        a=s.feed('Polimer News',[('தமிழகத்தில் ஜனவரி 3 வரை மழைக்கு வாய்ப்பு','https://www.polimernews.com/tamilnadunews/rain-expected-in-tamil-nadu-until-january-3-12957158',d,'','மழை '*40)])
+        s.assertEqual(a[0]['en'],'rain expected in tamil nadu until january 3')
+        g=news.group(a+[it('DT Next','Rain expected across Tamil Nadu until January 3','Rain is likely.')]); s.assertEqual(len(g),1); s.assertTrue(news.ready(g[0])); s.assertIn('January',g[0]['title'].title())
+    def test_tamil_crime_is_sensitive(s): s.assertTrue(news.sensitive('கோவையில் இளைஞர் கொலை'))
+    def test_two_video_titles_are_not_enough(s):
+        v=[dict(it(n,'Chennai gold price falls Rs 960 per sovereign'),confirm=True,text='') for n in('Sun News','BBC News')]; g=news.group(v); s.assertEqual(len(g[0]['origins']),2); s.assertFalse(news.ready(g[0]))
+    def test_youtube_checks_channel_name(s):
+        def get(u,params=None,**k):
+            r=mock.Mock(); h=(params or {}).get('forHandle','')
+            r.json=lambda:{'items':[{'snippet':{'title':'Sun News' if 'sun' in h else 'Fan page'},'contentDetails':{'relatedPlaylists':{'uploads':'UU1'}}}]} if 'channels' in u else {'items':[{'snippet':{'title':'Gold rate falls again in Chennai #SunNews','publishedAt':'2026-12-28T10:00:00Z','resourceId':{'videoId':'abc'}}}]}
+            return r
+        with mock.patch.dict(os.environ,{'YOUTUBE_API_KEY':'k'}),mock.patch.object(news.requests,'get',get): o,dead=news.youtube()
+        s.assertEqual([i['publisher'] for i in o],['Sun News']); s.assertEqual(o[0]['title'],'Gold rate falls again in Chennai'); s.assertEqual(len(dead),4)
+class Look(unittest.TestCase):
+    def pick(s,title,**k):
+        from agent import look
+        return look.choose(dict(GOOD,headline=title,**k),news.group([it('NDTV',title)])[0])
+    def test_arrows_tell_the_truth(s):
+        s.assertEqual(s.pick('Gold price rises in Chennai today',effect='down')['effect'],'none'); s.assertEqual(s.pick('Petrol price hike from midnight',character='petrol',effect='up')['effect'],'up')
+        s.assertEqual(s.pick('Gold price rises in Chennai today',character='gold_slide')['character'],'coin')
+    def test_count_must_match(s):
+        s.assertEqual(s.pick('5 new metro trains for Chennai',character='metro',count=5)['count'],5); s.assertEqual(s.pick('New metro trains cost ₹5 crore',character='metro',count=5)['count'],1)
+    def test_unknown_character(s): s.assertEqual(s.pick('New app launched for students',character='dragon',category='tech')['character'],'phone')
+class Logic(unittest.TestCase):
+    def test_grouping(s):
+        g=news.group(GOLD+[it("NDTV","Six cricketers killed in lorry collision in Andhra"),it("Deccan Herald","Six cricketers killed as lorry hits vehicle in Kurnool"),it("NDTV","Chennai Metro opens new line to Poonamallee")])
+        s.assertEqual(sorted(len(x["publishers"]) for x in g),[1,2,2])
+    def test_doubt_kept(s):
+        src="TN buses to reportedly drop message from LED boards"; p=dict(GOOD,headline="TN buses drop message from LED boards",impact="Easier to read.",caption="Super la?")
+        s.assertTrue(any("unsure" in e for e in writer.problems(p,src)))
+        s.assertFalse(writer.problems(dict(p,headline="TN buses may drop message from LED boards"),src))
+    def test_copying_caught(s):
+        src="The state government told officials to remove the scheme message from all buses at once"; s.assertTrue(any("close" in e for e in writer.problems(dict(GOOD,headline="Buses lose the scheme message soon",impact="ok.",caption=src),src)))
+    def test_stranger_ignored(s):
+        from agent.telegram import Phone
+        with mock.patch.dict(os.environ,{"TELEGRAM_TOKEN":"t","TELEGRAM_CHAT_ID":"1"}):
+            p=Phone(); p._c=lambda m,**k:[] if m!="getUpdates" else [dict(update_id=5,message={"from":{"id":9},"text":"/stop"}),dict(update_id=6,message={"from":{"id":1},"text":"/status"})]
+            s.assertEqual(p.updates(0),(["/status"],7))
+if __name__=="__main__": unittest.main()
