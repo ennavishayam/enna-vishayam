@@ -95,7 +95,7 @@ def orders(s,ph,ch,wait=0):
 
 def publish(s,d,ph,ig):
     if not ig.on:
-        d["status"]="handed"; ph.say("Instagram is not connected yet, so post this one by hand: save the picture above and copy the caption."); 
+        d["status"]="handed"; ph.handover(ROOT/d["image"],d["caption"])
         s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],manual=True)); return
     d["status"]="publishing"; save(s); sha=push("ready "+d["id"])
     if not sha: d["status"]="approved"; ph.say("Can't post from a PC run: pictures need the GitHub link."); return

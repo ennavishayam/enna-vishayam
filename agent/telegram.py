@@ -29,6 +29,10 @@ class Phone:
     def ask(s,text):
         """Sends a question and returns its message number, so his answer can be matched to it."""
         r=s._c("sendMessage",chat_id=s.me,text=text[:4000]) if s.on else None; return r.get("message_id") if isinstance(r,dict) else None
+    def handover(s,path,caption):
+        """For posting by hand: the full-quality picture as a file, then the caption alone, ready to copy."""
+        with open(path,"rb") as f: r=s._c("sendDocument",files={"document":("ennavishayam.jpg",f,"image/jpeg")},chat_id=s.me,caption="1. Save this picture to your phone. 2. Copy the whole next message as the caption.")
+        s._c("sendMessage",chat_id=s.me,text=caption[:4000],disable_web_page_preview="true"); return r
     def fetch(s,file_id):
         """The photo he sent, as bytes. None if it can't be read."""
         r=s._c("getFile",file_id=file_id)
