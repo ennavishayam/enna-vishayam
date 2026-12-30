@@ -347,6 +347,52 @@
     "spend"
    ],
    "t": 1798631085.0202262
+  },
+  {
+   "tk": [
+    "arijit",
+    "car",
+    "concert",
+    "ditch",
+    "goa",
+    "goes",
+    "heavy",
+    "reach",
+    "scooty",
+    "singh",
+    "traffic",
+    "viral"
+   ],
+   "t": 1798631802.8844762
+  },
+  {
+   "tk": [
+    "arijit",
+    "concert",
+    "goa",
+    "jam",
+    "reach",
+    "ride",
+    "scooter",
+    "session",
+    "singh",
+    "stuck",
+    "traffic",
+    "venue"
+   ],
+   "t": 1798631802.8844762
+  },
+  {
+   "tk": [
+    "arijit",
+    "controversy",
+    "goa",
+    "helmet",
+    "jam",
+    "singh",
+    "traffic"
+   ],
+   "t": 1798631802.8844762
   }
  ],
  "drafts": [
@@ -1204,6 +1250,84 @@
     "sensitive words: missing"
    ],
    "msg": 34
+  },
+  {
+   "id": "4512edb802",
+   "v": 4,
+   "t": 1798631802.8844895,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "OneIndia",
+     "DT Next",
+     "Maalaimalar"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Arijit Singh takes a scooter to reach his Goa concert",
+    "highlight": [
+     "Arijit Singh",
+     "scooter",
+     "Goa concert"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "Arijit Singh",
+    "caption": "Singer Arijit Singh rode a scooter to reach the HOME Festival 2026 venue in Goa after his car got stuck in heavy traffic. Videos of the commute were shared online by fans.\n\nHe opted for the two-wheeler to ensure he arrived at the concert on time. The singer was seen riding pillion on a fan's bike to bypass the road congestion.",
+    "button": "caption",
+    "hashtags": [
+     "#ArijitSingh",
+     "#Goa",
+     "#HOMEFestival",
+     "#IndiaNews",
+     "#Music"
+    ],
+    "photo_search": [
+     "Goa street traffic",
+     "scooter on road",
+     "Indian concert crowd"
+    ],
+    "category": "cinema",
+    "character": "newspaper",
+    "mood": "cool",
+    "effect": "none",
+    "count": 1,
+    "line": "Traffic-ah bypass panna vazhi!",
+    "risk": "low",
+    "sources": [
+     "OneIndia",
+     "DT Next",
+     "Maalaimalar"
+    ],
+    "look": {
+     "character": "newspaper",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "purple"
+    },
+    "photo": {
+     "id": "c:File:Ribandar causeway.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Ribandar_causeway.jpg",
+     "lic": "CC BY 2.0",
+     "title": "Ribandar causeway",
+     "short": "Soham Banerjee / CC BY 2.0"
+    },
+    "credit": "Soham Banerjee, CC BY 2.0, Wikimedia Commons (cropped)"
+   },
+   "caption": "Singer Arijit Singh rode a scooter to reach the HOME Festival 2026 venue in Goa after his car got stuck in heavy traffic. Videos of the commute were shared online by fans.\n\nHe opted for the two-wheeler to ensure he arrived at the concert on time. The singer was seen riding pillion on a fan's bike to bypass the road congestion.\n\n#ArijitSingh #Goa #HOMEFestival #IndiaNews #Music\n\nSources: OneIndia, DT Next, Maalaimalar\nFile photo: Soham Banerjee, CC BY 2.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.oneindia.com/entertainment/arijit-singh-ditches-car-for-scooty-to-reach-goa-concert-amid-heavy-traffic-video-goes-viral-8303789.html",
+    "https://www.dtnext.in/entertainment/cinema/jam-session-stuck-in-traffic-arijit-singh-rides-scooter-to-reach-goa-concert-venue",
+    "https://www.maalaimalar.com/cinema/cinemanews/arijit-singh-goa-traffic-jam-helmet-controversy"
+   ],
+   "image": "posts/2026-12-30/4512edb802.jpg",
+   "why": [
+    "about Arijit Singh, you can add a photo"
+   ],
+   "msg": 36,
+   "ask": 38
   }
  ],
  "posted": [
@@ -1256,7 +1380,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 34
+  "2026-12-30": 40
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -3206,11 +3330,27 @@
    "https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html": 1798630892.4932115,
    "https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts": 1798630892.4932115,
    "https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books https://www.thehansindia.com/news/international/el-nino-related-extreme-weather-leaves-20-dead-in-bolivia-toll-in-ecuador-reaches-111-1157494": 1798630892.4932115,
-   "https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books https://www.oneindia.com/bengaluru/bengaluru-waiter-wearing-five-cameras-while-serving-customers-sparks-debate-on-ai-replacing-human-jo-8302845.html": 1798630892.4932115
+   "https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books https://www.oneindia.com/bengaluru/bengaluru-waiter-wearing-five-cameras-while-serving-customers-sparks-debate-on-ai-replacing-human-jo-8302845.html": 1798630892.4932115,
+   "https://www.dailythanthi.com/news/tamilnadu/new-year-celebrations-permitted-only-until-1-am-100000-police-personnel-deployed-for-security-across-tamil-nadu https://www.gadgets360.com/games/features/biggest-game-releases-january-2027-until-dawn-2-metroid-ravenous-stranger-than-heaven-12525231": 1798631536.4711213,
+   "https://phys.org/news/2026-12-jaguar-arizona-species.html https://www.freepressjournal.in/entertainment/dhanushs-brother-selvaraghavan-confirms-divorce-from-second-wife-gitanjali-after-15-years-of-marriage-sometimes-we-bump-into-wrong-people": 1798631536.4711213,
+   "https://phys.org/news/2026-12-jaguar-arizona-species.html https://www.thehansindia.com/news/national/parliaments-tea-table-becomes-another-political-battleground-1157600": 1798631536.4711213,
+   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea https://www.gadgets360.com/ai/news/apple-depth-pro-2-ai-model-iphone-camera-lidar-sensor-report-12529766": 1798631536.4711213,
+   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea https://thebetterindia.com/culture/winterline-phenomenon-sunsets-travel-mussoorie-india-12959625": 1798631536.4711213,
+   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea https://www.sciencedaily.com/releases/2026/12/261219225150.htm": 1798631536.4711213,
+   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea https://phys.org/news/2026-12-jaguar-arizona-species.html": 1798631536.4711213,
+   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea https://phys.org/news/2026-12-scientists-nickel-based-prussian-blue.html": 1798631536.4711213,
+   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea https://phys.org/news/2026-12-blending-storm-motion-deep-short.html": 1798631536.4711213,
+   "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.oneindia.com/india/spicejet-extends-scheduled-flight-suspension-till-january-21-2027-amid-financial-crisis-8303581.html": 1798631536.4711213,
+   "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.ndtv.com/business-news/income-tax-return-deadline-why-filing-late-could-prove-expensive-12530465#publisher=newsstand": 1798631536.4711213,
+   "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.dnaindia.com/india/report-will-spicejet-fly-again-airline-extends-shutdown-amid-mounting-financial-troubles-3226176": 1798631536.4711213,
+   "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://tamil.oneindia.com/news/tamilnadu/tirupattur-crime-branch-si-rani-arrested-following-a-statement-from-a-small-shop-owner-857327.html": 1798631536.4711213,
+   "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.thehansindia.com/cinema/ap-deputy-cm-pawan-kalyan-visits-sri-mangaladevi-temple-in-mangaluru-1157601": 1798631536.4711213,
+   "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.deccanherald.com/world/pakistan/pakistan-central-bank-says-financial-firms-may-suspend-online-services-due-to-cyberrisks-4272285": 1798631536.4711213,
+   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books": 1798631536.4711213
   }
  },
  "desk_ai": {
-  "2026-12-30": 2
+  "2026-12-30": 3
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
