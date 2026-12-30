@@ -43,6 +43,21 @@
     "temple"
    ],
    "t": 1798605117.505436
+  },
+  {
+   "tk": [
+    "aide",
+    "airport",
+    "chennai",
+    "deni",
+    "entry",
+    "held",
+    "hour",
+    "maldivian",
+    "presidential",
+    "six"
+   ],
+   "t": 1798605676.5337996
   }
  ],
  "drafts": [
@@ -151,11 +166,63 @@
    "why": [
     "sensitive words: temple, கோவில்"
    ]
+  },
+  {
+   "id": "4f7c228e09",
+   "t": 1798605676.5338023,
+   "status": "unsent",
+   "story": {
+    "agree": [
+     "Deccan Herald",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Maldivian presidential aide denied entry at Chennai airport",
+    "highlight": [
+     "Maldivian presidential aide",
+     "Chennai airport"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "Indira Gandhi International or other flights might see checks, affecting travel plans to Maldives.",
+    "caption": "Malandivian president-oda aide-ukku Chennai airport-la entry deny pannirukanga. Enna reason-nu puriyala. Ungalukku enna thonudhu?",
+    "hashtags": [
+     "#ChennaiAirport",
+     "#Maldives",
+     "#EnnaVishayam"
+    ],
+    "category": "india",
+    "character": "plane",
+    "mood": "shocked",
+    "effect": "alert",
+    "count": 1,
+    "line": "Enna check pannanga!",
+    "risk": "low",
+    "sources": [
+     "Deccan Herald",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": "plane",
+     "mood": "shocked",
+     "effect": "alert",
+     "count": 1,
+     "bg": "purple"
+    }
+   },
+   "caption": "Malandivian president-oda aide-ukku Chennai airport-la entry deny pannirukanga. Enna reason-nu puriyala. Ungalukku enna thonudhu?\n\nNamakku enna? Indira Gandhi International or other flights might see checks, affecting travel plans to Maldives.\n\nSources: Deccan Herald, Daily Thanthi\n\n#ChennaiAirport #Maldives #EnnaVishayam",
+   "links": [
+    "https://www.deccanherald.com/india/maldivian-presidential-aide-says-denied-entry-to-india-held-at-chennai-airport-for-six-hours-4271810",
+    "https://www.dailythanthi.com/news/world/maldives-presidents-aide-denied-entry-to-india"
+   ],
+   "image": "posts/2026-12-30/4f7c228e09.jpg",
+   "why": []
   }
  ],
  "posted": [],
  "ai": {
-  "2026-12-30": 4
+  "2026-12-30": 5
  },
  "digest": "",
  "warned": "2026-12-30",
