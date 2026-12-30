@@ -42,6 +42,9 @@ class Instagram:
             if str(e).startswith(("network","HTTP 5")): raise Unsure(str(e))
             raise
     def photo(s,url,cap,alt=""): return s._publish(s._r("POST",f"{s.id}/media",image_url=url,caption=cap,alt_text=alt[:900])["id"])
+    def link(s,mid):
+        try: return s._r("GET",mid,fields="permalink").get("permalink","")
+        except IGError: return ""
     def carousel(s,urls,cap):
         kids=[s._r("POST",f"{s.id}/media",image_url=u,is_carousel_item="true")["id"] for u in urls[:10]]
         for k in kids: s._wait(k)

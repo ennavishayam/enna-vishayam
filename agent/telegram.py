@@ -2,6 +2,14 @@
 import os, json, time, requests
 def quoted(m):
     r=m.get("reply_to_message") or {}; return " ".join((r.get("text") or r.get("caption") or "").split())[:300]
+WORDS={"post":"ok","post it":"ok","post this":"ok","skip":"no","skip it":"no","skip this":"no","dont post":"no","don't post":"no"}
+def keys(d):
+    """The buttons show what he chose, and let him change it until the post is out."""
+    b=lambda t,k:{"text":t,"callback_data":k+":"+d["id"]}; st=d["status"]
+    if st=="approved": return [[b("✅ Accepted","ok"),b("❌ Skip instead","no")]]
+    if st=="skipped": return [[b("✅ Post instead","ok"),b("❌ Skipped","no")]]
+    if d.get("link"): return [[{"text":"✅ Posted. See it on Instagram","url":d["link"]}]]
+    return [[b("✅ Post","ok"),b("❌ Skip","no")]] if st in("waiting","unsent","needphoto","new") else []
 class Phone:
     def __init__(s): s.t=os.getenv("TELEGRAM_TOKEN"); s.me=str(os.getenv("TELEGRAM_CHAT_ID",""))
     @property
@@ -23,11 +31,15 @@ class Phone:
         if s.on: s._c("sendMessage",chat_id=s.me,text=text[:4000])
     def draft(s,d,path,why):
         if not s.on: return None
-        kb={"inline_keyboard":[[{"text":"✅ Post","callback_data":"ok:"+d["id"]},{"text":"❌ Skip","callback_data":"no:"+d["id"]}]]}
+        kb={"inline_keyboard":keys(dict(d,status="waiting"))}
         with open(path,"rb") as f: r=s._c("sendPhoto",files={"photo":f},chat_id=s.me,caption=f"{why}\n\n{d['caption']}" if len(why)+len(d["caption"])<1000 else why[:1000],reply_markup=json.dumps(kb))
         if r and len(why)+len(d["caption"])>=1000: s._c("sendMessage",chat_id=s.me,text="Caption:\n\n"+d["caption"][:3900])      # too long to sit under a picture
-        if r: s._c("sendMessage",chat_id=s.me,text="Read the source first:\n"+"\n".join(list(dict.fromkeys(x.split("#")[0] for x in d["links"]))[:3]),disable_web_page_preview="true")
+        src=list(dict.fromkeys(x.split("#")[0] for x in d["links"]))[:3]
+        if r: s._c("sendMessage",chat_id=s.me,text=("Read the source first:\n"+"\n".join(src)+"\n\n" if src else "")+"No answer after you tap? I was asleep. Reply to the picture with the word post or skip, that always reaches me.",disable_web_page_preview="true")
         return r
+    def mark(s,d):
+        """Shows his choice on the buttons under the picture."""
+        if s.on and isinstance(d.get("msg"),int): s._c("editMessageReplyMarkup",chat_id=s.me,message_id=d["msg"],reply_markup=json.dumps({"inline_keyboard":keys(d)}))
     def ask(s,text):
         """Sends a question and returns its message number, so his answer can be matched to it."""
         r=s._c("sendMessage",chat_id=s.me,text=text[:4000]) if s.on else None; return r.get("message_id") if isinstance(r,dict) else None
@@ -53,10 +65,11 @@ class Phone:
             q=u.get("callback_query"); m=u.get("message")
             if q and str(q["from"]["id"])==s.me:
                 ev.append(q.get("data","")); s._c("answerCallbackQuery",callback_query_id=q["id"],text="Got it 👍")
-                if q.get("message"): s._c("editMessageReplyMarkup",chat_id=s.me,message_id=q["message"]["message_id"])      # the buttons go away once it is done
             elif m and str(m.get("from",{}).get("id"))==s.me and (m.get("photo") or str((m.get("document") or {}).get("mime_type","")).startswith("image/")):
                 f=m["photo"][-1] if m.get("photo") else m["document"]
                 ev.append("pic:"+json.dumps(dict(file=f["file_id"],credit=(m.get("caption") or "").strip()[:60],to=(m.get("reply_to_message") or {}).get("message_id"))))
             elif m and str(m.get("from",{}).get("id"))==s.me and m.get("text","").strip():
-                x=m["text"].strip(); ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+(f"[he is replying to this message: {quoted(m)}] " if quoted(m) else "")+x)
+                x=m["text"].strip(); w=WORDS.get(x.lower().replace("’","'").strip(" .!✅❌"))
+                if w: ev.append(f"word:{w}:{(m.get('reply_to_message') or {}).get('message_id','')}"); continue      # a written answer is kept for 24 hours, a tap only 150 seconds
+                ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+(f"[he is replying to this message: {quoted(m)}] " if quoted(m) else "")+x)
         return ev,offset

@@ -88,6 +88,8 @@ CHAT_MODELS   = ["gemini-3.8-flash"] + GEMINI_MODELS   # smarter one first for t
 WRITER_MODELS = CHAT_MODELS                             # when the smarter one has no free calls left today, the others take over
 CHAT_IDLE_MINUTES = 5     # after your last message it stays awake this long
 CHAT_MAX_MINUTES  = 20
+LISTEN_MINUTES    = 30    # after a new draft it keeps listening for his tap this long (Telegram forgets a tap after 150 seconds)
+UNDO_SECONDS      = 10    # after Post he can still tap Skip for this long
 IDEAS_WEEKDAY     = 6     # Sunday: it sends its plan for the week
 GROQ_MODEL    = "openai/gpt-oss-120b"
 

@@ -25,7 +25,13 @@ def push(msg):
     g=lambda *a:subprocess.run(["git",*a],cwd=ROOT,check=True,capture_output=True,text=True).stdout.strip()
     POSTS.mkdir(exist_ok=True); (POSTS/".gitkeep").touch()      # git needs the folder to exist
     g("add","-A","state.json","posts")
-    if g("status","--porcelain","--untracked-files=no"): g("commit","-m",msg); g("pull","--rebase","-q"); g("push")
+    if g("status","--porcelain","--untracked-files=no"):
+        g("commit","-m",msg)
+        for n in range(4):                                  # a file saved on GitHub in the same second must not stop a post
+            try: g("pull","--rebase","-q"); g("push"); break
+            except subprocess.CalledProcessError:
+                if n==3: raise
+                time.sleep(2+3*n)
     return g("rev-parse","HEAD")
 def url(path,sha,video=False):
     repo=os.environ["GITHUB_REPOSITORY"]; rel=Path(path).relative_to(ROOT).as_posix()
@@ -71,6 +77,32 @@ def picture(s,ph,e):
     p["look"]=dict(p.get("look") or {},character=None,photo=True); d["story"]=p; d["caption"]=writer.caption(p); d["status"]="waiting"
     send(ph,d,"With your photo."+("" if p["credit"] else " To add a photo credit, send the photo again with the photographer's or owner's name as its caption."),again=True)
 
+def when(s):
+    """In words: when an accepted post can go out."""
+    w=slot(s)
+    if w=="too soon after last post": return "at about "+(nowist()+dt.timedelta(seconds=max(60,talk.prefs(s)["gap"]*60-(time.time()-s["posted"][-1]["t"])))).strftime("%I:%M %p").lstrip("0").lower()+f", because I leave {talk.prefs(s)['gap']} minutes between posts"
+    if w=="quiet hours": return f"after {C.QUIET_HOURS[1]} am, because I don't post at night"
+    if w: return "tomorrow, because today's limit is reached"
+    return f"now. You have {C.UNDO_SECONDS} seconds to tap Skip"
+
+def decide(s,ph,d,ok):
+    """His answer to a draft. He can change it until the post is out, and always hears back."""
+    st=d["status"]; h=d["story"]["headline"]; cat=d["story"]["category"]; taps=talk.prefs(s)["taps"]
+    if ok and st in("waiting","skipped") and time.time()-d["t"]>C.DRAFT_EXPIRES_HOURS*3600: st=d["status"]="expired"; ph.mark(d)
+    if st in("waiting","approved","skipped"):
+        want="approved" if ok else "skipped"
+        if st==want: ph.say(("👍 Already accepted: " if ok else "👍 Already skipped: ")+h); return
+        if st!="waiting" and taps.get(cat): i=0 if st=="approved" else 1; taps[cat][i]=max(0,taps[cat][i]-1)      # he changed his mind: forget the first answer
+        d["status"]=want; d.pop("sure",None); talk.tap(s,cat,ok); ph.mark(d)
+        if ok and not s["stopped"]: ph.say(f"✅ Accepted: {h}\nI'll post it {when(s)}.")
+        elif ok: ph.say(f"✅ Accepted: {h}\nI'm stopped now. Send /start and I'll post it.")
+        else: ph.say(f"❌ Skipped: {h}\nIt won't be posted."+(" I stopped it in time." if st=="approved" else ""))
+    elif st in("posted","publishing"): ph.say(f"👍 This is already on Instagram: {h}"+("" if ok else "\nI can't take it back. To remove it, open the post in Instagram, tap ⋯ and choose Delete."))
+    elif st=="unsure": ph.say(f"I'm not sure whether this went out. Please check Instagram first: {h}")
+    elif st=="handed": ph.say(f"👍 You already have this one to post by hand: {h}")
+    elif st=="needphoto": ph.say(f"This story still needs a photo: {h}")
+    else: ph.say(f"⌛ Too late for this one, the news is more than {C.DRAFT_EXPIRES_HOURS} hours old: {h}" if st=="expired" else f"This one is no longer waiting: {h}")
+
 def send(ph,d,why,again=False):
     r=ph.draft(d,ROOT/d["image"],why)
     if not r: return False
@@ -93,8 +125,12 @@ def orders(s,ph,ch,wait=0):
         elif e.startswith("pic:"): said=True; picture(s,ph,json.loads(e[4:]))
         elif e.startswith("txt:"): said=True; reply(s,ph,ch,e[4:])
         elif e[:3] in("ok:","no:"):
-            for d in s["drafts"]:
-                if d["id"]==e[3:] and d["status"]=="waiting": ph.say(("✅ Approved: " if e[:2]=="ok" else "❌ Skipped: ")+d["story"]["headline"]); d["status"]="approved" if e[:2]=="ok" else "skipped"; talk.tap(s,d["story"]["category"],e[:2]=="ok")
+            for d in [d for d in s["drafts"] if d["id"]==e[3:]][:1]: decide(s,ph,d,e[:2]=="ok")
+        elif e.startswith("word:"):                         # he wrote post or skip
+            _,w,to=e.split(":"); live=[d for d in s["drafts"] if d["status"]=="waiting"]
+            d=next((d for d in s["drafts"] if to and str(d.get("msg"))==to),None) or (live[0] if len(live)==1 and not to else None)
+            if d: decide(s,ph,d,w=="ok")
+            else: ph.say("Which story? Please send that word as a reply to its picture.")
     return said
 
 def publish(s,d,ph,ig):
@@ -102,11 +138,12 @@ def publish(s,d,ph,ig):
         d["status"]="handed"; ph.handover(ROOT/d["image"],d["caption"])
         s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],manual=True)); return
     d["status"]="publishing"; save(s); sha=push("ready "+d["id"])
-    if not sha: d["status"]="approved"; ph.say("Can't post from a PC run: pictures need the GitHub link."); return
+    if not sha: d["status"]="approved"; d.pop("sure",None); ph.say("Can't post from a PC run: pictures need the GitHub link."); return
     try: mid=ig.photo(url(ROOT/d["image"],sha),d["caption"],d["story"]["headline"]+". "+d["story"]["impact"])
     except Unsure: d["status"]="unsure"; ph.say(f"⚠️ Not sure this went out, please check Instagram: {d['story']['headline']}"); mid=None
     except IGError as e: d["status"]="failed"; ph.say(f"❌ Instagram refused: {d['story']['headline']}\n{e}"); return
-    else: d["status"]="posted"; ph.say(f"✅ Posted: {d['story']['headline']}")
+    else:
+        d["status"]="posted"; d["link"]=ig.link(mid); ph.mark(d); ph.say(f"🎉 Posted on Instagram: {d['story']['headline']}"+("\n"+d["link"] if d["link"] else ""))
     s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],media=mid)); save(s); push("posted "+d["id"])
 
 def facts(s,ph):
@@ -284,14 +321,17 @@ def token(s,ph,ig):
         except Exception as e: print("token refresh:",type(e).__name__)
     if age>=45 and s["warned"]!="tok"+day.isoformat(): s["warned"]="tok"+day.isoformat(); ph.say(f"⚠️ Instagram key is {age} days old and dies at 60. Please renew IG_TOKEN.")
 
-def release(s,ph,ig):
+def release(s,ph,ig,ch=None):
     if not ig.on:                                        # posted by hand: no reason to hold it back, he chooses the time
         for d in s["drafts"]:
             if d["status"]=="approved": publish(s,d,ph,ig)
         return
     for d in [d for d in s["drafts"] if d["status"]=="approved"]:
         if slot(s): print("hold:",slot(s)); break
-        publish(s,d,ph,ig)
+        end=time.time()+C.UNDO_SECONDS
+        while ph.on and not d.get("sure") and time.time()<end: orders(s,ph,ch,max(1,round(end-time.time())))      # a last chance to tap Skip
+        if s["stopped"]: break
+        if d["status"]=="approved": d["sure"]=True; publish(s,d,ph,ig)
 
 def weekly(s,ph,ch):
     n=nowist(); day=n.date().isoformat()
@@ -301,10 +341,10 @@ def weekly(s,ph,ch):
 def work(s,ph,ig,ch):
     token(s,ph,ig)
     for d in s["drafts"]:
-        if d["status"] in("waiting","approved","needphoto") and time.time()-d["t"]>C.DRAFT_EXPIRES_HOURS*3600: d["status"]="expired"
+        if d["status"] in("waiting","approved","needphoto") and time.time()-d["t"]>(C.DRAFT_EXPIRES_HOURS+(8 if d["status"]=="approved" else 0))*3600: d["status"]="expired"; ph.mark(d)      # what he accepted at night may go out in the morning
     for d in s["drafts"]:                                # drafts in an older style
         if d["status"] in("waiting","unsent") and d.get("v",0)<4: d["status"]="expired"
-    release(s,ph,ig)
+    release(s,ph,ig,ch)
     evening(s,ph,ig); weekly(s,ph,ch)
     for d in s["drafts"]:                                # a draft that never reached his phone: send it now
         if d["status"]=="unsent" and d.get("v")==4 and ph.on and time.time()-d["t"]<C.DRAFT_EXPIRES_HOURS*3600 and (ROOT/d["image"]).exists() and send(ph,d,f"Verified by {', '.join(d['story']['sources'])}. Needs your OK."): d["status"]="waiting"
@@ -323,10 +363,12 @@ def converse(s,ph,ig,ch,said):
     Not all day: GitHub's free runners are not meant for a bot that never sleeps."""
     start=last=time.time(); wait=0
     while ph.on and time.time()-start<C.CHAT_MAX_MINUTES*60:
-        before=s["offset"]; orders(s,ph,ch,wait)         # the first look is immediate: he may have tapped while a picture was being drawn
-        if not s["stopped"]: release(s,ph,ig)
+        before=s["offset"]; now=time.time()
+        fresh=now-start<9*60 and any(d["status"]=="waiting" and now-d["t"]<C.LISTEN_MINUTES*60 for d in s["drafts"])      # the next round takes over after 10 minutes
+        orders(s,ph,ch,wait)         # the first look is immediate: he may have tapped while a picture was being drawn
+        if not s["stopped"]: release(s,ph,ig,ch)
         if s["offset"]!=before: said=True; last=time.time(); save(s); push("round")
-        if not said or time.time()-last>=C.CHAT_IDLE_MINUTES*60: break
+        if not fresh and (not said or time.time()-last>=C.CHAT_IDLE_MINUTES*60): break
         wait=25
 
 def run():
