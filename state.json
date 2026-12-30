@@ -96,6 +96,28 @@
    ],
    "t": 1798607481.393615,
    "o": 2
+  },
+  {
+   "tk": [
+    "cuba",
+    "free",
+    "trump",
+    "want"
+   ],
+   "t": 1798608084.3440433,
+   "o": 2
+  },
+  {
+   "tk": [
+    "10",
+    "captur",
+    "fishermen",
+    "karaikal",
+    "lankan",
+    "navy",
+    "sri"
+   ],
+   "t": 1798608086.088068
   }
  ],
  "drafts": [
@@ -372,6 +394,63 @@
     "sensitive words: bjp"
    ],
    "msg": 11
+  },
+  {
+   "id": "6c892741fc",
+   "v": 2,
+   "t": 1798608086.0880704,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Daily Thanthi",
+     "DT Next"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Sri Lankan Navy arrests 10 Indian fishermen from Karaikal",
+    "highlight": [
+     "10 Indian fishermen",
+     "Karaikal"
+    ],
+    "figure": "10",
+    "figure_label": "Indian fishermen arrested",
+    "impact": "",
+    "person": "",
+    "caption": "Enna solla, romba varuthamanaka news ithu.\n\nKaraikal-ilirunthu meen pidika pona 10 perai Sri Lankan navy koodu pichirukanga.\n\nIntha vishayam namba ooru meenvar aalungalaium familyaium romba kavalathil aazhthiruku.\n\nIntha news-ai unga friends kitta share pannunga.\n\nKadalai nambi vazhum makkaluku eppozhuthum ithu oru periya tholai.",
+    "hashtags": [
+     "#Karaikal",
+     "#SriLankanNavy",
+     "#IndianFishermen",
+     "#TamilNadu",
+     "#TamilNews"
+    ],
+    "category": "safety",
+    "character": "bus",
+    "mood": "sad",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "Daily Thanthi",
+     "DT Next"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    }
+   },
+   "caption": "Enna solla, romba varuthamanaka news ithu.\n\nKaraikal-ilirunthu meen pidika pona 10 perai Sri Lankan navy koodu pichirukanga.\n\nIntha vishayam namba ooru meenvar aalungalaium familyaium romba kavalathil aazhthiruku.\n\nIntha news-ai unga friends kitta share pannunga.\n\nKadalai nambi vazhum makkaluku eppozhuthum ithu oru periya tholai.\n\n#Karaikal #SriLankanNavy #IndianFishermen #TamilNadu #TamilNews\n\nSources: Daily Thanthi, DT Next",
+   "links": [
+    "https://www.dailythanthi.com/news/tamilnadu/sri-lankan-navy-captures-10-fishermen-from-karaikal",
+    "https://www.dtnext.in/news/world/sri-lankan-navy-arrests-10-indian-fishermen-for-illegal-fishing"
+   ],
+   "image": "posts/2026-12-30/6c892741fc.jpg",
+   "why": [
+    "AI marked it risky"
+   ],
+   "msg": 14
   }
  ],
  "posted": [
@@ -424,7 +503,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 8
+  "2026-12-30": 10
  },
  "digest": "",
  "warned": "2026-12-30",
