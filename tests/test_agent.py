@@ -8,7 +8,7 @@ from agent.instagram import Unsure, IGError
 T=time.time()
 def it(pub,title,text="",age=600,base=3): return dict(publisher=pub,base=base,title=title,link="https://x/"+pub,ts=T-age,text=text or title)
 GOLD=[it("DT Next","Chennai gold price falls by Rs 960 per sovereign","22-carat gold is Rs 92,360 per sovereign, down Rs 960."),it("Deccan Herald","Gold price in Chennai falls Rs 960 per sovereign today","Gold fell by Rs 960.")]
-GOOD=dict(agree=["DT Next","Deccan Herald","NDTV","Polimer News","Sun News"],conflict="",worth_posting=True,headline="Gold falls ₹960 a sovereign in Chennai",highlight=["₹960"],impact="A sovereign now costs ₹92,360.",caption="Gold rate ₹960 kammi aagiduchu. Ippo vaanguveengala?",hashtags=["Gold","Chennai"],category="money",character="coin",mood="happy",effect="down",count=1,line="Keezha varen!",risk="low")
+GOOD=dict(agree=["DT Next","Deccan Herald","NDTV","Polimer News","Sun News"],conflict="",worth_posting=True,headline="Gold falls ₹960 a sovereign in Chennai",highlight=["₹960"],impact="A sovereign now costs ₹92,360.",caption="Gold rate fell by ₹960 in Chennai today.",hashtags=["Gold","Chennai"],category="money",character="coin",mood="happy",effect="down",count=1,line="Keezha varen!",risk="low")
 class Fake:
     def __init__(s): s.said=[];s.drafts=[];s.ev=[];s.on=True;s.clock=[0];s.me="1"
     def say(s,t): s.said.append(t)
@@ -30,7 +30,7 @@ class Rounds(unittest.TestCase):
     def setUp(s):
         s.d=tempfile.TemporaryDirectory(); r=Path(s.d.name); s.ph=Fake(); s.ig=IG(); s.items=GOLD; s.ai=GOOD; s.hour=12; s.looks=[]; s.broken=False; s.nopic=False; s.used=[]; s.checks=[]; s.prompts=[]; s.talk=lambda p:dict(reply="ok",actions=[])
         for p in (mock.patch.multiple(M,ROOT=r,STATE=r/"state.json",POSTS=r/"posts",Phone=lambda:s.ph,Instagram=lambda:s.ig,push=lambda m:"abc",nowist=lambda:dt.datetime(2027,1,5,s.hour,0,tzinfo=M.IST)),
-                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(M.photos,'find',s.fakefind),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda p,m=None:json.dumps(s.talk(p) if m else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
+                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(M.photos,'find',s.fakefind),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(s.talk(prompt) if "chatting on Telegram" in prompt else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
     def fakefind(s,p,used=(),count=lambda:None):
         from PIL import Image
         s.used=list(used)
@@ -42,15 +42,91 @@ class Rounds(unittest.TestCase):
     def test_every_post_has_a_credited_real_photo(s):
         M.run(); d=s.st()['drafts'][0]; s.assertEqual(d['story']['photo']['id'],'c:File:Gold 0.jpg'); s.assertFalse(s.looks); s.assertTrue(d['caption'].endswith('File photo: Ravi, CC BY-SA 4.0, Wikimedia Commons (cropped)'))
     def test_photos_do_not_repeat(s):
-        M.run(); s.items=[it('NDTV','ISRO launches new satellite from Sriharikota'),it('The Hindu','ISRO launches a new satellite from Sriharikota today')]; s.ai=dict(GOOD,agree=['NDTV','The Hindu'],headline='ISRO launches new satellite from Sriharikota',highlight=[],impact='',caption='Semma.',category='science'); M.run(); s.assertIn('c:File:Gold 0.jpg',s.used)
+        M.run(); s.items=[it('NDTV','ISRO launches new satellite from Sriharikota'),it('The Hindu','ISRO launches a new satellite from Sriharikota today')]; s.ai=dict(GOOD,agree=['NDTV','The Hindu'],headline='ISRO launches new satellite from Sriharikota',highlight=[],impact='',caption='It lifted off today.',category='science'); M.run(); s.assertIn('c:File:Gold 0.jpg',s.used)
     def test_no_photo_means_no_post_but_he_is_asked(s):
         s.nopic=True; s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts); s.assertEqual(s.st()['drafts'][0]['status'],'needphoto'); s.assertTrue(any('no free photo' in x for x in s.ph.said))
         s.ph.file=s.pic(); s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='Me',to=77))]; M.run(); d=s.st()['drafts'][0]; s.assertEqual(d['status'],'waiting'); s.assertEqual(len(s.ph.drafts),1); s.assertTrue(d['caption'].endswith('Photo: Me'))
     def test_old_drafts_without_photos_are_dropped(s):
         M.run(); x=s.st(); x['drafts'][0]['v']=2; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'expired')
+    def desk_ai(s,**e):
+        """The editor's answer for headline prompts, the writer's for the rest."""
+        x=mock.patch.object(writer,"ask",lambda prompt,models=None,images=():json.dumps(dict(dict(same=[],best=[],old=[]),**e) if "news editor" in prompt else s.ai)); x.start(); s.addCleanup(x.stop)
+    BED=dict(headline="Kerala hospitals print the day on every bedsheet",highlight=["the day","bedsheet"],impact="",caption="The day is printed on the sheet.",category="health",agree=["NDTV","Polimer News"])
+    def test_editor_joins_one_story_told_in_two_ways(s):
+        s.items=[it("NDTV","Kerala hospitals print weekday names on bedsheets","Hospitals print the day."),it("Polimer News","Fresh linen daily: new government ward scheme in Kerala","Wards get linen with the day printed.")]; s.ai=dict(GOOD,**s.BED)
+        s.desk_ai(same=[[0,1]],best=[dict(n=0,stars=3,find="Kerala hospital bedsheets day")]); s.ph.ev=["/auto"]; M.run(); s.assertEqual(s.st()["drafts"][0]["story"]["sources"],["NDTV","Polimer News"])
+        s.ph.ev=[]; M.run(); s.assertEqual(len(s.st()["drafts"]),1)
+    def test_yesterdays_report_can_be_the_second_source(s):
+        s.items=[it("NDTV","Kerala hospitals print weekday names on bedsheets","Hospitals print the day."),it("DT Next","Sparrow lover builds nests for schools","x"),it("Deccan Herald","Every bedsheet carries its day at Kerala wards","Sheets have the day on them.",age=26*3600)]
+        s.ai=dict(GOOD,**dict(s.BED,agree=["NDTV","Deccan Herald"])); seen=[]
+        def ask(prompt,models=None,images=()):
+            p=prompt
+            if "news editor" in p: s.assertNotIn("Every bedsheet",p); return json.dumps(dict(same=[],best=[dict(n=n,stars=3,find="") for n in(0,1)],old=[]))
+            if "CANDIDATE" in p: seen.append(p); return json.dumps(dict(match={str(int(p.split("Kerala hospitals print")[0].split("STORY ")[-1].split(":")[0])):[0]}))
+            return json.dumps(s.ai)
+        with mock.patch.object(writer,"ask",ask): s.ph.ev=["/auto"]; M.run(); s.ph.ev=[]; M.run()
+        s.assertEqual(s.st()["drafts"][0]["story"]["sources"],["NDTV","Deccan Herald"]); s.assertEqual(len(seen),1); s.assertEqual(len(s.st()["drafts"]),1)
+    def test_old_news_alone_is_not_posted(s):
+        s.items=[dict(i,ts=T-20*3600) for i in GOLD]; s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.st()["drafts"])
+    def test_hashtags_in_one_string(s):
+        s.ai=dict(GOOD,hashtags="#Gold #Chennai #GoldRate"); M.run(); s.assertEqual(s.st()["drafts"][0]["story"]["hashtags"],["#Gold","#Chennai","#GoldRate"])
+    def test_second_look_fixes_words_but_not_facts(s):
+        for j,want in ((dict(headline="Gold falls ₹960 a sovereign in Chennai",caption="Gold got cheaper in Chennai."),"Gold got"),(dict(headline="Gold falls ₹1,960 in Chennai",caption="New."),"Gold rate"),(dict(headline="Gold falls ₹960 in Mumbai",caption="New."),"Gold rate"),("junk","Gold rate")):
+            with mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(j if "strict copy editor" in prompt else s.ai)): p,_=writer.write(news.group(GOLD)[0])
+            s.assertTrue(p["caption"].startswith(want),j)
+    def test_highlight_in_one_string(s):
+        s.ai=dict(GOOD,highlight="Gold, ₹960"); M.run(); s.assertEqual(s.st()["drafts"][0]["story"]["highlight"],["Gold","₹960"])
+    def test_caption_is_plain_human_english(s):
+        n=[]
+        def ask(prompt,models=None):
+            if "strict copy editor" in prompt: return "junk"
+            n.append(prompt); return json.dumps(dict(GOOD,caption=["Thangam vilai kammi aagiduchu, romba nalla news.","Gold fell by ₹960 today \u2014 and shops were busy! \U0001F389"][min(len(n)-1,1)]))
+        with mock.patch.object(writer,"ask",ask): p,_=writer.write(news.group(GOLD)[0])
+        s.assertEqual(len(n),2); s.assertIn("plain English",n[1]); s.assertEqual(p["caption"],"Gold fell by ₹960 today, and shops were busy.")
+        s.assertEqual(writer.human("He managed to win hearts. Send this to the friend who hates queues.","")[1],["managed to","win hearts","send this","the friend who"]); s.assertEqual(writer.human("The film Enna Solla opens Friday.","Enna Solla"),([],[]))
+    def test_no_photo_credit_on_the_picture(s):
+        from agent.design import real_html, photo_html; f=Path(s.d.name)/"p.jpg"; f.write_bytes(s.pic(900,900)); x=dict(GOOD,look={},photo=dict(short="Ssr / CC BY-SA 3.0"),credit="Ssr, CC BY-SA 3.0",sources=["NDTV"])
+        import re
+        for h in (real_html(x,f),photo_html(x,f)): h=re.sub(r"base64,[\w+/=]+","",h); s.assertFalse("Ssr" in h or "CC BY" in h)
+        s.assertIn("File photo: Ssr, CC BY-SA 3.0",writer.caption(x))
+    def test_dull_stories_are_left_out(s):
+        a=[it("NDTV","Parliament winter session ends today in Delhi","Ends."),it("Deccan Herald","Parliament winter session in Delhi ends today","Ends.",base=1)]; s.items=[dict(i,base=0) for i in a]+[it("DT Next","Sparrow lover builds nests for eighty schools","x")]
+        s.desk_ai(best=[dict(n=1,stars=3,find="")]); s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.st()["drafts"])
+    def test_already_done_story_is_not_made_again(s):
+        s.items=GOLD+[it("NDTV","Sparrow lover builds nests for eighty schools","x")]; s.desk_ai(best=[dict(n=1,stars=1)],old=[0,1,2]); M.run(); s.assertFalse(s.st()["drafts"])
+    def test_good_story_gets_a_second_source_by_search(s):
+        s.items=[it("NDTV","Kerala hospitals print weekday names on bedsheets","Hospitals print the day."),it("DT Next","Sparrow lover builds nests for schools","x")]; s.ai=dict(GOOD,**dict(s.BED,agree=["NDTV","The Hindu"])); s.desk_ai(best=[dict(n=n,stars=3,find="Kerala hospitals bedsheets day") for n in(0,1)])
+        art=lambda t,d:dict(title=t,domain=d,url="https://"+d+"/1",seendate="20270105T060000Z"); asked=[]
+        def get(u,params=None,**k): asked.append(params["query"]); return mock.Mock(status_code=200,json=lambda:dict(articles=[art("Kerala hospitals bedsheets now carry the day","randomblog.com"),art("Day-printed bedsheets keep Kerala hospitals clean","www.thehindu.com"),art("Weather today","indiatoday.in")]))
+        with mock.patch.object(news.requests,"get",get),mock.patch.object(news.time,"sleep"): s.ph.ev=["/auto"]; M.run()
+        s.assertEqual(s.st()["drafts"][0]["story"]["sources"],["NDTV","The Hindu"]); s.assertEqual(asked[0],"Kerala hospitals bedsheets")
+    def test_same_agency_headline_is_no_second_source(s):
+        c=news.group([it("NDTV","Kerala hospitals print weekday names on bedsheets")])[0]; h=lambda t:dict(publisher="The Hindu",base=0,title=t,en=t,link="https://h/1",ts=T,text="",agency="",confirm=True)
+        s.assertFalse(news.ready(news.add(c,[h("Kerala hospitals print weekday names on bedsheets")]))); s.assertTrue(news.ready(news.add(c,[h("Day-printed bedsheets keep Kerala hospitals clean")])))
+    def test_editor_nonsense_is_ignored(s):
+        for a in ("[]","x",'{"best":[]}','{"best":[{"n":99,"stars":3}]}','{"same":4}'):
+            with mock.patch.object(writer,"ask",lambda p:a): s.assertIsNone(writer.editor([("a","b"),("c","d")],[]),a)
+    def test_wrong_joins_by_the_editor_do_nothing(s):
+        g=news.group([it("NDTV","Gladiators trailer released by Ajith Kumar team"),it("DT Next","Irandu Vaanam director reacts to copy allegations"),it("NDTV","Zoho employee builds milk company worth crores"),it("Deccan Herald","Money habits of wealthy families worth crores"),it("NDTV","Avalanches hit Himachal roads"),it("DT Next","Himachal schools shut after snow alert")])
+        l=[c["items"][0]["link"] for c in g]
+        for i,c in enumerate(g): c["items"][0]["link"]=l[i]=f"https://x/{i}"
+        order={c["title"][:6]:c["items"][0]["link"] for c in g}; r=news.merge(g,[[order["Gladia"],order["Irandu"]],[order["Zoho e"],order["Money "]],[order["Avalan"],order["Himach"]]]); s.assertEqual(sorted(len(c["items"]) for c in r),[1,1,1,1,2])
+    def test_not_everything_is_coloured(s):
+        s.ai=dict(GOOD,headline="Gold falls ₹960 a sovereign in Chennai",highlight=["Gold falls","₹960","sovereign in Chennai"]); M.run(); s.assertEqual(s.st()["drafts"][0]["story"]["highlight"],["Gold falls","₹960"])
+    def test_hyphens_stay_together(s):
+        from agent.design import _headline
+        s.assertEqual(_headline("Long-range rocket tested",["rocket"]),"<span style=white-space:nowrap>Long-range</span> <b>rocket</b> tested")
+    def test_button_fits_the_story(s):
+        from agent.design import button
+        s.assertIn("Save this",button(dict(button="save"),"travel")); s.assertIn("in caption",button(dict(button="think"),"serious")); s.assertIn("in caption",button({},"money"))
+        for imp,want in (("","caption"),("A sovereign now costs ₹92,360.","save")):
+            s.ai=dict(GOOD,button="save",impact=imp); s.assertEqual(writer.write(news.group(GOLD)[0])[0]["button"],want)
+    def test_names_keep_their_capitals(s):
+        s.assertEqual(writer.names("Man says chatgpt fixed a qr code, it was fine","He used ChatGPT on the QR code. IT firms say it works."),"Man says ChatGPT fixed a QR code, it was fine"); s.assertEqual(writer.names("posted on reddit in goa","He put it on Reddit first. Later the Reddit post grew."),"posted on Reddit in goa")
+        s.ai=dict(GOOD,headline="Gold falls ₹960 a sovereign in Chennai",highlight=["gold falls"]); s.assertEqual(writer.write(news.group(GOLD)[0])[0]["highlight"],["Gold falls"])
     def test_sad_news_has_no_character(s):
         s.items=[it('DT Next','Two killed in Chennai bus accident near Guindy','Two people were killed.'),it('NDTV','Two killed in bus accident near Guindy, Chennai','Two killed.')]
-        s.ai=dict(GOOD,headline='Two killed in bus accident near Guindy',highlight=[],impact='Traffic is slow near Guindy.',caption='Paathu ponga.',character='bus',mood='happy',category='travel'); M.run()
+        s.ai=dict(GOOD,headline='Two killed in bus accident near Guindy',highlight=[],impact='Traffic is slow near Guindy.',caption='Traffic is slow.',character='bus',mood='happy',category='travel'); M.run()
         d=s.st()['drafts'][0]; s.assertEqual(d['story']['look']['object'],'candle'); s.assertIsNone(d['story']['look']['character']); s.assertEqual(d['story']['line'],'')
     def test_evening_carousel_and_reel(s):
         s.ph.ev=['/auto']; M.run(); x=s.st(); x['posted']=[dict(x['posted'][0],t=0)]*3; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); s.hour=20; got=[]
@@ -71,7 +147,7 @@ class Rounds(unittest.TestCase):
         b=io.BytesIO(); Image.effect_noise((w,h),60).convert('RGB').save(b,'JPEG'); return b.getvalue()
     def star(s):
         s.items=[it('DT Next','Actor Kavin Kumar begins shooting for new Chennai film','Actor Kavin Kumar began work today.'),it('NDTV','Kavin Kumar begins shooting for new film in Chennai','The actor began the film.')]
-        s.ai=dict(GOOD,headline='Kavin Kumar begins shooting for new film',highlight=[],impact='',caption='Pudhu padam start.',character='clapper',category='cinema',person='Kavin Kumar')
+        s.ai=dict(GOOD,headline='Kavin Kumar begins shooting for new film',highlight=[],impact='',caption='Work began today.',character='clapper',category='cinema',person='Kavin Kumar')
     def test_person_story_asks_for_photo_even_in_auto(s):
         s.star(); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts); s.assertTrue(any('photo of Kavin Kumar' in x for x in s.ph.said)); d=s.st()['drafts'][0]; s.assertNotIn('Namakku',d['caption'])
         im=Path(s.d.name)/d['image']; old=im.read_bytes(); s.ph.file=s.pic(); s.ph.ev=['pic:'+json.dumps(dict(file='f',credit='Team Kavin',to=77))]; M.run()
@@ -85,8 +161,8 @@ class Rounds(unittest.TestCase):
         s.ai=dict(GOOD,hashtags=['Gold','viral','Chennai','trending','GoldRate','TamilNadu','TamilNews','Extra']); M.run(); s.assertEqual(s.st()['drafts'][0]['story']['hashtags'],['#Gold','#Chennai','#GoldRate','#TamilNadu','#TamilNews'])
     def test_invented_place_is_dropped(s):
         src='Maldivian presidential aide says he was denied entry to India and held at Chennai airport for six hours'
-        p=dict(GOOD,headline='Maldivian presidential aide denied entry at Chennai airport',impact='Indira Gandhi International or other flights might see checks.',caption='Enna aachu nu theriyala.'); s.assertEqual(writer.problems(p,src),[]); s.assertEqual(p['impact'],'')
-        s.assertTrue(any('names' in e for e in writer.problems(dict(p,caption='Idha Rahul Sharma sonnaaru.'),src)))
+        p=dict(GOOD,headline='Maldivian presidential aide denied entry at Chennai airport',impact='Indira Gandhi International or other flights might see checks.',caption='He was held for hours.'); s.assertEqual(writer.problems(p,src),[]); s.assertEqual(p['impact'],'')
+        s.assertTrue(any('names' in e for e in writer.problems(dict(p,caption='The aide told Rahul Sharma about it.'),src)))
         p=dict(p,impact='Travellers from Chennai should carry their visa papers.'); writer.problems(p,src); s.assertTrue(p['impact'])
     def test_unsent_draft_is_sent_next_round(s):
         ok=s.ph.draft; s.ph.draft=lambda *a:None; M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'unsent'); s.ph.draft=ok; M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'waiting'); s.assertEqual(len(s.ph.drafts),1)
@@ -181,7 +257,7 @@ class Rounds(unittest.TestCase):
         s.ph.updates=lambda o,w=0:(q.pop(0),o+1) if q else orig(o,w)
         M.run(); s.assertEqual(sum("Sure" in x for x in s.ph.said),2); s.assertIn("OWNER: hi",s.prompts[1])
     def test_requested_story_jumps_queue(s):
-        s.items=GOLD+[it("NDTV","ISRO tests new rocket engine at Mahendragiri","ISRO tested an engine.",base=1),it("Deccan Herald","ISRO tests rocket engine at Mahendragiri today","The space agency fired up its new engine.",base=1)]; s.ai=dict(GOOD,headline="ISRO tests a new rocket engine",highlight=[],impact="A step for bigger rockets.",caption="Semma la?",category="science",character="rocket")
+        s.items=GOLD+[it("NDTV","ISRO tests new rocket engine at Mahendragiri","ISRO tested an engine.",base=1),it("Deccan Herald","ISRO tests rocket engine at Mahendragiri today","The space agency fired up its new engine.",base=1)]; s.ai=dict(GOOD,headline="ISRO tests a new rocket engine",highlight=[],impact="A step for bigger rockets.",caption="ISRO tested the engine today.",category="science",character="rocket")
         s.acts(dict(do="want",about="isro rocket")); s.ph.ev=["txt:find an isro story"]; M.run()
         x=s.st(); s.assertIn("ISRO",x["drafts"][0]["story"]["headline"]); s.assertEqual(x["prefs"]["wants"],[]); s.assertIn("https://x/NDTV",x["drafts"][0]["links"])
     def test_learns_from_taps(s):
@@ -241,7 +317,9 @@ class Photos(unittest.TestCase):
         pages={str(i):v for i,v in enumerate([info(1,'CC BY-SA 4.0'),info(2,'CC BY-NC 2.0'),info(3,'CC BY 4.0',w=500),info(4,'CC0'),info(5,'CC BY 4.0',r='personality'),info(6,'CC0',mime='image/svg+xml')])}
         def get(u,**k):
             r=mock.Mock(status_code=200,headers={}); r.json=lambda:dict(query=dict(pages=pages)) if 'commons' in u else dict(results=[]); r.raw.read=lambda *a,**k:b; return s.net.pop(0) if getattr(s,'net',None) else r
-        def ask(p,m=None,images=()): s.asked.append((p,len(images))); return json.dumps(dict(picks=pick if isinstance(pick,list) else [] if pick<0 else [dict(n=pick,people='none',why='fits',focus=[.4,2])]))
+        def ask(p,m=None,images=()):
+            if 'One last check' in p: return json.dumps(dict(ok=s.last.pop(0) if getattr(s,'last',None) else True,why=''))
+            s.asked.append((p,len(images))); return json.dumps(dict(picks=pick if isinstance(pick,list) else [] if pick<0 else [dict(n=pick,people='none',why='fits',focus=[.4,2])]))
         for x in(mock.patch.object(photos.requests,'get',get),mock.patch.object(photos.writer,'ask',ask),mock.patch.object(photos.time,'sleep')): x.start(); s.addCleanup(x.stop)
         return photos
     def test_only_allowed_photos_reach_the_ai(s):
@@ -250,6 +328,29 @@ class Photos(unittest.TestCase):
     def test_told_to_slow_down_it_waits_and_retries(s):
         f=s.setup_net(0); s.net=[mock.Mock(status_code=429,headers={'Retry-After':'7'}),mock.Mock(status_code=200,headers={},json=lambda:dict(error=dict(code='ratelimited')))]
         s.assertIsNotNone(f.find(dict(headline='x',category='money',photo_search=['gold']))); s.assertIn(7,[c[0][0] for c in f.time.sleep.call_args_list])
+    def test_busy_search_falls_back_to_wikipedia(s):
+        f=s.setup_net(0); real=f.requests.get; asked=[]
+        def get(u,**k):
+            asked.append(u.split("/")[2]); P=k.get("params") or {}
+            if "commons" in u and P.get("generator"): return mock.Mock(status_code=200,headers={},json=lambda:dict(error=dict(code="cirrussearch-too-busy-error")))
+            if "en.wikipedia" in u: return mock.Mock(status_code=200,headers={},json=lambda:dict(query=dict(pages={"1":dict(index=1,pageimage="Pic_1.jpg")})))
+            return real(u,**k)
+        f._busy.clear(); f._closed.clear()
+        with mock.patch.object(f.requests,"get",get): r=f.find(dict(headline="x",category="science",photo_search=["cheetah","cheetah cub","cheetah Kuno"]))
+        s.assertIsNotNone(r); s.assertIn("en.wikipedia.org",asked); f._busy.clear()
+    def test_a_site_that_says_no_is_left_alone(s):
+        f=s.setup_net(0); f._closed.clear(); n=[]
+        with mock.patch.object(f.requests,"get",lambda u,**k:n.append(u) or mock.Mock(status_code=403,headers={})):
+            for _ in range(3):
+                with s.assertRaises(f.requests.HTTPError): f._get("https://live.example.com/a.jpg")
+        s.assertEqual(len(n),1); f._closed.clear()
+    def test_last_look_can_refuse(s):
+        two=[dict(n=0,people='none',why='',focus=[.5,.5]),dict(n=1,people='none',why='',focus=[.5,.5])]; S=dict(headline='x',category='money',photo_search=['gold'])
+        f=s.setup_net(two); s.last=[False,True]; s.assertEqual(f.find(S)[1]['id'],'c:File:Pic 4.jpg'); s.last=[False,False]; s.assertIsNone(f.find(S))
+    def test_collages_are_refused(s):
+        from agent.photos import collage; from PIL import Image
+        n=lambda:Image.effect_noise((600,400),90).convert('RGB'); c=Image.new('RGB',(1210,810),(255,255,255)); [c.paste(n(),(x,y)) for x in(0,610) for y in(0,410)]
+        s.assertTrue(collage(c)); s.assertFalse(collage(n())); s.assertFalse(collage(Image.linear_gradient('L').convert('RGB')))
     def test_photographer_names_are_clean(s):
         from agent.photos import author as a
         for t,o in(('Anas Khan [ http://www.facebook.com/anas','Anas Khan'),('This Photo was taken by Timothy A. Gonsalves. Feel free to use','Timothy A. Gonsalves'),('<a href="//x">Pinakpani</a>','Pinakpani'),('Shan.H.Fernandes','Shan.H.Fernandes'),('Photograph by Ravi Kumar (talk)','Ravi Kumar')): s.assertEqual(a(t),o)
@@ -281,7 +382,7 @@ class Logic(unittest.TestCase):
         g=news.group(GOLD+[it("NDTV","Six cricketers killed in lorry collision in Andhra"),it("Deccan Herald","Six cricketers killed as lorry hits vehicle in Kurnool"),it("NDTV","Chennai Metro opens new line to Poonamallee")])
         s.assertEqual(sorted(len(x["publishers"]) for x in g),[1,2,2])
     def test_doubt_kept(s):
-        src="TN buses to reportedly drop message from LED boards"; p=dict(GOOD,headline="TN buses drop message from LED boards",impact="Easier to read.",caption="Super la?")
+        src="TN buses to reportedly drop message from LED boards"; p=dict(GOOD,headline="TN buses drop message from LED boards",impact="Easier to read.",caption="It is gone.")
         s.assertTrue(any("unsure" in e for e in writer.problems(p,src)))
         s.assertFalse(writer.problems(dict(p,headline="TN buses may drop message from LED boards"),src))
     def test_copying_caught(s):
