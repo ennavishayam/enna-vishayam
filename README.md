@@ -60,8 +60,8 @@ Posts by itself only when the story is cross-verified (see below), no sensitive 
 and every number in the post is found in the source. Everything else waits for your tap.
 
 ## The look
-**Posts: professional.** A clear headline, one big number when the news is a number, a realistic studio object, and "நமக்கு என்ன?".
-Each topic has its own colour. The sources are in the caption. Objects are in `agent/three/studio.py` (33 of them, plus gold, bank cards and the Moon).
+**Posts: professional.** A clear headline with 2 or 3 coloured key phrases, one real free-licence photo, a small button, and "நமக்கு என்ன?" only when it matters.
+Each topic has its own colour. The sources are at the end of the caption.
 **Evening reel: characters.** The same objects come alive and say one line (`agent/three/cast.py`). The reel has no sound.
 - Deaths, crime, politics, religion and anything risky get a quiet dark card, in posts and in the reel.
 - The big number must be given by two sources. Eight cards appear only if the news says 8.
@@ -76,10 +76,12 @@ Each topic has its own colour. The sources are in the caption. Objects are in `a
 3. Code checks again: a number in the headline must appear in two sources.
 4. The same PTI/IANS report in two papers, or two brands of one company (DT Next and Daily Thanthi, NDTV and Gadgets 360), count as ONE.
 5. BOOM's fact-checks are read every round. A disputed story is not posted; if it is already out, you get a warning.
-A story with one source simply waits, up to 6 hours, for a second one.
+A story with one source simply waits, up to 10 hours, for a second one.
 
 Full reports: Polimer News, Puthiya Thalaimurai, Daily Thanthi, OneIndia Tamil, DT Next, NDTV, Deccan Herald, Deccan Chronicle,
-The Hans India, The Federal, Gadgets 360, ScienceDaily, RBI, NASA.
+The Hans India, The Federal, The News Minute, Vikatan, Maalaimalar, OneIndia, Onmanorama, DNA India, Free Press Journal, Telangana Today, The Siasat Daily, Gadgets 360, ScienceDaily, The Better India, Mongabay India, Good News Network, Phys.org, RBI, NASA.
+An AI editor reads all headlines about twice an hour: it joins one story told in different words and gives stars to the ones people would send to a friend.
+If a good story has only one source, the agent searches the open news index of the [GDELT Project](https://www.gdeltproject.org/) and accepts only the newsrooms listed under `CONFIRM` in `agent/config.py`.
 Confirmation only, by YouTube video titles: Sun News, BBC News Tamil, BBC News, Hindustan Times, Times of India.
 
 **For those five you need one more free key:** console.cloud.google.com > new project > enable **YouTube Data API v3** >
@@ -90,6 +92,9 @@ The sources are named in the caption, not on the picture.
 ## Change things
 All settings are in `agent/config.py`: news sources, posts per day, gap, quiet hours, sensitive words.
 Check each publisher's terms before the page earns money; many free feeds are for non-commercial use.
+
+## Rehearsal
+Actions > **Photo check** > Run workflow makes sample posts from today's news in `posts/check`. It sends and posts nothing.
 
 ## Test
 `pip install -r requirements.txt && playwright install chromium && python -m unittest discover -s tests`
