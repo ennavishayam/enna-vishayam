@@ -1851,7 +1851,7 @@
    "id": "da0fbd7f65",
    "v": 4,
    "t": 1798650455.06283,
-   "status": "needphoto",
+   "status": "expired",
    "story": {
     "agree": [
      "Gadgets 360",
@@ -1917,7 +1917,7 @@
    "id": "7af6dfce20",
    "v": 4,
    "t": 1798650489.7150538,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "Phys.org",
