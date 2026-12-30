@@ -1,50 +1,48 @@
-1127 items, dead feeds: ['Deccan Chronicle (HTTPError)', 'The Federal (HTTPError)']
+1138 items, dead feeds: ['The Federal (HTTPError)', 'Deccan Chronicle (HTTPError)']
 fact-checker not answering: BOOM HTTPError
-editor: 240 headlines, 5 told in different words, 18 good ones
+editor: 240 headlines, 9 told in different words, 22 good ones
 compared: zoho employee quit his job sold his emi car and built a rs 25 crore mi | 6 similar | none the same
+compared: new tool invented for the benefit of farmers 13 year old boy who overc | 1 similar | none the same
+compared: multi specialty hospital worth rs 574 crore for the people of north ch | 3 similar | none the same
+compared: 30 நிமிஷத்துல இலங்கை! 30 கி.மீ கடல் பாலத்துக்கு green signal — அடுத்து | 3 similar | none the same
 compared: new deep sea fish discovered indian scientists identify indian mirror  | 6 similar | none the same
 compared: Cheetahs find footing in India as record 36 cubs lift population to 63 | 6 similar | none the same
-compared: plus 2 students to get 2 marks in public exams for growing trees | 5 similar | none the same
-compared: IIT-Madras advances India’s push for indigenous quantum diamond techno | 6 similar | none the same
-compared: Surat Diamond Firm HK Designs Gifts BMWs, 70 Cars And Gold Coins To Em | 4 similar | none the same
+compared: plus 2 students to get 2 marks in public exams for growing trees | 4 similar | none the same
 compared: new year celebrations permitted only until 1 am 100000 police personne | 6 similar | none the same
+compared: Surat Diamond Firm HK Designs Gifts BMWs, 70 Cars And Gold Coins To Em | 4 similar | none the same
 compared: Varanasi Gardener Shows How To Grow Spinach & Coriander at Home With R | 2 similar | none the same
-compared: Gold Hits ₹1.23 Lakh & Silver Tops ₹1.47 Lakh, Year-End Buying Adds Sp | 4 similar | none the same
-compared: Starlink Granted Satellite Services Licence In India; Centre Says Auth | 6 similar | none the same
-compared: No More Toll Plaza Stops? Nitin Gadkari Announces Big Highway Plan | 3 similar | none the same
-search: zoho employee sold | 0 found | 
-second source for: zoho employee quit his job sold his emi car and built a rs 25 crore milk busines | none yet
+compared: Why This Punjab Village Hasn't Built A Second Floor In 200 Years | 4 similar | none the same
+compared: new rules for banks and nbfcs from january 1 reserve bank s new regula | 3 similar | none the same
 search: 429
-search: cheetah population rise | 1 found | freepressjournal.in
-second source for: Cheetahs find footing in India as record 36 cubs lift population to 63 in 2026,  | none yet
+search: year old boy | 75 found | 790waeb.iheart.com, 970kfbx.iheart.com, agerpres.ro, allafrica.com, aol.co.uk, burytimes.co.uk, chinatimes.com, clactonandfrintongazette.co.uk, cotswoldjournal.co.uk, countypress.co.uk, cravenherald.co.uk, dailygazette.com
+second source for: new tool invented for the benefit of farmers 13 year old boy who overcame physic | none yet
+search: 429
+search: sri lanka india | 75 found | andhrajyothy.com, arthosuchak.com, australianherald.com, australiannews.net, baijiahao.baidu.com, bangladeshsun.com, bartamanpatrika.com, batonrougepost.com, bignewsnetwork.com, biometricupdate.com, bj.xinhuanet.com, calcuttanews.net
+second source for: 30 நிமிஷத்துல இலங்கை! 30 கி.மீ கடல் பாலத்துக்கு green signal — அடுத்து என்ன நடக் | none yet
 search: 429
 search: 429
-6 cross-verified stories worth making
+5 cross-verified stories worth making
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons HTTPError
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
 photos: commons HTTPError
-photo skipped: ValueError too big
-11 free photos found, 7 usable
-photo choice: 5 none Cracked dry earth powerfully illustrates severe drought conditions.
-11 free photos found, 8 usable
-photo choice: 0 crowd Delhi Metro train at station platform
+12 free photos found, 8 usable
+photo choice: 3 none Representative image of Tamil Nadu landscape.
 photos: live.staticflickr.com 403 
 photo skipped: HTTPError 403 
 photo skipped: HTTPError closed to us
 photo skipped: HTTPError closed to us
-photo skipped: HTTPError closed to us
-10 free photos found, 6 usable
-photo choice: 4 none A red scooter matching the story context.
-photos: en.wikipedia.org 200 cirrussearch-too-busy-error
-12 free photos found, 8 usable
-photo choice: 4 crowd Shows snowy conditions in Shimla, Himachal Pradesh.
-no fitting free photo: Avalanches Hit Himachal Pradesh, Uttarakhand Amid Heavy Snowfall; Hundreds Of Roads Closed, Schools Shut
+9 free photos found, 6 usable
+photo choice: 5 none Yamaha Aerox scooter matches the vehicle mentioned in the story
+11 free photos found, 8 usable
+photo choice: 1 none Delhi Metro train
+11 free photos found, 8 usable
+no fitting free photo: DRDO test-fires advanced version of Pinaka long-range guided rocket; MoD calls it major milestone
 would ask for a photo: 📷 Verified story, but I found no free photo that fits:
 
-Heavy snow and avalanches hit Himachal Pradesh, shutting down roads
+DRDO test-fires advanced Pinaka rocket with deep striking capabilities
 
-Send me a photo as a reply to this 
-AI unavailable: gemini-3.8-flash: 503; gemini-3.5-flash-lite: 503; gemini-3.1-flash-lite: ReadTimeout
+Send me a photo as a reply to th
+skip: Bank Of India Hit By Cyberattack, Hackers Drain 67 Accounts Of Rs 5.22 Crore | these numbers are not in the source: 5.0
