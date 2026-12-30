@@ -240,13 +240,22 @@ class Photos(unittest.TestCase):
         info=lambda n,lic,**k:dict(title=f'File:Pic {n}.jpg',index=n,imageinfo=[dict(url='https://u/x.jpg',thumburl='https://u/t.jpg',width=k.get('w',3000),height=2000,mime=k.get('mime','image/jpeg'),descriptionurl='https://c/p',extmetadata=dict(LicenseShortName=dict(value=lic),Artist=dict(value='<a href="x">Ravi &amp; Co</a>'),Restrictions=dict(value=k.get('r',''))))])
         pages={str(i):v for i,v in enumerate([info(1,'CC BY-SA 4.0'),info(2,'CC BY-NC 2.0'),info(3,'CC BY 4.0',w=500),info(4,'CC0'),info(5,'CC BY 4.0',r='personality'),info(6,'CC0',mime='image/svg+xml')])}
         def get(u,**k):
-            r=mock.Mock(); r.json=lambda:dict(query=dict(pages=pages)) if 'commons' in u else dict(results=[]); r.raw.read=lambda *a,**k:b; return r
+            r=mock.Mock(status_code=200,headers={}); r.json=lambda:dict(query=dict(pages=pages)) if 'commons' in u else dict(results=[]); r.raw.read=lambda *a,**k:b; return s.net.pop(0) if getattr(s,'net',None) else r
         def ask(p,m=None,images=()): s.asked.append((p,len(images))); return json.dumps(dict(pick=pick,why='fits',focus=[.4,2]))
-        for x in(mock.patch.object(photos.requests,'get',get),mock.patch.object(photos.writer,'ask',ask)): x.start(); s.addCleanup(x.stop)
+        for x in(mock.patch.object(photos.requests,'get',get),mock.patch.object(photos.writer,'ask',ask),mock.patch.object(photos.time,'sleep')): x.start(); s.addCleanup(x.stop)
         return photos
     def test_only_allowed_photos_reach_the_ai(s):
         f=s.setup_net(1); im,i=f.find(dict(headline='x',category='money',photo_search=['gold jewellery'])); s.assertEqual(s.asked[0][1],2); s.assertEqual((i['id'],i['by'],i['lic'],i['focus']),('c:File:Pic 4.jpg','Ravi & Co','CC0',[.4,1.0]))
         im,i=f.find(dict(headline='x',category='money',photo_search=['gold']),used=['c:File:Pic 1.jpg']) or (0,None); s.assertIsNone(i)
+    def test_told_to_slow_down_it_waits_and_retries(s):
+        f=s.setup_net(0); s.net=[mock.Mock(status_code=429,headers={'Retry-After':'7'}),mock.Mock(status_code=200,headers={},json=lambda:dict(error=dict(code='ratelimited')))]
+        s.assertIsNotNone(f.find(dict(headline='x',category='money',photo_search=['gold']))); s.assertIn(7,[c[0][0] for c in f.time.sleep.call_args_list])
+    def test_photographer_names_are_clean(s):
+        from agent.photos import author as a
+        for t,o in(('Anas Khan [ http://www.facebook.com/anas','Anas Khan'),('This Photo was taken by Timothy A. Gonsalves. Feel free to use','Timothy A. Gonsalves'),('<a href="//x">Pinakpani</a>','Pinakpani'),('Shan.H.Fernandes','Shan.H.Fernandes'),('Photograph by Ravi Kumar (talk)','Ravi Kumar')): s.assertEqual(a(t),o)
+    def test_dark_photos_are_refused(s):
+        from agent.photos import dull; from PIL import Image
+        s.assertTrue(dull(Image.new('RGB',(600,400),(12,12,16)))); s.assertFalse(dull(Image.effect_noise((600,400),90).convert('RGB')))
     def test_ai_may_refuse_all(s): s.assertIsNone(s.setup_net(-1).find(dict(headline='x',category='money',photo_search=['gold'])))
     def test_no_search_no_photo(s): s.assertIsNone(s.setup_net(0).find(dict(headline='x',category='money')))
 class Look(unittest.TestCase):
