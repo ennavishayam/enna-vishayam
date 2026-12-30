@@ -129,6 +129,19 @@
     "welfare"
    ],
    "t": 1798609294.691351
+  },
+  {
+   "tk": [
+    "15",
+    "ban",
+    "children",
+    "effect",
+    "goes",
+    "greece",
+    "media",
+    "social"
+   ],
+   "t": 1798614139.6944735
   }
  ],
  "drafts": [
@@ -518,6 +531,76 @@
     "sensitive words: cm, minister, vijay, முதலமைச்சர்"
    ],
    "msg": 16
+  },
+  {
+   "id": "5a038951f5",
+   "v": 3,
+   "t": 1798614139.694476,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "DT Next",
+     "The Hans India"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Greece bans social media for children under 15 years",
+    "highlight": [
+     "c",
+     "h"
+    ],
+    "figure": "15",
+    "figure_label": "years age limit",
+    "impact": "If you are traveling to Greece with younger siblings or cousins, remember they may not be able to access social media there.",
+    "person": "",
+    "caption": "Social media access-ku kooda age limit-a?\n\nGreece-la pudhu varushathula irundhu 15 vayadhirku ulla kuzhandhaigal social media use panna mudiyadhu.\n\nIdharku age-verification system-ai platforms-dhaan handle pannanum nu Greek government solli irukku.\n\nForeign trips plan panra friends-kku idhai share pannunga.",
+    "hashtags": [
+     "#Greece",
+     "#SocialMedia",
+     "#DigitalSafety",
+     "#TechNews",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "Athens Greece",
+     "Smartphone screen",
+     "Children using technology"
+    ],
+    "category": "tech",
+    "character": "phone",
+    "mood": "shocked",
+    "effect": "none",
+    "count": 1,
+    "line": "Enna block pannitingala?",
+    "risk": "low",
+    "sources": [
+     "DT Next",
+     "The Hans India"
+    ],
+    "look": {
+     "character": "phone",
+     "mood": "shocked",
+     "effect": "none",
+     "count": 1,
+     "bg": "purple"
+    },
+    "photo": {
+     "id": "o:abde2a25-3a84-4c37-86e2-3d9919a4d47d",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=67201124",
+     "lic": "CC BY-SA 4.0",
+     "title": "Smartphone (screen on)",
+     "short": "彭嘉傑 / CC BY-SA 4.0"
+    },
+    "credit": "彭嘉傑, CC BY-SA 4.0, Wikimedia (cropped)"
+   },
+   "caption": "Social media access-ku kooda age limit-a?\n\nGreece-la pudhu varushathula irundhu 15 vayadhirku ulla kuzhandhaigal social media use panna mudiyadhu.\n\nIdharku age-verification system-ai platforms-dhaan handle pannanum nu Greek government solli irukku.\n\nForeign trips plan panra friends-kku idhai share pannunga.\n\nNamakku enna? If you are traveling to Greece with younger siblings or cousins, remember they may not be able to access social media there.\n\n#Greece #SocialMedia #DigitalSafety #TechNews #TamilNadu\n\nSources: DT Next, The Hans India\nFile photo: 彭嘉傑, CC BY-SA 4.0, Wikimedia (cropped)",
+   "links": [
+    "https://www.dtnext.in/news/world/social-media-ban-for-children-under-15-goes-into-effect-in-greece-on-new-years-day",
+    "https://www.thehansindia.com/news/international/greece-to-enforce-social-media-ban-for-children-under-15-years-from-january-1-1157574"
+   ],
+   "image": "posts/2026-12-30/5a038951f5.jpg",
+   "why": [],
+   "msg": 18
   }
  ],
  "posted": [
@@ -570,7 +653,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 11
+  "2026-12-30": 13
  },
  "digest": "",
  "warned": "2026-12-30",
