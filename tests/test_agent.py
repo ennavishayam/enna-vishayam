@@ -18,6 +18,8 @@ class Fake:
         e,s.ev=s.ev,[]; return e,o+len(e)
     def _c(s,*a,**k): pass
     def ask(s,t): s.said.append(t); return 77
+    marks=()
+    def mark(s,d): s.marks=[*s.marks,d['status']]
     def fetch(s,f): return s.file
     def handover(s,p,c): s.given=(Path(p).stat().st_size,c)
 class IG:
@@ -26,6 +28,7 @@ class IG:
     def photo(s,u,c,a=""):
         if s.err: raise s.err
         s.posts.append((u,c)); return "m1"
+    def link(s,m): return "https://instagram.com/p/"+m
 class Rounds(unittest.TestCase):
     def setUp(s):
         s.d=tempfile.TemporaryDirectory(); r=Path(s.d.name); s.ph=Fake(); s.ig=IG(); s.items=GOLD; s.ai=GOOD; s.hour=12; s.looks=[]; s.broken=False; s.nopic=False; s.used=[]; s.checks=[]; s.prompts=[]; s.talk=lambda p:dict(reply="ok",actions=[])
@@ -194,12 +197,12 @@ class Rounds(unittest.TestCase):
         def updates(o,w=0):
             if w and s.ph.drafts and not n[0]: n[0]=1; s.ph.ev=['ok:'+s.ph.drafts[0][0]]
             return up(o,w)
-        s.ph.updates=updates; M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'handed'); s.assertTrue(any('Approved' in x for x in s.ph.said)); s.assertTrue(s.ph.given)
+        s.ph.updates=updates; M.run(); s.assertEqual(s.st()['drafts'][0]['status'],'handed'); s.assertTrue(any('Accepted' in x for x in s.ph.said)); s.assertTrue(s.ph.given)
     def test_hand_posts_are_not_held_back(s):
         s.ig.on=False; M.run(); x=s.st(); x['drafts']=[dict(x['drafts'][0],id=i,status='approved') for i in('a','b')]; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); M.run(); s.assertEqual([d['status'] for d in s.st()['drafts'][:2]],['handed','handed'])
     def test_it_sleeps_when_nothing_is_new(s):
         s.items=[]; M.run(); s.assertEqual(s.ph.clock[0],0)
-    def test_it_does_not_stay_awake_long(s): M.run(); s.assertLessEqual(s.ph.clock[0],C.CHAT_IDLE_MINUTES*60+30)
+    def test_it_does_not_stay_awake_long(s): M.run(); s.assertLessEqual(s.ph.clock[0],600)
     def test_chat_knows_what_its_draft_shows(s):
         from agent import chat
         d=dict(story=dict(headline='Over 35 lakh bedsheets stolen',look=dict(character=None,object='mic')),status='waiting',caption='x'); s.assertEqual(chat.drafts(dict(drafts=[d]))[0]['picture_shows'],'press microphones')
@@ -289,6 +292,34 @@ class Rounds(unittest.TestCase):
     def test_he_is_told_once_when_instagram_connects_or_fails(s):
         s.items=[]; s.ig.name='ennavishayam'; M.run(); M.run(); s.assertEqual(sum('Instagram connected' in x for x in s.ph.said),1)
         s.ig=mock.Mock(on=False,why='this key does not open @ennavishayam'); M.run(); M.run(); s.assertEqual(sum('not connected' in x for x in s.ph.said),1)
+    def later(s,*ev):
+        """His taps arrive one by one while the agent is listening."""
+        q=list(ev); up=s.ph.updates
+        def updates(o,w=0):
+            if w and s.ph.drafts and q and not s.ph.ev: s.ph.ev=[q.pop(0).replace("ID",s.ph.drafts[0][0])]
+            return up(o,w)
+        s.ph.updates=updates
+    def test_tap_is_confirmed_and_posted_with_a_link(s):
+        s.later("ok:ID"); M.run(); s.assertEqual(len(s.ig.posts),1); a=[x for x in s.ph.said if "Accepted" in x]; s.assertEqual(len(a),1); s.assertIn("10 seconds",a[0]); s.assertTrue(any("Posted on Instagram" in x and "instagram.com/p/m1" in x for x in s.ph.said)); s.assertEqual(s.ph.marks,["approved","posted"])
+    def test_skip_right_after_post_stops_it(s):
+        s.later("ok:ID","no:ID"); M.run(); M.run(); s.assertFalse(s.ig.posts); s.assertEqual(s.st()["drafts"][0]["status"],"skipped"); s.assertTrue(any("stopped it in time" in x for x in s.ph.said)); s.assertEqual(s.st()["prefs"]["taps"],{"money":[0,1]})
+    def test_post_after_skip_works(s):
+        s.later("no:ID","ok:ID"); M.run(); s.assertEqual(len(s.ig.posts),1); s.assertEqual(s.st()["prefs"]["taps"],{"money":[1,0]})
+    def test_both_taps_waiting_the_last_one_counts(s):
+        M.run(); i=s.ph.drafts[0][0]; s.ph.ev=["ok:"+i,"no:"+i]; M.run(); s.assertFalse(s.ig.posts); s.ph.ev=["no:"+i,"ok:"+i,"ok:"+i]; M.run(); M.run(); s.assertEqual(len(s.ig.posts),1); s.assertTrue(any("Already accepted" in x for x in s.ph.said))
+    def test_skip_when_it_is_already_out(s):
+        s.later("ok:ID"); M.run(); s.ph.ev=["no:"+s.ph.drafts[0][0]]; M.run(); s.assertEqual(s.st()["drafts"][0]["status"],"posted"); s.assertTrue(any("already on Instagram" in x and "Delete" in x for x in s.ph.said))
+    def test_accepted_but_too_soon_tells_the_time(s):
+        M.run(); x=s.st(); x["posted"]=[dict(id="z",t=time.time()-300,day="2027-01-05",story=x["drafts"][0]["story"])]; (Path(s.d.name)/"state.json").write_text(json.dumps(x)); s.ph.ev=["ok:"+s.ph.drafts[0][0]]
+        M.run(); s.assertFalse(s.ig.posts); s.assertTrue(any("at about 12:" in x and "25 minutes" in x for x in s.ph.said)); s.ph.ev=["no:"+s.ph.drafts[0][0]]; M.run(); s.assertEqual(s.st()["drafts"][0]["status"],"skipped")
+    def test_written_answers(s):
+        M.run(); s.ph.ev=["word:no:"]; M.run(); s.assertEqual(s.st()["drafts"][0]["status"],"skipped")
+        x=s.st(); x["drafts"][0]["msg"]=46; (Path(s.d.name)/"state.json").write_text(json.dumps(x)); s.ph.ev=["word:ok:99"]; M.run(); s.assertFalse(s.ig.posts); s.assertTrue(any("Which story" in x for x in s.ph.said)); s.ph.ev=["word:ok:46"]; M.run(); s.assertEqual(len(s.ig.posts),1)
+    def test_phone_reads_words_taps_and_shows_the_choice(s):
+        from agent import telegram as P; ph=P.Phone(); ph.t,ph.me="t","1"; f={"id":1}; sent=[]
+        up=[dict(update_id=5,message={"from":f,"text":"Post","reply_to_message":{"message_id":46,"caption":"x"}}),dict(update_id=6,message={"from":f,"text":"please post more cinema"}),dict(update_id=7,callback_query={"id":"q","from":f,"data":"no:a","message":{"message_id":46}}),dict(update_id=8,message={"from":{"id":2},"text":"post"})]
+        ph._c=lambda m,**k:up if m=="getUpdates" else sent.append((m,k)); ev,o=ph.updates(0); s.assertEqual((ev,o),(["word:ok:46","txt:please post more cinema","no:a"],9))
+        ph.mark(dict(id="a",msg=46,status="approved")); s.assertIn("Skip instead",sent[-1][1]["reply_markup"]); ph.mark(dict(id="a",msg=46,status="posted",link="https://i/p")); s.assertIn("https://i/p",sent[-1][1]["reply_markup"]); n=len(sent); ph.mark(dict(id="a",status="approved")); s.assertEqual(len(sent),n)
 class Key(unittest.TestCase):
     def go(s,key,reply):
         from agent import instagram as I; seen=[]
