@@ -1,0 +1,39 @@
+name: Enna Vishayam agent
+on:
+  workflow_dispatch:            # started every 10 minutes by cron-job.org
+  schedule:
+    - cron: "7,37 * * * *"      # backup only: GitHub's own timer often runs late
+concurrency:
+  group: agent                  # two rounds never run together
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4       # Blender (430 MB) is downloaded once, then reused
+        id: bpy
+        with: {path: ~/bpy-wheels, key: bpy-5.3.1-py313}
+      - if: steps.bpy.outputs.cache-hit != 'true'
+        run: pip download -q --no-deps -d ~/bpy-wheels bpy==5.3.1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libsm6 libxkbcommon0 libgl1 libxrender1 libxfixes3
+      - run: |
+          git config user.name "enna-vishayam-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m agent.main
+        env:
+          BPY_WHEELS: /home/runner/bpy-wheels
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
