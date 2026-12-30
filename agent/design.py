@@ -68,9 +68,9 @@ if(g){{let y=parseInt(g.style.fontSize);while(hit(g)&&y>170)g.style.fontSize=(y-
 let q=36;while(p&&p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';
 document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&(!p||p.scrollHeight<=p.clientHeight+3))?'1':'0'}})</script>"""
 
-# ---------- the small button at the bottom: tells people what to do, in our own Tanglish ----------
+# ---------- the small button at the bottom: one short plain line that fits the story ----------
 _I=lambda d:f'<svg viewBox="0 0 24 24" width=30 height=30 fill=none stroke=currentColor stroke-width=2.3 stroke-linecap=round stroke-linejoin=round><path d="{d}"/></svg>'
-BUTTON={"caption":("Full story caption-la",_I("M12 4v15M5.5 12.5 12 19l6.5-6.5")),"save":("Save pannunga",_I("M6 3.5h12v17l-6-5-6 5z")),"send":("Friend-ku anuppunga",_I("M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z")),"think":("Neenga enna solreenga?",_I("M4 5h16v11h-8.5L7 20v-4H4z"))}
+BUTTON={"caption":("Full story in caption",_I("M12 4v15M5.5 12.5 12 19l6.5-6.5")),"save":("Save this",_I("M6 3.5h12v17l-6-5-6 5z")),"send":("Send to a friend",_I("M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z")),"think":("What do you think?",_I("M4 5h16v11h-8.5L7 20v-4H4z"))}
 def button(s,kind):
     t,i=BUTTON[s.get("button") if s.get("button") in BUTTON and kind!="serious" else "caption"]; return f"<span class=bt>{t}{i}</span>"
 BT=".bt{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:700;letter-spacing:-.01em;padding:10px 20px 11px 24px;border-radius:40px;white-space:nowrap;text-shadow:none;background:%s;color:%s}.bt svg{flex:none}.wh{display:block;font-size:29px;font-weight:700;margin-bottom:9px}"

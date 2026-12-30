@@ -23,13 +23,14 @@ Rules:
 - person: the full name, as in the source, of the ONE adult public figure (actor, singer, sportsperson, politician, business leader) this story is mainly about, whose name is in your headline. "" if the person only announced or commented on something, if there is none, if you are unsure, or if it is a private person, a victim, someone accused of a crime, or anyone under 18.
 - caption: plain English only, no Tamil and no Tamil words in English letters (names are fine). It must read like a real person who runs a news page typed it, not like an AI or an advert. 300 to 650 characters, two or three short paragraphs with an empty line between them:
   1. First sentence: the news itself, straight away, with one concrete detail. No greeting, no teaser, no rhetorical question.
-  2. Then the details people would ask about: who, where, when, how, how much. Real facts from the sources, one per sentence, short sentences of mixed length.
+  If people died or were hurt, say so in the first sentence. A number that only one source gives may be used in the caption with that source's name ("NDTV reports 23 deaths").
+  2. Then the details people would ask about: who, where, when, how, how much. Use the exact names, ages, numbers, places and times from the sources, never vague lines like "life was disrupted" or "officials are monitoring". Real facts from the sources, one per sentence, short sentences of mixed length.
   3. Only if there is something real to add, a last short sentence: what happens next, a useful tip from the sources, or a simple honest question. Otherwise just stop.
   How real page captions sound (style only, invented story): "A bus driver in Erode has not taken a single day off in 14 years. Selvam, 52, starts at 4.30 every morning and says he would only get bored at home. The depot gave him a watch on Monday. He was back on route 8 the next day."
   Never write: "found himself", "managed to", "instead of giving up", "hopped", "turned heads", "won hearts", "took the internet by storm", "sparked", "highlights", "reminds us", "proves that", "more than just", "not just X but Y", "talking point", "game changer", "dedication", "in a world", "imagine", "who knew", "send this to the friend who", "tag a friend", a moral, praise, or a comment on how amazing it is. No long dashes, no exclamation marks, no lists of three adjectives, no emojis.
   No sources, no links and no hashtags inside the caption. If the story involves death, injury, illness, crime, religion, courts, politics, or people losing money, homes, crops or work: only calm facts, and never a question at the end.
   Never ask people to tag, name or expose someone for doing something wrong, and never mock or blame a group.
-- button: what the reader should do, one of: save (only practical information people will look up again: rules, dates, routes, steps), send (a friend would love or need it), think (people will have different, harmless opinions), caption (everything else, and always for death, crime, religion, courts or politics).
+- button: what the reader should do, one of: caption (the normal choice, and always for death, crime, disaster, religion, courts or politics), save (ONLY practical information people will look up again: new rules, dates, routes, steps, prices), send (ONLY if it is fun, or useful for one kind of person), think (ONLY if ordinary people would really disagree about it in a harmless way).
 - hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the audience such as #TamilNadu, #Chennai or #TamilNews. No empty ones like #viral, #trending or #explorepage.
 - category: one of {cats}
 - photo_search: 3 searches, in English, to find a REAL free photo in Wikimedia Commons for this post. 2 or 3 plain words each, because every word must match. First the exact place, object, animal, vehicle or sight in the news ("Parliament House Delhi", "Chennai bus", "Marina Beach"), then a slightly wider one, then the general thing ("fishing boats Tamil Nadu", "gold jewellery", "Indian Railways train"). For a problem, search for the problem itself, not the place ("cracked dry lake bed", "dry paddy field India", not "Thanjavur"). Never a whole state, district or city alone. Never a person's name, never an abstract idea like "economy" or "assistance".
@@ -119,6 +120,12 @@ STIFF=r"(?i)\b(reconstruct(s|ed)?|successful(ly)?|amid|ditch(es|ed)|advanced|com
 # The caption has to be plain English, and must not sound machine-made. Checked by code, because the AI slips.
 TAMIL=set("""pannunga pannitaanga pannalaam pannum panna panni pannuvaanga anuppunga anuppu iruku irukku irukkum irukka irukku irunga irundha enna ennada ennatha unga ungal namma namba namakku nammala semma sema romba aana illa illai ila paarunga paathu paatha solla sollunga solreenga solraanga vilai kammi eppadi ippadi ippo ippadiyum aagiduchu aachu vandhachu vanthachu poitaaru poyirukaapla maatina maattina kizhinja oru rendu naalaikku innaiku theriyuma theriyala therila veetla machan nanba nanbargale kudukka vaanga vaanguveengala kattana thangam""".split())
 ROBOT=r"(?i)\b(found (himself|herself|themselves)|managed to|instead of giving up|hopped (on|onto|aboard)|turn(s|ed|ing) heads|w[io]n(s|ning)? hearts|by storm|spark(s|ed|ing)|highlight(s|ed|ing)?|remind(s|ed|ing)? us|prov(es|ing) that|more than just|not just|talking point|game.?changer|testament|dedication|in a world|imagine|who knew|the friend who|tag (a|your|someone)|send this|share this|stay tuned|buzz|showcas\w+|underscor\w+|unexpected twist|magic|incredibl[ey]|amazing|truly|heartwarming|inspiring)\b|!|\u2014|\u2013"
+def names(t, src):
+    """chatgpt -> ChatGPT, qr -> QR: written the way the sources write it."""
+    form={}
+    for w in re.findall(r"\b[A-Za-z]*[A-Z][A-Za-z]*[A-Z][A-Za-z]*\b",src): form.setdefault(w.lower(),w)
+    low=set(re.findall(r"\b[a-z]+\b",src))
+    return re.sub(r"\b[A-Za-z]{2,}\b",lambda m:form[m[0].lower()] if m[0].lower() in form and m[0].lower() not in low and not re.search("[A-Z].*[A-Z]",m[0]) else m[0],t)
 def human(t, src):
     """What still sounds wrong in a caption: Tamil words, or phrases that people only read in AI text and adverts."""
     bad=[w for w in dict.fromkeys(words(t)) if w in TAMIL and w not in words(src)]
@@ -218,10 +225,11 @@ def write(cluster, count=lambda:None, notes=()):
                 n+=len(h.split())
                 if n<=most: keep.append(h)
                 else: n-=len(h.split())
-            p["highlight"]=keep; p["button"]=p.get("button") if p.get("button") in ("save","send","think") else "caption"
+            p["highlight"]=keep; p["button"]=p.get("button") if p.get("button") in ("send","think") or p.get("button")=="save" and p["impact"] else "caption"
             if isinstance(p.get("hashtags"),str): p["hashtags"]=re.findall(r"\w+",p["hashtags"])
             p["hashtags"]=["#"+re.sub(r"\W","",h) for h in (p.get("hashtags") or []) if isinstance(h,str) and not re.search(r"viral|trending|explore|fyp|follow|like4",h,re.I)][:5]
             p["photo_search"]=[q for q in (p.get("photo_search") if isinstance(p.get("photo_search"),list) else []) if isinstance(q,str)][:3]
+            p["headline"]=names(p["headline"],src); p["caption"]=names(p["caption"],src)
             p["headline"]=clean(p["headline"]).rstrip("."); p["figure"]=clean(str(p.get("figure") or "")); p["figure_label"]=clean(str(p.get("figure_label") or "")).rstrip(".") if p["figure"] else ""; p["impact"]=clean(p["impact"])
             if p["figure"] and numbers(p["figure"])&numbers(p["headline"]): p["figure"]=p["figure_label"]=""          # the same number twice looks careless
             p["line"]=p["line"].strip() if line_ok(p.get("line")) else ""

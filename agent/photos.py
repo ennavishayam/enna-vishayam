@@ -93,6 +93,7 @@ Refuse a photo if: it shows a DIFFERENT named place, building, person, company o
 Among good ones prefer the most striking: strong colour, clear subject, good light.
 For each photo you choose, look carefully for people and set "people" to exactly one of:
 "none" = no people, or only tiny, turned away or black silhouettes; "crowd" = many people, none standing out; "clear" = at least one person's face could be recognised by someone who knows them, even if small or at the side.
+Give 3 or 4 picks whenever that many fit, because the first may be refused later.
 Reply with one JSON object: {{"picks": [up to 4 of {{"n": number, "people": "none|crowd|clear", "why": "under 12 words", "focus": [x, y]}}]}} with an empty list if none is right. focus is the centre of the main subject, each from 0 (left/top) to 1 (right/bottom)."""
 LAST="""One last check before this photo is printed large on a news post. Look at the photo itself.
 HEADLINE: {head}
