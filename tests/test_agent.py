@@ -121,6 +121,12 @@ class Rounds(unittest.TestCase):
         s.assertIn("Save this",button(dict(button="save"),"travel")); s.assertIn("in caption",button(dict(button="think"),"serious")); s.assertIn("in caption",button({},"money"))
         for imp,want in (("","caption"),("A sovereign now costs ₹92,360.","save")):
             s.ai=dict(GOOD,button="save",impact=imp); s.assertEqual(writer.write(news.group(GOLD)[0])[0]["button"],want)
+    def test_no_tamilnadu_tag_on_far_away_news(s):
+        g=[it("NDTV","Truck driver survives four days under snow in Ladakh","He was rescued."),it("Deccan Herald","Driver survives four days under snow in Ladakh","Rescued.")]
+        s.ai=dict(GOOD,headline="Driver survives four days under snow in Ladakh",highlight=[],impact="",caption="He was found alive.",hashtags=["Ladakh","TamilNadu","IndiaNews"]); s.assertEqual(writer.write(news.group(g)[0])[0]["hashtags"],["#Ladakh","#IndiaNews"])
+    def test_number_is_not_shown_twice(s):
+        g=news.group([it("NDTV","Truck driver survives 4 days under snow in Ladakh","Four days."),it("Deccan Herald","Driver survives 4 days under snow in Ladakh","4 days.")])[0]
+        s.ai=dict(GOOD,headline="Driver survives four days under snow in Ladakh",highlight=[],impact="",caption="He was found alive.",figure="4",figure_label="days under snow"); s.assertEqual(writer.write(g)[0]["figure"],"")
     def test_names_keep_their_capitals(s):
         s.assertEqual(writer.names("Man says chatgpt fixed a qr code, it was fine","He used ChatGPT on the QR code. IT firms say it works."),"Man says ChatGPT fixed a QR code, it was fine"); s.assertEqual(writer.names("posted on reddit in goa","He put it on Reddit first. Later the Reddit post grew."),"posted on Reddit in goa")
         s.ai=dict(GOOD,headline="Gold falls ₹960 a sovereign in Chennai",highlight=["gold falls"]); s.assertEqual(writer.write(news.group(GOLD)[0])[0]["highlight"],["Gold falls"])
@@ -353,7 +359,7 @@ class Photos(unittest.TestCase):
         s.assertTrue(collage(c)); s.assertFalse(collage(n())); s.assertFalse(collage(Image.linear_gradient('L').convert('RGB')))
     def test_photographer_names_are_clean(s):
         from agent.photos import author as a
-        for t,o in(('Anas Khan [ http://www.facebook.com/anas','Anas Khan'),('This Photo was taken by Timothy A. Gonsalves. Feel free to use','Timothy A. Gonsalves'),('<a href="//x">Pinakpani</a>','Pinakpani'),('Shan.H.Fernandes','Shan.H.Fernandes'),('Photograph by Ravi Kumar (talk)','Ravi Kumar')): s.assertEqual(a(t),o)
+        for t,o in(('Anas Khan [ http://www.facebook.com/anas','Anas Khan'),('This Photo was taken by Timothy A. Gonsalves. Feel free to use','Timothy A. Gonsalves'),('<a href="//x">Pinakpani</a>','Pinakpani'),('Shan.H.Fernandes','Shan.H.Fernandes'),('Timothy A. Gonsalves . Feel free to use','Timothy A. Gonsalves'),('Photograph by Ravi Kumar (talk)','Ravi Kumar')): s.assertEqual(a(t),o)
     def test_dark_photos_are_refused(s):
         from agent.photos import dull; from PIL import Image
         s.assertTrue(dull(Image.new('RGB',(600,400),(12,12,16)))); s.assertFalse(dull(Image.linear_gradient('L').resize((600,400)).convert('RGB')))
