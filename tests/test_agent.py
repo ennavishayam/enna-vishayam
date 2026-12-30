@@ -236,12 +236,12 @@ class Photos(unittest.TestCase):
         for t in('CC BY-NC 2.0','CC BY-ND 4.0','CC BY-NC-SA 4.0','by-nc 2.0','GFDL','Fair use','','All rights reserved'): s.assertIsNone(l(t),t)
     def setup_net(s,pick,meta=None):
         import io; from PIL import Image; from agent import photos
-        b=io.BytesIO(); Image.effect_noise((1280,850),50).convert('RGB').save(b,'JPEG'); b=b.getvalue(); s.asked=[]
+        b=io.BytesIO(); Image.linear_gradient('L').resize((1280,850)).convert('RGB').save(b,'JPEG'); b=b.getvalue(); s.asked=[]
         info=lambda n,lic,**k:dict(title=f'File:Pic {n}.jpg',index=n,imageinfo=[dict(url='https://u/x.jpg',thumburl='https://u/t.jpg',width=k.get('w',3000),height=2000,mime=k.get('mime','image/jpeg'),descriptionurl='https://c/p',extmetadata=dict(LicenseShortName=dict(value=lic),Artist=dict(value='<a href="x">Ravi &amp; Co</a>'),Restrictions=dict(value=k.get('r',''))))])
         pages={str(i):v for i,v in enumerate([info(1,'CC BY-SA 4.0'),info(2,'CC BY-NC 2.0'),info(3,'CC BY 4.0',w=500),info(4,'CC0'),info(5,'CC BY 4.0',r='personality'),info(6,'CC0',mime='image/svg+xml')])}
         def get(u,**k):
             r=mock.Mock(status_code=200,headers={}); r.json=lambda:dict(query=dict(pages=pages)) if 'commons' in u else dict(results=[]); r.raw.read=lambda *a,**k:b; return s.net.pop(0) if getattr(s,'net',None) else r
-        def ask(p,m=None,images=()): s.asked.append((p,len(images))); return json.dumps(dict(pick=pick,why='fits',focus=[.4,2]))
+        def ask(p,m=None,images=()): s.asked.append((p,len(images))); return json.dumps(dict(picks=pick if isinstance(pick,list) else [] if pick<0 else [dict(n=pick,people='none',why='fits',focus=[.4,2])]))
         for x in(mock.patch.object(photos.requests,'get',get),mock.patch.object(photos.writer,'ask',ask),mock.patch.object(photos.time,'sleep')): x.start(); s.addCleanup(x.stop)
         return photos
     def test_only_allowed_photos_reach_the_ai(s):
@@ -255,7 +255,12 @@ class Photos(unittest.TestCase):
         for t,o in(('Anas Khan [ http://www.facebook.com/anas','Anas Khan'),('This Photo was taken by Timothy A. Gonsalves. Feel free to use','Timothy A. Gonsalves'),('<a href="//x">Pinakpani</a>','Pinakpani'),('Shan.H.Fernandes','Shan.H.Fernandes'),('Photograph by Ravi Kumar (talk)','Ravi Kumar')): s.assertEqual(a(t),o)
     def test_dark_photos_are_refused(s):
         from agent.photos import dull; from PIL import Image
-        s.assertTrue(dull(Image.new('RGB',(600,400),(12,12,16)))); s.assertFalse(dull(Image.effect_noise((600,400),90).convert('RGB')))
+        s.assertTrue(dull(Image.new('RGB',(600,400),(12,12,16)))); s.assertFalse(dull(Image.linear_gradient('L').resize((600,400)).convert('RGB')))
+    def test_no_strangers_in_serious_news(s):
+        k=lambda *w:[dict(n=i,people=x,why='',focus=[.5,.5]) for i,x in enumerate(w)]; S=dict(headline='Navy arrests fishermen',category='india',photo_search=['boats'],look=dict(tone='serious'))
+        f=s.setup_net(k('clear','crowd')); s.assertIsNone(f.find(S)); s.assertEqual(f.find(dict(S,look={}))[1]['id'],'c:File:Pic 4.jpg'); s.assertIsNone(f.find(dict(S,look={},risk='high')))
+        f=s.setup_net(k('clear','none')); s.assertEqual(f.find(S)[1]['id'],'c:File:Pic 4.jpg')
+        f=s.setup_net([dict(n=0,why='people not stated')]); s.assertIsNone(f.find(dict(S,look={})))
     def test_ai_may_refuse_all(s): s.assertIsNone(s.setup_net(-1).find(dict(headline='x',category='money',photo_search=['gold'])))
     def test_no_search_no_photo(s): s.assertIsNone(s.setup_net(0).find(dict(headline='x',category='money')))
 class Look(unittest.TestCase):
