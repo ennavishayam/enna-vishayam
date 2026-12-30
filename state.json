@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742462,
+ "offset": 636742463,
  "seen": [
   {
    "tk": [
@@ -1063,22 +1063,16 @@
      "Daily Thanthi"
     ],
     "look": {
-     "character": "cricket",
+     "character": null,
      "mood": "excited",
      "effect": "up",
      "count": 1,
-     "bg": "sky"
+     "bg": "sky",
+     "photo": true
     },
-    "photo": {
-     "id": "c:File:GandM Purist-Grace match cricket balls.jpg",
-     "page": "https://commons.wikimedia.org/wiki/File:GandM_Purist-Grace_match_cricket_balls.jpg",
-     "lic": "CC BY 2.5",
-     "title": "GandM Purist-Grace match cricket balls",
-     "short": "Marie-Lan Nguyen / CC BY 2.5"
-    },
-    "credit": "Marie-Lan Nguyen, CC BY 2.5, Wikimedia Commons (cropped)"
+    "credit": ""
    },
-   "caption": "Cricket world-la puthu star ready aagittaru!\n\nVaibhav Sooryavanshi ICC T20I rankings-la mass-ah 27 places munnadi vandhurukkaru. Ippo avar 14th place-la irukkarathu periya vishayam.\n\nIndha young talent-oda growth pathi unga cricket buddy-kitta pesunga.\n\n#VaibhavSooryavanshi #ICCRankings #CricketNews #T20Cricket #TamilNadu\n\nSources: Deccan Herald, Daily Thanthi\nFile photo: Marie-Lan Nguyen, CC BY 2.5, Wikimedia Commons (cropped)",
+   "caption": "Cricket world-la puthu star ready aagittaru!\n\nVaibhav Sooryavanshi ICC T20I rankings-la mass-ah 27 places munnadi vandhurukkaru. Ippo avar 14th place-la irukkarathu periya vishayam.\n\nIndha young talent-oda growth pathi unga cricket buddy-kitta pesunga.\n\n#VaibhavSooryavanshi #ICCRankings #CricketNews #T20Cricket #TamilNadu\n\nSources: Deccan Herald, Daily Thanthi",
    "links": [
     "https://www.deccanherald.com/sports/cricket/vaibhav-sooryavanshi-jumps-27-places-to-14th-in-icc-t20i-rankings-shubman-gill-stays-at-top-in-odis-4272253",
     "https://www.dailythanthi.com/sports/cricket/sooryavanshi-jumps-27-places-to-14th-in-icc-t20i-rankings-gill-stays-at-top-in-odis"
@@ -1087,7 +1081,7 @@
    "why": [
     "about Vaibhav Sooryavanshi, you can add a photo"
    ],
-   "msg": 25,
+   "msg": 32,
    "ask": 27
   }
  ],
