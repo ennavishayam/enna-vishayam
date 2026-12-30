@@ -284,6 +284,25 @@
     "unveil"
    ],
    "t": 1798624975.2490594
+  },
+  {
+   "tk": [
+    "14th",
+    "27",
+    "gill",
+    "icc",
+    "jump",
+    "odis",
+    "plac",
+    "ranking",
+    "shubman",
+    "sooryavanshi",
+    "stay",
+    "t20i",
+    "top",
+    "vaibhav"
+   ],
+   "t": 1798625484.100473
   }
  ],
  "drafts": [
@@ -994,6 +1013,79 @@
    "image": "posts/2026-12-30/03224a3123.jpg",
    "why": [],
    "ask": 24
+  },
+  {
+   "id": "055e4a2641",
+   "v": 3,
+   "t": 1798625484.1004746,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Deccan Herald",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Vaibhav Sooryavanshi jumps 27 places in ICC T20I rankings",
+    "highlight": [
+     "j",
+     "u"
+    ],
+    "figure": "27",
+    "figure_label": "places jumped",
+    "impact": "",
+    "person": "Vaibhav Sooryavanshi",
+    "caption": "Cricket world-la puthu star ready aagittaru!\n\nVaibhav Sooryavanshi ICC T20I rankings-la mass-ah 27 places munnadi vandhurukkaru. Ippo avar 14th place-la irukkarathu periya vishayam.\n\nIndha young talent-oda growth pathi unga cricket buddy-kitta pesunga.",
+    "hashtags": [
+     "#VaibhavSooryavanshi",
+     "#ICCRankings",
+     "#CricketNews",
+     "#T20Cricket",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "cricket stadium",
+     "cricket bat",
+     "cricket match"
+    ],
+    "category": "sports",
+    "character": "cricket",
+    "mood": "excited",
+    "effect": "up",
+    "count": 1,
+    "line": "Rank list-la sema jump!",
+    "risk": "low",
+    "sources": [
+     "Deccan Herald",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": "cricket",
+     "mood": "excited",
+     "effect": "up",
+     "count": 1,
+     "bg": "sky"
+    },
+    "photo": {
+     "id": "c:File:GandM Purist-Grace match cricket balls.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:GandM_Purist-Grace_match_cricket_balls.jpg",
+     "lic": "CC BY 2.5",
+     "title": "GandM Purist-Grace match cricket balls",
+     "short": "Marie-Lan Nguyen / CC BY 2.5"
+    },
+    "credit": "Marie-Lan Nguyen, CC BY 2.5, Wikimedia Commons (cropped)"
+   },
+   "caption": "Cricket world-la puthu star ready aagittaru!\n\nVaibhav Sooryavanshi ICC T20I rankings-la mass-ah 27 places munnadi vandhurukkaru. Ippo avar 14th place-la irukkarathu periya vishayam.\n\nIndha young talent-oda growth pathi unga cricket buddy-kitta pesunga.\n\n#VaibhavSooryavanshi #ICCRankings #CricketNews #T20Cricket #TamilNadu\n\nSources: Deccan Herald, Daily Thanthi\nFile photo: Marie-Lan Nguyen, CC BY 2.5, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.deccanherald.com/sports/cricket/vaibhav-sooryavanshi-jumps-27-places-to-14th-in-icc-t20i-rankings-shubman-gill-stays-at-top-in-odis-4272253",
+    "https://www.dailythanthi.com/sports/cricket/sooryavanshi-jumps-27-places-to-14th-in-icc-t20i-rankings-gill-stays-at-top-in-odis"
+   ],
+   "image": "posts/2026-12-30/055e4a2641.jpg",
+   "why": [
+    "about Vaibhav Sooryavanshi, you can add a photo"
+   ],
+   "msg": 25,
+   "ask": 27
   }
  ],
  "posted": [
@@ -1046,7 +1138,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 27
+  "2026-12-30": 29
  },
  "digest": "",
  "warned": "2026-12-30",
