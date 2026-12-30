@@ -245,6 +245,16 @@
     "suspend"
    ],
    "t": 1798622542.5917974
+  },
+  {
+   "tk": [
+    "bansal",
+    "dies",
+    "former",
+    "test",
+    "umpire"
+   ],
+   "t": 1798623690.9044828
   }
  ],
  "drafts": [
@@ -834,6 +844,66 @@
    "image": "posts/2026-12-30/022d90f3d3.jpg",
    "why": [],
    "ask": 22
+  },
+  {
+   "id": "b8bd6e0f78",
+   "v": 3,
+   "t": 1798623690.9044855,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "DT Next",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Former Test umpire Shyam Kumar Bansal passes away",
+    "highlight": [
+     "Shyam Kumar Bansal",
+     "Former Test umpire"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Cricket-oda oru mukkiya naduvar nammai vittu pirinthu vittar.\n\nShyam Kumar Bansal, antha famous 2001 India-Australia Eden Gardens match-la umpiring pannavarkalil oruvar, vayathu muthirvukku karanamaga maraintharkal.\n\nCricket varalatril athu oru romba n Ninaika thakkathu match anaiyatha thadayam.\n\nIntha match-ai nyabagam vachirukka cricket fan-ku intha post-ai anuppunga.",
+    "hashtags": [
+     "#CricketNews",
+     "#SKBansal",
+     "#IndianCricket",
+     "#TamilNadu",
+     "#TamilNews"
+    ],
+    "photo_search": [
+     "Eden Gardens Kolkata",
+     "Cricket stadium India",
+     "Cricket umpire"
+    ],
+    "category": "sports",
+    "character": "cricket",
+    "mood": "sad",
+    "effect": "none",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "DT Next",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": null,
+     "object": "candle",
+     "tone": "serious"
+    }
+   },
+   "caption": "Cricket-oda oru mukkiya naduvar nammai vittu pirinthu vittar.\n\nShyam Kumar Bansal, antha famous 2001 India-Australia Eden Gardens match-la umpiring pannavarkalil oruvar, vayathu muthirvukku karanamaga maraintharkal.\n\nCricket varalatril athu oru romba n Ninaika thakkathu match anaiyatha thadayam.\n\nIntha match-ai nyabagam vachirukka cricket fan-ku intha post-ai anuppunga.\n\n#CricketNews #SKBansal #IndianCricket #TamilNadu #TamilNews\n\nSources: DT Next, Daily Thanthi",
+   "links": [
+    "https://www.dtnext.in/news/sports/former-test-umpire-sk-bansal-dies",
+    "https://www.dailythanthi.com/sports/cricket/bcci-mourns-demise-of-former-international-umpire-sk-bansal"
+   ],
+   "image": "posts/2026-12-30/b8bd6e0f78.jpg",
+   "why": [],
+   "ask": 23
   }
  ],
  "posted": [
@@ -886,7 +956,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 22
+  "2026-12-30": 24
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -916,6 +986,6 @@
   "2026-12-30": 1
  },
  "nophoto": {
-  "2026-12-30": 1
+  "2026-12-30": 2
  }
 }
