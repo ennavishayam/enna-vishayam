@@ -393,6 +393,31 @@
     "traffic"
    ],
    "t": 1798631802.8844762
+  },
+  {
+   "tk": [
+    "2027",
+    "first",
+    "four",
+    "plac",
+    "sunrise"
+   ],
+   "t": 1798632239.205562,
+   "o": 2
+  },
+  {
+   "tk": [
+    "2027",
+    "celebrate",
+    "country",
+    "first",
+    "last",
+    "plac",
+    "welcome",
+    "which"
+   ],
+   "t": 1798632239.205562,
+   "o": 2
   }
  ],
  "drafts": [
@@ -1380,7 +1405,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 40
+  "2026-12-30": 41
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -3346,15 +3371,31 @@
    "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://tamil.oneindia.com/news/tamilnadu/tirupattur-crime-branch-si-rani-arrested-following-a-statement-from-a-small-shop-owner-857327.html": 1798631536.4711213,
    "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.thehansindia.com/cinema/ap-deputy-cm-pawan-kalyan-visits-sri-mangaladevi-temple-in-mangaluru-1157601": 1798631536.4711213,
    "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.deccanherald.com/world/pakistan/pakistan-central-bank-says-financial-firms-may-suspend-online-services-due-to-cyberrisks-4272285": 1798631536.4711213,
-   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books": 1798631536.4711213
+   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.freepressjournal.in/business/bank-of-india-to-discontinue-old-cheque-leaves-from-january-1-customers-advised-to-apply-for-new-cheque-books": 1798631536.4711213,
+   "https://www.dailythanthi.com/news/tamilnadu/new-year-celebrations-permitted-only-until-1-am-100000-police-personnel-deployed-for-security-across-tamil-nadu https://telanganatoday.com/hyderabad-police-issue-guidelines-for-new-year-celebrations": 1798632175.6622267,
+   "https://www.dailythanthi.com/news/tamilnadu/new-year-celebrations-permitted-only-until-1-am-100000-police-personnel-deployed-for-security-across-tamil-nadu https://www.freepressjournal.in/india/will-stop-celebrations-manali-sdm-warns-tourists-over-indecent-behaviour-ahead-of-new-year-video": 1798632175.6622267,
+   "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.polimernews.com/justnownews/statement-learned-about-covering-the-head-by-watching-a-web-series-12957321": 1798632175.6622267,
+   "https://www.siasat.com/new-rbi-rules-shared-your-otp-wrongly-you-may-still-get-up-to-rs-25k-3610788/ https://www.oneindia.com/business/bank-holidays-2027-check-the-complete-month-wise-list-of-bank-closures-across-india-8302825.html": 1798632175.6622267,
+   "https://www.siasat.com/new-rbi-rules-shared-your-otp-wrongly-you-may-still-get-up-to-rs-25k-3610788/ https://www.oneindia.com/india/timeline-map-reel-prompt-turn-your-2026-travel-memories-into-a-reel-try-this-google-maps-chatgpt-t-8303429.html": 1798632175.6622267,
+   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://telanganatoday.com/tgcsb-warns-of-cyber-fraud-targeting-new-year-party-bookings": 1798632175.6622267,
+   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://www.deccanherald.com/world/pakistan/pakistan-central-bank-says-financial-firms-may-suspend-online-services-due-to-cyberrisks-4272285": 1798632175.6622267,
+   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://tamil.oneindia.com/news/business/5-money-habits-of-india-wealthy-rs-10-crore-fds-sip-investments-and-separate-upi-accounts-857359.html": 1798632175.6622267,
+   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://www.gadgets360.com/ai/news/google-gemini-cyberattack-exposes-code-from-gemini-4-hydrogen-carbon-models-12529060": 1798632175.6622267,
+   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://www.freepressjournal.in/india/greater-noida-shocker-drunk-husband-allegedly-beats-32-year-old-wife-to-death-after-argument-over-crying-child": 1798632175.6622267,
+   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://www.oneindia.com/bengaluru/bengaluru-waiter-wearing-five-cameras-while-serving-customers-sparks-debate-on-ai-replacing-human-jo-8302845.html": 1798632175.6622267
   }
  },
  "desk_ai": {
-  "2026-12-30": 3
+  "2026-12-30": 4
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
    "t": 1798630894.317062,
+   "n": 1,
+   "items": []
+  },
+  "https://www.dailythanthi.com/shorts/sri-lanka-in-30-minutes-green-signal-for-30-km-sea-bridge-what-happens-next-dailythanthi": {
+   "t": 1798632176.770669,
    "n": 1,
    "items": []
   }
