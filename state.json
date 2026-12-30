@@ -538,6 +538,130 @@
     "starlink"
    ],
    "t": 1798649633.0311918
+  },
+  {
+   "tk": [
+    "arrest",
+    "baby",
+    "ballari",
+    "gynaecologist",
+    "nadu",
+    "probe",
+    "tamil",
+    "traffick",
+    "widen"
+   ],
+   "t": 1798650448.3670547
+  },
+  {
+   "tk": [
+    "9",
+    "baby",
+    "ballari",
+    "case",
+    "nadu",
+    "newborn",
+    "rescu",
+    "tamil",
+    "traffick"
+   ],
+   "t": 1798650448.3670547
+  },
+  {
+   "tk": [
+    "baiju",
+    "heap",
+    "irandu",
+    "mamitha",
+    "prais",
+    "rajinikanth",
+    "vaanam",
+    "vishal",
+    "vishnu"
+   ],
+   "t": 1798650455.0628169
+  },
+  {
+   "tk": [
+    "baiju",
+    "fantasy",
+    "film",
+    "irandu",
+    "mamitha",
+    "ott",
+    "release",
+    "romantic",
+    "vaanam",
+    "vishal",
+    "vishnu"
+   ],
+   "t": 1798650455.0628169
+  },
+  {
+   "tk": [
+    "also",
+    "but",
+    "felt",
+    "film",
+    "irandu",
+    "just",
+    "nambi",
+    "narayanan",
+    "prais",
+    "seen",
+    "vaanam"
+   ],
+   "t": 1798650455.0628169
+  },
+  {
+   "tk": [
+    "another",
+    "arizona",
+    "hope",
+    "jaguar",
+    "rais",
+    "speci",
+    "spott"
+   ],
+   "t": 1798650479.9056115,
+   "o": 2
+  },
+  {
+   "tk": [
+    "between",
+    "captur",
+    "friendship",
+    "ladakh",
+    "photographer",
+    "speci",
+    "two",
+    "unlikely",
+    "wild"
+   ],
+   "t": 1798650479.9056115,
+   "o": 2
+  },
+  {
+   "tk": [
+    "beneath",
+    "hiding",
+    "just",
+    "life",
+    "mars",
+    "millimeter",
+    "surface"
+   ],
+   "t": 1798650489.7150416
+  },
+  {
+   "tk": [
+    "condition",
+    "harsh",
+    "life",
+    "mars",
+    "survive"
+   ],
+   "t": 1798650489.7150416
   }
  ],
  "drafts": [
@@ -1400,7 +1524,7 @@
    "id": "4512edb802",
    "v": 4,
    "t": 1798631802.8844895,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "OneIndia",
@@ -1722,6 +1846,143 @@
    "image": "posts/2026-12-30/cc7f0f7a1e.jpg",
    "why": [],
    "msg": 51
+  },
+  {
+   "id": "da0fbd7f65",
+   "v": 4,
+   "t": 1798650455.06283,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "Gadgets 360",
+     "The Hans India",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Vishnu Vishal and Mamitha Baiju film Irandu Vaanam reportedly heads to OTT",
+    "highlight": [
+     "Vishnu Vishal and Mamitha Baiju",
+     "Irandu Vaanam"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "Vishnu Vishal",
+    "caption": "Tamil romantic fantasy drama Irandu Vaanam is reportedly getting ready for its digital premiere after finishing its theatrical run. Vishnu Vishal and Mamitha Baiju play the lead roles in the film as a teacher and a radio jockey connected through different timelines.\n\nThe movie was written and directed by Ram Kumar and released in cinemas on December 25. Nambi Narayanan and actor Rajinikanth have both praised the film for its unique storyline and performances.",
+    "button": "caption",
+    "hashtags": [
+     "#IranduVaanam",
+     "#VishnuVishal",
+     "#MamithaBaiju",
+     "#TamilCinema",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "film projector cinema",
+     "Tamil cinema screen",
+     "cinema hall India"
+    ],
+    "category": "cinema",
+    "character": "clapper",
+    "mood": "happy",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "Time-travel romance ready aanu!",
+    "risk": "low",
+    "sources": [
+     "Gadgets 360",
+     "The Hans India",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": "clapper",
+     "mood": "happy",
+     "effect": "sparkle",
+     "count": 1,
+     "bg": "red"
+    }
+   },
+   "caption": "Tamil romantic fantasy drama Irandu Vaanam is reportedly getting ready for its digital premiere after finishing its theatrical run. Vishnu Vishal and Mamitha Baiju play the lead roles in the film as a teacher and a radio jockey connected through different timelines.\n\nThe movie was written and directed by Ram Kumar and released in cinemas on December 25. Nambi Narayanan and actor Rajinikanth have both praised the film for its unique storyline and performances.\n\n#IranduVaanam #VishnuVishal #MamithaBaiju #TamilCinema #TamilNadu\n\nSources: Gadgets 360, The Hans India, Daily Thanthi",
+   "links": [
+    "https://www.gadgets360.com/entertainment/news/irandu-vaanam-ott-release-cast-plot-when-where-to-watch-vishnu-vishal-mamitha-baiju-film-online-12530206",
+    "https://www.thehansindia.com/cinema/rajinikanth-heaps-praises-on-vishnu-vishal-and-mamitha-baijus-irandu-vaanam-1157636",
+    "https://www.dailythanthi.com/cinema/cinemanews/not-just-to-be-seen-but-also-to-be-felt-nambi-narayanan-praises-the-film-irandu-vaanam"
+   ],
+   "image": "posts/2026-12-30/da0fbd7f65.jpg",
+   "why": [],
+   "ask": 53
+  },
+  {
+   "id": "7af6dfce20",
+   "v": 4,
+   "t": 1798650489.7150538,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Phys.org",
+     "ScienceDaily"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Microbes could survive just millimeters beneath the surface of Mars",
+    "highlight": [
+     "Microbes could survive",
+     "of Mars"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Scientists have identified five potential survival strategies that might allow life to persist on Mars. These microbes could be hiding just millimeters beneath the planet's surface to escape harsh conditions.\n\nResearchers suggest these organisms may draw water directly from the Martian air. They could also remain dormant for almost the entire year to survive. These findings are intended to help guide future missions searching for living microbes on the red planet.",
+    "button": "caption",
+    "hashtags": [
+     "#Mars",
+     "#Space",
+     "#Science",
+     "#Astronomy",
+     "#India"
+    ],
+    "photo_search": [
+     "Mars surface",
+     "space exploration",
+     "planet Mars"
+    ],
+    "category": "science",
+    "character": "rocket",
+    "mood": "cool",
+    "effect": "none",
+    "count": 1,
+    "line": "Enga irukken nu kandupidi!",
+    "risk": "low",
+    "sources": [
+     "Phys.org",
+     "ScienceDaily"
+    ],
+    "look": {
+     "character": "rocket",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "sky"
+    },
+    "photo": {
+     "id": "c:File:Mars - August 30 2021 - Flickr - Kevin M. Gill.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",
+     "lic": "CC BY 2.0",
+     "title": "Mars - August 30 2021 - Flickr - Kevin M. Gill",
+     "short": "Kevin Gill / CC BY 2.0"
+    },
+    "credit": "Kevin Gill, CC BY 2.0, Wikimedia Commons (cropped)"
+   },
+   "caption": "Scientists have identified five potential survival strategies that might allow life to persist on Mars. These microbes could be hiding just millimeters beneath the planet's surface to escape harsh conditions.\n\nResearchers suggest these organisms may draw water directly from the Martian air. They could also remain dormant for almost the entire year to survive. These findings are intended to help guide future missions searching for living microbes on the red planet.\n\n#Mars #Space #Science #Astronomy #India\n\nSources: Phys.org, ScienceDaily\nFile photo: Kevin Gill, CC BY 2.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://phys.org/news/2026-12-life-survive-mars-harsh-conditions.html",
+    "https://www.sciencedaily.com/releases/2026/12/261230080907.htm"
+   ],
+   "image": "posts/2026-12-30/7af6dfce20.jpg",
+   "why": [],
+   "msg": 54
   }
  ],
  "posted": [
@@ -1797,7 +2058,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 59
+  "2026-12-30": 72
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -1840,7 +2101,7 @@
   "2026-12-30": 2
  },
  "nophoto": {
-  "2026-12-30": 3
+  "2026-12-30": 4
  },
  "tr_ai": {
   "2026-12-30": 1
@@ -5651,11 +5912,15 @@
    "https://phys.org/news/2026-12-jaguar-arizona-species.html https://www.oneindia.com/india/up-elections-2027-priyanka-gandhi-hopes-congress-sp-seat-sharing-deal-will-be-announced-today-8303889.html": 1798649504.8161874,
    "https://phys.org/news/2026-12-jaguar-arizona-species.html https://india.mongabay.com/2026/12/coal-mine-blast-raises-questions-over-worker-safety-and-mine-allocation/": 1798649504.8161874,
    "https://phys.org/news/2026-12-jaguar-arizona-species.html https://www.freepressjournal.in/mumbai/maharashtra-minority-certificate-row-sp-mla-rais-shaikh-seeks-scrutiny-of-75-educational-institutions-over-alleged-irregularities": 1798649504.8161874,
-   "https://phys.org/news/2026-12-jaguar-arizona-species.html https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215": 1798649504.8161874
+   "https://phys.org/news/2026-12-jaguar-arizona-species.html https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215": 1798649504.8161874,
+   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.ndtv.com/india-news/from-upi-sms-alerts-to-tax-rules-credit-card-changes-money-changes-coming-in-january-2027-12531392#publisher=newsstand": 1798650294.4038615,
+   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.deccanherald.com/elections/uttar-pradesh/up-assembly-elections-2027-samajwadi-party-congress-top-leaders-resume-seat-sharing-talks-aims-to-seal-alliance-by-early-january-4272435": 1798650294.4038615,
+   "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.ndtv.com/india-news/pm-modis-zero-effect-zero-defect-push-in-advice-to-council-of-ministers-12531925#publisher=newsstand": 1798650294.4038615,
+   "https://www.siasat.com/new-rbi-rules-shared-your-otp-wrongly-you-may-still-get-up-to-rs-25k-3610788/ https://www.freepressjournal.in/lifestyle/from-morning-habits-to-bedtime-rules-ayurvedic-ways-to-bring-balance-to-your-daily-routine": 1798650294.4038615
   }
  },
  "desk_ai": {
-  "2026-12-30": 12
+  "2026-12-30": 13
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -5677,6 +5942,23 @@
    "t": 1798649509.829466,
    "n": 1,
    "items": []
+  },
+  "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/": {
+   "t": 1798650295.954178,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "The Hindu",
+     "base": 0,
+     "title": "Ballari baby - trafficking probe widens to Tamil Nadu , gynaecologist arrested",
+     "en": "Ballari baby - trafficking probe widens to Tamil Nadu , gynaecologist arrested",
+     "link": "https://www.thehindu.com/news/national/karnataka/ballari-baby-trafficking-probe-widens-to-tamil-nadu-gynaecologist-arrested/article71873043.ece",
+     "ts": 1798643700,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
   }
  },
  "ig_said": "ennavishayam"
