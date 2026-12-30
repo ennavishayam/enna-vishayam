@@ -21,11 +21,13 @@ Rules:
 - If there is a figure, don't repeat it in the headline.
 - impact: answers "namakku enna?" (what does it mean for us?) in 1 or 2 short sentences, under 130 characters. Only what follows from the source. Fill it ONLY when the news changes something an ordinary reader pays, does, plans, applies for or must watch out for. Otherwise give "". Never write a general remark just to fill it.
 - person: the full name, as in the source, of the ONE adult public figure (actor, singer, sportsperson, politician, business leader) this story is mainly about, whose name is in your headline. "" if the person only announced or commented on something, if there is none, if you are unsure, or if it is a private person, a victim, someone accused of a crime, or anyone under 18.
-- caption: written fresh for this story, a Tanglish opening and then very simple English. 300 to 650 characters, in short lines separated by \n\n:
-  1. A hook in Tanglish (correct spoken Chennai Tamil in English letters, with normal spelling such as "kizhinja ticket", "pannitaanga", "theriyuma"; if you are not sure a Tamil word is right, use the English word): one short line that makes people stop scrolling. Use a surprise, a contrast, a relatable everyday moment or a playful comparison about THIS story. Never "Did you know", "Breaking", "Guys" or a repeat of the headline. Natural and correct, like "Veetla irukka pazhaya bedsheet-ku ippadi oru velaiya?" or "Oru chinna idea, aana evlo periya change!". Never reuse these two; write a new one that is only about this story.
-  2. The story in simple, warm English, 3 or 4 short sentences like telling a friend: who, what happened, where, and the most interesting details that are not in the headline. For a human story, say what the person went through or did, only as the sources tell it.
-  3. Exactly one closing line in simple English that fits button: a reason to send this to a certain friend ("Send this to the friend who always loses tickets."), a reason to save it, or one specific question people will want to answer.
-  1 to 3 fitting emojis, always at the end of a sentence, never alone on a line. No sources, no links and no hashtags inside the caption. Creative wording is welcome, invented facts are not. If the story involves death, injury, illness, crime, religion, courts, politics, or people losing money, homes, crops or work (drought, flood, layoffs): no Tanglish, no emojis, jokes or playful hook, just warm, respectful, simple words in English from start to end, and the last line is a calm fact (what happens next, a helpline or advice given in the sources), never "share this" or a question.
+- caption: plain English only, no Tamil and no Tamil words in English letters (names are fine). It must read like a real person who runs a news page typed it, not like an AI or an advert. 300 to 650 characters, two or three short paragraphs with an empty line between them:
+  1. First sentence: the news itself, straight away, with one concrete detail. No greeting, no teaser, no rhetorical question.
+  2. Then the details people would ask about: who, where, when, how, how much. Real facts from the sources, one per sentence, short sentences of mixed length.
+  3. Only if there is something real to add, a last short sentence: what happens next, a useful tip from the sources, or a simple honest question. Otherwise just stop.
+  How real page captions sound (style only, invented story): "A bus driver in Erode has not taken a single day off in 14 years. Selvam, 52, starts at 4.30 every morning and says he would only get bored at home. The depot gave him a watch on Monday. He was back on route 8 the next day."
+  Never write: "found himself", "managed to", "instead of giving up", "hopped", "turned heads", "won hearts", "took the internet by storm", "sparked", "highlights", "reminds us", "proves that", "more than just", "not just X but Y", "talking point", "game changer", "dedication", "in a world", "imagine", "who knew", "send this to the friend who", "tag a friend", a moral, praise, or a comment on how amazing it is. No long dashes, no exclamation marks, no lists of three adjectives, no emojis.
+  No sources, no links and no hashtags inside the caption. If the story involves death, injury, illness, crime, religion, courts, politics, or people losing money, homes, crops or work: only calm facts, and never a question at the end.
   Never ask people to tag, name or expose someone for doing something wrong, and never mock or blame a group.
 - button: what the reader should do, one of: save (only practical information people will look up again: rules, dates, routes, steps), send (a friend would love or need it), think (people will have different, harmless opinions), caption (everything else, and always for death, crime, religion, courts or politics).
 - hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the audience such as #TamilNadu, #Chennai or #TamilNews. No empty ones like #viral, #trending or #explorepage.
@@ -100,9 +102,10 @@ HEADLINE: {head}
 CAPTION:
 {cap}
 Correct only what is wrong, and keep the facts, numbers, names, length and line breaks:
-- Tanglish (Tamil in English letters) must be correct, natural spoken Tamil that makes sense here. If a Tamil line is wrong, odd, or you are not fully sure of it, replace it with a short lively English line.
-- Remove anything tasteless, mocking, preachy, or that makes light of people's trouble. Remove words addressed to nobody ("Prabhu", "Guys").
-- If the story is sad or serious (death, injury, illness, crime, drought, disaster, politics, religion): the whole caption in calm English, no emojis, no playful line, no request to share.
+- The caption must be plain English. Turn any Tamil written in English letters into simple English.
+- It must read as if a person typed it. Rewrite every sentence that sounds like an AI or an advert: hype, drama, morals, praise, teasers, neat summing-up lines, "found himself", "managed to", "instead of giving up", "major talking point", "send this to the friend who". Say the plain fact instead. No long dashes, exclamation marks or emojis. Start with the news itself. Stop when the facts stop.
+- Remove anything tasteless or mocking, and words addressed to nobody.
+- If the story is sad or serious (death, injury, illness, crime, drought, disaster, politics, religion): calm facts only, no closing question.
 - The headline must sound like a person talking, clear in one read, no stiff newspaper words. Add no new fact, and keep any doubt ("says", "may").
 Reply with one JSON object: {{"headline": "...", "highlight": [2 or 3 short phrases copied exactly from your final headline: the thing, the number, the surprise], "caption": "..."}}"""
 def polish(p, src, count):
@@ -112,6 +115,14 @@ def polish(p, src, count):
     except (ValueError,TypeError,KeyError,AttributeError): return p
     return new if new["caption"] and not problems(new,src) and not strangers(new["headline"],src+" "+p["headline"]) and numbers(new["headline"])<=numbers(p["headline"]) else p
 STIFF=r"(?i)\b(reconstruct(s|ed)?|successful(ly)?|amid|ditch(es|ed)|advanced|commences?|undergo(es)?|slated|inks?|mulls?|post which|declared)\b"
+
+# The caption has to be plain English, and must not sound machine-made. Checked by code, because the AI slips.
+TAMIL=set("""pannunga pannitaanga pannalaam pannum panna panni pannuvaanga anuppunga anuppu iruku irukku irukkum irukka irukku irunga irundha enna ennada ennatha unga ungal namma namba namakku nammala semma sema romba aana illa illai ila paarunga paathu paatha solla sollunga solreenga solraanga vilai kammi eppadi ippadi ippo ippadiyum aagiduchu aachu vandhachu vanthachu poitaaru poyirukaapla maatina maattina kizhinja oru rendu naalaikku innaiku theriyuma theriyala therila veetla machan nanba nanbargale kudukka vaanga vaanguveengala kattana thangam""".split())
+ROBOT=r"(?i)\b(found (himself|herself|themselves)|managed to|instead of giving up|hopped (on|onto|aboard)|turn(s|ed|ing) heads|w[io]n(s|ning)? hearts|by storm|spark(s|ed|ing)|highlight(s|ed|ing)?|remind(s|ed|ing)? us|prov(es|ing) that|more than just|not just|talking point|game.?changer|testament|dedication|in a world|imagine|who knew|the friend who|tag (a|your|someone)|send this|share this|stay tuned|buzz|showcas\w+|underscor\w+|unexpected twist|magic|incredibl[ey]|amazing|truly|heartwarming|inspiring)\b|!|\u2014|\u2013"
+def human(t, src):
+    """What still sounds wrong in a caption: Tamil words, or phrases that people only read in AI text and adverts."""
+    bad=[w for w in dict.fromkeys(words(t)) if w in TAMIL and w not in words(src)]
+    return bad, list(dict.fromkeys(m[0].lower() for m in re.finditer(ROBOT,t)))
 
 def ask(prompt, models=None, images=()):
     err=[]
@@ -156,6 +167,8 @@ def problems(p, src):
     if not 4<=n<=14: e.append("headline must be 6 to 12 words")
     if len(p["impact"])>150: e.append("impact must be under 130 characters")
     if len(p["caption"])>1200: e.append("caption too long")
+    tam=human(p["caption"],src)[0]
+    if tam: e.append("the caption must be plain English, without these Tamil words: "+", ".join(tam[:6]))
     mine=" ".join((p["headline"],fig,p["impact"],p["caption"]))
     extra=numbers(mine)-numbers(src)
     if extra: e.append("these numbers are not in the source: "+", ".join(sorted(extra)))
@@ -190,9 +203,14 @@ def write(cluster, count=lambda:None, notes=()):
         if not bad:
             once=[n for n in numbers(p["headline"]+" "+str(p.get("figure") or "")) if len(origins([i for i in yes if n in numbers(i["title"]+" "+i.get("en","")+" "+i["text"])]))<2]
             if once: bad=["only one source gives this number, so leave it out of the headline and figure: "+", ".join(once)]
+        if not bad and not turn and len(p["caption"])<200 and len(src)>900: bad=["the caption is too short: tell the story with its interesting details, 300 to 650 characters"]
         if not bad and not turn and re.search(STIFF,p["headline"]): bad=["the headline sounds like a stiff newspaper ("+re.search(STIFF,p["headline"])[0]+"): say it the way you would tell a friend"]
         if not bad:
             p=polish(p,src,count)
+            p["caption"]=re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]","",re.sub(r"\s*[\u2014\u2013]\s*",", ",re.sub(r"(?<=\d)\s*[\u2014\u2013]\s*(?=[\d₹])","-",p["caption"]))).replace("!",".")
+            odd=human(p["caption"],src)[1]
+            if odd and not turn: fix="Your last try had these faults, fix them: the caption sounds machine-made because of: "+", ".join(odd[:6])+". Say the plain facts."; continue
+            p["caption"]=re.sub(r"\n{3,}","\n\n","\n".join(l for l in p["caption"].split("\n") if not l.strip() or re.search(r"\w",l))).strip()      # no line with only an emoji
             if isinstance(p.get("highlight"),str): p["highlight"]=re.split(r"\s*[,;|]\s*",p["highlight"])
             p["highlight"]=[h for h in (p.get("highlight") or []) if isinstance(h,str) and h.strip() and h.strip().lower() in p["headline"].lower() and h.strip().lower() not in ("man","woman","people","says","a","the")][:3]
             most=len(p["headline"].split())*.6; n=0; keep=[]
@@ -214,5 +232,5 @@ def write(cluster, count=lambda:None, notes=()):
     return None,(UNVERIFIED if bad[0].startswith("only one source") else "")+"; ".join(bad)
 
 def caption(p):
-    why=f"Namakku enna? {p['impact']}\n\n" if p.get("impact") else ""; pic=("\nFile photo: " if p.get("photo") else "\nPhoto: ")+p["credit"] if p.get("credit") else ""
-    return f"{p['caption'].strip()}\n\n{why}{' '.join(p['hashtags'])}{chr(10)*2 if p['hashtags'] else ''}Sources: {', '.join(p['sources'])}{pic}"
+    pic=("\nFile photo: " if p.get("photo") else "\nPhoto: ")+p["credit"] if p.get("credit") else ""
+    return f"{p['caption'].strip()}\n\n{' '.join(p['hashtags'])}{chr(10)*2 if p['hashtags'] else ''}Sources: {', '.join(p['sources'])}{pic}"

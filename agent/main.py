@@ -254,7 +254,7 @@ def evening(s,ph,ig):
     s["digest"]=day; save(s)
     from .digest import build, full
     out=POSTS/day/"digest"; imgs=[ROOT/f"posts/{day}/{p['id']}.jpg" for p in done]; slides,mp4=build(st,nowist().strftime("%d %B %Y"),out,imgs)
-    cap="Innaiku enna vishayam? Quick-ah paakalaam.\n\n"+"\n".join("• "+full(x)["headline"] for x in st)+"\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: "+", ".join(dict.fromkeys(z for x in st for z in x.get("sources",[])))
+    cap="Today's news in one minute.\n\n"+"\n".join("• "+full(x)["headline"] for x in st)+"\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: "+", ".join(dict.fromkeys(z for x in st for z in x.get("sources",[])))
     sha=push("digest "+day)
     if ig.on and sha:
         for name,go in (("carousel",lambda:ig.carousel([url(p,sha) for p in slides],cap)),("reel",lambda:ig.reel(url(mp4,sha,True),cap))):

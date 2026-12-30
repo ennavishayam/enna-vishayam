@@ -73,7 +73,7 @@ _I=lambda d:f'<svg viewBox="0 0 24 24" width=30 height=30 fill=none stroke=curre
 BUTTON={"caption":("Full story caption-la",_I("M12 4v15M5.5 12.5 12 19l6.5-6.5")),"save":("Save pannunga",_I("M6 3.5h12v17l-6-5-6 5z")),"send":("Friend-ku anuppunga",_I("M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z")),"think":("Neenga enna solreenga?",_I("M4 5h16v11h-8.5L7 20v-4H4z"))}
 def button(s,kind):
     t,i=BUTTON[s.get("button") if s.get("button") in BUTTON and kind!="serious" else "caption"]; return f"<span class=bt>{t}{i}</span>"
-BT=".bt{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:700;letter-spacing:-.01em;padding:10px 20px 11px 24px;border-radius:40px;white-space:nowrap;text-shadow:none;background:%s;color:%s}.bt svg{flex:none}.wh{display:block;font-size:27px;font-weight:700;margin-bottom:3px}"
+BT=".bt{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:700;letter-spacing:-.01em;padding:10px 20px 11px 24px;border-radius:40px;white-space:nowrap;text-shadow:none;background:%s;color:%s}.bt svg{flex:none}.wh{display:block;font-size:29px;font-weight:700;margin-bottom:9px}"
 
 # ---------- the main post: one real photo of the thing in the news ----------
 DEEP={"weather":("#0e3557","#134670","#071c30","#7fd0ff"),"safety":("#1d2438","#28324c","#10141f","#ff7a7a"),"jobs":("#0c4032","#11553f","#06241b","#ffd76a"),"health":("#54162a","#6b1d36","#2c0a15","#ffb0b8")}      # these topics had pale colours; over a photo the text is always white
@@ -83,7 +83,6 @@ def real_html(s, photo, focus=(.5,.4), handle="@ennavishayam"):
     kind="serious" if k.get("tone")=="serious" else "tamilnadu" if k.get("tone")=="festive" else cat
     c0,c1,c2,num=DEEP[kind] if kind in DEEP else (lambda p:(p[0],p[1],p[2],p[4]))(SERIOUS if kind=="serious" else PALETTE[kind])
     q=lambda t:html.escape((t or "").replace("'","’")); why=(s.get("impact") or "").strip(); fig=q(s.get("figure")); low=176 if why else 0
-    cr=(s.get("photo") or {}).get("short") or s.get("credit"); cr=("File photo: " if s.get("photo") else "Photo: ")+cr if cr else ""
     src=f"data:image/jpeg;base64,{base64.b64encode(Path(photo).read_bytes()).decode()}"; pos=f"{focus[0]*100:.0f}% {focus[1]*100:.0f}%"
     return f"""<!doctype html><meta charset=utf-8><style>{_sch()}:root{{--i:url({src})}}*{{margin:0;box-sizing:border-box}}
 body{{width:1080px;height:1350px;background:{c2};color:#fff;font-family:S,T;position:relative;overflow:hidden}}body>*{{position:absolute}}
@@ -96,7 +95,7 @@ body{{width:1080px;height:1350px;background:{c2};color:#fff;font-family:S,T;posi
 .p{{left:0;right:0;bottom:0;height:{low}px;background:{c2};border-top:6px solid {num};padding:20px 60px}}.p i{{font:700 32px/1.2 T;color:{num};display:block;margin-bottom:5px}}.p p{{font-size:34px;font-weight:600;line-height:1.18;height:84px;overflow:hidden}}
 .f{{left:60px;right:60px;bottom:{low+(16 if why else 34)}px;display:flex;justify-content:space-between;align-items:flex-end;font-size:21px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.8)}}.f span:first-child{{max-width:600px;opacity:.95}}{BT%(num,c2)}</style>
 <div class=bg></div><div class=tint></div><div class=ph id=ph></div><div class=sh></div><div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
-{f"<div class=g id=g><b>{fig}</b><span>{q(s.get('figure_label'))}</span></div>" if fig else ""}{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p></div>" if why else ""}<div class=f><span><b class=wh>{handle}</b>{q(cr)}</span>{button(s,kind)}</div>
+{f"<div class=g id=g><b>{fig}</b><span>{q(s.get('figure_label'))}</span></div>" if fig else ""}{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p></div>" if why else ""}<div class=f><span><b class=wh>{handle}</b></span>{button(s,kind)}</div>
 <script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p'),g=e('g');const im=new Image();im.src="{src}";await im.decode();let z=128;h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>60)h.style.fontSize=(z-=2)+'px';
 e('ph').style.top=(128+h.offsetHeight-22)+'px';if(g){{const n=g.querySelector('b');let y=190;while(n.scrollWidth>940&&y>90)n.style.fontSize=(y-=4)+'px'}}
 let q=34;while(p&&p.scrollHeight>p.clientHeight+2&&q>25)p.style.fontSize=(q-=1)+'px';document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&(!p||p.scrollHeight<=p.clientHeight+3))?'1':'0'}})</script>"""
@@ -121,7 +120,7 @@ body{{width:1080px;height:1350px;background:linear-gradient({c0},{c1} 62%,{c2});
 .p{{left:0;right:0;bottom:0;height:262px;background:{foot};padding:22px 64px}}.p i{{font:700 34px/1.2 T;color:{num};display:block;margin-bottom:9px}}.p p{{font-size:36px;font-weight:600;line-height:1.2;height:88px;overflow:hidden}}
 .f{{left:64px;right:64px;bottom:{20 if why else 44}px;display:flex;justify-content:space-between;align-items:flex-end;font-size:21px;font-weight:500}}{BT%(num,c2)}</style>
 {scene(kind,pal,s["headline"])}<div class=ph></div><div class=s></div>{f'<img class=c src="data:image/webp;base64,{b64(art)}">' if gone and art and tall else ''}<div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
-{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p></div>" if why else ""}<div class=f><span><b class=wh>{handle}</b>{'Photo: '+q(s['credit']) if s.get('credit') else ''}</span>{button(s,kind)}</div>
+{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p></div>" if why else ""}<div class=f><span><b class=wh>{handle}</b></span>{button(s,kind)}</div>
 <script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p');await Promise.all([...document.images].map(i=>i.decode()));let z=118;h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>52)h.style.fontSize=(z-=2)+'px';
 let q=36;while(p&&p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&(!p||p.scrollHeight<=p.clientHeight+3))?'1':'0'}})</script>"""
 
