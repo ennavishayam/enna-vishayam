@@ -19,6 +19,7 @@ class Fake:
     def _c(s,*a,**k): pass
     def ask(s,t): s.said.append(t); return 77
     def fetch(s,f): return s.file
+    def handover(s,p,c): s.given=(Path(p).stat().st_size,c)
 class IG:
     on=True
     def __init__(s,err=None): s.posts=[];s.err=err
@@ -88,6 +89,15 @@ class Rounds(unittest.TestCase):
             if len(n)<3: raise rq.exceptions.ConnectionError()
             return mock.Mock(json=lambda:dict(ok=True,result=dict(message_id=4)))
         with mock.patch.dict(os.environ,{"TELEGRAM_TOKEN":"t","TELEGRAM_CHAT_ID":"1"}),mock.patch('agent.telegram.requests.post',post),mock.patch('agent.telegram.time.sleep'): s.assertEqual(Phone().ask('hi'),4)
+    def test_by_hand_until_instagram_is_connected(s):
+        s.ig.on=False; M.run(); s.ph.ev=['ok:'+s.ph.drafts[0][0]]; M.run(); s.assertFalse(s.ig.posts); s.assertIn('Sources:',s.ph.given[1]); s.assertEqual(s.st()['drafts'][0]['status'],'handed')
+    def test_minister_on_trains_is_a_train_story(s):
+        from agent import look
+        k=look.choose(dict(GOOD,headline='Over 35 lakh bedsheets stolen from trains',character='metro',category='travel',risk='high'),news.group([it('NDTV','Railway minister says 35 lakh bedsheets stolen from trains')])[0]); s.assertEqual((k['object'],k['character'],k.get('tone')),('metro',None,None))
+    def test_every_topic_has_a_backdrop(s):
+        from agent import scenes, design
+        s.assertEqual(set(scenes.SCENE),set(design.PALETTE)|{'serious'})
+        for k in scenes.SCENE: s.assertIn('<svg',scenes.scene(k,design.PALETTE.get(k,design.SERIOUS),'x'))
     def test_person_must_be_in_the_source(s): s.star(); s.ai=dict(s.ai,person='Somebody Else'); M.run(); s.assertFalse(any('photo of' in x for x in s.ph.said))
     def test_disagreeing_sources_are_not_posted(s): s.ai=dict(GOOD,conflict='960 in one, 760 in the other'); s.ph.ev=['/auto']; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
     def test_headline_number_needs_two_sources(s):
@@ -131,8 +141,6 @@ class Rounds(unittest.TestCase):
         s.assertTrue(any("free AI" in x for x in s.ph.said)); M.run(); s.assertEqual(len(s.ph.drafts),1)
     def test_expired_draft_not_posted(s):
         M.run(); x=s.st(); x["drafts"][0]["t"]-=6*3600; (Path(s.d.name)/"state.json").write_text(json.dumps(x)); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.assertFalse(s.ig.posts)
-    def test_handover_without_instagram(s):
-        s.ig.on=False; M.run(); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.assertTrue(any("by hand" in x for x in s.ph.said))
     def acts(s,*a): s.talk=lambda p:(s.prompts.append(p),dict(reply="Sure",actions=list(a)))[1]
     def test_chat_changes_settings_and_replies(s):
         s.acts(dict(do="topic",name="cinema",level=9),dict(do="per_day",n=99),dict(do="mute",word="gold")); s.ph.ev=["txt:more cinema please"]; M.run()
@@ -206,7 +214,7 @@ class Look(unittest.TestCase):
     def test_unknown_character(s): s.assertEqual(s.pick('New app launched for students',character='dragon',category='tech')['character'],'phone')
     def test_serious_news_gets_a_calm_object(s):
         for t,o in(("Sabarimala temple doors open today for season","vilakku"),("Five killed as lorry hits car near Salem","candle"),("Bus accident near Trichy leaves many injured","cone"),("Madras high court quashes order on fees","gavel"),("Chief minister Stalin opens new bridge in Madurai","mic"),("Army foils terror attack, two killed","newspaper"),("Church marks its centenary in Nagapattinam","newspaper")):
-            k=s.pick(t); s.assertIsNone(k["character"]); s.assertEqual(k["object"],o,t)
+            k=s.pick(t,character="newspaper"); s.assertIsNone(k["character"]); s.assertEqual(k["object"],o,t)
 class Logic(unittest.TestCase):
     def test_grouping(s):
         g=news.group(GOLD+[it("NDTV","Six cricketers killed in lorry collision in Andhra"),it("Deccan Herald","Six cricketers killed as lorry hits vehicle in Kurnool"),it("NDTV","Chennai Metro opens new line to Poonamallee")])
