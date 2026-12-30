@@ -172,6 +172,35 @@
     "vishnu"
    ],
    "t": 1798617741.498353
+  },
+  {
+   "tk": [
+    "alert",
+    "avalanche",
+    "block",
+    "himachal",
+    "red",
+    "road",
+    "school",
+    "shut"
+   ],
+   "t": 1798618283.6809218,
+   "o": 2
+  },
+  {
+   "tk": [
+    "3rd",
+    "australia",
+    "between",
+    "draw",
+    "ends",
+    "play",
+    "rain",
+    "spoiler",
+    "test",
+    "zealand"
+   ],
+   "t": 1798618285.9810746
   }
  ],
  "drafts": [
@@ -631,6 +660,76 @@
    "image": "posts/2026-12-30/5a038951f5.jpg",
    "why": [],
    "msg": 18
+  },
+  {
+   "id": "1ff8904db1",
+   "v": 3,
+   "t": 1798618285.9810774,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Deccan Chronicle",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Rain forces draw in third test at Melbourne",
+    "highlight": [
+     "R",
+     "a"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Cricket fans-ku oru chinna disappointment!\n\nMelbourne-la nadantha Australia vs New Zealand third test match, mazhai karanamah draw-la mudinjuruku. Match-oda final day-la mazhai nalla velayadunathala, win panna vendiya target-ah reach panna mudiyama match mudinjuthu.\n\nCricket lover friends-kitta share pannunga.",
+    "hashtags": [
+     "#AustraliaVsNewZealand",
+     "#CricketNews",
+     "#MelbourneTest",
+     "#Rain",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "Melbourne Cricket Ground",
+     "Cricket match",
+     "Cricket stadium"
+    ],
+    "category": "sports",
+    "character": "cricket",
+    "mood": "tired",
+    "effect": "none",
+    "count": 1,
+    "line": "Mazhaiyaala match mudiyala!",
+    "risk": "low",
+    "sources": [
+     "Deccan Chronicle",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": "cricket",
+     "mood": "tired",
+     "effect": "none",
+     "count": 1,
+     "bg": "yellow"
+    },
+    "photo": {
+     "id": "c:File:Melbourne Cricket Ground, Melbourne, Victoria.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Melbourne_Cricket_Ground,_Melbourne,_Victoria.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Melbourne Cricket Ground, Melbourne, Victoria",
+     "short": "Abhishek050592 / CC BY-SA 4.0"
+    },
+    "credit": "Abhishek050592, CC BY-SA 4.0, Wikimedia Commons (cropped)"
+   },
+   "caption": "Cricket fans-ku oru chinna disappointment!\n\nMelbourne-la nadantha Australia vs New Zealand third test match, mazhai karanamah draw-la mudinjuruku. Match-oda final day-la mazhai nalla velayadunathala, win panna vendiya target-ah reach panna mudiyama match mudinjuthu.\n\nCricket lover friends-kitta share pannunga.\n\n#AustraliaVsNewZealand #CricketNews #MelbourneTest #Rain #TamilNadu\n\nSources: Deccan Chronicle, Daily Thanthi\nFile photo: Abhishek050592, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.deccanchronicle.com/sports/rain-plays-spoiler-as-3rd-test-between-australia-and-new-zealand-ends-in-draw-2018625",
+    "https://www.dailythanthi.com/sports/cricket/melbourne-test-draw-due-to-rain"
+   ],
+   "image": "posts/2026-12-30/1ff8904db1.jpg",
+   "why": [],
+   "msg": 20
   }
  ],
  "posted": [
@@ -683,7 +782,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 15
+  "2026-12-30": 18
  },
  "digest": "",
  "warned": "2026-12-30",
