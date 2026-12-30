@@ -55,14 +55,14 @@ def _files(r):
     for p in sorted((r.json().get("query") or {}).get("pages",{}).values(),key=lambda p:p.get("index",99)):
         i=(p.get("imageinfo") or [{}])[0]; m={k:_plain((v or {}).get("value")) for k,v in (i.get("extmetadata") or {}).items()}; l=licence(m.get("LicenseShortName",""))
         if not l or i.get("mime") not in("image/jpeg","image/png") or not _ok(i.get("width",0),i.get("height",1)) or "personality" in m.get("Restrictions","").lower(): continue
-        out.append(dict(id="c:"+p["title"],title=re.sub(r"^File:|\.\w+$","",p["title"]),about=m.get("ImageDescription","")[:200],date=m.get("DateTimeOriginal","")[:20],by=author(m.get("Artist","")) or "Wikimedia Commons",lic=l[0],rank=l[1],url=i.get("thumburl") or i["url"],page=i.get("descriptionurl",""),site="Wikimedia Commons"))
+        out.append(dict(id="c:"+p["title"],title=re.sub(r"^File:|\.\w+$","",p["title"]),about=m.get("ImageDescription","")[:200],date=m.get("DateTimeOriginal","")[:20],by=re.sub(r"(?i)^(unknown( author| photographer)?|anonymous|n/?a)?$","Wikimedia Commons",author(m.get("Artist",""))),lic=l[0],rank=l[1],url=i.get("thumburl") or i["url"],page=i.get("descriptionurl",""),site="Wikimedia Commons"))
     return out
 def openverse(q):
     r=_get("https://api.openverse.org/v1/images/",params=dict(q=q,license="cc0,pdm,by,by-sa",page_size=15)); out=[]
     for p in r.json().get("results",[]):
         l=licence(f"{p.get('license','')} {p.get('license_version') or ''}")
         if not l or not _ok(p.get("width") or 0,p.get("height") or 1) or p.get("mature"): continue
-        out.append(dict(id="o:"+str(p["id"]),title=_plain(p.get("title"))[:120],about="",date="",by=author(p.get("creator")) or "Unknown",lic=l[0],rank=l[1],url=p["url"],page=p.get("foreign_landing_url",""),site=str(p.get("source") or "Openverse").title()))
+        out.append(dict(id="o:"+str(p["id"]),title=_plain(p.get("title"))[:120],about="",date="",by=re.sub(r"(?i)^(unknown|anonymous|n/?a)?$",str(p.get("source") or "Openverse").title(),author(p.get("creator"))),lic=l[0],rank=l[1],url=p["url"],page=p.get("foreign_landing_url",""),site=str(p.get("source") or "Openverse").title()))
     return out
 def small(url): return re.sub(r"/\d+px-","/500px-",url)          # Wikimedia's own small version, for a first look
 def load(url, least=600):
