@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 0,
+ "offset": 636742460,
  "seen": [
   {
    "tk": [
@@ -73,13 +73,23 @@
     "train"
    ],
    "t": 1798606279.0908928
+  },
+  {
+   "tk": [
+    "conclude",
+    "parliament",
+    "session",
+    "set",
+    "winter"
+   ],
+   "t": 1798606977.9734874
   }
  ],
  "drafts": [
   {
    "id": "75be3b7e36",
    "t": 1798600227.2333384,
-   "status": "waiting",
+   "status": "skipped",
    "story": {
     "agree": [
      "NDTV",
@@ -134,7 +144,7 @@
   {
    "id": "9444cddfd3",
    "t": 1798605117.5054371,
-   "status": "waiting",
+   "status": "skipped",
    "story": {
     "agree": [
      "Daily Thanthi",
@@ -237,7 +247,7 @@
   {
    "id": "dac9fe222b",
    "t": 1798606279.090894,
-   "status": "waiting",
+   "status": "handed",
    "story": {
     "agree": [
      "NDTV",
@@ -291,11 +301,117 @@
    ],
    "msg": 6,
    "ask": 8
+  },
+  {
+   "id": "c3f9bb09e1",
+   "v": 2,
+   "t": 1798606977.9734895,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "The Hans India",
+     "Deccan Herald"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Parliament winter session scheduled to conclude today",
+    "highlight": [
+     "conclude today"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Pazhaya vishayangal ellam pesi mudichachu\n\nParliament winter session inru mudiyuthu. Indha session la pala makkal prachanai pathi pesi irukanga.\n\nNeengalum intha news paathingala?",
+    "hashtags": [
+     "#Parliament",
+     "#WinterSession",
+     "#DelhiNews",
+     "#IndiaNews",
+     "#TamilNadu"
+    ],
+    "category": "india",
+    "character": "building",
+    "mood": "tired",
+    "effect": "none",
+    "count": 1,
+    "line": "Oru vazhiya mudinjuthu!",
+    "risk": "low",
+    "sources": [
+     "The Hans India",
+     "Deccan Herald"
+    ],
+    "look": {
+     "character": "building",
+     "mood": "tired",
+     "effect": "none",
+     "count": 1,
+     "bg": "purple"
+    }
+   },
+   "caption": "Pazhaya vishayangal ellam pesi mudichachu\n\nParliament winter session inru mudiyuthu. Indha session la pala makkal prachanai pathi pesi irukanga.\n\nNeengalum intha news paathingala?\n\n#Parliament #WinterSession #DelhiNews #IndiaNews #TamilNadu\n\nSources: The Hans India, Deccan Herald",
+   "links": [
+    "https://www.thehansindia.com/news/national/parliaments-winter-session-set-to-conclude-today-1157482",
+    "https://www.deccanherald.com/india/parliament-winter-session-live-updates-parliament-winter-session-lok-sabha-rajya-sabha-tribal-rights-railways-amendment-bill-sansad-tv-4271982"
+   ],
+   "image": "posts/2026-12-30/c3f9bb09e1.jpg",
+   "why": [
+    "sensitive words: bjp"
+   ],
+   "msg": 11
   }
  ],
- "posted": [],
+ "posted": [
+  {
+   "id": "dac9fe222b",
+   "t": 1798607055.740781,
+   "day": "2026-12-30",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Over 35 lakh bedsheets stolen from trains in four years",
+    "highlight": [
+     "35 lakh bedsheets",
+     "stolen from trains"
+    ],
+    "figure": "35",
+    "figure_label": "lakh bedsheets",
+    "impact": "",
+    "person": "Ashwini Vaishnaw",
+    "caption": "Train la travel panrappo blanket-um towel-um eduthuttu porathu romba thappu pa!\n\nRailway minister parliament la sonna figures paartha shock aiduveenga. Last 4 years la mattum train la irunthu millions of bedsheets, towels, pillow covers kondu poiduvaanga.\n\nIntha habit ungalukku theriyuma, illa unga friends la yaarathu ipdi panvanga nu therinja tag pannunga.\n\n🚂",
+    "hashtags": [
+     "#IndianRailways",
+     "#AshwiniVaishnaw",
+     "#TrainTravel",
+     "#TamilNadu",
+     "#TamilNews"
+    ],
+    "category": "india",
+    "character": "bus",
+    "mood": "shocked",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "NDTV",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": null,
+     "object": "mic",
+     "tone": "serious"
+    }
+   },
+   "manual": true
+  }
+ ],
  "ai": {
-  "2026-12-30": 6
+  "2026-12-30": 7
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -308,8 +424,20 @@
   "wants": [],
   "per_day": 8,
   "gap": 25,
-  "taps": {}
+  "taps": {
+   "india": [
+    1,
+    1
+   ],
+   "tamilnadu": [
+    0,
+    1
+   ]
+  }
  },
  "tr": {},
- "checks": []
+ "checks": [],
+ "chat_ai": {
+  "2026-12-30": 1
+ }
 }
