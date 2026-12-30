@@ -118,6 +118,17 @@
     "sri"
    ],
    "t": 1798608086.088068
+  },
+  {
+   "tk": [
+    "assistance",
+    "distribut",
+    "settlement",
+    "tribal",
+    "visit",
+    "welfare"
+   ],
+   "t": 1798609294.691351
   }
  ],
  "drafts": [
@@ -451,6 +462,62 @@
     "AI marked it risky"
    ],
    "msg": 14
+  },
+  {
+   "id": "e5ee7796a5",
+   "v": 2,
+   "t": 1798609294.691353,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "The Hans India",
+     "Polimer News"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Tamil Nadu chief minister visits tribal settlement and distributes assistance",
+    "highlight": [
+     "tribal settlement",
+     "distributes assistance"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Oru malai kgramathula ivlo periya surprise a?\n\nTN chief minister Mundanthurai puligal kappaga vanappaguthi-la irukkum Kani pazhagudiyinar-ai neril santhichu welfare assistance kuduthu irukkar. Intha malai kgramathukku romba varushathukku aprom varum first CM ithu.\n\nMuthalil vantha antha traditional welcome pathi ungalukku enna thonuthu?\n\nKaniTribes\nTamilNaduCM\nTirunelveli\nMundanthurai\nTamilNews",
+    "hashtags": [
+     "#KaniTribes",
+     "#TamilNaduCM",
+     "#Tirunelveli",
+     "#Mundanthurai",
+     "#TamilNews"
+    ],
+    "category": "tamilnadu",
+    "character": "building",
+    "mood": "happy",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "The Hans India",
+     "Polimer News"
+    ],
+    "look": {
+     "character": null,
+     "object": "building"
+    }
+   },
+   "caption": "Oru malai kgramathula ivlo periya surprise a?\n\nTN chief minister Mundanthurai puligal kappaga vanappaguthi-la irukkum Kani pazhagudiyinar-ai neril santhichu welfare assistance kuduthu irukkar. Intha malai kgramathukku romba varushathukku aprom varum first CM ithu.\n\nMuthalil vantha antha traditional welcome pathi ungalukku enna thonuthu?\n\nKaniTribes\nTamilNaduCM\nTirunelveli\nMundanthurai\nTamilNews\n\n#KaniTribes #TamilNaduCM #Tirunelveli #Mundanthurai #TamilNews\n\nSources: The Hans India, Polimer News",
+   "links": [
+    "https://www.thehansindia.com/tamilnadu/tn-cm-visits-tribal-settlement-distributes-welfare-assistance-1157484",
+    "https://www.polimernews.com/tamilnadunews/chief-minister-personally-meets-kani-tribal-people-and-distributes-welfare-assistance-12962710"
+   ],
+   "image": "posts/2026-12-30/e5ee7796a5.jpg",
+   "why": [
+    "sensitive words: cm, minister, vijay, முதலமைச்சர்"
+   ],
+   "msg": 16
   }
  ],
  "posted": [
@@ -503,7 +570,7 @@
   }
  ],
  "ai": {
-  "2026-12-30": 10
+  "2026-12-30": 11
  },
  "digest": "",
  "warned": "2026-12-30",
