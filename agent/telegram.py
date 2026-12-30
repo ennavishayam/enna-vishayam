@@ -6,7 +6,13 @@ class Phone:
     def on(s): return bool(s.t and s.me)
     def _c(s,m,files=None,**d):
         try:
-            r=requests.post(f"https://api.telegram.org/bot{s.t}/{m}",data=d,files=files,timeout=60); j=r.json()
+            for n in range(4):
+                try: r=requests.post(f"https://api.telegram.org/bot{s.t}/{m}",data=d,files=files,timeout=60); break
+                except requests.exceptions.ConnectionError:          # GitHub sometimes loses the line for a moment: try again
+                    if n==3: raise
+                    for f in (files or {}).values(): f.seek(0)
+                    time.sleep(3*2**n)
+            j=r.json()
             if not j.get("ok"): print("telegram:",m,j.get("description"))
             return j.get("result") if j.get("ok") else None
         except Exception as e: print("telegram:",m,type(e).__name__); return None

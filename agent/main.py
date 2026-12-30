@@ -150,7 +150,7 @@ def find(s,ph,ch,make=True):
         if not p and why.startswith(writer.UNVERIFIED): mark["o"]=len(c["origins"])      # look again only when one more source reports it
         s["seen"].append(mark)
         if not p: print("skip:",c["title"],"|",why); continue
-        d=dict(id=c["id"],t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
+        d=dict(id=c["id"],v=2,t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
         p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])
         if not p["look"]["character"]: p["line"]=""
         obj=look.thing(p["look"]); art=ROOT/f"posts/{day}/{c['id']}.webp"
@@ -215,6 +215,8 @@ def work(s,ph,ig,ch):
         if d["status"] in("waiting","approved") and time.time()-d["t"]>C.DRAFT_EXPIRES_HOURS*3600: d["status"]="expired"
     release(s,ph,ig)
     evening(s,ph,ig); weekly(s,ph,ch)
+    for d in s["drafts"]:                                # a draft that never reached his phone: send it now
+        if d["status"]=="unsent" and d.get("v")==2 and ph.on and time.time()-d["t"]<C.DRAFT_EXPIRES_HOURS*3600 and (ROOT/d["image"]).exists() and send(ph,d,f"Verified by {', '.join(d['story']['sources'])}. Needs your OK."): d["status"]="waiting"
     waiting=sum(d["status"] in("waiting","approved") for d in s["drafts"])
     why=slot(s)
     if why in("quiet hours","daily limit reached") or waiting>=4: print("not searching:",why or "enough drafts waiting"); return

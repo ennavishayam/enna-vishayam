@@ -76,6 +76,11 @@ def ask(prompt, models=None):
 def numbers(t):
     t=re.sub(r"(?<=\d),(?=\d)","",t)
     return {str(float(n)) for n in re.findall(r"\d+(?:\.\d+)?",t)}
+def strangers(t, src, pairs=False):
+    """Names (words with a capital inside a sentence) that no source mentions. pairs: only full names of 2+ words."""
+    known=set(words(src))|set(C.LOCAL_WORDS)|set("india indian indians tamil nadu tn".split())
+    found=re.findall(r"\b[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,})+",t) if pairs else re.findall(r"(?<![.!?\n] )(?<!^)\b[A-Z][A-Za-z]{2,}",t)+re.findall(r"\b[A-Z][a-z]{2,}(?: [A-Z][a-z]{2,})+",t)
+    return [n for n in found if not set(words(n))<=known]
 def problems(p, src):
     e=[]
     if not isinstance(p,dict): return ["reply is not a JSON object"]
@@ -93,6 +98,10 @@ def problems(p, src):
     mine=" ".join((p["headline"],fig,p["impact"],p["caption"]))
     extra=numbers(mine)-numbers(src)
     if extra: e.append("these numbers are not in the source: "+", ".join(sorted(extra)))
+    if strangers(p["impact"],src): p["impact"]=""                      # the AI brought in a name from nowhere: drop the line
+    if not re.search(r"[\u0b80-\u0bff]",src):
+        odd=strangers(p["caption"],src,True)
+        if odd: e.append("these names are not in the source: "+", ".join(odd[:3]))
     if re.search(r"https?://|www\.",mine): e.append("no links allowed")
     sw=words(src); grams={tuple(sw[i:i+9]) for i in range(len(sw)-8)}; mw=words(p["impact"]+" . "+p["caption"])
     if any(tuple(mw[i:i+9]) in grams for i in range(len(mw)-8)): e.append("too close to the source wording, rewrite it")
