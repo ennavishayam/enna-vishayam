@@ -55,10 +55,12 @@ YOUTUBE = [
 CONFIRM = {"thehindu.com":"The Hindu","hindutamil.in":"Hindu Tamil Thisai","indianexpress.com":"The Indian Express","newindianexpress.com":"The New Indian Express",
  "timesofindia.indiatimes.com":"Times of India","economictimes.indiatimes.com":"The Economic Times","hindustantimes.com":"Hindustan Times","indiatoday.in":"India Today","thenewsminute.com":"The News Minute",
  "bbc.com":"BBC News","bbc.co.uk":"BBC News","reuters.com":"Reuters","apnews.com":"AP","theguardian.com":"The Guardian","cnn.com":"CNN","dinamani.com":"Dinamani","dinamalar.com":"Dinamalar",
- "smithsonianmag.com":"Smithsonian Magazine","space.com":"Space.com","nationalgeographic.com":"National Geographic","newscientist.com":"New Scientist","polimernews.com":"Polimer News","puthiyathalaimurai.com":"Puthiya Thalaimurai"}
+ "smithsonianmag.com":"Smithsonian Magazine","space.com":"Space.com","nationalgeographic.com":"National Geographic","newscientist.com":"New Scientist","polimernews.com":"Polimer News","puthiyathalaimurai.com":"Puthiya Thalaimurai",
+ "timesnownews.com":"Times Now","samayam.com":"Samayam","thedailyjagran.com":"The Daily Jagran","abplive.com":"ABP News","news18.com":"News18","moneycontrol.com":"Moneycontrol","livemint.com":"Mint","business-standard.com":"Business Standard",
+ "businesstoday.in":"Business Today","theprint.in":"ThePrint","tribuneindia.com":"The Tribune","telegraphindia.com":"The Telegraph","theweek.in":"The Week","etvbharat.com":"ETV Bharat","news7tamil.live":"News7 Tamil","thanthitv.com":"Thanthi TV","outlookindia.com":"Outlook"}
 NEED_TEXT = {"RBI", "NASA"}      # skip their items that have no text
 # Same company = one source, not two.
-OWNER = {"Gadgets 360": "NDTV", "DT Next": "Thanthi group", "Daily Thanthi": "Thanthi group", "Maalaimalar": "Thanthi group", "OneIndia Tamil": "OneIndia", "BBC News Tamil": "BBC", "BBC News": "BBC", "Hindu Tamil Thisai": "The Hindu", "The Economic Times": "Times group", "Times of India": "Times group", "The New Indian Express": "TNIE", "Dinamani": "TNIE"}
+OWNER = {"Gadgets 360": "NDTV", "DT Next": "Thanthi group", "Daily Thanthi": "Thanthi group", "Maalaimalar": "Thanthi group", "OneIndia Tamil": "OneIndia", "BBC News Tamil": "BBC", "BBC News": "BBC", "Hindu Tamil Thisai": "The Hindu", "The Economic Times": "Times group", "Times of India": "Times group", "The New Indian Express": "TNIE", "Dinamani": "TNIE", "Times Now": "Times group", "Samayam": "Times group", "The Telegraph": "ABP News", "Moneycontrol": "News18", "Mint": "Hindustan Times", "Business Today": "India Today", "The Week": "Onmanorama", "Thanthi TV": "Thanthi group"}
 AGENCIES = ("PTI", "ANI", "IANS", "UNI", "Reuters", "AFP", "AP", "Bloomberg")
 # Fact-checkers. If they call something false, the agent won't post it, and warns you if it already did.
 FACT_CHECKERS = [("BOOM", "https://www.boomlive.in/feeds.xml")]
