@@ -247,12 +247,16 @@ class Rounds(unittest.TestCase):
         s.ig=IG(RuntimeError("boom")); s.ph.ev=["/auto"]
         with s.assertRaises(RuntimeError): M.run()
         s.ig=IG(); M.run(); s.assertFalse(s.ig.posts)
-    def test_quiet_hours(s): s.hour=2; s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_quiet_hours(s):
+        s.hour=2; s.ph.ev=["/auto"]
+        with mock.patch.object(C,"QUIET_HOURS",(23,6)): M.run()
+        s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_works_all_night(s): s.hour=2; s.ph.ev=["/auto"]; M.run(); s.assertTrue(s.ig.posts)
     def test_ai_down(s):
         with mock.patch.object(writer,"ask",side_effect=writer.QuotaError("429")): M.run()
         s.assertTrue(any("free AI" in x for x in s.ph.said)); M.run(); s.assertEqual(len(s.ph.drafts),1)
     def test_expired_draft_not_posted(s):
-        M.run(); x=s.st(); x["drafts"][0]["t"]-=6*3600; (Path(s.d.name)/"state.json").write_text(json.dumps(x)); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.assertFalse(s.ig.posts)
+        M.run(); x=s.st(); x["drafts"][0]["t"]-=(C.DRAFT_EXPIRES_HOURS+1)*3600; (Path(s.d.name)/"state.json").write_text(json.dumps(x)); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.assertFalse(s.ig.posts)
     def acts(s,*a): s.talk=lambda p:(s.prompts.append(p),dict(reply="Sure",actions=list(a)))[1]
     def test_chat_changes_settings_and_replies(s):
         s.acts(dict(do="topic",name="cinema",level=9),dict(do="per_day",n=99),dict(do="mute",word="gold")); s.ph.ev=["txt:more cinema please"]; M.run()
@@ -388,6 +392,13 @@ class Handoff(Rounds):
         for l,w in (("https://tamil.oneindia.com/a","OneIndia Tamil"),("https://www.thehindu.com/a","The Hindu"),("https://thehindu.com.evil.example/a",None),("https://notndtv.com/a",None),("https://timesofindia.indiatimes.com/a","Times of India")): s.assertEqual(H.newsroom(l),w)
 for _n in dir(Rounds):                       # Handoff only borrows the set-up, it does not repeat those tests
     if _n.startswith('test_') and _n not in Handoff.__dict__: setattr(Handoff,_n,None)
+class Night(unittest.TestCase):
+    def test_no_sound_at_night(s):
+        from agent import telegram as T
+        for hour,want in ((2,True),(23,True),(12,False)):
+            got=[]; post=lambda u,**k:(got.append(k["data"]),mock.Mock(json=lambda:dict(ok=True,result={})))[1]
+            with mock.patch.object(T.requests,"post",post),mock.patch.object(T.time,"time",lambda:hour*3600-19800+5*86400): T.Phone()._c("sendMessage",text="x")
+            s.assertEqual("disable_notification" in got[0],want)
 class Ask(unittest.TestCase):
     def test_place_line_in_capitals(s):
         src="CHENNAI: The Chennai police closed the Marina road. ISRO and NASA use ChatGPT. COIMBATORE: more"
