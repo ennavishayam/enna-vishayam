@@ -82,12 +82,14 @@ EDITOR_PER_DAY      = 100     # reading headlines and comparing similar ones
 CONFIRM_HOURS       = 48      # an older report may still be the second source of a fresh story
 LOOKUPS_PER_RUN     = 2       # good stories with one source: how many it searches a second source for, each round
 TRANSLATE_PER_DAY   = 90      # Tamil video titles turned into English so stories can be matched
-AI_CALLS_PER_DAY    = 120     # stays well inside the free quota
+AI_CALLS_PER_DAY    = 200     # stays well inside the free quota (about 500 a day for each of the two small models)
 AI_CALLS_ASKED      = 60      # extra calls kept only for stories he asks for
+ASKED_TRIES         = 12      # the AI is busy: a story he asked for is tried again this often, every ASKED_WAIT minutes
+ASKED_WAIT          = 5
 DIGEST_HOUR     = 20          # evening round-up (24h clock)
 
 GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
-CHAT_MODELS   = ["gemini-3.8-flash"] + GEMINI_MODELS   # smarter one first for talking
+CHAT_MODELS   = ["gemini-3.8-flash", "gemini-3.6-flash"] + GEMINI_MODELS   # smarter one first for talking
 WRITER_MODELS = CHAT_MODELS                             # when the smarter one has no free calls left today, the others take over
 CHAT_IDLE_MINUTES = 5     # after your last message it stays awake this long
 CHAT_MAX_MINUTES  = 20

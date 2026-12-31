@@ -349,9 +349,10 @@ def weekly(s,ph,ch):
 
 def requests_(s,ph):
     """Stories he asked for: links from Telegram and files Claude left in inbox/."""
-    s["asked"]=s.get("asked",[])+handoff.inbox(ROOT)
-    while s["asked"]:
-        r=s["asked"].pop(0); ls=r["links"]
+    todo=s.get("asked",[])+handoff.inbox(ROOT); s["asked"]=todo[:]
+    for r in todo:
+        if r.get("next",0)>time.time(): continue
+        s["asked"].remove(r); ls=r["links"]
         if not ls: ph.say(f"📥 {r['name']}: there are no links in it, so I can't check the story."); continue
         try: c,doubts,why=handoff.check(ls)
         except Exception as e: print("handoff:",type(e).__name__,e); c,doubts,why=None,[],"Something went wrong while reading the links. Please send them again."
@@ -363,7 +364,11 @@ def requests_(s,ph):
             if d["status"]=="needphoto" and any(news.same(news.tokens(d["story"]["headline"]),k) for k in c["tks"]): d["status"]="expired"
         count=counter(s,limit=C.AI_CALLS_PER_DAY+C.AI_CALLS_ASKED)      # the bot's own search must never use up what his requests need
         try: p,no=writer.write(c,count,talk.prefs(s)["notes"])
-        except writer.QuotaError: ph.say("📥 The free AI is out of calls right now. Please send it again later: "+c["title"]); continue
+        except writer.QuotaError as e:                   # never drop his story because the AI is busy: keep it and try again
+            k=r.get("tries",0)+1; print("AI busy, try",k,"|",c["title"],"|",e)
+            if k<C.ASKED_TRIES: s["asked"].append(dict(r,tries=k,next=time.time()+C.ASKED_WAIT*60)); k==1 and ph.say("⏳ The free AI is busy. I kept your story and will try again by myself: "+c["title"])
+            else: ph.say("📥 The free AI stayed busy for too long, so I stopped trying. Please send it again later: "+c["title"])
+            continue
         if not p: ph.say(f"📥 I didn't make this post: {c['title']}\nReason: {no.replace(writer.UNVERIFIED,'')}"); continue
         n=len(s["drafts"]); d=draw(s,ph,c,p,count,True)
         if not d:
@@ -408,7 +413,7 @@ def converse(s,ph,ig,ch,said):
         before=s["offset"]; now=time.time()
         fresh=now-start<9*60 and any(d["status"]=="waiting" and now-d["t"]<C.LISTEN_MINUTES*60 for d in s["drafts"])      # the next round takes over after 10 minutes
         orders(s,ph,ch,wait)         # the first look is immediate: he may have tapped while a picture was being drawn
-        if s.get("asked"): requests_(s,ph)
+        if any(r.get("next",0)<=time.time() for r in s.get("asked",[])): requests_(s,ph)
         if not s["stopped"]: release(s,ph,ig,ch)
         if s["offset"]!=before: said=True; last=time.time(); save(s); push("round")
         if handed_over(): break          # a story from Claude is waiting: the next round starts right away and makes it
