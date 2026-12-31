@@ -2477,6 +2477,34 @@
    ],
    "t": 1798740921.2722704,
    "o": 2
+  },
+  {
+   "tk": [
+    "abhinapu",
+    "city",
+    "coimbatore",
+    "commissioner",
+    "kumar",
+    "police",
+    "praveen"
+   ],
+   "t": 1798741342.5455027
+  },
+  {
+   "tk": [
+    "abhinapu",
+    "additional",
+    "chennai",
+    "coimbatore",
+    "commissioner",
+    "cop",
+    "ips",
+    "kumar",
+    "major",
+    "praveen",
+    "reshuffle"
+   ],
+   "t": 1798741342.5455027
   }
  ],
  "drafts": [
@@ -5283,7 +5311,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 163
+  "2026-12-31": 164
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -18784,11 +18812,14 @@
    "https://www.freepressjournal.in/mumbai/maharashtra-tourist-drowns-near-alibaugs-kulaba-fort-while-returning-from-sightseeing-another-injured https://www.ndtv.com/offbeat/watch-heroic-indian-man-jumps-into-french-canal-to-save-drowning-dog-wins-praise-12534784#publisher=newsstand": 1798740695.1534805,
    "https://www.freepressjournal.in/mumbai/maharashtra-tourist-drowns-near-alibaugs-kulaba-fort-while-returning-from-sightseeing-another-injured https://www.siasat.com/nepal-receives-record-1-22-million-foreign-tourists-in-2026-3611400/": 1798740695.1534805,
    "https://www.freepressjournal.in/mumbai/maharashtra-tourist-drowns-near-alibaugs-kulaba-fort-while-returning-from-sightseeing-another-injured https://phys.org/news/2026-12-cry-anger-culture.html": 1798740695.1534805,
-   "https://www.freepressjournal.in/mumbai/maharashtra-tourist-drowns-near-alibaugs-kulaba-fort-while-returning-from-sightseeing-another-injured https://www.thehansindia.com/news/national/govt-extends-cotton-import-duty-exemption-for-another-six-months-1158019": 1798740695.1534805
+   "https://www.freepressjournal.in/mumbai/maharashtra-tourist-drowns-near-alibaugs-kulaba-fort-while-returning-from-sightseeing-another-injured https://www.thehansindia.com/news/national/govt-extends-cotton-import-duty-exemption-for-another-six-months-1158019": 1798740695.1534805,
+   "https://www.dtnext.in/news/tamilnadu/northeast-monsoon-not-done-yet-in-tamil-nadu-may-stay-till-mid-jan-says-weather-department https://www.thehansindia.com/business/no-charges-for-email-address-updates-through-aadhaar-mobile-app-till-dec-2027-uidai-1158025": 1798741283.321842,
+   "https://www.dtnext.in/news/tamilnadu/karnataka-cm-dk-shivakumar-pongal-guest-dont-paint-it-in-political-colour-defends-minister-ctr-nirmal-kumar https://www.deccanherald.com/india/karnataka/mysuru/i-believe-music-is-therapy-suspended-mysuru-cop-shivakumar-urges-police-commissioner-to-reinstate-him-4273743": 1798741283.321842,
+   "https://www.thehansindia.com/tech/upi-sms-alerts-to-stop-for-small-payments-from-january-1-2027-1157983 https://www.freepressjournal.in/uttar-pradesh/uttar-pradesh-cold-wave-temperatures-drop-by-up-to-7c-imd-issues-dense-fog-and-frost-alerts-flights-cancelled-delayed-at-lucknow-airport": 1798741283.321842
   }
  },
  "desk_ai": {
-  "2026-12-31": 80
+  "2026-12-31": 81
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -19135,6 +19166,23 @@
      "en": "Tamil Nadu declares drought in all 38 districts , CM Vijay announces ₹6 , 000 crore relief package",
      "link": "https://www.hindustantimes.com/india-news/tamil-nadu-declares-drought-in-all-38-districts-cm-vijay-announces-rs-6-000-crore-relief-package-101798526413988.html",
      "ts": 1798528500,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
+  },
+  "https://www.dtnext.in/news/tamilnadu/major-ips-reshuffle-new-additional-commissioners-in-chennai-praveen-kumar-abhinapu-new-coimbatore-cop": {
+   "t": 1798741284.2316914,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "The Hindu",
+     "base": 0,
+     "title": "Praveen Kumar Abhinapu is new Coimbatore City Police Commissioner",
+     "en": "Praveen Kumar Abhinapu is new Coimbatore City Police Commissioner",
+     "link": "https://www.thehindu.com/news/cities/Coimbatore/praveen-kumar-abhinapu-is-new-coimbatore-city-police-commissioner/article71873859.ece",
+     "ts": 1798649100,
      "text": "",
      "agency": "",
      "confirm": true
