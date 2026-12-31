@@ -2024,6 +2024,23 @@
     "win"
    ],
    "t": 1798725456.3261652
+  },
+  {
+   "tk": [
+    "1",
+    "2027",
+    "3",
+    "all",
+    "article",
+    "chennai",
+    "jan",
+    "line",
+    "metro",
+    "schedule",
+    "sunday",
+    "timing"
+   ],
+   "t": 1798726220.486594
   }
  ],
  "drafts": [
@@ -4251,7 +4268,7 @@
    "id": "b21c35e63b",
    "v": 4,
    "t": 1798725713.9824085,
-   "status": "needphoto",
+   "status": "expired",
    "story": {
     "agree": [
      "DT Next",
@@ -4312,6 +4329,80 @@
    "image": "posts/2026-12-31/b21c35e63b.jpg",
    "why": [],
    "ask": 90
+  },
+  {
+   "id": "b21c35e63b",
+   "v": 4,
+   "t": 1798726195.2541947,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "DT Next",
+     "The Daily Jagran",
+     "Times Now"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Chennai Metro runs on Sunday schedule this New Year Day",
+    "highlight": [
+     "Sunday schedule",
+     "New Year Day"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "Metro trains will run less often on January 1, so plan extra travel time.",
+    "person": "",
+    "caption": "Chennai Metro will run services on a Sunday timetable on Friday, January 1, for New Year. Trains on the Blue and Green lines will start at 5 am and run until 11 pm.\n\nBetween 12 pm and 8 pm, trains on these two lines will arrive every seven minutes. For the rest of the day, services will run every ten minutes, stretching to 15 minutes in the final hour from 10 pm.\n\nOn the Yellow Line, trains will operate every 15 minutes from 7 am to 9 pm. Regular weekday peak hour extra trains will not run.",
+    "button": "save",
+    "hashtags": [
+     "#ChennaiMetro",
+     "#NewYear",
+     "#ChennaiTravel",
+     "#Chennai",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "Chennai Metro train",
+     "Chennai Metro station",
+     "metro train India"
+    ],
+    "category": "travel",
+    "character": "metro",
+    "mood": "cool",
+    "effect": "none",
+    "count": 1,
+    "line": "Sunday mode la poren!",
+    "risk": "low",
+    "sources": [
+     "DT Next",
+     "The Daily Jagran",
+     "Times Now"
+    ],
+    "look": {
+     "character": "metro",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "pink"
+    },
+    "photo": {
+     "id": "c:File:Chennai Metro train arriving at Porur Bypass station.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Chennai_Metro_train_arriving_at_Porur_Bypass_station.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Chennai Metro train arriving at Porur Bypass station",
+     "short": "TamizhanEditor / CC BY-SA 4.0"
+    },
+    "credit": "TamizhanEditor, CC BY-SA 4.0, Wikimedia Commons (cropped)"
+   },
+   "caption": "Chennai Metro will run services on a Sunday timetable on Friday, January 1, for New Year. Trains on the Blue and Green lines will start at 5 am and run until 11 pm.\n\nBetween 12 pm and 8 pm, trains on these two lines will arrive every seven minutes. For the rest of the day, services will run every ten minutes, stretching to 15 minutes in the final hour from 10 pm.\n\nOn the Yellow Line, trains will operate every 15 minutes from 7 am to 9 pm. Regular weekday peak hour extra trains will not run.\n\n#ChennaiMetro #NewYear #ChennaiTravel #Chennai #TamilNadu\n\nSources: DT Next, The Daily Jagran, Times Now\nFile photo: TamizhanEditor, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.dtnext.in/news/chennai/chennai-metro-rail-to-follow-sunday-timetable-on-new-years-day",
+    "https://www.thedailyjagran.com/india/news/chennai-metro-timings-for-jan-1-check-revised-schedule-for-blue-green-yellow-lines-amid-new-year-celebrations-10342001",
+    "https://tamil.timesnownews.com/tamil-nadu/chennai-metro-new-year-jan-1-2027-timings-sunday-schedule-for-all-3-lines-article-156744285"
+   ],
+   "image": "posts/2026-12-31/b21c35e63b.jpg",
+   "why": [],
+   "msg": 91
   }
  ],
  "posted": [
@@ -4387,7 +4478,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 120
+  "2026-12-31": 125
  },
  "digest": "",
  "warned": "2026-12-30",
