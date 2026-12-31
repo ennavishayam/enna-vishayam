@@ -2680,6 +2680,34 @@
    ],
    "t": 1798751508.3249226,
    "o": 3
+  },
+  {
+   "tk": [
+    "attack",
+    "hormuz",
+    "miss",
+    "oil",
+    "seafarer",
+    "strait",
+    "tanker",
+    "two"
+   ],
+   "t": 1798752174.5097308
+  },
+  {
+   "tk": [
+    "17",
+    "attack",
+    "carry",
+    "drone",
+    "hormuz",
+    "indian",
+    "kill",
+    "seafarer",
+    "ship",
+    "strait"
+   ],
+   "t": 1798752174.5097308
   }
  ],
  "drafts": [
@@ -5559,6 +5587,87 @@
    "image": "posts/2027-01-01/a7088ddd30.jpg",
    "why": [],
    "ask": 122
+  },
+  {
+   "id": "66651bca08",
+   "v": 4,
+   "t": 1798752174.5098248,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Deccan Herald",
+     "Moneycontrol"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Indian seafarer killed and two missing after ship attacked in Strait of Hormuz",
+    "highlight": [
+     "Indian seafarer killed",
+     "two missing"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "An Indian seafarer was killed and two others are missing following a drone attack on an oil tanker in the Strait of Hormuz.\n\nThe ship was carrying seventeen Indian nationals when the strike took place. Authorities have launched search operations for the missing crew members in the area.\n\nFurther updates on the condition of the remaining crew are awaited.",
+    "button": "caption",
+    "hashtags": [
+     "#StraitOfHormuz",
+     "#IndianNavy",
+     "#OilTanker",
+     "#WorldNews",
+     "#India"
+    ],
+    "photo_search": [
+     "oil tanker ship sea",
+     "cargo ship ocean",
+     "commercial vessel water"
+    ],
+    "category": "safety",
+    "character": "bus",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "Deccan Herald",
+     "Moneycontrol"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Nyk Aphrodite p2 approaching Port of Rotterdam, Holland 09-Apr-2007.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam,_Holland_09-Apr-2007.jpg",
+     "lic": "CC0",
+     "title": "Nyk Aphrodite p2 approaching Port of Rotterdam, Holland 09-Apr-2007",
+     "short": "AlfvanBeem / CC0"
+    },
+    "credit": "AlfvanBeem, CC0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam%2C_Holland_09-Apr-2007.jpg/1280px-Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam%2C_Holland_09-Apr-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "deco": ""
+   },
+   "caption": "An Indian seafarer was killed and two others are missing following a drone attack on an oil tanker in the Strait of Hormuz.\n\nThe ship was carrying seventeen Indian nationals when the strike took place. Authorities have launched search operations for the missing crew members in the area.\n\nFurther updates on the condition of the remaining crew are awaited.\n\n#StraitOfHormuz #IndianNavy #OilTanker #WorldNews #India\n\nSources: Deccan Herald, Moneycontrol\nFile photo: AlfvanBeem, CC0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.deccanherald.com/world/west-asia/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-4273910",
+    "https://www.moneycontrol.com/news/india/indian-seafarer-killed-in-drone-attack-on-ship-carrying-17-indians-in-strait-of-hormuz-14112873.html"
+   ],
+   "image": "posts/2027-01-01/66651bca08.jpg",
+   "why": [
+    "sensitive words: attack, attacked, killed, missing, strike",
+    "AI marked it risky"
+   ],
+   "msg": 123,
+   "album": []
   }
  ],
  "posted": [
@@ -5695,7 +5804,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 9
+  "2027-01-01": 16
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -20103,11 +20212,12 @@
    "https://www.freepressjournal.in/mumbai/kalyan-gym-trainer-bodybuilder-and-kdmc-employee-dies-of-suspected-heart-attack-after-collapsing-on-road-incident-captured-on-cctv https://www.thehansindia.com/news/international/over-100-chinese-nationals-arrested-in-sri-lanka-over-suspected-online-financial-fraud-1158002": 1798750949.504076,
    "https://www.freepressjournal.in/mumbai/kalyan-gym-trainer-bodybuilder-and-kdmc-employee-dies-of-suspected-heart-attack-after-collapsing-on-road-incident-captured-on-cctv https://www.dailythanthi.com/news/tamilnadu/private-company-employee-arrested-for-stabbing-his-estranged-wife": 1798750949.504076,
    "https://www.freepressjournal.in/mumbai/kalyan-gym-trainer-bodybuilder-and-kdmc-employee-dies-of-suspected-heart-attack-after-collapsing-on-road-incident-captured-on-cctv https://www.thehansindia.com/news/cities/tirupathi/padmavati-space-observatory-captures-stunning-images-of-deep-sky-objects-1158077": 1798750949.504076,
-   "https://www.ndtv.com/india-news/no-otp-24-transactions-rs-8-13-crore-stolen-from-bandhan-bank-account-in-cyberfraud-12536270#publisher=newsstand https://www.freepressjournal.in/indore/indore-accounts-for-28-of-mp-lokayukta-corruption-cases-54-of-power-misuse-cases-in-2026": 1798751594.9156096
+   "https://www.ndtv.com/india-news/no-otp-24-transactions-rs-8-13-crore-stolen-from-bandhan-bank-account-in-cyberfraud-12536270#publisher=newsstand https://www.freepressjournal.in/indore/indore-accounts-for-28-of-mp-lokayukta-corruption-cases-54-of-power-misuse-cases-in-2026": 1798751594.9156096,
+   "https://www.freepressjournal.in/mumbai/kalyan-gym-trainer-bodybuilder-and-kdmc-employee-dies-of-suspected-heart-attack-after-collapsing-on-road-incident-captured-on-cctv https://tamil.oneindia.com/news/business/zoho-employee-quit-his-job-sold-his-emi-car-and-built-a-rs-25-crore-milk-business-in-chennai-857423.html": 1798752081.6126745
   }
  },
  "desk_ai": {
-  "2027-01-01": 22
+  "2027-01-01": 23
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -20533,6 +20643,28 @@
      "en": "Indian , Chinese soldiers unite over Tujhme Rab Dikhta Hai at Line of Actual Control",
      "link": "https://www.tribuneindia.com/news/trending/indian-chinese-soldiers-unite-over-tujhme-rab-dikhta-hai-at-line-of-actual-control/",
      "ts": 1798731000,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
+  },
+  "https://thebetterindia.com/wildlife/bar-headed-goose-himalayan-migration-india-12967631": {
+   "t": 1798752082.3041742,
+   "n": 1,
+   "items": []
+  },
+  "https://www.deccanherald.com/world/west-asia/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-4273910": {
+   "t": 1798752082.3041742,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "Moneycontrol",
+     "base": 0,
+     "title": "Indian seafarer killed in drone attack on ship carrying 17 Indians in Strait of Hormuz",
+     "en": "Indian seafarer killed in drone attack on ship carrying 17 Indians in Strait of Hormuz",
+     "link": "https://www.moneycontrol.com/news/india/indian-seafarer-killed-in-drone-attack-on-ship-carrying-17-indians-in-strait-of-hormuz-14112873.html",
+     "ts": 1798523100,
      "text": "",
      "agency": "",
      "confirm": true
