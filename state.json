@@ -8104,11 +8104,14 @@
    "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.sciencedaily.com/releases/2026/12/261219225150.htm": 1798680502.9481993,
    "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.sciencedaily.com/releases/2026/12/261230080901.htm": 1798680502.9481993,
    "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.sciencedaily.com/releases/2026/12/261230080910.htm": 1798680502.9481993,
-   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://telanganatoday.com/iict-chief-scientist-dr-ujjwal-pal-conferred-with-mrsi-medal-2026": 1798680502.9481993
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://telanganatoday.com/iict-chief-scientist-dr-ujjwal-pal-conferred-with-mrsi-medal-2026": 1798680502.9481993,
+   "https://www.dailythanthi.com/news/india/central-government-aims-to-implement-a-seamless-automated-toll-collection-system-across-the-country-within-the-next-6-months https://www.deccanchronicle.com/southern-states/tamil-nadu/tns-central-inspection-system-to-boost-msmes-2018772": 1798681879.3856442,
+   "https://www.sciencedaily.com/releases/2026/12/261229020627.htm https://www.deccanchronicle.com/sports/shrivalli-rashmikaa-bhamidipaty-sinks-vaidehee-in-last-8-2018790": 1798681879.3856442,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.dtnext.in/edit/a-century-ago-keynes-was-fascinated-by-ancient-currencies-but-he-never-published": 1798681879.3856442
   }
  },
  "desk_ai": {
-  "2026-12-31": 8
+  "2026-12-31": 9
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -8204,6 +8207,16 @@
   },
   "https://www.sciencedaily.com/releases/2026/12/261229020627.htm": {
    "t": 1798681514.6948075,
+   "n": 1,
+   "items": []
+  },
+  "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html": {
+   "t": 1798681880.036376,
+   "n": 1,
+   "items": []
+  },
+  "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html": {
+   "t": 1798681880.036376,
    "n": 1,
    "items": []
   }
