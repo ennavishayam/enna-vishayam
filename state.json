@@ -1878,6 +1878,35 @@
     "time"
    ],
    "t": 1798710826.7251017
+  },
+  {
+   "tk": [
+    "approval",
+    "communication",
+    "lunarlink",
+    "moon",
+    "network",
+    "seek",
+    "spacex"
+   ],
+   "t": 1798711729.8150196
+  },
+  {
+   "tk": [
+    "communication",
+    "connectivity",
+    "elon",
+    "future",
+    "global",
+    "internet",
+    "moon",
+    "musk",
+    "plan",
+    "revolutioniz",
+    "space",
+    "technology"
+   ],
+   "t": 1798711729.8150196
   }
  ],
  "drafts": [
@@ -3952,6 +3981,80 @@
    "image": "posts/2026-12-31/d531b33079.jpg",
    "why": [],
    "msg": 80
+  },
+  {
+   "id": "f33ba8690d",
+   "v": 4,
+   "t": 1798711729.8150303,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Puthiya Thalaimurai",
+     "Telangana Today"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Elon Musk wants to take internet to the Moon",
+    "highlight": [
+     "Elon Musk",
+     "take internet"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "Elon Musk",
+    "caption": "SpaceX wants to build a satellite network around the Moon so future astronauts and rovers can stay online. The proposed project is called LunarLink, and the company has filed paperwork with the US communications agency to operate it.\n\nAccording to Telangana Today, the plan involves putting 605 satellites in space. Around 288 of them would circle the Moon, while the rest stay between Earth and the Moon to bounce signals back using lasers.\n\nThe setup will also offer GPS positioning and surface photos, making navigation simpler for future lunar bases.",
+    "button": "send",
+    "hashtags": [
+     "#SpaceX",
+     "#LunarLink",
+     "#ElonMusk",
+     "#SpaceTech",
+     "#Moon"
+    ],
+    "photo_search": [
+     "Moon surface",
+     "Starlink satellite",
+     "Space rocket launch"
+    ],
+    "category": "tech",
+    "character": "moon",
+    "mood": "excited",
+    "effect": "none",
+    "count": 1,
+    "line": "WiFi password enna bro?",
+    "risk": "low",
+    "sources": [
+     "Puthiya Thalaimurai",
+     "Telangana Today"
+    ],
+    "look": {
+     "character": "moon",
+     "mood": "excited",
+     "effect": "none",
+     "count": 1,
+     "bg": "night"
+    },
+    "photo": {
+     "id": "c:File:Starlink Satellites Overhead.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Starlink_Satellites_Overhead.jpg",
+     "lic": "CC BY 4.0",
+     "title": "Starlink Satellites Overhead",
+     "short": "M. Lewinsky/Creative Commons / CC BY 4.0"
+    },
+    "credit": "M. Lewinsky/Creative Commons, CC BY 4.0, Wikimedia Commons (cropped)"
+   },
+   "caption": "SpaceX wants to build a satellite network around the Moon so future astronauts and rovers can stay online. The proposed project is called LunarLink, and the company has filed paperwork with the US communications agency to operate it.\n\nAccording to Telangana Today, the plan involves putting 605 satellites in space. Around 288 of them would circle the Moon, while the rest stay between Earth and the Moon to bounce signals back using lasers.\n\nThe setup will also offer GPS positioning and surface photos, making navigation simpler for future lunar bases.\n\n#SpaceX #LunarLink #ElonMusk #SpaceTech #Moon\n\nSources: Puthiya Thalaimurai, Telangana Today\nFile photo: M. Lewinsky/Creative Commons, CC BY 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.puthiyathalaimurai.com/world/elon-musk-plans-moon-internet-revolutionizing-future-space-connectivity-and-global-communication-technology",
+    "https://telanganatoday.com/spacex-seeks-approval-for-lunarlink-communications-network-on-moon"
+   ],
+   "image": "posts/2026-12-31/f33ba8690d.jpg",
+   "why": [
+    "about Elon Musk, you can add a photo"
+   ],
+   "msg": 82,
+   "ask": 84
   }
  ],
  "posted": [
@@ -4027,7 +4130,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 99
+  "2026-12-31": 105
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -14099,11 +14202,15 @@
    "https://www.freepressjournal.in/tech/icici-bank-imobile-app-down-users-report-login-balance-check-transfer-issues https://www.thehansindia.com/odisha/balance-computers-and-culture-murmu-1157823": 1798710683.6689358,
    "https://www.freepressjournal.in/tech/icici-bank-imobile-app-down-users-report-login-balance-check-transfer-issues https://www.thehansindia.com/news/national/rajnath-singh-to-visit-ups-sitapur-today-to-transfer-rs-10000-to-women-under-cm-kamal-yojana-1157859": 1798710683.6689358,
    "https://www.freepressjournal.in/tech/icici-bank-imobile-app-down-users-report-login-balance-check-transfer-issues https://www.gadgets360.com/mobiles/news/apple-age-verification-rules-accounts-california-support-requirements-12533412": 1798710683.6689358,
-   "https://www.freepressjournal.in/tech/icici-bank-imobile-app-down-users-report-login-balance-check-transfer-issues https://www.gadgets360.com/ai/news/google-gemini-ai-offline-chat-feature-launch-soon-development-report-12529468": 1798710683.6689358
+   "https://www.freepressjournal.in/tech/icici-bank-imobile-app-down-users-report-login-balance-check-transfer-issues https://www.gadgets360.com/ai/news/google-gemini-ai-offline-chat-feature-launch-soon-development-report-12529468": 1798710683.6689358,
+   "https://www.dailythanthi.com/news/tamilnadu/new-outpatient-department-at-chengalpattu-government-hospital-at-a-cost-of-rs-9587-crore-government-order-issued https://www.onmanorama.com/kerala/top-news/2026/12/31/nelliyampathy-green-pass-online-system.html": 1798711487.082346,
+   "https://www.ndtv.com/offbeat/uk-learner-driver-fails-theory-test-176-times-spends-over-rs-4-75-lakh-without-passing-12533148#publisher=newsstand https://www.dailythanthi.com/news/tamilnadu/ministers-speak-without-restraint-in-public-e-v-velus-accusation": 1798711487.082346,
+   "https://www.freepressjournal.in/tech/smartphone-average-selling-price-in-india-more-than-doubles-to-34500-in-q3-2026-from-14500-in-2021-amid-rising-memory-costs https://www.dailythanthi.com/news/tamilnadu/prisoners-hunger-strike-at-madurai-central-prison": 1798711487.082346,
+   "https://www.freepressjournal.in/sports/former-new-zealand-captain-kane-williamson-knighted-in-2027-new-year-honours-for-services-to-cricket-after-illustrious-international-career https://www.dnaindia.com/india/report-former-sc-judge-satish-sharma-to-lead-delimitation-commission-cec-gyanesh-kumar-named-member-3226213": 1798711487.082346
   }
  },
  "desk_ai": {
-  "2026-12-31": 51
+  "2026-12-31": 52
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
