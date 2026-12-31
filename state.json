@@ -1077,6 +1077,103 @@
    ],
    "t": 1798697584.3638272,
    "o": 2
+  },
+  {
+   "tk": [
+    "drought",
+    "extend",
+    "farmer",
+    "five",
+    "get",
+    "hit",
+    "loan",
+    "nadu",
+    "repayment",
+    "reprieve",
+    "tamil"
+   ],
+   "t": 1798698181.4699676
+  },
+  {
+   "tk": [
+    "000",
+    "38",
+    "6",
+    "all",
+    "announc",
+    "crore",
+    "declar",
+    "district",
+    "drought",
+    "nadu",
+    "package",
+    "relief",
+    "tamil",
+    "vijay"
+   ],
+   "t": 1798698181.4699676
+  },
+  {
+   "tk": [
+    "caught",
+    "declaration",
+    "drought",
+    "nadu",
+    "statewide",
+    "tamil"
+   ],
+   "t": 1798698181.4699676
+  },
+  {
+   "tk": [
+    "1",
+    "bank",
+    "come",
+    "effect",
+    "january",
+    "nbfc",
+    "regulation",
+    "reserve",
+    "rule"
+   ],
+   "t": 1798698237.7253752,
+   "o": 3
+  },
+  {
+   "tk": [
+    "1",
+    "25000",
+    "chang",
+    "compensation",
+    "fraud",
+    "jan",
+    "rule",
+    "sim",
+    "whatsapp"
+   ],
+   "t": 1798698237.7253752,
+   "o": 3
+  },
+  {
+   "tk": [
+    "2027",
+    "bank",
+    "card",
+    "chang",
+    "credit",
+    "digital",
+    "fraud",
+    "gst",
+    "income",
+    "major",
+    "payment",
+    "protection",
+    "rule",
+    "tax",
+    "usher"
+   ],
+   "t": 1798698237.7253752,
+   "o": 3
   }
  ],
  "drafts": [
@@ -2535,7 +2632,7 @@
    "id": "5b840883b7",
    "v": 4,
    "t": 1798679838.390506,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "The Hans India",
@@ -2743,6 +2840,70 @@
    "image": "posts/2026-12-31/dd90441322.jpg",
    "why": [],
    "msg": 67
+  },
+  {
+   "id": "28ba95071b",
+   "v": 4,
+   "t": 1798698181.4699817,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "DT Next",
+     "The Hindu",
+     "Hindustan Times"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Tamil Nadu declares state drought and gives five year loan break",
+    "highlight": [
+     "state drought",
+     "five year",
+     "loan break"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Tamil Nadu has declared a drought across all districts in the state.\n\nFarmers affected by the dry spell will get a loan repayment extension of up to five years.",
+    "button": "caption",
+    "hashtags": [
+     "#TamilNadu",
+     "#Drought",
+     "#Farmers",
+     "#TamilNews",
+     "#India"
+    ],
+    "photo_search": [
+     "dry paddy field India",
+     "cracked dry lake bed",
+     "farmer Tamil Nadu"
+    ],
+    "category": "safety",
+    "character": "cloud",
+    "mood": "sad",
+    "effect": "none",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "DT Next",
+     "The Hindu",
+     "Hindustan Times"
+    ],
+    "look": {
+     "character": null,
+     "object": "cloud"
+    }
+   },
+   "caption": "Tamil Nadu has declared a drought across all districts in the state.\n\nFarmers affected by the dry spell will get a loan repayment extension of up to five years.\n\n#TamilNadu #Drought #Farmers #TamilNews #India\n\nSources: DT Next, The Hindu, Hindustan Times",
+   "links": [
+    "https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-hit-farmers-to-get-loan-reprieve-repayment-extended-up-to-five-years",
+    "https://www.thehindu.com/opinion/editorial/caught-in-drought-on-tamil-nadus-declaration-of-statewide-drought/article71873190.ece",
+    "https://www.hindustantimes.com/india-news/tamil-nadu-declares-drought-in-all-38-districts-cm-vijay-announces-rs-6-000-crore-relief-package-101798526413988.html"
+   ],
+   "image": "posts/2026-12-31/28ba95071b.jpg",
+   "why": [],
+   "ask": 69
   }
  ],
  "posted": [
@@ -2818,7 +2979,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 38
+  "2026-12-31": 45
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -2942,7 +3103,7 @@
   "2026-12-30": 2
  },
  "nophoto": {
-  "2026-12-31": 1
+  "2026-12-31": 2
  },
  "tr_ai": {
   "2026-12-31": 3
@@ -3563,6 +3724,14 @@
      "https://www.thehansindia.com/news/cities/amaravati/government-steps-in-to-stabilise-tomato-onion-prices-1157786"
     ],
     1798697496.862316
+   ],
+   [
+    [
+     "https://www.freepressjournal.in/business/india-ushers-in-2027-with-major-changes-to-banking-digital-payments-fraud-protection-income-tax-gst-and-credit-card-rules",
+     "https://telanganatoday.com/from-rs-25-000-fraud-compensation-to-whatsapp-sim-rule-what-changes-from-jan-1",
+     "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html"
+    ],
+    1798698083.8757548
    ]
   ],
   "stars": {
@@ -10302,11 +10471,27 @@
    "https://www.freepressjournal.in/business/hindustan-copper-shares-surge-10-hindalco-gains-5-as-donald-trump-announces-15-tariff-on-refined-copper-imports https://www.deccanherald.com/india/karnataka/gold-in-chitradurga-copper-in-hassan-karnatakas-new-mining-push-4272986": 1798697501.9188724,
    "https://www.freepressjournal.in/business/hindustan-copper-shares-surge-10-hindalco-gains-5-as-donald-trump-announces-15-tariff-on-refined-copper-imports https://www.freepressjournal.in/business/rupee-slips-14-paise-to-9385-against-us-dollar-year-end-blues-deepen-as-crude-oil-prices-surge": 1798697501.9188724,
    "https://www.freepressjournal.in/business/hindustan-copper-shares-surge-10-hindalco-gains-5-as-donald-trump-announces-15-tariff-on-refined-copper-imports https://india.mongabay.com/2026/12/india-tightens-animal-import-rules-under-cites-but-questions-over-past-acquisitions-remain/": 1798697501.9188724,
-   "https://www.freepressjournal.in/business/hindustan-copper-shares-surge-10-hindalco-gains-5-as-donald-trump-announces-15-tariff-on-refined-copper-imports https://tamil.oneindia.com/news/international/russia-respiratory-infections-surge-1-1-million-cases-in-a-week-hundreds-of-schools-shut-857241.html": 1798697501.9188724
+   "https://www.freepressjournal.in/business/hindustan-copper-shares-surge-10-hindalco-gains-5-as-donald-trump-announces-15-tariff-on-refined-copper-imports https://tamil.oneindia.com/news/international/russia-respiratory-infections-surge-1-1-million-cases-in-a-week-hundreds-of-schools-shut-857241.html": 1798697501.9188724,
+   "https://www.ndtv.com/education/jee-main-2027-city-slip-live-updates-engineering-exam-centre-district-to-be-announced-today-check-next-steps-12528519#publisher=newsstand https://www.dtnext.in/news/world/india-highlights-seafarer-safety-global-south-concerns-at-un-in-2026": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-battles-269-lakh-spam-complaints-in-seven-months-telecom-operators-disconnect-67561-resources https://www.oneindia.com/india/j-k-avalanche-death-toll-reaches-25-seven-more-bodies-recovered-including-7-year-old-girl-8303897.html": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-battles-269-lakh-spam-complaints-in-seven-months-telecom-operators-disconnect-67561-resources https://www.siasat.com/hyderabad-scribe-goes-missing-complaint-filed-3611008/": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-battles-269-lakh-spam-complaints-in-seven-months-telecom-operators-disconnect-67561-resources https://www.ndtv.com/world-news/rio-de-janeiro-residents-face-scorching-heat-and-power-cuts-in-lead-up-to-new-years-eve-festivities-12532767#publisher=newsstand": 1798698083.8757548,
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579": 1798698083.8757548,
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.thehansindia.com/news/cities/hyderabad/rats-flies-cat-found-amid-filthy-conditions-at-uppal-bakery-1157872": 1798698083.8757548,
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.freepressjournal.in/bhopal/mp-introduces-home-examination-facility-for-class-9-and-11-students-with-severe-disabilities-in-landmark-inclusive-education-initiative": 1798698083.8757548,
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.freepressjournal.in/world/cia-intelligence-report-disputes-donald-trumps-cuba-drone-threat-claims-finds-weapons-lacked-range-to-strike-us-mainland": 1798698083.8757548,
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.deccanherald.com/entertainment/at-65-deepak-tijori-finds-love-again-announces-second-marriage-to-mandeep-kaur-sandhu-4273116": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-ushers-in-2027-with-major-changes-to-banking-digital-payments-fraud-protection-income-tax-gst-and-credit-card-rules https://telanganatoday.com/from-rs-25-000-fraud-compensation-to-whatsapp-sim-rule-what-changes-from-jan-1": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-ushers-in-2027-with-major-changes-to-banking-digital-payments-fraud-protection-income-tax-gst-and-credit-card-rules https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-ushers-in-2027-with-major-changes-to-banking-digital-payments-fraud-protection-income-tax-gst-and-credit-card-rules https://www.goodnewsnetwork.org/man-seeks-to-thank-the-vietnamese-kids-who-mailed-his-father-wartime-christmas-cards/": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-ushers-in-2027-with-major-changes-to-banking-digital-payments-fraud-protection-income-tax-gst-and-credit-card-rules https://www.thehansindia.com/news/cities/tirupathi/svims-plans-major-expansion-of-surgical-icu-and-outpatient-facilities-1157807": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-ushers-in-2027-with-major-changes-to-banking-digital-payments-fraud-protection-income-tax-gst-and-credit-card-rules https://www.siasat.com/telangana-govt-opposes-shailimas-arrest-protection-plea-in-high-court-3611026/": 1798698083.8757548,
+   "https://www.freepressjournal.in/business/india-ushers-in-2027-with-major-changes-to-banking-digital-payments-fraud-protection-income-tax-gst-and-credit-card-rules https://phys.org/news/2026-12-cell-links-mitochondrial-gene.html": 1798698083.8757548,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.freepressjournal.in/indore/mp-cold-wave-alert-extreme-cold-can-cause-gangrene-and-turn-skin-black-indore-health-department-issues-advisory": 1798698083.8757548
   }
  },
  "desk_ai": {
-  "2026-12-31": 25
+  "2026-12-31": 26
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -10476,6 +10661,39 @@
   },
   "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs": {
    "t": 1798689085.4863913,
+   "n": 1,
+   "items": []
+  },
+  "https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-hit-farmers-to-get-loan-reprieve-repayment-extended-up-to-five-years": {
+   "t": 1798698085.022806,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "The Hindu",
+     "base": 0,
+     "title": "Caught in drought : On Tamil Nadu declaration of Statewide drought",
+     "en": "Caught in drought : On Tamil Nadu declaration of Statewide drought",
+     "link": "https://www.thehindu.com/opinion/editorial/caught-in-drought-on-tamil-nadus-declaration-of-statewide-drought/article71873190.ece",
+     "ts": 1798659000,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "Hindustan Times",
+     "base": 0,
+     "title": "Tamil Nadu declares drought in all 38 districts , CM Vijay announces ₹6 , 000 crore relief package",
+     "en": "Tamil Nadu declares drought in all 38 districts , CM Vijay announces ₹6 , 000 crore relief package",
+     "link": "https://www.hindustantimes.com/india-news/tamil-nadu-declares-drought-in-all-38-districts-cm-vijay-announces-rs-6-000-crore-relief-package-101798526413988.html",
+     "ts": 1798528500,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
+  },
+  "https://www.dailythanthi.com/news/world/scientists-create-wooden-jewellery-that-glows-without-electricity-using-fungi": {
+   "t": 1798698085.022806,
    "n": 1,
    "items": []
   }
