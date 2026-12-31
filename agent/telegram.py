@@ -1,5 +1,6 @@
 """Your phone remote. Only YOUR chat id is obeyed."""
 import os, json, time, requests
+from pathlib import Path
 from . import config as C
 def quoted(m):
     r=m.get("reply_to_message") or {}; return " ".join((r.get("text") or r.get("caption") or "").split())[:300]
@@ -12,7 +13,7 @@ def keys(d):
     if d.get("link"): return [[{"text":"✅ Posted. See it on Instagram","url":d["link"]}]]
     return [[b("✅ Post","ok"),b("❌ Skip","no")]] if st in("waiting","unsent","needphoto","new") else []
 class Phone:
-    def __init__(s): s.to={}; s.t=os.getenv("TELEGRAM_TOKEN"); s.me=str(os.getenv("TELEGRAM_CHAT_ID",""))
+    def __init__(s): s.to={}; s.full={}; s.t=os.getenv("TELEGRAM_TOKEN"); s.me=str(os.getenv("TELEGRAM_CHAT_ID",""))
     @property
     def on(s): return bool(s.t and s.me)
     def _c(s,m,files=None,**d):
@@ -35,20 +36,32 @@ class Phone:
     def draft(s,d,path,why):
         if not s.on: return None
         kb={"inline_keyboard":keys(dict(d,status="waiting"))}
-        with open(path,"rb") as f: r=s._c("sendPhoto",files={"photo":f},chat_id=s.me,caption=f"{why}\n\n{d['caption']}" if len(why)+len(d["caption"])<1000 else why[:1000],reply_markup=json.dumps(kb))
-        if r and len(why)+len(d["caption"])>=1000: s._c("sendMessage",chat_id=s.me,text="Caption:\n\n"+d["caption"][:3900])      # too long to sit under a picture
+        if d.get("images"): r=s.album(d,path,why,kb)
+        else:
+          with open(path,"rb") as f: r=s._c("sendPhoto",files={"photo":f},chat_id=s.me,caption=f"{why}\n\n{d['caption']}" if len(why)+len(d["caption"])<1000 else why[:1000],reply_markup=json.dumps(kb))
+        if r and not d.get("images") and len(why)+len(d["caption"])>=1000: s._c("sendMessage",chat_id=s.me,text="Caption:\n\n"+d["caption"][:3900])      # too long to sit under a picture
         src=list(dict.fromkeys(x.split("#")[0] for x in d["links"]))[:3]
         if r: s._c("sendMessage",chat_id=s.me,text=("Read the source first:\n"+"\n".join(src)+"\n\n" if src else "")+"No answer after you tap? I was asleep. Reply to the picture with the word post or skip, that always reaches me. Want something changed? Reply with what to change.",disable_web_page_preview="true")
         return r
+    def album(s,d,path,why,kb):
+        """A swipe post: all pictures together, then one message with the caption and the two buttons (Telegram allows no buttons on an album)."""
+        fs={f"p{n}":open(Path(path).with_name(Path(i).name),"rb") for n,i in enumerate(d["images"][:10])}
+        try: got=s._c("sendMediaGroup",files=fs,chat_id=s.me,media=json.dumps([{"type":"photo","media":"attach://"+k} for k in fs]))
+        finally: [f.close() for f in fs.values()]
+        if not got: return None
+        r=s._c("sendMessage",chat_id=s.me,text=f"🖼 One post with {len(fs)} pictures\n{why}\n\n{d['caption']}"[:4000],reply_markup=json.dumps(kb),disable_web_page_preview="true")
+        return dict(r,album=[m["message_id"] for m in got if isinstance(m,dict)]) if isinstance(r,dict) else r
     def mark(s,d):
         """Shows his choice on the buttons under the picture."""
         if s.on and isinstance(d.get("msg"),int): s._c("editMessageReplyMarkup",chat_id=s.me,message_id=d["msg"],reply_markup=json.dumps({"inline_keyboard":keys(d)}))
     def ask(s,text):
         """Sends a question and returns its message number, so his answer can be matched to it."""
         r=s._c("sendMessage",chat_id=s.me,text=text[:4000]) if s.on else None; return r.get("message_id") if isinstance(r,dict) else None
-    def handover(s,path,caption):
+    def handover(s,path,caption,more=()):
         """For posting by hand: the full-quality picture as a file, then the caption alone, ready to copy."""
-        with open(path,"rb") as f: r=s._c("sendDocument",files={"document":("ennavishayam.jpg",f,"image/jpeg")},chat_id=s.me,caption="1. Save this picture to your phone. 2. Copy the whole next message as the caption.")
+        with open(path,"rb") as f: r=s._c("sendDocument",files={"document":("ennavishayam.jpg",f,"image/jpeg")},chat_id=s.me,caption="1. Save this picture to your phone. 2. Copy the whole next message as the caption." if not more else f"1. Save these {len(more)+1} pictures in this order. 2. Copy the last message as the caption.")
+        for n,x in enumerate(more,2):
+            with open(x,"rb") as f: s._c("sendDocument",files={"document":(f"ennavishayam-{n}.jpg",f,"image/jpeg")},chat_id=s.me)
         s._c("sendMessage",chat_id=s.me,text=caption[:4000],disable_web_page_preview="true"); return r
     def fetch(s,file_id):
         """The photo he sent, as bytes. None if it can't be read."""
@@ -74,6 +87,8 @@ class Phone:
             elif m and str(m.get("from",{}).get("id"))==s.me and m.get("text","").strip():
                 x=m["text"].strip(); w=WORDS.get(x.lower().replace("’","'").strip(" .!✅❌"))
                 if w: ev.append(f"word:{w}:{(m.get('reply_to_message') or {}).get('message_id','')}"); continue      # a written answer is kept for 24 hours, a tap only 150 seconds
-                ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+(f"[he is replying to this message: {quoted(m)}] " if quoted(m) else "")+x)
+                r=m.get("reply_to_message") or {}; mine=(r.get("text") or r.get("caption") or "") if str((r.get("from") or {}).get("id"))==s.me else ""      # he points at something he wrote himself
+                ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+(f"[he is replying to {'his own earlier' if mine else 'this'} message: {quoted(m)}] " if quoted(m) else "")+x)
+                if mine: s.full[ev[-1]]=mine
                 s.to[ev[-1]]=(m.get("reply_to_message") or {}).get("message_id")      # which post he means
         return ev,offset

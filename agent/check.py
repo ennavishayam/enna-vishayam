@@ -7,6 +7,8 @@ class Quiet:
     on=True
     def say(s,t): print("would say:",t[:200])
     def ask(s,t): print("would ask for a photo:",t[:160]); return 1
+    def draft(s,d,path,why): print("DRAFT:",why,"\n",d["caption"]); return dict(message_id=1)
+    def mark(s,d): pass
 class Notes: cands=[]
 SAMPLES=[dict(category="safety",headline="That call from your bank asking for an OTP is a scam",highlight=["your bank","scam"],impact="Never share an OTP on a call. Dial 1930 if you lost money.",caption="Banks never ask for a one-time password on a phone call. If a caller hurries you, hang up and dial the number printed on your card."),
  dict(category="money",headline="Why gold gets costly every wedding season",highlight=["gold gets costly"],impact="",caption="Jewellers buy more gold before the wedding months, so the price often moves up when demand is high."),
@@ -21,6 +23,24 @@ def wishes():
     p=dict(REAL[1],headline="Electric autos cost less to run than CNG ones",highlight=["Electric autos","less to run"],hashtags=["#Auto","#Electric","#Chennai","#EV","#India"],sources=["sample"],button="caption",impact="Your next auto ride may be quieter.",figure="",figure_label="",look={},risk="low",caption="Electric three-wheelers are becoming common in Indian cities. Drivers say they cost less to run than CNG ones, because charging is cheaper than fuel. Many drivers charge at home overnight and drive through the day.")
     for w in WISHES:
         new,do,msg=edit.change(p,w,[],lambda:None,"a real photo: auto rickshaw, with a sticker"); print("WISH:",w,"|",msg,"|",do,"|",{k:new[k] for k in edit.KEYS if new[k]!=p.get(k)} if new else None)
+INFO="""Give this as a series post. Pongal is the harvest festival of Tamil Nadu and it runs for four days in the middle of January. The first day is Bhogi, when people throw out old things and clean the house. The second day is Thai Pongal, when rice is boiled with milk and jaggery in a new pot until it spills over, and it is offered to the sun. The third day is Mattu Pongal, for cows and bulls, their horns are painted and they get garlands. Jallikattu is held around this day in places like Alanganallur near Madurai. The fourth day is Kaanum Pongal, when families go out together, and in Chennai many go to Marina Beach."""
+def swipe(out):
+    """Series posts with today's real news, the real AI and real photos: one the bot plans itself, then "only 4", then one from his own words."""
+    s=M.load(); s.update(drafts=[],nophoto={}); s.setdefault("prefs",{}); ph=Quiet(); count=lambda:None
+    def keep(name):
+        d=s["drafts"][-1]; print(name,len(d.get("images",[])),"pictures")
+        for x in d["story"].get("slides") or []: print("  *",x["figure"],"|",x["big"],"|",x["more"],"|",(x.get("photo") or {}).get("title"),x.get("deco"))
+        print("  last:",d["story"].get("impact") or d["story"].get("points"))
+        for n,i in enumerate(d.get("images") or [d["image"]],1): shutil.copy(M.ROOT/i,out/f"{name}-{n}.jpg")
+        return d
+    cs=[c for c in news.group(news.usable(news.fetch()[0])) if news.ready(c) and not news.sensitive(news.titles(c))]; cs.sort(key=lambda c:-min(12000,sum(len(i["text"][:3800]) for i in c["items"])))
+    for c in cs[:8]:
+        p,why=M.writer.write(c,count); print("SERIES?",c["title"][:80],"|",why or p.get("series"))
+        if p and M.draw(s,ph,c,p,count,True,-1) and s["drafts"][-1].get("images"):
+            d=keep("series"); d["status"]="waiting"; M.rework(s,ph,"make it only 4 slides"); keep("only4"); break
+    M.info(s,ph,INFO,-1); keep("own")
+    for f in {(M.ROOT/d["image"]).parent for d in s["drafts"]}:
+        for d in s["drafts"]: [x.unlink() for x in f.glob(M.Path(d["image"]).stem+"*")]
 def real(out):
     """Cut-outs and stickers on real free photos. Samples only, never posted."""
     import tempfile; from pathlib import Path
@@ -46,7 +66,7 @@ def samples(out):
             y=M.cut.sticker(q); y and r.shot(M.real_html(q,f,(.5,.45),C.HANDLE,sticker=y),out/f"sticker{i}.jpg")
 def main():
     out=M.ROOT/"posts"/"check"; shutil.rmtree(out,ignore_errors=True); out.mkdir(parents=True)
-    if aipic.on() and os.getenv("PICTURES_ONLY")=="true": wishes(); real(out); samples(out); M.push("rehearsal"); return
+    if aipic.on() and os.getenv("PICTURES_ONLY")=="true": {"wishes":lambda o:wishes(),"real":real,"samples":samples}.get(os.getenv("ONLY",""),swipe)(out); M.push("rehearsal"); return
     s=M.load(); s.update(seen=[],drafts=[],desk=dict(t=0,same=[],stars={},old={},n=0),found={},ai={},nophoto={}); s.setdefault("prefs",{})
     C.NEW_DRAFTS_PER_RUN,C.TRIES_PER_RUN,C.LOOKUPS_PER_RUN,C.ASK_PHOTO_PER_DAY=4,12,2,9
     b=io.StringIO()

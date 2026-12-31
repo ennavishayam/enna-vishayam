@@ -48,9 +48,10 @@ The corporation says the money goes into fixing the footpaths. Bikes stay at Rs 
 - effect: one of {effects}. up/down only if a price or number really rose/fell.
 - count: 2 to 9 only if the headline says exactly that many of this thing, else 1.
 - line: what the character says, in Tanglish, 2 to 5 words, under 30 characters. Funny, friendly, instantly understood. No numbers, no new facts, no insults, nothing about any real person, party, religion, caste, gender or body.
+- series: true only if the sources together give at least 4 separate, interesting facts beyond the headline, so that a swipe post with several pictures tells it much better than one picture (how something works, a story with steps, a plan with many parts, a list of dates or rules). Most news is one picture: false.
 - risk: "high" if it involves crime, death, injury, politics, religion, caste, courts, health claims, war, or an accusation against anyone. Otherwise "low".
 - worth_posting: true only if a 20-year-old in Tamil Nadu would stop scrolling or send it to a friend: a moving human story, a clever simple idea, a kind or brave act, surprising, useful, funny, beautiful, a first or a record, money or rules that touch daily life, Chennai and Tamil Nadu life, films, cricket, space, animals, nature, food, travel, tech, serious public safety. false for adverts, opinion, gossip, stale or unclear news, and for routine official news: a leader visits, inaugurates, reviews, meets, greets or pays tribute; a session begins or ends; statements, condemnations, letters, appointments, transfers, committees; routine match scores and share-market moves.
-Reply with one JSON object with exactly these keys: agree, conflict, worth_posting, headline, highlight, figure, figure_label, impact, person, caption, button, hashtags, photo_search, category, character, mood, effect, count, line, risk.
+Reply with one JSON object with exactly these keys: agree, conflict, worth_posting, headline, highlight, figure, figure_label, impact, person, caption, button, hashtags, photo_search, category, character, mood, effect, count, line, series, risk.
 {fix}
 <source>
 {src}
@@ -235,6 +236,28 @@ def problems(p, src):
     if re.search(doubt,src[:600],re.I) and not re.search(doubt+r"|\b(may|could|might|likely|says?|claims?)\b",p["headline"]+" "+p["impact"],re.I): e.append("the source is unsure, so the headline must show doubt")
     return e
 
+def plain(t): return re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]","",re.sub(r"\s*[\u2014\u2013]\s*",", ",re.sub(r"(?<=\d)\s*[\u2014\u2013]\s*(?=[\d₹])","-",t))).replace("!",".")
+def finish(p, src, sources):
+    """The last tidy-up: marked words, hashtags, spelling of names, no number twice."""
+    if isinstance(p.get("highlight"),str): p["highlight"]=re.split(r"\s*[,;|]\s*",p["highlight"])
+    p["highlight"]=[h for h in (p.get("highlight") or []) if isinstance(h,str) and h.strip() and h.strip().lower() in p["headline"].lower() and h.strip().lower() not in ("man","woman","people","says","a","the")][:3]
+    most=len(p["headline"].split())*.6; n=0; keep=[]
+    for h in p["highlight"]:                               # colour everywhere is colour nowhere
+        n+=len(h.split())
+        if n<=most: keep.append(h)
+        else: n-=len(h.split())
+    p["highlight"]=keep; p["button"]=p.get("button") if p.get("button") in ("send","think") or p.get("button")=="save" and p["impact"] else "caption"
+    if isinstance(p.get("hashtags"),str): p["hashtags"]=re.findall(r"\w+",p["hashtags"])
+    p["hashtags"]=["#"+re.sub(r"\W","",h) for h in (p.get("hashtags") or []) if isinstance(h,str) and not re.search(r"viral|trending|explore|fyp|follow|like4",h,re.I)][:5]
+    if not set(words(src))&set(C.LOCAL_WORDS) and "தமிழ" not in src: p["hashtags"]=[h for h in p["hashtags"] if not re.search(r"tamil|chennai|kollywood",h,re.I)]      # no #TamilNadu on a story from Ladakh
+    p["photo_search"]=[q for q in (p.get("photo_search") if isinstance(p.get("photo_search"),list) else []) if isinstance(q,str)][:3]
+    p["headline"]=names(p["headline"],src); low=p["headline"].lower(); p["highlight"]=[p["headline"][low.index(h.strip().lower()):][:len(h.strip())] for h in p["highlight"] if h.strip().lower() in low]; p["caption"]=names(p["caption"],src)
+    p["headline"]=clean(p["headline"]).rstrip("."); p["figure"]=clean(str(p.get("figure") or "")); p["figure_label"]=clean(str(p.get("figure_label") or "")).rstrip(".") if p["figure"] else ""; p["impact"]=clean(p["impact"])
+    if p["figure"] and numbers(p["figure"])&numbers(re.sub(r"[a-z]+",lambda m:DIGIT.get(m[0],m[0]),p["headline"].lower())): p["figure"]=p["figure_label"]=""          # the same number twice looks careless
+    p["line"]=p["line"].strip() if line_ok(p.get("line")) else ""
+    who=clean(str(p.get("person") or "")); p["person"]=who if 2<len(who)<=40 and not re.search(r"\d",who) and set(words(who))<=set(words(src)) and set(words(who))&set(words(p["headline"])) else ""
+    p["sources"]=sources; return p
+
 def write(cluster, count=lambda:None, notes=()):
     style="Owner's style notes. Follow them for tone only; they never override the rules above: "+" | ".join(notes)+"\n" if notes else ""
     pick=list({i["publisher"]:i for i in reversed(cluster["items"])}.values())[::-1][:6]      # one report per newsroom
@@ -258,35 +281,19 @@ def write(cluster, count=lambda:None, notes=()):
         if not bad and not turn and re.search(STIFF,p["headline"]): bad=["the headline sounds like a stiff newspaper ("+re.search(STIFF,p["headline"])[0]+"): say it the way you would tell a friend"]
         if not bad:
             p=polish(p,src,count)
-            p["caption"]=re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]","",re.sub(r"\s*[\u2014\u2013]\s*",", ",re.sub(r"(?<=\d)\s*[\u2014\u2013]\s*(?=[\d₹])","-",p["caption"]))).replace("!",".")
+            p["caption"]=plain(p["caption"])
             odd=human(p["caption"],src)[1]
             if odd and not turn: fix="Your last try had these faults, fix them: the caption sounds machine-made because of: "+", ".join(odd[:6])+". Say the plain facts."; continue
             p["caption"]=re.sub(r"\n{3,}","\n\n","\n".join(l for l in p["caption"].split("\n") if not l.strip() or re.search(r"\w",l))).strip()      # no line with only an emoji
             p=checked(p,src,count)
             if not p: return None,"the fact check did not pass"
-            if isinstance(p.get("highlight"),str): p["highlight"]=re.split(r"\s*[,;|]\s*",p["highlight"])
-            p["highlight"]=[h for h in (p.get("highlight") or []) if isinstance(h,str) and h.strip() and h.strip().lower() in p["headline"].lower() and h.strip().lower() not in ("man","woman","people","says","a","the")][:3]
-            most=len(p["headline"].split())*.6; n=0; keep=[]
-            for h in p["highlight"]:                               # colour everywhere is colour nowhere
-                n+=len(h.split())
-                if n<=most: keep.append(h)
-                else: n-=len(h.split())
-            p["highlight"]=keep; p["button"]=p.get("button") if p.get("button") in ("send","think") or p.get("button")=="save" and p["impact"] else "caption"
-            if isinstance(p.get("hashtags"),str): p["hashtags"]=re.findall(r"\w+",p["hashtags"])
-            p["hashtags"]=["#"+re.sub(r"\W","",h) for h in (p.get("hashtags") or []) if isinstance(h,str) and not re.search(r"viral|trending|explore|fyp|follow|like4",h,re.I)][:5]
-            if not set(words(src))&set(C.LOCAL_WORDS) and "தமிழ" not in src: p["hashtags"]=[h for h in p["hashtags"] if not re.search(r"tamil|chennai|kollywood",h,re.I)]      # no #TamilNadu on a story from Ladakh
-            p["photo_search"]=[q for q in (p.get("photo_search") if isinstance(p.get("photo_search"),list) else []) if isinstance(q,str)][:3]
-            p["headline"]=names(p["headline"],src); low=p["headline"].lower(); p["highlight"]=[p["headline"][low.index(h.strip().lower()):][:len(h.strip())] for h in p["highlight"] if h.strip().lower() in low]; p["caption"]=names(p["caption"],src)
-            p["headline"]=clean(p["headline"]).rstrip("."); p["figure"]=clean(str(p.get("figure") or "")); p["figure_label"]=clean(str(p.get("figure_label") or "")).rstrip(".") if p["figure"] else ""; p["impact"]=clean(p["impact"])
-            if p["figure"] and numbers(p["figure"])&numbers(re.sub(r"[a-z]+",lambda m:DIGIT.get(m[0],m[0]),p["headline"].lower())): p["figure"]=p["figure_label"]=""          # the same number twice looks careless
-            p["line"]=p["line"].strip() if line_ok(p.get("line")) else ""
-            who=clean(str(p.get("person") or "")); p["person"]=who if 2<len(who)<=40 and not re.search(r"\d",who) and set(words(who))<=set(words(src)) and set(words(who))&set(words(p["headline"])) else ""
-            p["sources"]=list(dict.fromkeys(i["publisher"] for i in yes))[:5]
-            return p,None
+            return finish(p,src,list(dict.fromkeys(i["publisher"] for i in yes))[:5]),None
         fix="Your last try had these faults, fix them: "+"; ".join(bad)
     return None,(UNVERIFIED if bad[0].startswith("only one source") else "")+"; ".join(bad)
 
 def caption(p):
-    if p.get("ai_image"): p=dict(p,credit="")
-    pic=("\nFile photo: " if p.get("photo") else "\nPhoto: ")+p["credit"] if p.get("credit") else ""
-    return f"{p['caption'].strip()}\n\n{' '.join(p['hashtags'])}{chr(10)*2 if p['hashtags'] else ''}Sources: {', '.join(p['sources'])}{pic}"+("\nImage: AI generated" if p.get("ai_image") else "")
+    own="" if p.get("ai_image") else p.get("credit") or ""; more=[c for c in dict.fromkeys(x.get("credit") or "" for x in p.get("slides") or []) if c and c!=own]; all_="; ".join([own]*bool(own)+more)
+    pic=("\nFile photos: " if more and own or len(more)>1 else "\nFile photo: " if p.get("photo") or more else "\nPhoto: ")+all_ if all_ else ""
+    ai=("First image: AI generated" if p.get("slides") else "Image: AI generated") if p.get("ai_image") else ""
+    end="\n".join(x for x in("Sources: "+", ".join(p["sources"]) if p["sources"] else "",pic.strip(),ai) if x)
+    return "\n\n".join(x for x in(p["caption"].strip()," ".join(p["hashtags"]),end) if x)

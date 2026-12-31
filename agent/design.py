@@ -70,22 +70,25 @@ document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clien
 
 # ---------- the small button at the bottom: one short plain line that fits the story ----------
 _I=lambda d:f'<svg viewBox="0 0 24 24" width=30 height=30 fill=none stroke=currentColor stroke-width=2.3 stroke-linecap=round stroke-linejoin=round><path d="{d}"/></svg>'
-BUTTON={"caption":("Full story in caption",_I("M12 4v15M5.5 12.5 12 19l6.5-6.5")),"save":("Save this",_I("M6 3.5h12v17l-6-5-6 5z")),"send":("Send to a friend",_I("M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z")),"think":("What do you think?",_I("M4 5h16v11h-8.5L7 20v-4H4z"))}
+BUTTON={"swipe":("Swipe",_I("M4 12h15M12.5 5.5 19 12l-6.5 6.5")),"caption":("Full story in caption",_I("M12 4v15M5.5 12.5 12 19l6.5-6.5")),"save":("Save this",_I("M6 3.5h12v17l-6-5-6 5z")),"send":("Send to a friend",_I("M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z")),"think":("What do you think?",_I("M4 5h16v11h-8.5L7 20v-4H4z"))}
 def button(s,kind):
-    t,i=BUTTON[s.get("button") if s.get("button") in BUTTON and kind!="serious" else "caption"]; return f"<span class=bt>{t}{i}</span>"
+    t,i=BUTTON[s.get("button") if s.get("button") in BUTTON and (kind!="serious" or s["button"]=="swipe") else "caption"]; return f"<span class=bt>{t}{i}</span>"
 BT=".bt{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:700;letter-spacing:-.01em;padding:10px 20px 11px 24px;border-radius:40px;white-space:nowrap;text-shadow:none;background:%s;color:%s}.bt svg{flex:none}.wh{display:block;font-size:29px;font-weight:700;margin-bottom:9px}"
 
 # ---------- the main post: one real photo of the thing in the news ----------
 DEEP={"weather":("#0e3557","#134670","#071c30","#7fd0ff"),"safety":("#1d2438","#28324c","#10141f","#ff7a7a"),"jobs":("#0c4032","#11553f","#06241b","#ffd76a"),"health":("#54162a","#6b1d36","#2c0a15","#ffb0b8")}      # these topics had pale colours; over a photo the text is always white
+def tones(s):
+    """The colours of a post with a photo: top, middle, bottom, accent, and which set it is."""
+    k=s.get("look") or {}; cat=s.get("category") if s.get("category") in PALETTE else "india"
+    kind="serious" if k.get("tone")=="serious" else "tamilnadu" if k.get("tone")=="festive" else cat
+    return (*(DEEP[kind] if kind in DEEP else (lambda p:(p[0],p[1],p[2],p[4]))(SERIOUS if kind=="serious" else PALETTE[kind])),kind)
 def real_html(s, photo, focus=(.5,.4), handle="@ennavishayam", cut=None, low_edge=False, sticker=None, side=None):
     """Headline on top, the real photo big below it. The colour behind the headline comes from the photo itself.
     cut: the main thing without its background, shown large instead of the photo. sticker: one small one beside the photo."""
     b64=lambda f,t:f"data:image/{t};base64,"+base64.b64encode(Path(f).read_bytes()).decode()
     extra=(f'<div class=disc id=dc></div><div class=cb id=cb><img src="{b64(cut,"png")}"></div>' if cut else "")
     pin=f'<img class=st id=st src="{b64(sticker,"webp")}">' if sticker else ""; right=side!="left" if side else focus[0]<=.62
-    k=s.get("look") or {}; cat=s.get("category") if s.get("category") in PALETTE else "india"
-    kind="serious" if k.get("tone")=="serious" else "tamilnadu" if k.get("tone")=="festive" else cat
-    c0,c1,c2,num=DEEP[kind] if kind in DEEP else (lambda p:(p[0],p[1],p[2],p[4]))(SERIOUS if kind=="serious" else PALETTE[kind])
+    cat=s.get("category") if s.get("category") in PALETTE else "india"; c0,c1,c2,num,kind=tones(s)
     q=lambda t:html.escape((t or "").replace("'","’")); why=(s.get("impact") or "").strip(); fig=q(s.get("figure")); low=176 if why else 0
     src=f"data:image/jpeg;base64,{base64.b64encode(Path(photo).read_bytes()).decode()}"; pos=f"{focus[0]*100:.0f}% {focus[1]*100:.0f}%"
     return f"""<!doctype html><meta charset=utf-8><style>{_sch()}:root{{--i:url({src})}}*{{margin:0;box-sizing:border-box}}

@@ -1,7 +1,7 @@
 """One run = one round of work. A timer starts it every 10 minutes."""
 import json, os, re, subprocess, sys, time, datetime as dt, traceback
 from pathlib import Path
-from . import config as C, news, writer, look, photos, aipic, cut, edit, handoff, chat as talk
+from . import config as C, news, writer, look, photos, aipic, cut, edit, handoff, own, series, chat as talk
 from .design import Renderer, real_html, photo_html
 from .telegram import Phone
 from .instagram import Instagram, IGError, Unsure
@@ -62,13 +62,15 @@ def picture(s,ph,e):
     from PIL import Image, ImageOps
     import io, tempfile
     w=[d for d in s["drafts"] if d["status"] in("waiting","needphoto")]
-    d=next((d for d in w if e.get("to") and e["to"] in (d.get("msg"),d.get("ask"))),None) or (None if e.get("to") else next((d for d in reversed(w) if d.get("ask")),None))
+    d=next((d for d in w if e.get("to") and e["to"] in (d.get("msg"),d.get("ask"),*d.get("album",[]),*d.get("msgs",[]))),None) or (None if e.get("to") else next((d for d in reversed(w) if d.get("ask")),None))
     if not d: ph.say("Which story is this photo for? Please send it again as a reply to that draft. It must still be waiting for your OK."); return
     raw=ph.fetch(e["file"])
     try: im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw or b""))).convert("RGB")
     except Exception: ph.say("I couldn't open that photo. Please send it again as a normal photo."); return
     if min(im.size)<400: ph.say("That photo is too small and would look blurry. Please send a bigger one."); return
-    im.thumbnail((1800,1800)); p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); alone=re.search(CUT_WORDS,p["credit"]); p["credit"]=re.sub(CUT_WORDS,"",p["credit"]).strip(" ,.-"); p.pop("photo",None); p.pop("ai_image",None); art=ROOT/d["image"].replace(".jpg",".webp"); ob=(p.get("look") or {}).get("object")
+    im.thumbnail((1800,1800)); at=re.search(r"(?i)\b(?:slide|picture|page|photo)\s*(\d{1,2})\b",e.get("credit","")); at=int(at[1]) if at and d.get("images") else 1
+    if 1<at: slide_photo(s,ph,d,im,e,at); return
+    p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); alone=re.search(CUT_WORDS,p["credit"]); p["credit"]=re.sub(CUT_WORDS,"",p["credit"]).strip(" ,.-"); p.pop("photo",None); p.pop("ai_image",None); art=ROOT/d["image"].replace(".jpg",".webp"); ob=(p.get("look") or {}).get("object")
     if p.get("person") and ob=="candle" and not art.exists(): look.render({"object":"candle","count":1},art)
     with tempfile.TemporaryDirectory() as t:                                  # only the finished post is saved, not his original
         f=Path(t)/"p.jpg"; im.save(f,quality=92); got=None
@@ -81,8 +83,12 @@ def picture(s,ph,e):
             new=Path(t)/"n.jpg"
             if not r.shot(doc,new): ph.say("The headline doesn't fit with this photo. Please try another one."); return
             (ROOT/d["image"]).parent.mkdir(parents=True,exist_ok=True); (ROOT/d["image"]).write_bytes(new.read_bytes())
+            p["look"]=dict(p.get("look") or {},character=None,photo=True)
+            if d.get("images"):
+                q=dict(p,impact="",button="swipe"); old=again(p); swipe(s,ph,d,p,r,f,(.5,.35),real_html(q,f,(.5,.35),C.HANDLE,cut=Path(t)/"cut.png",low_edge=got[1]) if got else photo_html(q,f,None,C.HANDLE) if p.get("person") and im.height>=im.width*.95 else real_html(q,f,(.5,.35),C.HANDLE),t,counter(s),old)
     p["look"]=dict(p.get("look") or {},character=None,photo=True); p["src"]=dict(tg=e["file"]); p["focus"]=[.5,.35]; p["deco"]="cut" if got else ""; d["story"]=p; d["caption"]=writer.caption(p); d["status"]="waiting"
     send(ph,d,"With your photo."+(" I could not cut it out cleanly, so this is the normal version. A photo with one clear person or thing works best." if alone and not got else "")+("" if p["credit"] else " To add a photo credit, send the photo again with the photographer's or owner's name as its caption."),again=True)
+    if d.pop("want_slides",0): rework(s,ph,"make it a swipe post"+(f" with {d['n']} pictures" if d.get("n",0)>1 else ", you decide how many pictures"),d.get("msg"))
 
 def when(s):
     """In words: when an accepted post can go out."""
@@ -114,7 +120,7 @@ def decide(s,ph,d,ok):
 def send(ph,d,why,again=False):
     r=ph.draft(d,ROOT/d["image"],why)
     if not r: return False
-    if isinstance(r,dict): d["msg"]=r.get("message_id")
+    if isinstance(r,dict): d["msg"]=r.get("message_id"); d["album"]=r.get("album",[])
     who=d["story"].get("person")
     if who and not again: d["ask"]=ph.ask(f"📷 This story is about {who}. Send me a photo of {who} and I'll put it in the post. Use one you're allowed to use (a press photo from their team, or your own) and write the owner's name as its caption.\nHappy with the photo above? Just tap ✅.") or 1
     return True
@@ -131,26 +137,29 @@ def orders(s,ph,ch,wait=0):
         elif e=="/plan":
             p=talk.prefs(s); ph.say(f"Topics: {p['topics'] or 'normal'}\nFollowing: {', '.join(p['follow']) or '-'}\nMuted: {', '.join(p['mute']) or '-'}\nLooking for: {', '.join(w['q'] for w in p['wants']) or '-'}\nStyle notes: {' | '.join(p['notes']) or '-'}\nMax posts a day: {p['per_day'] or 'no limit'}, gap {p['gap']} min")
         elif e.startswith("pic:"): said=True; picture(s,ph,json.loads(e[4:]))
-        elif e.startswith("txt:") and handoff.links(re.sub(r"(?s)^\[he is replying to this message: .*?\] ","",e[4:])):      # news links: check them and make the post
-            l=handoff.links(re.sub(r"(?s)^\[he is replying to this message: .*?\] ","",e[4:])); s["asked"]=s.get("asked",[])+[dict(name="your message",links=l)]; said=True
+        elif e.startswith("txt:") and handoff.links(bare(e)) and (any(map(handoff.newsroom,handoff.links(bare(e)))) or len(handoff.LINK.sub("",bare(e)))<200):      # news links: check them and make the post
+            l=handoff.links(bare(e)); n=series.asked(handoff.LINK.sub(" ",bare(e))); s["asked"]=s.get("asked",[])+[dict(name="your message",links=l,**({"n":n} if n else {}))]; said=True
             ph.say(f"🔎 Got {len(l)} link{'s' if len(l)>1 else ''}. I'm checking the story now, give me a minute or two.")
         elif e.startswith("txt:"):
-            said=True; ch.edits=[]; reply(s,ph,ch,e[4:])
+            said=True; ch.edits=[]; ch.make=None; reply(s,ph,ch,e[4:]); t=bare(e); k=series.asked(t); full=getattr(ph,"full",{}).get(e,"")
+            if ch.make is None and not ch.edits and k and len(t)>180: ch.make=k                          # long facts and "as a series post": no doubt what he wants
+            if ch.make is not None: info(s,ph,max((full,t),key=len) if len(full)>60 or len(t)>=140 else next((x for x in reversed(getattr(ch,"texts",[])) if len(x)>=140),t),ch.make or k)
+            ch.texts=(getattr(ch,"texts",[])+[t])[-4:]
             for say in getattr(ch,"edits",[]): rework(s,ph,say,getattr(ph,"to",{}).get(e))
         elif e[:3] in("ok:","no:"):
             for d in [d for d in s["drafts"] if d["id"]==e[3:]][:1]: decide(s,ph,d,e[:2]=="ok")
         elif e.startswith("word:"):                         # he wrote post or skip
             _,w,to=e.split(":"); live=[d for d in s["drafts"] if d["status"]=="waiting"]
-            d=next((d for d in s["drafts"] if to and str(d.get("msg"))==to),None) or (live[0] if len(live)==1 and not to else None)
+            d=next((d for d in s["drafts"] if to and to in map(str,(d.get("msg"),*d.get("album",[])))),None) or (live[0] if len(live)==1 and not to else None)
             if d: decide(s,ph,d,w=="ok")
             else: ph.say("Which story? Please send that word as a reply to its picture.")
     return said
 
-def source_picture(ph,d):
-    """The photo behind a post, fetched again: from the photo library, his own message, or the AI picture we kept."""
+def source_picture(ph,k):
+    """The photo behind a post or a slide, fetched again: from the photo library, his own message, or the AI picture we kept."""
     from PIL import Image, ImageOps
     import io
-    k=d["story"].get("src") or {}
+    k=k or {}
     try:
         if k.get("url"): return photos.load(k["url"])
         if k.get("tg"): im=ImageOps.exif_transpose(Image.open(io.BytesIO(ph.fetch(k["tg"]) or b""))).convert("RGB"); im.thumbnail((1800,1800)); return im
@@ -158,22 +167,50 @@ def source_picture(ph,d):
     except Exception as e: print("edit: picture",type(e).__name__)
     return None
 
+def bare(e):
+    """His words alone, without the note which message he replied to."""
+    return re.sub(r"(?s)^\[he is replying to [^:\n]*: .*?\] ","",e[4:])
+def info(s,ph,text,n):
+    """He wrote the facts himself and wants a post, one picture or a series."""
+    ph.say("✍️ I'm making a post from your info. Give me a few minutes, I also look for news reports that confirm it.")
+    count=counter(s,limit=C.AI_CALLS_PER_DAY+C.AI_CALLS_ASKED)
+    try:
+        p,notes,find=own.write(text,count)
+        if not p: ph.say("✍️ "+notes); return
+        c,who=own.confirmed(p,find,count) if find else (None,[]); strict=p.pop("strict",False)
+        if c and (news.blocked(c) or any(news.disputed(k,facts(s,ph)) for k in c["tks"])): ph.say("✍️ I can't make this one. "+("A fact-checker says it is false or misleading." if not news.blocked(c) else "I never make posts on this kind of story.")); return
+        q=None
+        if c: q,why=writer.write(c,count,talk.prefs(s)["notes"]); print("own info: reports found,","used" if q else why)
+        if q: p,first=q,f"✍️ From your info. I found reports that confirm it, so I used their facts: {', '.join(q['sources'])}. Needs your OK"
+        elif strict: ph.say("✍️ This one needs proof before I make it, because it is about something serious or accuses somebody. Please send me 2 links from different newsrooms, and I'll make it from those."+(f" So far I found only {', '.join(who[:3])}." if who else "")); return
+        else:
+            if set(news.words(text))&set(C.BLOCKED): ph.say("✍️ I never make posts on this kind of story."); return
+            c=own.cluster(p,text); first="✍️ From your info only. ⚠️ "+(f"I found it only at {', '.join(who[:3])}" if who else "I found no news report that confirms it" if find else "I did not check it against other sources")+", so please make sure the facts are right"
+        k=len(s["drafts"]); d=draw(s,ph,c,p,count,True,n)
+    except writer.QuotaError: ph.say("⏳ The free AI is busy, so I could not make it. Please send me the info again in a while. I don't store your messages."); return
+    if not d:
+        if len(s["drafts"])==k: ph.say("✍️ I could not make a picture for this one: "+p["headline"])
+        return
+    if not q: edit.OWN[d["id"]]=text; d["links"]=[]; d["own_info"]=1
+    s["seen"].append(dict(tk=sorted(c["tk"]),t=time.time())); why=d["why"]+([] if q else notes)
+    d["status"]="waiting" if send(ph,d,first+(": "+"; ".join(why) if why else ".")) else "unsent"
+
 def rework(s,ph,say,to=None):
     """He wants something changed in a post: do it, check it, and send the new version with its buttons."""
     import tempfile
     live=[d for d in s["drafts"] if d["status"] in("waiting","approved","skipped","expired","needphoto")]
-    d=next((d for d in s["drafts"] if to and to in(d.get("msg"),d.get("ask"),*d.get("msgs",[]))),None) or (None if to else next((d for d in reversed(live) if d["status"]=="waiting"),None))
+    d=next((d for d in s["drafts"] if to and to in(d.get("msg"),d.get("ask"),*d.get("album",[]),*d.get("msgs",[]))),None) or (None if to else next((d for d in reversed(live) if d["status"]=="waiting"),None))
     if not d: ph.say("Which post should I change? Please write it as a reply to its picture."); return
     if d not in live: ph.say("That one is already on Instagram, and Instagram does not let me change it any more."); return
     was=d["status"]; p=json.loads(json.dumps(d["story"])); count=counter(s,limit=C.AI_CALLS_PER_DAY+C.AI_CALLS_ASKED)
-    try: new,do,msg=edit.change(p,say,d["links"],count,("AI-made" if p.get("ai_image") else "his own photo" if (p.get("src") or {}).get("tg") else "a real photo: "+str((p.get("photo") or {}).get("title","")))+", "+("shown without background" if p.get("deco")=="cut" else "with a sticker" if str(p.get("deco")).startswith("sticker") else "normal"))
+    try: new,do,msg=edit.change(p,say,d["links"],count,mine=edit.OWN.get(d["id"],""),pic=("AI-made" if p.get("ai_image") else "his own photo" if (p.get("src") or {}).get("tg") else "a real photo: "+str((p.get("photo") or {}).get("title","")))+", "+("shown without background" if p.get("deco")=="cut" else "with a sticker" if str(p.get("deco")).startswith("sticker") else "normal"))
     except writer.QuotaError as e: print("AI busy, edit:",e); ph.say("⏳ The free AI is busy, so I could not change it now. Please send your wish again in a few minutes."); return
     if not new: ph.say("✏️ "+msg); return
     focus=new.get("focus") or [.5,.4]; im=None; note=[]
     try:
         if do["picture"]=="new_photo" or (do["picture"]=="keep" and not new.get("src") and was!="needphoto"):
             if do["picture"]=="keep": note.append("I no longer had the old photo, so I took another one")
-            used=[(x["story"].get("photo") or {}).get("id") for x in s["posted"][-80:]+s["drafts"]]; got=photos.find(dict(new,photo_search=do["search"] or new.get("photo_search") or []),used,count)
+            used=used_photos(s); got=photos.find(dict(new,photo_search=do["search"] or new.get("photo_search") or []),used,count)
             if got: im,i=got; credited(new,i)
             else: note.append("I found no other free photo that fits")
         elif do["picture"]=="ai":
@@ -187,7 +224,7 @@ def rework(s,ph,say,to=None):
             focus=[.5,.45] if im else focus
         if do["picture"]=="new_photo" and im: focus=i["focus"]
     except writer.QuotaError: note.append("the free AI is busy, so the picture stayed the same")
-    im=im or source_picture(ph,d)
+    im=im or source_picture(ph,d["story"].get("src"))
     if im is None: ph.say("✏️ I could not get the picture for this one again. Please send me a photo as a reply to that post, then I can change it."); return
     want=do["style"]; was_cut=new.get("deco")=="cut"; person=new.get("person") and (new.get("look") or {}).get("photo") and im.height>=im.width*.95
     with tempfile.TemporaryDirectory() as t, Renderer() as r:
@@ -212,10 +249,51 @@ def rework(s,ph,say,to=None):
         if new.get("credit"): new["credit"]=re.sub(r"\((cropped|background removed)\)","(background removed)" if extra.get("cut") else "(cropped)",new["credit"])
         g=Path(t)/"p.jpg"; im.save(g,quality=92); out=Path(t)/"n.jpg"
         if not r.shot(photo_html(new,g,None,C.HANDLE) if person and not extra else real_html(new,g,focus,C.HANDLE,**extra),out): ph.say("✏️ The new text does not fit on the picture. Please ask for something shorter."); return
-        (ROOT/d["image"]).parent.mkdir(parents=True,exist_ok=True); (ROOT/d["image"]).write_bytes(out.read_bytes())
-    if isinstance(d.get("msg"),int): ph.mark(dict(d,status="expired")); d["msgs"]=(d.get("msgs",[])+[d["msg"]])[-6:]      # the old version loses its buttons
+        (ROOT/d["image"]).parent.mkdir(parents=True,exist_ok=True); (ROOT/d["image"]).write_bytes(out.read_bytes()); total=do.get("slides",0); has=bool(d.get("images")); old=again(new) if has else None
+        if total==1: single(d,new)
+        elif total or has:
+            if total or do.get("slides_wish"):
+                try: xs,pts=series.write(new,do["src"],count,max(0,total) or (len(d["images"]) if has and not total else 0),do.get("slides_wish",""),new.get("slides") if has else None) if do.get("src") else (None,None)
+                except writer.QuotaError: xs=pts=None; note.append("the free AI is busy, please ask for the slides again later")
+                else:
+                    if xs is None: note.append("the slides stayed the same, because I found no other checked facts for them" if has and do.get("src") else "I could not open the reports again, so I can't add facts" if not do.get("src") and not d.get("own_info") else "please send me your info again with the number of pictures, because I don't store your messages" if not do.get("src") else "the reports don't have enough separate facts for a swipe post")
+                    elif total>len(xs)+2: note.append(f"the reports have facts for only {len(xs)+2} pictures, so I made {len(xs)+2}")
+                if xs is not None: old=new.get("slides") if has else None; new["slides"]=xs; new["points"]=pts; has=True
+            q=dict(new,impact="",button="swipe")
+            if has and not swipe(s,ph,d,new,r,g,focus,photo_html(q,g,None,C.HANDLE) if person and not extra else real_html(q,g,focus,C.HANDLE,**extra),t,count,old): note.append("a slide text did not fit, so this is one picture")
+    if isinstance(d.get("msg"),int): ph.mark(dict(d,status="expired")); d["msgs"]=(d.get("msgs",[])+[d["msg"],*d.get("album",[])])[-40:]      # the old version loses its buttons
     new["focus"]=keep; d.update(story=new,caption=writer.caption(new),status="waiting",t=time.time())
     if send(ph,d,"✏️ "+msg+("\n⚠️ "+"; ".join(note)+"." if note else ""),again=True) is False: d["status"]="unsent"
+
+def used_photos(s):
+    """Photos of recent posts and drafts, the slides included, so none repeats."""
+    return [i for x in s["posted"][-80:]+s["drafts"] for i in [(x["story"].get("photo") or {}).get("id"),*[(y.get("photo") or {}).get("id") for y in x["story"].get("slides") or []]] if i]
+def single(d,p):
+    """Back to one picture."""
+    for i in d.pop("images",[]): (ROOT/i).unlink(missing_ok=True)
+    p.pop("slides",None); p.pop("points",None)
+def again(p):
+    """The same slides once more, each with the photo it had."""
+    old=json.loads(json.dumps(p.get("slides") or [])); p["slides"]=[dict(x,was=n,pic="keep",search=[]) for n,x in enumerate(old,1)]; return old
+def swipe(s,ph,d,p,r,f,focus,first,folder,count,old=None):
+    """Draws all pictures of a swipe post from the slides in p. False: a text did not fit, and the post stays one picture."""
+    have=series.gather(p,p["slides"],old,used_photos(s)+[(p.get("photo") or {}).get("id")],count,lambda k:source_picture(ph,k)); got=series.paint(r,p,first,f,focus,ROOT/d["image"],have,folder,count)
+    for x in p["slides"]: [x.pop(k,None) for k in("was","pic","search")]
+    if not got: single(d,p); return False
+    d["images"]=[g.relative_to(ROOT).as_posix() for g in got]; return True
+def slide_photo(s,ph,d,im,e,at):
+    """He sent a photo for one slide: "slide 3" in its caption."""
+    import tempfile
+    xs=d["story"].get("slides") or []
+    if not 2<=at<=len(xs)+1: ph.say(f"Picture {at} can't take a photo. This post has {len(xs)+2} pictures, and the photo can go on 1 to {len(xs)+1}."); return
+    p=json.loads(json.dumps(d["story"])); old=again(p); x=old[at-2]; who=re.sub(r"(?i)\b(slide|picture|page|photo)\s*\d{1,2}\b","",e.get("credit","")).strip(" ,.:-"); x.update(src=dict(tg=e["file"]),credit=who,photo=dict(id="",title="his photo"),focus=[.5,.4],deco=""); p["slides"][at-2]["figure"]=x["figure"]=""
+    back=source_picture(ph,p.get("src"))
+    if back is None: ph.say("I could not get the first picture again. Please send that photo once more too."); return
+    with tempfile.TemporaryDirectory() as t, Renderer() as r:
+        f=Path(t)/"p.jpg"; back.save(f,quality=92); first=ROOT/d["images"][0]; keep=first.read_bytes()
+        ok=swipe(s,ph,d,p,r,f,p.get("focus") or (.5,.4),real_html(dict(p,impact="",button="swipe"),f,p.get("focus") or (.5,.4),C.HANDLE),t,counter(s),old)
+        if ok: first.write_bytes(keep)                                      # the first picture stays exactly as it was
+    d["story"]=p; d["caption"]=writer.caption(p); d["status"]="waiting"; send(ph,d,f"With your photo on picture {at}."+("" if who else " To add a photo credit, write the owner's name next to \"slide "+str(at)+"\" in the caption."),again=True)
 
 def credited(p,info):
     """Writes down whose photo it is and where to get it again."""
@@ -223,11 +301,12 @@ def credited(p,info):
 
 def publish(s,d,ph,ig):
     if not ig.on:
-        d["status"]="handed"; ph.handover(ROOT/d["image"],d["caption"])
+        d["status"]="handed"; im=[ROOT/i for i in d.get("images") or [d["image"]]]; ph.handover(im[0],d["caption"],*([im[1:]] if im[1:] else []))
         s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],manual=True)); return
     d["status"]="publishing"; save(s); sha=push("ready "+d["id"])
     if not sha: d["status"]="approved"; d.pop("sure",None); ph.say("Can't post from a PC run: pictures need the GitHub link."); return
-    try: mid=ig.photo(url(ROOT/d["image"],sha),d["caption"],d["story"]["headline"]+". "+d["story"]["impact"],**({"ai":True} if d["story"].get("ai_image") else {}))
+    ai={"ai":True} if d["story"].get("ai_image") else {}
+    try: mid=ig.carousel([url(ROOT/i,sha) for i in d["images"]],d["caption"],series.alts(d["story"]),**ai) if d.get("images") else ig.photo(url(ROOT/d["image"],sha),d["caption"],d["story"]["headline"]+". "+d["story"]["impact"],**ai)
     except Unsure: d["status"]="unsure"; ph.say(f"⚠️ Not sure this went out, please check Instagram: {d['story']['headline']}"); mid=None
     except IGError as e: d["status"]="failed"; ph.say(f"❌ Instagram refused: {d['story']['headline']}\n{e}"); return
     else:
@@ -337,13 +416,15 @@ def dress(s,p,im,folder,count,focus=(.5,.4)):
     if not side: return {}                                            # it would hide the main thing
     p["deco"]="sticker:"+f.stem; return dict(sticker=f,side=side)
 
-def draw(s,ph,c,p,count,asked_for=False):
-    """Turns a checked story into a draft with its picture. None: no fitting photo (then he is asked for one)."""
+def draw(s,ph,c,p,count,asked_for=False,n=0):
+    """Turns a checked story into a draft with its picture. None: no fitting photo (then he is asked for one).
+    n: pictures he wants in the post, -1 = a swipe post of any length, 0 = decide yourself"""
+    wish=n; own=p.pop("series",None) is True
     day=nowist().date().isoformat()
     d=dict(id=c["id"],v=4,t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
     p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])
     if not p["look"]["character"]: p["line"]=""
-    used=[(x["story"].get("photo") or {}).get("id") for x in s["posted"][-80:]+s["drafts"]]
+    used=used_photos(s)
     got=None; scene=""; first=False
     def made(n=0):
         k=s.setdefault("cf",{}); u=dt.datetime.now(dt.timezone.utc).date().isoformat(); s["cf"]=k={u:k.get(u,0)+n}; return k[u]      # Cloudflare counts days in world time
@@ -357,7 +438,7 @@ def draw(s,ph,c,p,count,asked_for=False):
     if not got:                                    # every post needs a real photo: ask him for one, but not all day long
         asked=s.setdefault("nophoto",{}); n=asked.get(day,0); print("no fitting free photo:",c["title"])
         if (asked_for or n<C.ASK_PHOTO_PER_DAY) and ph.on:
-            s["nophoto"]={day:n+1}; d.update(status="needphoto",why=[]); d["ask"]=ph.ask(f"📷 Verified story, but I found no free photo that fits:\n\n{p['headline']}\n\nSend me a photo as a reply to this message and I'll make the post. Use one you're allowed to use, with the owner's name as its caption. If you don't want this story, ignore it.\n\nSources: {', '.join(p['sources'])}") or 1
+            s["nophoto"]={day:n+1}; d.update(status="needphoto",why=[],**({"want_slides":1,"n":n} if n not in(0,1) else {})); d["ask"]=ph.ask(f"📷 {'Verified story' if p['sources'] else 'Your story is ready'}, but I found no free photo that fits:\n\n{p['headline']}\n\nSend me a photo as a reply to this message and I'll make the post. Use one you're allowed to use, with the owner's name as its caption. If you don't want this story, ignore it."+("\n\nSources: "+', '.join(p['sources']) if p['sources'] else "")) or 1
             s["drafts"].append(d)
         return None
     im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]="AI" if p.get("ai_image") else f"{info['by']} / {info['lic']}"; p["credit"]="" if p.get("ai_image") else f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
@@ -371,8 +452,17 @@ def draw(s,ph,c,p,count,asked_for=False):
         f=Path(t)/"p.jpg"; im.save(f,quality=92); extra=dress(s,p,im,t,count,info["focus"])
         if extra.get("cut") and p["credit"]: p["credit"]=p["credit"].replace("(cropped)","(background removed)"); d["caption"]=writer.caption(p)
         if not r.shot(real_html(p,f,info["focus"],C.HANDLE,**extra),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); return None
-    flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
+        if n==0 and own and talk.prefs(s)["series"] and sum(1 for x in s["drafts"] if x.get("images") and x.get("own") and time.time()-x["t"]<86400)<C.SERIES_PER_DAY: n=-1; d["own"]=1
+        if n not in(0,1):
+            try:
+                xs,pts=series.write(p,series.source(c["items"],p["sources"]),count,max(0,n))
+                if xs is not None: p["slides"]=xs; p["points"]=pts; swipe(s,ph,d,p,r,f,info["focus"],real_html(dict(p,impact="",button="swipe"),f,info["focus"],C.HANDLE,**extra),t,count) and print("swipe post:",len(d["images"]),"pictures")
+            except writer.QuotaError as e: print("AI unavailable for the slides:",e)
+            except Exception as e: print("slides left out:",type(e).__name__,e); single(d,p)
+            d["caption"]=writer.caption(p)
+    flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"]+" "+" ".join(x["big"]+" "+x["more"] for x in p.get("slides") or []))
     d["why"]=["the picture is made by AI"] if p.get("ai_image") else []
+    if wish not in(0,1) and len(d.get("images",[]))<max(2,wish): d["why"].append(f"the reports have checked facts for only {len(d.get('images') or [1])} picture{'s' if d.get('images') else ''}, so I did not fill up the rest")
     if p["look"].get("object")=="gavel": p["person"]=""                 # never ask for a face in a crime or court story
     if p.get("person"): d["why"].append("about "+p["person"]+", you can add a photo")
     if p.pop("unchecked",None): d["why"].append("the fact check gave no answer, please read the caption carefully")
@@ -409,7 +499,7 @@ def find(s,ph,ch,make=True):
         if not p and why.startswith(writer.UNVERIFIED): mark["o"]=len(c["origins"])      # look again only when one more source reports it
         s["seen"]+=[dict(mark,tk=sorted(k)) for k in {frozenset(k) for k in c["tks"]}]
         if not p: print("skip:",c["title"],"|",why); continue
-        d=draw(s,ph,c,p,count)
+        d=draw(s,ph,c,p,count,n=talk.wanted(s,c))
         if d: made.append(d); talk.tidy(s,c)
     return made
 
@@ -494,7 +584,7 @@ def requests_(s,ph):
             else: ph.say("📥 The free AI stayed busy for too long, so I stopped trying. Please send it again later: "+c["title"])
             continue
         if not p: ph.say(f"📥 I didn't make this post: {c['title']}\nReason: {no.replace(writer.UNVERIFIED,'')}"); continue
-        n=len(s["drafts"]); d=draw(s,ph,c,p,count,True)
+        n=len(s["drafts"]); d=draw(s,ph,c,p,count,True,r.get("n",0))
         if not d:
             if len(s["drafts"])==n: ph.say("📥 The story is fine, but I could not make its picture: "+p["headline"])
             continue
@@ -510,7 +600,7 @@ def work(s,ph,ig,ch):
     release(s,ph,ig,ch)
     evening(s,ph,ig); weekly(s,ph,ch)
     for d in s["drafts"]:                                # a draft that never reached his phone: send it now
-        if d["status"]=="unsent" and d.get("v")==4 and ph.on and time.time()-d["t"]<C.DRAFT_EXPIRES_HOURS*3600 and (ROOT/d["image"]).exists() and send(ph,d,f"Verified by {', '.join(d['story']['sources'])}. Needs your OK."): d["status"]="waiting"
+        if d["status"]=="unsent" and d.get("v")==4 and ph.on and time.time()-d["t"]<C.DRAFT_EXPIRES_HOURS*3600 and (ROOT/d["image"]).exists() and send(ph,d,(f"Verified by {', '.join(d['story']['sources'])}" if d["story"]["sources"] else "From your own info only, please check the facts")+". Needs your OK."): d["status"]="waiting"
     requests_(s,ph)
     waiting=sum(d["status"] in("waiting","approved") for d in s["drafts"])
     why=slot(s)
