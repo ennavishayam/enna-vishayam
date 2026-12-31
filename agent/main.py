@@ -1,7 +1,7 @@
 """One run = one round of work. A timer starts it every 10 minutes."""
 import json, os, re, subprocess, sys, time, datetime as dt, traceback
 from pathlib import Path
-from . import config as C, news, writer, look, photos, aipic, handoff, chat as talk
+from . import config as C, news, writer, look, photos, aipic, cut, handoff, chat as talk
 from .design import Renderer, real_html, photo_html
 from .telegram import Phone
 from .instagram import Instagram, IGError, Unsure
@@ -56,6 +56,7 @@ def reply(s,ph,ch,text):
     try: ph.say(ch.talk(s,today(s),text,counter(s,"chat_ai",80)))
     except writer.QuotaError: ph.say("My free AI is busy right now, so I can't chat. Please try again in a while. /status, /stop and the buttons still work.")
 
+CUT_WORDS=r"(?i)\b(cut ?-?out|no background|remove (the )?background|without background|bg remove)\b"
 def picture(s,ph,e):
     """He sent a photo: put it in the draft he replied to, or the newest one that asked for a photo."""
     from PIL import Image, ImageOps
@@ -67,17 +68,21 @@ def picture(s,ph,e):
     try: im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw or b""))).convert("RGB")
     except Exception: ph.say("I couldn't open that photo. Please send it again as a normal photo."); return
     if min(im.size)<400: ph.say("That photo is too small and would look blurry. Please send a bigger one."); return
-    im.thumbnail((1800,1800)); p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); p.pop("photo",None); p.pop("ai_image",None); art=ROOT/d["image"].replace(".jpg",".webp"); ob=(p.get("look") or {}).get("object")
+    im.thumbnail((1800,1800)); p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); alone=re.search(CUT_WORDS,p["credit"]); p["credit"]=re.sub(CUT_WORDS,"",p["credit"]).strip(" ,.-"); p.pop("photo",None); p.pop("ai_image",None); art=ROOT/d["image"].replace(".jpg",".webp"); ob=(p.get("look") or {}).get("object")
     if p.get("person") and ob=="candle" and not art.exists(): look.render({"object":"candle","count":1},art)
     with tempfile.TemporaryDirectory() as t:                                  # only the finished post is saved, not his original
-        f=Path(t)/"p.jpg"; im.save(f,quality=92)
+        f=Path(t)/"p.jpg"; im.save(f,quality=92); got=None
+        if alone:                                                                  # he wrote "cut out" with the photo
+            try: got=cut.out(im)
+            except Exception as x: print("cut-out failed:",type(x).__name__,x)
+            if got: got[0].save(Path(t)/"cut.png")
         with Renderer() as r:
-            doc=photo_html(p,f,art if art.exists() else None,C.HANDLE) if p.get("person") and im.height>=im.width*.95 else real_html(p,f,(.5,.35),C.HANDLE)
+            doc=real_html(p,f,(.5,.35),C.HANDLE,cut=Path(t)/"cut.png",low_edge=got[1]) if got else photo_html(p,f,art if art.exists() else None,C.HANDLE) if p.get("person") and im.height>=im.width*.95 else real_html(p,f,(.5,.35),C.HANDLE)
             new=Path(t)/"n.jpg"
             if not r.shot(doc,new): ph.say("The headline doesn't fit with this photo. Please try another one."); return
             (ROOT/d["image"]).parent.mkdir(parents=True,exist_ok=True); (ROOT/d["image"]).write_bytes(new.read_bytes())
     p["look"]=dict(p.get("look") or {},character=None,photo=True); d["story"]=p; d["caption"]=writer.caption(p); d["status"]="waiting"
-    send(ph,d,"With your photo."+("" if p["credit"] else " To add a photo credit, send the photo again with the photographer's or owner's name as its caption."),again=True)
+    send(ph,d,"With your photo."+(" I could not cut it out cleanly, so this is the normal version. A photo with one clear person or thing works best." if alone and not got else "")+("" if p["credit"] else " To add a photo credit, send the photo again with the photographer's or owner's name as its caption."),again=True)
 
 def when(s):
     """In words: when an accepted post can go out."""
@@ -234,6 +239,24 @@ def second_source(s,cs,rank):
             v=f[l]=dict(t=now,n=(v or {}).get("n",0)+1,items=got); print("second source for:",c["title"][:80],"|",", ".join(i["publisher"] for i in got) or "none yet")
         if v and v["items"]: news.add(c,[dict(i) for i in v["items"]])
 
+def dress(s,p,im,folder,count):
+    """Now and then something special: the main thing without its background, or one small sticker. Never on serious news, never twice in a row.
+    -> extra settings for the design. Any trouble here simply gives the normal post."""
+    last=[x["story"].get("deco","") for x in sorted(s["posted"][-12:]+[d for d in s["drafts"] if d["status"] in("waiting","approved")],key=lambda x:x["t"])][-8:]; p["deco"]=""
+    if (p.get("look") or {}).get("tone") or str(p.get("risk","low")).lower()!="low": return {}
+    if not p.get("figure") and last[-1:]!=["cut"]:
+        try:
+            got=cut.out(im)
+            if got:
+                f=Path(folder)/"cut.png"; got[0].save(f)
+                if cut.good(p,got[0],count): p["deco"]="cut"; return dict(cut=f,low_edge=got[1])
+        except writer.QuotaError as e: print("AI unavailable for the cut-out:",e)
+        except Exception as e: print("cut-out left out:",type(e).__name__,e)
+    if any(last[-1:]) and last[-1]!="cut": return {}                 # the last one had a sticker
+    f=cut.sticker(p,[x[8:] for x in last if x.startswith("sticker:")])
+    if f: p["deco"]="sticker:"+f.stem; return dict(sticker=f)
+    return {}
+
 def draw(s,ph,c,p,count,asked_for=False):
     """Turns a checked story into a draft with its picture. None: no fitting photo (then he is asked for one)."""
     day=nowist().date().isoformat()
@@ -260,8 +283,9 @@ def draw(s,ph,c,p,count,asked_for=False):
     im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]="AI" if p.get("ai_image") else f"{info['by']} / {info['lic']}"; p["credit"]="" if p.get("ai_image") else f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
     import tempfile
     with tempfile.TemporaryDirectory() as t, Renderer() as r:
-        f=Path(t)/"p.jpg"; im.save(f,quality=92)
-        if not r.shot(real_html(p,f,info["focus"],C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); return None
+        f=Path(t)/"p.jpg"; im.save(f,quality=92); extra=dress(s,p,im,t,count)
+        if extra.get("cut") and p["credit"]: p["credit"]=p["credit"].replace("(cropped)","(background removed)"); d["caption"]=writer.caption(p)
+        if not r.shot(real_html(p,f,info["focus"],C.HANDLE,**extra),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); return None
     flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
     d["why"]=["the picture is made by AI"] if p.get("ai_image") else []
     if p["look"].get("object")=="gavel": p["person"]=""                 # never ask for a face in a crime or court story

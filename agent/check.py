@@ -19,7 +19,10 @@ def samples(out):
         p=dict(p,hashtags=[],sources=["sample"],button="caption",look={}); ok=aipic.allowed(p); first,scene=aipic.plan(p,lambda:None); print("sample",i,ok,first,scene)
         im=aipic.picture(p,scene,used,lambda:None) if ok and scene else None
         if not im: continue
-        with tempfile.TemporaryDirectory() as t, M.Renderer() as r: f=Path(t)/"p.jpg"; im.save(f,quality=92); print("made",r.shot(M.real_html(p,f,(.5,.45),C.HANDLE),out/f"ai{i}.jpg"))
+        with tempfile.TemporaryDirectory() as t, M.Renderer() as r: 
+            f=Path(t)/"p.jpg"; im.save(f,quality=92); print("made",r.shot(M.real_html(p,f,(.5,.45),C.HANDLE),out/f"ai{i}.jpg"))
+            q=dict(p,risk="low"); x=M.dress(dict(posted=[],drafts=[]),q,im,t,lambda:None); print("extra:",q["deco"]); x and r.shot(M.real_html(q,f,(.5,.45),C.HANDLE,**x),out/f"extra{i}.jpg")
+            y=M.cut.sticker(q); y and r.shot(M.real_html(q,f,(.5,.45),C.HANDLE,sticker=y),out/f"sticker{i}.jpg")
 def main():
     out=M.ROOT/"posts"/"check"; shutil.rmtree(out,ignore_errors=True); out.mkdir(parents=True)
     if aipic.on() and os.getenv("PICTURES_ONLY")=="true": samples(out); M.push("rehearsal"); return

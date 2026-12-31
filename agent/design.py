@@ -77,8 +77,12 @@ BT=".bt{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weig
 
 # ---------- the main post: one real photo of the thing in the news ----------
 DEEP={"weather":("#0e3557","#134670","#071c30","#7fd0ff"),"safety":("#1d2438","#28324c","#10141f","#ff7a7a"),"jobs":("#0c4032","#11553f","#06241b","#ffd76a"),"health":("#54162a","#6b1d36","#2c0a15","#ffb0b8")}      # these topics had pale colours; over a photo the text is always white
-def real_html(s, photo, focus=(.5,.4), handle="@ennavishayam"):
-    """Headline on top, the real photo big below it. The colour behind the headline comes from the photo itself."""
+def real_html(s, photo, focus=(.5,.4), handle="@ennavishayam", cut=None, low_edge=False, sticker=None):
+    """Headline on top, the real photo big below it. The colour behind the headline comes from the photo itself.
+    cut: the main thing without its background, shown large instead of the photo. sticker: one small one beside the photo."""
+    b64=lambda f,t:f"data:image/{t};base64,"+base64.b64encode(Path(f).read_bytes()).decode()
+    extra=(f'<div class=disc id=dc></div><div class=cb id=cb><img src="{b64(cut,"png")}"></div>' if cut else "")
+    pin=f'<img class=st id=st src="{b64(sticker,"webp")}">' if sticker else ""; right=focus[0]<=.62
     k=s.get("look") or {}; cat=s.get("category") if s.get("category") in PALETTE else "india"
     kind="serious" if k.get("tone")=="serious" else "tamilnadu" if k.get("tone")=="festive" else cat
     c0,c1,c2,num=DEEP[kind] if kind in DEEP else (lambda p:(p[0],p[1],p[2],p[4]))(SERIOUS if kind=="serious" else PALETTE[kind])
@@ -93,11 +97,14 @@ body{{width:1080px;height:1350px;background:{c2};color:#fff;font-family:S,T;posi
 .sh{{left:0;right:0;bottom:{low}px;height:{470 if fig else 230}px;background:linear-gradient(transparent,{c2}{'f0' if fig else 'cc'})}}
 .g{{left:54px;bottom:{low+(104 if why else 122)}px;text-shadow:0 4px 30px rgba(0,0,0,.45)}}.g b{{display:block;font-size:190px;line-height:.95;font-weight:900;letter-spacing:-.045em;color:{num};white-space:nowrap}}.g span{{font-size:42px;font-weight:700;margin-left:6px}}
 .p{{left:0;right:0;bottom:0;height:{low}px;background:{c2};border-top:6px solid {num};padding:20px 60px}}.p i{{font:700 32px/1.2 T;color:{num};display:block;margin-bottom:5px}}.p p{{font-size:34px;font-weight:600;line-height:1.18;height:84px;overflow:hidden}}
-.f{{left:60px;right:60px;bottom:{low+(16 if why else 34)}px;display:flex;justify-content:space-between;align-items:flex-end;font-size:21px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.8)}}.f span:first-child{{max-width:600px;opacity:.95}}{BT%(num,c2)}</style>
-<div class=bg></div><div class=tint></div><div class=ph id=ph></div><div class=sh></div><div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
+.f{{left:60px;right:60px;bottom:{low+(16 if why else 34)}px;display:flex;justify-content:space-between;align-items:flex-end;font-size:21px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.8)}}.f span:first-child{{max-width:600px;opacity:.95}}{BT%(num,c2)}
+.disc{{left:50%;width:900px;height:900px;margin-left:-450px;border-radius:50%;background:radial-gradient({num}59,{num}1f 55%,transparent 70%)}}
+.cb{{left:50px;right:50px;top:480px;bottom:{low+(0 if low_edge else 104)}px;display:flex;align-items:{'flex-end' if low_edge else 'center'};justify-content:center}}.cb img{{max-width:100%;max-height:100%;filter:drop-shadow(0 26px 34px rgba(0,0,0,.5))}}
+.st{{{'right:52px' if right else 'left:52px'};width:158px;height:158px;transform:rotate({10 if right else -10}deg);filter:{' '.join(f'drop-shadow({x}px {y}px 0 #fff)' for x,y in((3,0),(-3,0),(0,3),(0,-3),(2,2),(-2,-2)))} drop-shadow(0 10px 14px rgba(0,0,0,.4))}}</style>
+<div class=bg></div><div class=tint></div>{'' if cut else '<div class=ph id=ph></div>'}{extra}{'' if cut else '<div class=sh></div>'}{pin}<div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
 {f"<div class=g id=g><b>{fig}</b><span>{q(s.get('figure_label'))}</span></div>" if fig else ""}{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p></div>" if why else ""}<div class=f><span><b class=wh>{handle}</b></span>{button(s,kind)}</div>
 <script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p'),g=e('g');const im=new Image();im.src="{src}";await im.decode();let z=128;h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>60)h.style.fontSize=(z-=2)+'px';
-e('ph').style.top=(128+h.offsetHeight-22)+'px';if(g){{const n=g.querySelector('b');let y=190;while(n.scrollWidth>940&&y>90)n.style.fontSize=(y-=4)+'px'}}
+const y0=128+h.offsetHeight;if(e('ph'))e('ph').style.top=(y0-22)+'px';if(e('cb')){{e('cb').style.top=(y0+14)+'px';e('dc').style.top=(y0+(1350-{low}-y0)/2-450)+'px';await e('cb').firstChild.decode()}}if(e('st')){{e('st').style.top=(y0+({30 if cut else 62}))+'px';await e('st').decode()}}if(g){{const n=g.querySelector('b');let y=190;while(n.scrollWidth>940&&y>90)n.style.fontSize=(y-=4)+'px'}}
 let q=34;while(p&&p.scrollHeight>p.clientHeight+2&&q>25)p.style.fontSize=(q-=1)+'px';document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&(!p||p.scrollHeight<=p.clientHeight+3))?'1':'0'}})</script>"""
 
 # ---------- a story about a person, with the photo the owner sent ----------
