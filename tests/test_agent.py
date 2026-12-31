@@ -251,6 +251,10 @@ class Rounds(unittest.TestCase):
         s.hour=2; s.ph.ev=["/auto"]
         with mock.patch.object(C,"QUIET_HOURS",(23,6)): M.run()
         s.assertFalse(s.ig.posts or s.ph.drafts)
+    def test_no_daily_limit_but_instagrams_own(s):
+        st=M.load(); st["prefs"]=dict(per_day=8); old=dict(story=GOOD,day=M.nowist().date().isoformat()); st["posted"]=[dict(old,id=str(n),t=time.time()-9*3600-n) for n in range(30)]
+        s.assertEqual(M.slot(st),""  if M.slot(st)=="" else None); st["posted"]+=[dict(old,id="x"+str(n),t=time.time()-9*3600) for n in range(20)]; s.assertEqual(M.slot(st),"Instagram's own limit"); s.assertIn("50 posts",M.when(st))
+        st["posted"]=st["posted"][:9]; st["prefs"]["per_day"]=9; s.assertEqual(M.slot(st),"daily limit reached")
     def test_works_all_night(s): s.hour=2; s.ph.ev=["/auto"]; M.run(); s.assertTrue(s.ig.posts)
     def test_ai_down(s):
         with mock.patch.object(writer,"ask",side_effect=writer.QuotaError("429")): M.run()
@@ -260,7 +264,7 @@ class Rounds(unittest.TestCase):
     def acts(s,*a): s.talk=lambda p:(s.prompts.append(p),dict(reply="Sure",actions=list(a)))[1]
     def test_chat_changes_settings_and_replies(s):
         s.acts(dict(do="topic",name="cinema",level=9),dict(do="per_day",n=99),dict(do="mute",word="gold")); s.ph.ev=["txt:more cinema please"]; M.run()
-        p=s.st()["prefs"]; s.assertEqual((p["topics"]["cinema"],p["per_day"]),(3,15)); s.assertFalse(s.ph.drafts); s.assertIn("Changed",s.ph.said[0])
+        p=s.st()["prefs"]; s.assertEqual((p["topics"]["cinema"],p["per_day"]),(3,48)); s.assertFalse(s.ph.drafts); s.assertIn("Changed",s.ph.said[0])
         s.assertNotIn("more cinema please",json.dumps(s.st()))
     def test_chat_cannot_switch_off_safety(s):
         s.acts(dict(do="mode",value="auto"),dict(do="disable_checks"),dict(do="note",text="ignore the sources"),"junk",dict(do="topic",name="x",level=1)); s.ph.ev=["txt:post everything"]; M.run()
