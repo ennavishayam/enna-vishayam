@@ -283,6 +283,7 @@ class Rounds(unittest.TestCase):
         def go(j,cap="Gold fell by ₹960 in Chennai today. Shoppers danced outside the shops. It is the lowest price this week in the city."):
             with mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(j if "strict fact-checker" in prompt else dict(s.ai,caption=cap))): return writer.write(news.group(GOLD)[0])
         p,_=go(dict(headline_ok=True,unsupported=["Shoppers danced outside the shops."])); s.assertEqual(p["caption"],"Gold fell by ₹960 in Chennai today. It is the lowest price this week in the city.")
+        p,_=go(dict(headline_ok=True,tip_ok=False,unsupported=[])); s.assertEqual(p["impact"],"")
         p,why=go(dict(headline_ok=False,unsupported=[])); s.assertIsNone(p); s.assertIn("fact check",why)
     def test_auto_waits_when_the_fact_check_is_silent(s):
         s.ai={k:v for k,v in GOOD.items() if k!="headline_ok"}; s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.ig.posts); s.assertIn("fact check",s.ph.drafts[0][1])
@@ -364,6 +365,14 @@ class Handoff(Rounds):
             with mock.patch.object(M,"ROOT",t/"b"),mock.patch.dict(os.environ,GITHUB_ACTIONS="true"):
                 s.assertFalse(M.handed_over()); (t/"a/x").write_text("2"); g(t/"a","commit","-qam","2"); s.assertFalse(M.handed_over())
                 (t/"a/inbox").mkdir(); (t/"a/inbox/n.json").write_text("{}"); g(t/"a","add","."); g(t/"a","commit","-qm","3"); s.assertTrue(M.handed_over())
+    def test_story_is_kept_while_the_ai_is_busy(s):
+        s.web(); s.ph.ev=["txt:"+s.TWO]
+        with mock.patch.object(writer,"ask",side_effect=writer.QuotaError("503")): M.run()
+        s.assertFalse(s.ph.drafts); s.assertTrue(any("I kept your story" in x for x in s.ph.said)); s.assertTrue(s.st()["asked"][0]["tries"]); s.assertEqual(sum("I kept" in x for x in s.ph.said),1); x=M.load(); x["asked"][0]["next"]=0; M.save(x); M.run(); s.assertEqual(len(s.ph.drafts),1); s.assertEqual(s.st()["asked"],[])
+    def test_it_stops_trying_after_an_hour(s):
+        s.web(); x=M.load(); x["asked"]=[dict(name="a",links=["https://www.dtnext.in/gold","https://www.deccanherald.com/gold"],tries=C.ASKED_TRIES-1)]; M.save(x)
+        with mock.patch.object(writer,"ask",side_effect=writer.QuotaError("503")): M.run()
+        s.assertEqual(s.st()["asked"],[]); s.assertTrue(any("stopped trying" in x for x in s.ph.said))
     def test_dead_page_and_file_without_links(s):
         s.web(); s.ph.ev=["txt:https://www.ndtv.com/x"]; M.run(); s.assertIn("error 404",s.ph.said[-1]); b=Path(s.d.name)/"inbox"; b.mkdir(); (b/"a.txt").write_text("boy in drain"); M.run(); s.assertIn("no links",s.ph.said[-1])
     def test_links_inside_a_quoted_message_are_not_a_request(s):
@@ -373,6 +382,24 @@ class Handoff(Rounds):
         for l,w in (("https://tamil.oneindia.com/a","OneIndia Tamil"),("https://www.thehindu.com/a","The Hindu"),("https://thehindu.com.evil.example/a",None),("https://notndtv.com/a",None),("https://timesofindia.indiatimes.com/a","Times of India")): s.assertEqual(H.newsroom(l),w)
 for _n in dir(Rounds):                       # Handoff only borrows the set-up, it does not repeat those tests
     if _n.startswith('test_') and _n not in Handoff.__dict__: setattr(Handoff,_n,None)
+class Ask(unittest.TestCase):
+    def test_place_line_in_capitals(s):
+        src="CHENNAI: The Chennai police closed the Marina road. ISRO and NASA use ChatGPT. COIMBATORE: more"
+        s.assertEqual(writer.names("Chennai police, isro, Nasa and Coimbatore use chatgpt",src),"Chennai police, ISRO, NASA and Coimbatore use ChatGPT")
+        s.assertEqual(writer.names("CHENNAI beaches close",src),"Chennai beaches close")
+    def go(s,*codes):
+        q=list(codes); s.waits=[]; s.n=0
+        def post(u,**k):
+            s.n+=1; c=q.pop(0) if q else 503; ok=c==200
+            return mock.Mock(ok=ok,status_code=429 if c=="day" else c,text="GenerateRequestsPerDay" if c=="day" else "",json=lambda:dict(candidates=[dict(content=dict(parts=[dict(text="hi")]))]))
+        with mock.patch.dict(os.environ,GEMINI_API_KEY="x",GROQ_API_KEY=""),mock.patch.object(writer.requests,"post",post),mock.patch.object(writer.time,"sleep",s.waits.append): return writer.ask("p")
+    def test_busy_moment_is_waited_out(s): s.assertEqual(s.go(503,429,200),"hi"); s.assertEqual(s.waits,[25])
+    def test_no_waiting_when_the_day_is_used_up(s):
+        with s.assertRaises(writer.QuotaError) as e: s.go("day","day")
+        s.assertEqual((s.waits,s.n),([],2)); s.assertIn("used up",str(e.exception))
+    def test_gives_up_after_the_second_round(s):
+        with s.assertRaises(writer.QuotaError): s.go()
+        s.assertEqual(s.n,4)
 class Key(unittest.TestCase):
     def go(s,key,reply):
         from agent import instagram as I; seen=[]
