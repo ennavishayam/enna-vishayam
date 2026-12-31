@@ -45,6 +45,8 @@ Type anything to your bot, in English, Tamil or Tanglish: "what topics should we
 "find something about Jallikattu", "captions should be funnier", "never post about X".
 It gives its honest opinion, changes its settings, and shows a "🔧 Changed" line for every real change.
 It also learns from your Post and Skip taps, and sends its own plan every Sunday morning.
+- Series posts (several pictures in one post): the bot makes one by itself only when a story has enough facts. Reply "make it 6 slides", "only 3" or "one picture" to change it. Send a photo with the caption "slide 3" to put it on that slide.
+- Your own info: type or paste the facts and add "make this a series post". It looks for reports that confirm them, and tells you if there are none. For crime, deaths, politics and medical claims it needs 2 links.
 - The first reply can take up to about 10 minutes (it wakes at the next round). After that it answers quickly until you are quiet for 5 minutes.
 - It can't switch off the safety checks, and /auto works only as a typed command.
 - The repository is public, so your settings and style notes are visible there. Your chat text is not saved. Don't share secrets in the chat.
