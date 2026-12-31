@@ -279,6 +279,12 @@ class Rounds(unittest.TestCase):
         M.run(); s.ph.ev=["ok:"+s.ph.drafts[0][0]]; M.run(); s.acts(); n=len(s.ph.said)
         with mock.patch.object(M,"nowist",lambda:dt.datetime(2027,1,10,11,tzinfo=M.IST)): M.run(); M.run()
         s.assertEqual(sum("Sure" in x for x in s.ph.said[n:]),1)
+    def test_warns_before_a_key_runs_out(s):
+        end=lambda n:mock.patch.dict(C.KEYS_END,{"the timer":(M.nowist().date()+dt.timedelta(n)).isoformat()},clear=True); hits=lambda:sum("runs out in 5 days" in x for x in s.ph.said)
+        with end(20): M.run()
+        s.assertFalse(any("GitHub key" in x for x in s.ph.said))
+        with end(5): M.run(); M.run()
+        s.assertEqual(hits(),1)
     def test_unsupported_sentences_are_taken_out(s):
         def go(j,cap="Gold fell by ₹960 in Chennai today. Shoppers danced outside the shops. It is the lowest price this week in the city."):
             with mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(j if "strict fact-checker" in prompt else dict(s.ai,caption=cap))): return writer.write(news.group(GOLD)[0])
