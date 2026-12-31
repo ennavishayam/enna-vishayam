@@ -2388,6 +2388,40 @@
     "urge"
    ],
    "t": 1798738069.679031
+  },
+  {
+   "tk": [
+    "4",
+    "5",
+    "between",
+    "cmrl",
+    "complet",
+    "corridor",
+    "decker",
+    "double",
+    "link",
+    "metro",
+    "rail",
+    "viaduct"
+   ],
+   "t": 1798738373.663143
+  },
+  {
+   "tk": [
+    "4",
+    "5",
+    "chennai",
+    "complet",
+    "connect",
+    "corridor",
+    "decker",
+    "double",
+    "link",
+    "metro",
+    "rail",
+    "viaduct"
+   ],
+   "t": 1798738373.663143
   }
  ],
  "drafts": [
@@ -5040,6 +5074,85 @@
     "AI marked it risky"
    ],
    "msg": 103
+  },
+  {
+   "id": "b4fc3790ea",
+   "v": 4,
+   "t": 1798738373.6631687,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "DT Next",
+     "The Hindu"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Chennai Metro finishes double-decker link connecting two corridors",
+    "highlight": [
+     "Chennai Metro",
+     "double-decker link"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Chennai Metro Rail has finished a double-decker viaduct link connecting corridors 4 and 5.",
+    "button": "caption",
+    "hashtags": [
+     "#ChennaiMetro",
+     "#MetroRail",
+     "#ChennaiNews",
+     "#PublicTransport",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "Chennai metro station",
+     "Chennai metro train",
+     "elevated metro track"
+    ],
+    "category": "travel",
+    "character": "metro",
+    "mood": "cool",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "Double deck, double speed!",
+    "risk": "low",
+    "sources": [
+     "DT Next",
+     "The Hindu"
+    ],
+    "look": {
+     "character": "metro",
+     "mood": "cool",
+     "effect": "sparkle",
+     "count": 1,
+     "bg": "orange"
+    },
+    "photo": {
+     "id": "c:File:Alandur Metro Station Chennai Aug22 A7C 02276.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Alandur_Metro_Station_Chennai_Aug22_A7C_02276.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Alandur Metro Station Chennai Aug22 A7C 02276",
+     "short": "Timothy A. Gonsalves / CC BY-SA 4.0"
+    },
+    "credit": "Timothy A. Gonsalves, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Alandur_Metro_Station_Chennai_Aug22_A7C_02276.jpg/1280px-Alandur_Metro_Station_Chennai_Aug22_A7C_02276.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.55,
+     0.61
+    ],
+    "deco": "sticker:1f687"
+   },
+   "caption": "Chennai Metro Rail has finished a double-decker viaduct link connecting corridors 4 and 5.\n\n#ChennaiMetro #MetroRail #ChennaiNews #PublicTransport #TamilNadu\n\nSources: DT Next, The Hindu\nFile photo: Timothy A. Gonsalves, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5",
+    "https://www.thehindu.com/news/cities/chennai/cmrl-completes-double-decker-viaduct-link-between-metro-rail-corridors-4-and-5/article71876604.ece"
+   ],
+   "image": "posts/2026-12-31/b4fc3790ea.jpg",
+   "why": [],
+   "msg": 105
   }
  ],
  "posted": [
@@ -5115,7 +5228,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 155
+  "2026-12-31": 161
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -18215,11 +18328,18 @@
    "https://www.ndtv.com/education/neet-pg-2026-cut-off-reduced-by-10-percentile-points-across-all-categories-check-details-12535410#publisher=newsstand https://thebetterindia.com/conservation/nature/new-year-2027-nature-experiences-india-12970374": 1798737946.3844981,
    "https://www.ndtv.com/education/neet-pg-2026-cut-off-reduced-by-10-percentile-points-across-all-categories-check-details-12535410#publisher=newsstand https://www.freepressjournal.in/mumbai/mumbai-new-year-celebrations-over-3000-traffic-police-personnel-254-breath-analysers-to-curb-drunk-driving-across-city": 1798737946.3844981,
    "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.dtnext.in/news/chennai/two-killed-as-mtc-bus-runs-over-two-wheeler-after-tyre-burst-on-pallavaram-radial-road": 1798737946.3844981,
-   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.deccanherald.com/world/rest-of-world/armed-military-vehicles-soldiers-posted-in-cubas-capital-report-4273805": 1798737946.3844981
+   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.deccanherald.com/world/rest-of-world/armed-military-vehicles-soldiers-posted-in-cubas-capital-report-4273805": 1798737946.3844981,
+   "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 https://telanganatoday.com/kusha-kapila-apologises-for-her-remark-on-male-servers-at-event": 1798738314.5809536,
+   "https://www.dtnext.in/news/tamilnadu/dri-seizes-146-tonnes-of-subsidised-urea-in-chennai-foils-export-to-sri-lanka https://www.thehansindia.com/news/national/kerala-couple-swapping-racket-busted-near-kochi-four-arrested-over-alleged-forced-prostitution-1157920": 1798738314.5809536,
+   "https://thebetterindia.com/parenting/dad-son-discussion-about-women-awkward-questions-from-parents-content-creator-anuj-paul-12968490 https://www.thehansindia.com/news/national/snowfall-forces-closure-of-240-roads-in-himachal-no-trace-of-missing-labourers-in-chamba-1158030": 1798738314.5809536,
+   "https://www.thehansindia.com/business/property-registrations-in-mumbai-rise-4-pc-to-15k-units-in-dec-hit-14-year-high-of-158-lakh-units-in-2026-1158022 https://www.thehansindia.com/cinema/from-bethlehem-kudumba-unit-to-mollywood-times-check-out-the-10-best-malayalam-movies-of-2026-1157975": 1798738314.5809536,
+   "https://www.thehansindia.com/business/property-registrations-in-mumbai-rise-4-pc-to-15k-units-in-dec-hit-14-year-high-of-158-lakh-units-in-2026-1158022 https://www.thehansindia.com/sports/weve-got-to-keep-going-onien-urges-sunderland-to-bounce-back-after-man-united-loss-1158005": 1798738314.5809536,
+   "https://www.thehansindia.com/business/property-registrations-in-mumbai-rise-4-pc-to-15k-units-in-dec-hit-14-year-high-of-158-lakh-units-in-2026-1158022 https://telanganatoday.com/vijay-to-hand-over-policevijay-to-distribute-vehicles-to-tamil-nadu-police-units-to-boost-womens-safety-vehicles": 1798738314.5809536,
+   "https://www.onmanorama.com/kerala/top-news/2026/12/31/keralam-fishing-fleet-registration-deadline.html https://www.freepressjournal.in/mumbai/kalyan-kdmc-launches-major-demolition-drive-against-111-shops-in-balyani-to-clear-proposed-30-metre-wide-dp-road-alignment-video": 1798738314.5809536
   }
  },
  "desk_ai": {
-  "2026-12-31": 73
+  "2026-12-31": 74
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -18471,14 +18591,26 @@
    "items": []
   },
   "https://www.dtnext.in/news/tamilnadu/dri-seizes-146-tonnes-of-subsidised-urea-in-chennai-foils-export-to-sri-lanka": {
-   "t": 1798729327.0758886,
-   "n": 2,
+   "t": 1798738316.6187859,
+   "n": 3,
    "items": []
   },
   "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5": {
-   "t": 1798734210.8876588,
-   "n": 2,
-   "items": []
+   "t": 1798738316.6187859,
+   "n": 3,
+   "items": [
+    {
+     "publisher": "The Hindu",
+     "base": 0,
+     "title": "CMRL completes double - decker viaduct link between Metro Rail Corridors 4 and 5",
+     "en": "CMRL completes double - decker viaduct link between Metro Rail Corridors 4 and 5",
+     "link": "https://www.thehindu.com/news/cities/chennai/cmrl-completes-double-decker-viaduct-link-between-metro-rail-corridors-4-and-5/article71876604.ece",
+     "ts": 1798736400,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
   },
   "https://www.dtnext.in/news/tamilnadu/cm-vijay-writes-to-eam-jaishankar-seeks-immediate-release-of-68-tn-fishermen-from-sri-lankan-custody": {
    "t": 1798725735.8424969,
@@ -18524,5 +18656,8 @@
   }
  },
  "ig_said": "ennavishayam",
- "asked": []
+ "asked": [],
+ "cf": {
+  "2026-12-31": 0
+ }
 }
