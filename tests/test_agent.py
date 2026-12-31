@@ -320,6 +320,47 @@ class Rounds(unittest.TestCase):
         up=[dict(update_id=5,message={"from":f,"text":"Post","reply_to_message":{"message_id":46,"caption":"x"}}),dict(update_id=6,message={"from":f,"text":"please post more cinema"}),dict(update_id=7,callback_query={"id":"q","from":f,"data":"no:a","message":{"message_id":46}}),dict(update_id=8,message={"from":{"id":2},"text":"post"})]
         ph._c=lambda m,**k:up if m=="getUpdates" else sent.append((m,k)); ev,o=ph.updates(0); s.assertEqual((ev,o),(["word:ok:46","txt:please post more cinema","no:a"],9))
         ph.mark(dict(id="a",msg=46,status="approved")); s.assertIn("Skip instead",sent[-1][1]["reply_markup"]); ph.mark(dict(id="a",msg=46,status="posted",link="https://i/p")); s.assertIn("https://i/p",sent[-1][1]["reply_markup"]); n=len(sent); ph.mark(dict(id="a",status="approved")); s.assertEqual(len(sent),n)
+def page(title,body,when,ld=True):
+    p="".join(f"<p>{x}</p>" for x in body)
+    return f'<html><head><meta property="og:title" content="{title}"><meta property="article:published_time" content="{when}">'+(f'<script type="application/ld+json">{json.dumps({"@graph":[{"@type":"NewsArticle","headline":title,"datePublished":when,"articleBody":" ".join(body)}]})}</script>' if ld else "")+f"</head><body><nav><p>{'menu '*30}</p></nav>{p}</body></html>"
+class Handoff(Rounds):
+    """Stories he asks for by link, or through Claude."""
+    def web(s,**pages):
+        from agent import handoff as H
+        now=dt.datetime.now(dt.timezone.utc).isoformat()
+        s.pages={"https://www.dtnext.in/gold":page("Chennai gold price falls by Rs 960 per sovereign",["Gold fell by Rs 960 a sovereign in Chennai on Tuesday, and 22-carat gold now sells at Rs 92,360 per sovereign, traders said. "*3],now),
+            "https://www.deccanherald.com/gold":page("Gold price in Chennai falls Rs 960 per sovereign today",["The rate of gold came down by Rs 960 in the Chennai market this morning as buyers stayed away from the shops before the festival. "*3],now,ld=False),**pages}
+        def get(u,**k):
+            if u not in s.pages: return mock.Mock(status_code=404,url=u,headers={},text="")
+            return mock.Mock(status_code=200,url=u,headers={"content-type":"text/html; charset=utf-8"},text=s.pages[u])
+        for x in (mock.patch.object(H.requests,"get",get),mock.patch.object(news,"search",lambda q,tk:s.found)): x.start(); s.addCleanup(x.stop)
+        s.found=[]; s.items=[]
+    TWO="https://www.dtnext.in/gold and https://www.deccanherald.com/gold."
+    def test_links_on_telegram_become_a_post(s):
+        s.web(); s.ph.ev=["txt:make this one "+s.TWO]; M.run(); s.assertEqual(len(s.ph.drafts),1); s.assertIn("You asked for this one",s.ph.drafts[0][1]); s.assertEqual(s.st()["drafts"][0]["story"]["sources"],["DT Next","Deccan Herald"]); s.assertFalse(s.ig.posts); s.assertEqual(s.st()["asked"],[])
+    def test_even_in_auto_mode_it_waits_for_his_tap(s):
+        s.web(); s.ph.ev=["/auto","txt:"+s.TWO]; M.run(); s.assertFalse(s.ig.posts); s.assertEqual(len(s.ph.drafts),1)
+    def test_file_from_claude(s):
+        s.web(); b=Path(s.d.name)/"inbox"; b.mkdir(); (b/"README.md").write_text("see https://www.dtnext.in/gold"); (b/"gold.json").write_text(json.dumps(dict(about="gold",links=["https://www.dtnext.in/gold","https://www.deccanherald.com/gold"]))); M.run(); s.assertEqual(len(s.ph.drafts),1); s.assertEqual([f.name for f in b.iterdir()],["README.md"]); M.run(); s.assertEqual(len(s.ph.drafts),1)
+    def test_same_story_twice(s):
+        s.web(); s.ph.ev=["txt:"+s.TWO]; M.run(); s.ph.ev=["txt:"+s.TWO]; M.run(); s.assertEqual(len(s.ph.drafts),1); s.assertTrue(any("already have" in x for x in s.ph.said))
+    def test_unknown_site_and_single_source_are_refused(s):
+        s.web(); s.ph.ev=["txt:https://my-rumours.example/x https://www.dtnext.in/gold"]; M.run(); s.assertFalse(s.ph.drafts); a=s.ph.said[-1]; s.assertIn("Only one independent source",a); s.assertIn("not on my list",a)
+    def test_one_link_finds_its_second_source(s):
+        s.web(); s.found=[it("The Hindu","Gold drops Rs 960 a sovereign in Chennai market")|dict(confirm=True)]; s.ai=dict(GOOD,agree=["DT Next","The Hindu"]); s.ph.ev=["txt:https://www.dtnext.in/gold"]; M.run(); s.assertEqual(s.st()["drafts"][0]["story"]["sources"],["DT Next","The Hindu"])
+    def test_old_news_is_refused_with_its_date(s):
+        s.web(**{}); s.pages={k:page("Minor boy drowns in agricultural well in Tiruvallur",["A boy drowned in a well near Tiruvallur on Wednesday, the police said after a long search. "*5+k],"2024-11-29T03:40:00+05:30") for k in s.pages}; s.ph.ev=["txt:"+s.TWO]; M.run(); s.assertFalse(s.ph.drafts); s.assertIn("29 November 2024",s.ph.said[-1])
+    def test_no_date_is_told(s):
+        s.web(); s.pages={k:v.replace("datePublished","x").replace("article:published_time","y") for k,v in s.pages.items()}; s.ph.ev=["txt:"+s.TWO]; M.run(); s.assertIn("could not read the date",s.ph.drafts[0][1])
+    def test_dead_page_and_file_without_links(s):
+        s.web(); s.ph.ev=["txt:https://www.ndtv.com/x"]; M.run(); s.assertIn("error 404",s.ph.said[-1]); b=Path(s.d.name)/"inbox"; b.mkdir(); (b/"a.txt").write_text("boy in drain"); M.run(); s.assertIn("no links",s.ph.said[-1])
+    def test_links_inside_a_quoted_message_are_not_a_request(s):
+        s.web(); s.acts(); s.ph.ev=["txt:[he is replying to this message: Read the source first: https://www.dtnext.in/gold] is this true?"]; M.run(); s.assertIn("Sure",s.ph.said[0]); s.assertFalse(s.ph.drafts)
+    def test_which_sites_are_trusted(s):
+        from agent import handoff as H
+        for l,w in (("https://tamil.oneindia.com/a","OneIndia Tamil"),("https://www.thehindu.com/a","The Hindu"),("https://thehindu.com.evil.example/a",None),("https://notndtv.com/a",None),("https://timesofindia.indiatimes.com/a","Times of India")): s.assertEqual(H.newsroom(l),w)
+for _n in dir(Rounds):                       # Handoff only borrows the set-up, it does not repeat those tests
+    if _n.startswith('test_') and _n not in Handoff.__dict__: setattr(Handoff,_n,None)
 class Key(unittest.TestCase):
     def go(s,key,reply):
         from agent import instagram as I; seen=[]
