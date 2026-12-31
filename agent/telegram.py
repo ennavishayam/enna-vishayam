@@ -1,5 +1,6 @@
 """Your phone remote. Only YOUR chat id is obeyed."""
 import os, json, time, requests
+from . import config as C
 def quoted(m):
     r=m.get("reply_to_message") or {}; return " ".join((r.get("text") or r.get("caption") or "").split())[:300]
 WORDS={"post":"ok","post it":"ok","post this":"ok","skip":"no","skip it":"no","skip this":"no","dont post":"no","don't post":"no"}
@@ -15,6 +16,8 @@ class Phone:
     @property
     def on(s): return bool(s.t and s.me)
     def _c(s,m,files=None,**d):
+        h=time.gmtime(time.time()+19800).tm_hour                     # hour in India
+        if m.startswith("send") and C.SILENT_HOURS and (h>=C.SILENT_HOURS[0] or h<C.SILENT_HOURS[1]): d["disable_notification"]="true"
         try:
             for n in range(4):
                 try: r=requests.post(f"https://api.telegram.org/bot{s.t}/{m}",data=d,files=files,timeout=60); break

@@ -72,8 +72,9 @@ MAX_AGE_HOURS   = 10     # older than this is not news any more
 SLOW_FEEDS      = {"NASA": 30, "ScienceDaily": 36, "RBI": 12, "The Better India": 36, "Mongabay India": 40, "Good News Network": 40, "Phys.org": 36}
 MAX_POSTS_DAY   = 8      # raise to 10-15 after two good weeks
 MIN_GAP_MINUTES = 25
-QUIET_HOURS     = (23, 6)     # no posts from 11 pm to 6 am
-DRAFT_EXPIRES_HOURS = 5
+QUIET_HOURS     = None        # it works and posts day and night. (23, 6) = nothing from 11 pm to 6 am
+SILENT_HOURS    = (23, 6)     # at night its Telegram messages arrive without a sound
+DRAFT_EXPIRES_HOURS = 8       # long enough for a night draft to be still there in the morning
 ASK_PHOTO_PER_DAY   = 4       # verified stories without a free photo: how often it may ask you for one
 NEW_DRAFTS_PER_RUN  = 1
 TRIES_PER_RUN       = 5       # stories it may try to write before giving up until the next round

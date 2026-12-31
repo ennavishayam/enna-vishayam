@@ -39,8 +39,8 @@ def url(path,sha,video=False):
 
 def today(s): return [p for p in s["posted"] if p["day"]==nowist().date().isoformat()]
 def slot(s):
-    h=nowist().hour; a,b=C.QUIET_HOURS
-    if h>=a or h<b: return "quiet hours"
+    h=nowist().hour
+    if C.QUIET_HOURS and (h>=C.QUIET_HOURS[0] or h<C.QUIET_HOURS[1]): return "quiet hours"
     if len(today(s))>=talk.prefs(s)["per_day"]: return "daily limit reached"
     if s["posted"] and time.time()-s["posted"][-1]["t"]<talk.prefs(s)["gap"]*60: return "too soon after last post"
 
@@ -295,7 +295,7 @@ def find(s,ph,ch,make=True):
 
 def evening(s,ph,ig):
     day=nowist().date().isoformat()
-    if nowist().hour<C.DIGEST_HOUR or nowist().hour>=C.QUIET_HOURS[0] or s["digest"]==day: return
+    if nowist().hour<C.DIGEST_HOUR or nowist().hour>=(C.QUIET_HOURS or (24,))[0] or s["digest"]==day: return
     done=today(s)[-5:]; st=[p["story"] for p in done]
     if len(st)<3: return
     s["digest"]=day; save(s)
