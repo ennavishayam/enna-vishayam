@@ -31,9 +31,9 @@ class IG:
     def link(s,m): return "https://instagram.com/p/"+m
 class Rounds(unittest.TestCase):
     def setUp(s):
-        s.d=tempfile.TemporaryDirectory(); r=Path(s.d.name); s.ph=Fake(); s.ig=IG(); s.items=GOLD; s.ai=GOOD; s.hour=12; s.looks=[]; s.broken=False; s.nopic=False; s.used=[]; s.checks=[]; s.prompts=[]; s.talk=lambda p:dict(reply="ok",actions=[])
+        s.d=tempfile.TemporaryDirectory(); r=Path(s.d.name); s.ph=Fake(); s.ig=IG(); s.items=GOLD; s.ai=GOOD; s.hour=12; s.looks=[]; s.broken=False; s.nopic=False; s.cutout=None; s.used=[]; s.checks=[]; s.prompts=[]; s.talk=lambda p:dict(reply="ok",actions=[])
         for p in (mock.patch.multiple(M,ROOT=r,STATE=r/"state.json",POSTS=r/"posts",Phone=lambda:s.ph,Instagram=lambda:s.ig,push=lambda m:"abc",nowist=lambda:dt.datetime(2027,1,5,s.hour,0,tzinfo=M.IST)),
-                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(M.photos,'find',s.fakefind),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(s.talk(prompt) if "chatting on Telegram" in prompt else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
+                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(M.photos,'find',s.fakefind),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(M.cut,'out',lambda im:s.cutout),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(s.talk(prompt) if "chatting on Telegram" in prompt else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
     def fakefind(s,p,used=(),count=lambda:None):
         from PIL import Image
         s.used=list(used)
@@ -424,6 +424,33 @@ class AiPicture(Rounds):
     def test_his_own_photo_replaces_it(s): s.assertNotIn("AI generated",writer.caption(dict(GOOD,sources=["A"],credit="Ravi")))
 for _n in dir(Rounds):
     if _n.startswith('test_') and _n not in AiPicture.__dict__: setattr(AiPicture,_n,None)
+class Dress(Rounds):
+    def pic(s):
+        from PIL import Image, ImageDraw; i=Image.new("RGBA",(900,700),(0,0,0,0)); ImageDraw.Draw(i).ellipse((40,40,860,660),fill=(200,60,40,255)); return i
+    def go(s,**k): return M.dress(dict(posted=k.pop("posted",[]),drafts=[]),k,None,s.d.name,lambda:None)
+    def test_cut_out_post(s):
+        s.cutout=(s.pic(),False)
+        with mock.patch.object(M.cut,"good",lambda *a:True): s.ai=dict(GOOD,figure=""); M.run()
+        d=s.st()["drafts"][0]; s.assertEqual(d["story"]["deco"],"cut"); s.assertIn("(background removed)",d["caption"])
+    def test_sticker_only_on_light_news_and_not_twice(s):
+        x=s.go(headline="Gold falls in Chennai",risk="low",look={}); s.assertEqual(x["sticker"].name,"1fa99.webp")
+        s.assertEqual(s.go(headline="Gold falls in Chennai",risk="low",look=dict(tone="serious")),{}); s.assertEqual(s.go(headline="Gold falls in Chennai",risk="high",look={}),{}); s.assertEqual(s.go(headline="Gold shop fire kills two",risk="low",look={}),{})
+        s.assertEqual(s.go(headline="Gold falls in Chennai",risk="low",look={},posted=[dict(t=1,story=dict(deco="sticker:1f319"))]),{})
+        s.assertEqual(s.go(headline="Gold falls in Chennai",risk="low",look={},posted=[dict(t=1,story=dict(deco="sticker:1fa99")),dict(t=2,story={})]),{})
+    def test_trouble_gives_the_normal_post(s):
+        with mock.patch.object(M.cut,"out",side_effect=OSError("no model")): M.run()
+        s.assertEqual(len(s.ph.drafts),1)
+    def test_he_asks_for_a_cut_out_with_his_photo(s):
+        from PIL import Image; import io; b=io.BytesIO(); Image.effect_noise((900,1100),60).convert("RGB").save(b,"JPEG")
+        s.nopic=True; M.run(); s.cutout=(s.pic(),True); s.ph.file=b.getvalue(); s.ph.ev=["pic:"+json.dumps(dict(file="f",credit="Ravi, cut out",to=77))]; M.run(); d=s.st()["drafts"][0]; s.assertEqual((d["status"],d["story"]["credit"]),("waiting","Ravi"))
+        s.cutout=None; s.ph.ev=["pic:"+json.dumps(dict(file="f",credit="no background",to=None))]; M.run(); s.assertIn("could not cut it out",s.ph.drafts[-1][1])
+    def test_every_sticker_is_there(s):
+        for c,_ in M.cut.STICKERS: s.assertTrue((M.cut.box()/f"{c}.webp").exists(),c)
+    def test_one_clear_thing(s):
+        import numpy as np; z=np.zeros((400,400),"float32"); a=z.copy(); a[100:300,100:300]=1; s.assertEqual(M.cut.judge(a),(True,"",False)); b=z.copy(); b[200:400,100:300]=1; s.assertEqual(M.cut.judge(b),(True,"",True))
+        c=z.copy(); c[100:300,0:200]=1; s.assertIn("side",M.cut.judge(c)[1]); d=z.copy(); d[50:170,50:200]=1; d[230:350,200:350]=1; s.assertIn("several",M.cut.judge(d)[1])
+for _n in dir(Rounds):
+    if _n.startswith('test_') and _n not in Dress.__dict__: setattr(Dress,_n,None)
 class Night(unittest.TestCase):
     def test_no_sound_at_night(s):
         from agent import telegram as T
