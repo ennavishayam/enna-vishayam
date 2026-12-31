@@ -14,7 +14,7 @@ HEADLINE: {head}
 STORY: {cap}
 want = "photo" when a real photo of the place, animal, vehicle, object or building in the story would do the job (most stories). want = "ai" when a made-up scene explains it better than any stock photo: a scam trick, a money or phone rule, a health tip, a science idea, how something works, a future plan.
 Never "ai", and allowed false, if the picture would show something that really happened to real people, a real person, an accident, a crime scene, a disaster, a protest, a death, a religious or party matter, or a real building or product that has to look exactly right.
-scene = one English description, 30 to 60 words, for a photo-real image generator, in any case (it may be needed if no photo is found): ONE clear main subject, close, in the middle, Indian everyday setting when it fits, good light, strong colours, simple background. People only as hands, from behind or out of focus, never a recognisable face, never children. No text, letters, numbers, logos, brand names, flags, maps, police, uniforms, blood or weapons. A phone or paper in the scene shows only plain coloured shapes.
+scene = one English description, 30 to 60 words, for a photo-real image generator, in any case (it may be needed if no photo is found): ONE clear main subject, close, in the middle, Indian everyday setting when it fits, good light, strong colours, simple background. Objects, places, animals or nature only: no people, no hands, no faces, because they come out wrong. Tell the story with the objects and the mood (a scam call: a phone glowing red on a dark table beside a bank card and a small padlock). A phone screen is one plain glow in a single colour, with nothing drawn on it. No text, letters, numbers, icons, logos, brand names, flags, maps, uniforms, blood or weapons.
 Reply with one JSON object: {{"want": "photo" or "ai", "allowed": true or false, "scene": "..."}}"""
 def plan(p, count):
     """-> (use it before looking for a photo?, scene) ; scene is "" when a made-up picture is not acceptable."""
@@ -50,8 +50,9 @@ def picture(p, scene, used, count):
     """Two tries at most. used = how many were made today: the better model first, the lighter one when the free share gets small."""
     for n in range(2):
         if used()>=C.AI_PICTURES_PER_DAY: print("AI picture: today's free share is used"); return None
-        im=make(scene,C.AI_PICTURE_MODELS[0 if used()<C.AI_PICTURES_BEST else 1]); used(1)
-        if im is None: im=make(scene,C.AI_PICTURE_MODELS[1])
+        say=scene+(" Very simple composition with only two or three objects. No people, no hands. Any screen is a plain single-colour glow." if n else "")
+        im=make(say,C.AI_PICTURE_MODELS[0 if used()<C.AI_PICTURES_BEST else 1]); used(1)
+        if im is None: im=make(say,C.AI_PICTURE_MODELS[1])
         if im is None: return None
         if min(im.size)>=600 and good(p,im,count): return im
     return None
