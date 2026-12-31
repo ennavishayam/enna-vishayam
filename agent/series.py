@@ -21,6 +21,7 @@ Rules:
 - figure: only if the number itself is the fact, short: "₹960", "14 years", "3%". Then big says what the number means, without repeating the number. Otherwise "". At most every second slide has one.
 - photo_search: 3 searches of 2 or 3 plain English words for a REAL free photo of the exact thing, place, animal or vehicle on this slide. [] if the slide has a figure or nothing you could photograph. Never a person's name. Each slide needs a different thing.
 - points: 2 or 3 lines of 4 to 9 words that sum up the whole story, for the last picture.
+- Numbers are digits with short units: 15 km, 3.6 km, 8 am, Corridor 4. Explain things a school student would not know, or leave them out (no "turnouts", "scissor crossovers", "phase two network"). Say what it means for people when the sources do.
 - Your own words, never the sentences of the sources. Plain English, no Tamil words, no hype, no morals, no emojis, no exclamation marks, no long dashes. Sad or serious news: only calm facts.
 Reply with one JSON object: {{"slides": [{{"was": 0, "big": "...", "highlight": ["..."], "more": "...", "figure": "", "photo_search": ["..."], "pic": "keep"}}], "points": ["..."]}}
 {fix}<source>
@@ -35,15 +36,17 @@ Reply with one JSON object: {{"wrong": [numbers of wrong slides], "repeat": [num
 </source>"""
 def _load(raw): return json.loads(re.sub(r"^```(json)?|```$","",raw.strip(),flags=re.M))
 def _reports(src): return [b for b in re.split(r"\n\n(?=\[)",src) if b.strip()]
+WORDY=r"(?i)\b(thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|(?:one|two|three|four|five|six|seven|eight|nine|ten) (?:hundred|thousand|lakh|crore|point)|point (?:one|two|three|four|five|six|seven|eight|nine))\b"
 def faults(x, src):
     """What plain code can see is wrong with one slide."""
     big=x["big"]; all_=" . ".join((big,x["more"],x["figure"])); e=[]; n=len(big.split())
     if not 3<=n<=17: e.append("big must be 5 to 14 words")
     if len(x["more"])>130: e.append("more must be under 100 characters")
     if x["figure"] and (len(x["figure"])>10 or not re.search(r"\d",x["figure"])): e.append("figure must be one short number")
-    odd=writer.numbers(all_)-writer.numbers(src)
+    odd=writer.numbers(all_)-writer.told(src)
+    if re.search(WORDY,all_): e.append("write numbers as digits: "+re.search(WORDY,all_)[0])
     if odd: e.append("not in the sources: "+", ".join(sorted(odd)))
-    rs=_reports(src); once=[k for k in writer.numbers(all_) if sum(k in writer.numbers(r) for r in rs)<2 and not any(r.startswith("[the post") and k in writer.numbers(r) for r in rs)] if len(rs)>1 else []
+    rs=_reports(src); once=[k for k in writer.numbers(all_) if sum(k in writer.told(r) for r in rs)<2 and not any(r.startswith("[the post") and k in writer.told(r) for r in rs)] if len(rs)>1 else []
     if once and not odd and not any((m:=re.match(r"\[([^\]]+)\]",r)) and m[1].lower() in all_.lower() for r in rs): e.append("only one report gives the number "+once[0]+", so name that report or leave the number out")
     if not re.search(r"[\u0b80-\u0bff]",src) and writer.strangers(big+" . "+x["more"],src,True): e.append("a name that is not in the sources")
     tam,robot=writer.human(all_,src)
@@ -89,7 +92,7 @@ def write(p, src, count, total=0, wish="", old=None):
         try: j=_load(writer.ask(ASK.format(head=p["headline"],cap=p["caption"],old=before,want=want,fix=fix,src=src),C.WRITER_MODELS)); assert isinstance(j,dict)
         except (ValueError,AssertionError): continue
         xs,pts=_tidy(j,src); bad=[(n,f) for n,x in enumerate(xs,1) for f in faults(x,src)]; no={n for n,_ in bad}
-        good=[x for n,x in enumerate(xs,1) if n not in no]; pts=[q for q in pts if writer.numbers(q)<=writer.numbers(src) and not any(writer.human(q,src))]
+        good=[x for n,x in enumerate(xs,1) if n not in no]; pts=[q for q in pts if writer.numbers(q)<=writer.told(src) and not any(writer.human(q,src))]
         if len(good)>len(best[0]) or not best[1]: best=(good,pts)
         if not bad and (not k or len(xs)>=k) and (pts or p.get("impact")): break
         fix="Your last try had these faults, fix them: "+"; ".join(f"slide {n}: {f}" for n,f in bad)[:900]+"\n" if bad else ""
@@ -162,7 +165,7 @@ def gather(p, xs, old, used, count, get, first=None):
         if left<=0 or id(x) in have or x["figure"] and x.get("pic")!="new" or x.get("pic")=="none" or not x.get("search"): continue
         try:
             for turn in range(2):
-                got=photos.find(dict(headline=x["big"],category=p.get("category"),photo_search=x["search"],look=p.get("look"),risk=p.get("risk","low")),used,count)
+                got=photos.find(dict(headline=x["big"]+f' (one part of the story "{p["headline"]}", so the photo must fit that place and country)',category=p.get("category"),photo_search=x["search"],look=p.get("look"),risk=p.get("risk","low")),used,count)
                 if not got or not twin(got[0],got[1],others): break
                 print("the same photo again, left out:",got[1]["title"][:60]); used.append(got[1]["id"]); got=None
         except writer.QuotaError as e: print("AI unavailable for slide photos:",e); break

@@ -202,6 +202,9 @@ def ask(prompt, models=None, images=()):
 def numbers(t):
     t=re.sub(r"(?<=\d),(?=\d)","",t)
     return {str(float(n)) for n in re.findall(r"\d+(?:\.\d+)?",t)}
+def told(src):
+    """The numbers a source gives, also those written as words (four days = 4)."""
+    return numbers(src)|{str(float(DIGIT[w])) for w in re.findall(r"[a-z]+",src.lower()) if w in DIGIT}
 def strangers(t, src, pairs=False):
     """Names (words with a capital inside a sentence) that no source mentions. pairs: only full names of 2+ words."""
     known=set(words(src))|set(C.LOCAL_WORDS)|set("india indian indians tamil nadu tn".split())
@@ -224,7 +227,7 @@ def problems(p, src):
     tam=human(p["caption"],src)[0]
     if tam: e.append("the caption must be plain English, without these Tamil words: "+", ".join(tam[:6]))
     mine=" ".join((p["headline"],fig,p["impact"],p["caption"]))
-    extra=numbers(mine)-numbers(src)
+    extra=numbers(mine)-told(src)
     if extra: e.append("these numbers are not in the source: "+", ".join(sorted(extra)))
     if strangers(p["impact"],src): p["impact"]=""                      # the AI brought in a name from nowhere: drop the line
     if not re.search(r"[\u0b80-\u0bff]",src):
