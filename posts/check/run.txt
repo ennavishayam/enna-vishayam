@@ -1,0 +1,106 @@
+would say: ✍️ I'm making a post from your info. Give me a few minutes, I also look for news reports that confirm it.
+written by gemini-3.5-flash-lite in 3 s
+own info, try 1 : too close to the source wording
+written by gemini-3.6-flash in 11 s
+picture plan: photo | A traditional earthenware pot overflowing with sweet white rice, milk, and jaggery, decora
+photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
+photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
+photos: commons HTTPError
+photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
+photos: live.staticflickr.com 403 
+photo skipped: HTTPError 403 
+photo skipped: HTTPError closed to us
+10 free photos found, 7 usable
+photo choice: 6 crowd Action-packed Jallikattu bull-taming sport during Pongal celebrations
+last look: True Jallikattu is a traditional sport celebrated during the Pongal festival.
+no cut-out: soft edges
+slow AI: ['gemini-3.8-flash: 503'] 15 s
+written by gemini-3.5-flash-lite in 2 s
+photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
+photos: commons.wikimedia.org 200 cirrussearch-too-busy-error
+photos: commons HTTPError
+collage or symbol left out: C'est-y embêtant de brosser ces machines là... (These things
+collage or symbol left out: C'est-y embêtant de brosser ces machines là... (These things
+collage or symbol left out: Giuseppe Verdi, Rigoletto, Vocal score illustration by Rober
+10 free photos found, 7 usable
+photo choice: 5 none Traditional Bhogi fire lit during Pongal celebrations.
+last look: True Appropriate photo showing a traditional Bhogi fire in India.
+11 free photos found, 8 usable
+photo choice: 2 none Traditional Pongal pot with rice in Tamil Nadu
+last look: True Photo shows traditional Pongal pot fitting the headline perfectly.
+photo skipped: ValueError too small
+12 free photos found, 8 usable
+photo choice: 4 crowd Authentic Jallikattu event photo showing bull taming tradition.
+last look: False Watermark present at bottom center of the image.
+photo choice: 6 none Kangayam bulls representative of the region's cattle breed.
+last look: True Shows Kangayam cattle fitting the Tamil Nadu Pongal story.
+no cut-out: covers 4%
+cut-out check: False The cutout includes a large unwanted hole in the pot.
+no cut-out: covers 6%
+swipe post: 6 pictures
+DRAFT: ✍️ From your info only. ⚠️ I did not check it against other sources, so please make sure the facts are right. 
+ Pongal is a four-day harvest festival celebrated in the middle of January across Tamil Nadu.
+
+The festival begins with Bhogi, when people clean their homes and throw out old belongings. On the second day, Thai Pongal, rice is boiled with milk and jaggery in a new pot until it overflows as an offering to the sun. Mattu Pongal follows on the third day to honor cattle, featuring painted horns, garlands, and Jallikattu events in places like Alanganallur.
+
+The celebration ends with Kaanum Pongal, when families visit public places like Marina Beach in Chennai.
+
+#Pongal #PongalFestival #MattuPongal #TamilNadu #Chennai
+
+File photos: Sundaram Perumal, CC BY-SA 4.0, Wikimedia Commons (cropped); K.S.S.Rohith, CC BY-SA 4.0, Wikimedia Commons (cropped); Lohith Aswa M, CC BY-SA 4.0, Wikimedia (cropped); EstherAbi3, CC BY-SA 4.0, Wikimedia (cropped)
+18:49:15 own 6 pictures
+  *  | Bhogi kicks off the festival with deep cleaning and throwing out old things | It marks the very first day of the four-day celebration in January. | Bhogi fire 
+  *  | Thai Pongal brings boiling rice with milk and jaggery as a sun offering | The sweet mixture is boiled in a new pot until it spills over. | Ponga soru- Kovai- Tamil Nadu 
+  *  | Mattu Pongal honors cattle with painted horns, garlands, and Jallikattu events | Alanganallur near Madurai is one of the places hosting these bull events. | The Kangayam bull 
+  *  | Kaanum Pongal wraps up the festival with family outings to crowded spots | Many families choose to visit Marina Beach in Chennai on this final day. | None None
+  last: ['Four days of harvest celebrations', 'Rituals for homes and sun', 'Cattle honoring and Beach visits']
+handoff: https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 | DT Next, 1766 characters
+handoff: https://www.thehindu.com/news/cities/chennai/cmrl-completes-double-decker-viaduct-link-between-metro-rail-corridors-4-and-5/article71876604.ece | The Hindu, 1451 characters
+written by gemini-3.5-flash-lite in 1 s
+written by gemini-3.5-flash-lite in 1 s
+SERIES? Chennai Metro finishes double-decker link connecting two corridors | False
+picture plan: photo | A modern elevated double-decker metro rail viaduct in an Indian urban setting, showing two
+10 free photos found, 8 usable
+photo choice: 0 clear Chennai metro train set at a station platform
+photo choice: 4 none Alstom Metropolis train arriving at a metro station
+last look: True Relevant metro station photo matches the news headline.
+no cut-out: covers 0%
+written by gemini-3.5-flash-lite in 1 s
+10 free photos found, 8 usable
+photo choice: 0 clear Chennai metro train at station matches the article.
+photo choice: 3 clear Chennai metro train at station matches the article.
+photo choice: 1 none Chennai metro station exterior view.
+last look: True Shows Chennai metro station fitting the headline context perfectly.
+photos: en.wikipedia.org 200 cirrussearch-too-busy-error
+photos: en.wikipedia.org 200 cirrussearch-too-busy-error
+photos: wikipedia HTTPError
+photos: en.wikipedia.org 200 cirrussearch-too-busy-error
+photo skipped: ValueError too small
+12 free photos found, 8 usable
+photo choice: 2 clear Chennai metro train set matches the story's region.
+photo choice: 4 none Chennai metro track shows infrastructure mentioned in story.
+last look: True Fits Chennai metro news with appropriate track infrastructure context.
+no cut-out: covers 0%
+no cut-out: soft edges
+swipe post: 4 pictures
+18:50:23 series 4 pictures
+  *  | The upper deck stretch covers four stations along the alignment | This includes Alwarthirunagar, Valasaravakkam, Karambakkam, and Alapakkam. | NLC India Airport Metro station 
+  *  | Trains can now move directly from the depot towards Koyambedu | This connection also routes trains towards Alandur. | Chennai Metro track 
+  last: ['Chennai Metro links corridors four and five', 'New double decker viaduct connects four stations', 'Trains can now route directly towards Koyambedu']
+written by gemini-3.5-flash-lite in 2 s
+written by gemini-3.5-flash-lite in 2 s
+DRAFT: ✏️ Made it only 4 slides. 
+ Chennai Metro Rail Limited has completed a new service connection linking Corridors 4 and 5 on a double-decker viaduct stretch.
+
+The 3.6 km upper deck stretch covers four stations at Alwarthirunagar, Valasaravakkam, Karambakkam, and Alapakkam. The setup includes four turnouts, a 3.8 per cent gradient connecting ramp, and two scissor crossovers to let trains move between lines.
+
+This connection routes trains directly from the Poonamallee depot towards Koyambedu and Alandur.
+
+#ChennaiMetro #CMRL #Chennai #TamilNadu #PublicTransport
+
+Sources: DT Next, The Hindu
+File photos: TamizhanEditor, CC BY-SA 4.0, Wikimedia Commons (cropped); Sameer2905, CC BY-SA 4.0, Wikimedia Commons (cropped); YoshiniSivakumar 123, CC BY-SA 4.0, Wikimedia (cropped)
+18:50:40 only4 4 pictures
+  *  | The upper deck stretch covers four stations along the alignment | This includes Alwarthirunagar, Valasaravakkam, Karambakkam, and Alapakkam. | NLC India Airport Metro station 
+  *  | Trains can now move directly from the depot towards Koyambedu | This connection also routes trains towards Alandur. | Chennai Metro track 
+  last: ['Chennai Metro links corridors four and five', 'New double decker viaduct connects four stations', 'Trains can now route directly towards Koyambedu']
