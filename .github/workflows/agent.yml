@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13", cache: pip}
       - run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4       # the cut-out model (180 MB) is downloaded once, then reused
+        with: {path: ~/cut-model, key: isnet-1}
       - uses: actions/cache@v4       # Blender (430 MB) is downloaded once, then reused
         id: bpy
         with: {path: ~/bpy-wheels, key: bpy-5.3.1-py313}
