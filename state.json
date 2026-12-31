@@ -2670,7 +2670,88 @@
    1798681513.209353
   ]
  },
- "checks": [],
+ "checks": [
+  {
+   "by": "BOOM",
+   "title": "Slopaganda Goes Mainstream, As AI Takes Over Disinformation in India In 2026",
+   "link": "https://www.boomlive.in/explainers/slopaganda-deepfakes-ai-misinformation-india-2026-32745",
+   "tk": [
+    "2026",
+    "disinformation",
+    "goes",
+    "mainstream",
+    "slopaganda",
+    "take"
+   ],
+   "t": 1798685476.2336485
+  },
+  {
+   "by": "BOOM",
+   "title": "Video Of Attack On Dhruv Rathee Over Remarks On Neem Karoli Baba Is AI Manipulated",
+   "link": "https://www.boomlive.in/fact-check/video-of-attack-on-dhruv-rathee-over-remarks-on-neem-karoli-baba-is-ai-manipulated-32743",
+   "tk": [
+    "attack",
+    "baba",
+    "dhruv",
+    "karoli",
+    "manipulat",
+    "neem",
+    "rathee",
+    "remark"
+   ],
+   "t": 1798685476.2336514
+  },
+  {
+   "by": "BOOM",
+   "title": "Video Of Anti-Awami League Protest Falsely Shared As Pro-Hasina Rally In Bangladesh",
+   "link": "https://www.boomlive.in/fact-check/bangladesh-awami-league-protest-seikh-hasina-bangladesh-return-r-bangla-misreport-32734",
+   "tk": [
+    "anti",
+    "awami",
+    "bangladesh",
+    "falsely",
+    "hasina",
+    "league",
+    "pro",
+    "protest",
+    "rally",
+    "shar"
+   ],
+   "t": 1798685476.2336526
+  },
+  {
+   "by": "BOOM",
+   "title": "Video Of Sam Pitroda Wishing Overseas Congress Leader Falsely Linked To George Soros",
+   "link": "https://www.boomlive.in/fact-check/video-of-sam-pitroda-wishing-overseas-congress-leader-falsely-linked-to-george-soros-32733",
+   "tk": [
+    "congres",
+    "falsely",
+    "george",
+    "leader",
+    "link",
+    "oversea",
+    "pitroda",
+    "sam",
+    "soro",
+    "wish"
+   ],
+   "t": 1798685476.2336528
+  },
+  {
+   "by": "BOOM",
+   "title": "News Outlets Share AI Video As Sheikh Hasina At Kolkata Airport",
+   "link": "https://www.boomlive.in/fact-check/media-outlets-misreport-ai-video-as-sheikh-hasina-spotted-at-kolkata-airport-32730",
+   "tk": [
+    "airport",
+    "hasina",
+    "kolkata",
+    "outlet",
+    "share",
+    "sheikh"
+   ],
+   "t": 1798685476.2336533
+  }
+ ],
  "chat_ai": {
   "2026-12-30": 2
  },
@@ -8630,11 +8711,13 @@
    "https://www.goodnewsnetwork.org/first-reintroduction-of-caracal-cat-in-saudi-arabia-at-royal-reserve/ https://thebetterindia.com/culture/winterline-phenomenon-sunsets-travel-mussoorie-india-12959625": 1798684871.5265532,
    "https://www.sciencedaily.com/releases/2026/12/261219225150.htm https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html": 1798684871.5265532,
    "https://www.sciencedaily.com/releases/2026/12/261217201322.htm https://www.ndtv.com/world-news/epstein-sexually-abused-trafficked-girls-at-new-mexico-ranch-for-decades-reports-12532825#publisher=newsstand": 1798684871.5265532,
-   "https://www.sciencedaily.com/releases/2026/12/261220230338.htm https://www.deccanchronicle.com/southern-states/tamil-nadu/thanjavur-hospital-achieves-milestone-with-high-risk-c-section-2018785": 1798684871.5265532
+   "https://www.sciencedaily.com/releases/2026/12/261220230338.htm https://www.deccanchronicle.com/southern-states/tamil-nadu/thanjavur-hospital-achieves-milestone-with-high-risk-c-section-2018785": 1798684871.5265532,
+   "https://www.oneindia.com/bengaluru/bengaluru-beats-chennai-hyderabad-and-kochi-as-south-indias-top-gateway-for-foreign-tourists-8304563.html https://www.dnaindia.com/india/report-after-kashmir-severe-avalanche-hits-himachal-uttarakhand-roads-closed-tourists-stranded-red-warning-issued-3226184": 1798685476.376182,
+   "https://www.goodnewsnetwork.org/after-coordinating-the-evacuation-of-hundreds-from-sinking-ferry-coast-guards-honored-as-heroes/ https://www.dailythanthi.com/sports/cricket/last-t20-match-south-africa-defeats-india": 1798685476.376182
   }
  },
  "desk_ai": {
-  "2026-12-31": 15
+  "2026-12-31": 16
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -8750,6 +8833,11 @@
   },
   "https://www.dailythanthi.com/news/tamilnadu/the-final-sunrise-of-2026-tourists-flock-to-kanyakumari": {
    "t": 1798684878.1201856,
+   "n": 1,
+   "items": []
+  },
+  "https://thebetterindia.com/culture/kutch-soof-embroidery-laxmi-puwar-women-artisan-business-12965025": {
+   "t": 1798685482.6126251,
    "n": 1,
    "items": []
   }
