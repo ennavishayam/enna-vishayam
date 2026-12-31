@@ -1,6 +1,6 @@
 """Live rehearsal, started by hand: does a full round with today's real news, the real AI and real photos, and saves the sample posts in posts/check.
 It sends nothing to the phone, posts nothing and leaves the agent's own memory (state.json) alone."""
-import contextlib, io, json, os, shutil
+import contextlib, io, json, os, shutil, sys, time
 from . import config as C, main as M, news, aipic
 class Quiet:
     """Stands in for the phone."""
@@ -28,17 +28,18 @@ def swipe(out):
     """Series posts with today's real news, the real AI and real photos: one the bot plans itself, then "only 4", then one from his own words."""
     s=M.load(); s.update(drafts=[],nophoto={}); s.setdefault("prefs",{}); ph=Quiet(); count=lambda:None
     def keep(name):
-        d=s["drafts"][-1]; print(name,len(d.get("images",[])),"pictures")
+        d=s["drafts"][-1]; print(time.strftime("%H:%M:%S"),name,len(d.get("images",[])),"pictures")
         for x in d["story"].get("slides") or []: print("  *",x["figure"],"|",x["big"],"|",x["more"],"|",(x.get("photo") or {}).get("title"),x.get("deco"))
         print("  last:",d["story"].get("impact") or d["story"].get("points"))
         for n,i in enumerate(d.get("images") or [d["image"]],1): shutil.copy(M.ROOT/i,out/f"{name}-{n}.jpg")
-        return d
+        M.push("rehearsal "+name); return d
     cs=[c for c in news.group(news.usable(news.fetch()[0])) if news.ready(c) and not news.sensitive(news.titles(c))]; cs.sort(key=lambda c:-min(12000,sum(len(i["text"][:3800]) for i in c["items"])))
-    for c in cs[:8]:
+    print(time.strftime("%H:%M:%S"),len(cs),"stories"); M.info(s,ph,INFO,-1); keep("own"); end=time.time()+420
+    for c in cs[:6]:
+        if time.time()>end: break
         p,why=M.writer.write(c,count); print("SERIES?",c["title"][:80],"|",why or p.get("series"))
         if p and M.draw(s,ph,c,p,count,True,-1) and s["drafts"][-1].get("images"):
             d=keep("series"); d["status"]="waiting"; M.rework(s,ph,"make it only 4 slides"); keep("only4"); break
-    M.info(s,ph,INFO,-1); keep("own")
     for f in {(M.ROOT/d["image"]).parent for d in s["drafts"]}:
         for d in s["drafts"]: [x.unlink() for x in f.glob(M.Path(d["image"]).stem+"*")]
 def real(out):
@@ -65,6 +66,7 @@ def samples(out):
             q=dict(p,risk="low"); x=M.dress(dict(posted=[],drafts=[]),q,im,t,lambda:None); print("extra:",q["deco"]); x and r.shot(M.real_html(q,f,(.5,.45),C.HANDLE,**x),out/f"extra{i}.jpg")
             y=M.cut.sticker(q); y and r.shot(M.real_html(q,f,(.5,.45),C.HANDLE,sticker=y),out/f"sticker{i}.jpg")
 def main():
+    sys.stdout.reconfigure(line_buffering=True)
     out=M.ROOT/"posts"/"check"; shutil.rmtree(out,ignore_errors=True); out.mkdir(parents=True)
     if aipic.on() and os.getenv("PICTURES_ONLY")=="true": {"wishes":lambda o:wishes(),"real":real,"samples":samples}.get(os.getenv("ONLY",""),swipe)(out); M.push("rehearsal"); return
     s=M.load(); s.update(seen=[],drafts=[],desk=dict(t=0,same=[],stars={},old={},n=0),found={},ai={},nophoto={}); s.setdefault("prefs",{})

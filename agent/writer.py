@@ -177,13 +177,15 @@ def ask(prompt, models=None, images=()):
     for turn in range(2):
         busy=[]
         for m in todo if key else []:
+            t0=time.time()
             try:
                 r=requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",headers={"x-goog-api-key":key},timeout=60,
                     json={"contents":[{"parts":[{"text":prompt}]+[{"inline_data":{"mime_type":"image/jpeg","data":b}} for b in images]}],"generationConfig":{"responseMimeType":"application/json","temperature":.5}})
-                if r.ok: print("written by",m) if models else None; return "".join(p.get("text","") for p in r.json()["candidates"][0]["content"]["parts"])
+                if r.ok: print("written by",m,f"in {time.time()-t0:.0f} s") if models else None; return "".join(p.get("text","") for p in r.json()["candidates"][0]["content"]["parts"])
                 err.append(f"{m}: {r.status_code}"+(" today's calls used up" if "PerDay" in r.text else ""))
                 if r.status_code in (429,500,502,503,504) and "PerDay" not in r.text: busy.append(m)
             except Exception as e: err.append(f"{m}: {type(e).__name__}"); busy.append(m)
+            if time.time()-t0>12: print("slow AI:",err[-1:],f"{time.time()-t0:.0f} s")
         if turn or not busy or time.time()>end-60: break
         time.sleep(25); todo=busy
     key=os.getenv("GROQ_API_KEY")
