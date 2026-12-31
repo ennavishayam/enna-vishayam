@@ -33,7 +33,9 @@ class Rounds(unittest.TestCase):
     def setUp(s):
         s.d=tempfile.TemporaryDirectory(); r=Path(s.d.name); s.ph=Fake(); s.ig=IG(); s.items=GOLD; s.ai=GOOD; s.hour=12; s.looks=[]; s.broken=False; s.nopic=False; s.cutout=None; s.used=[]; s.checks=[]; s.prompts=[]; s.talk=lambda p:dict(reply="ok",actions=[])
         for p in (mock.patch.multiple(M,ROOT=r,STATE=r/"state.json",POSTS=r/"posts",Phone=lambda:s.ph,Instagram=lambda:s.ig,push=lambda m:"abc",nowist=lambda:dt.datetime(2027,1,5,s.hour,0,tzinfo=M.IST)),
-                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(M.photos,'find',s.fakefind),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(M.cut,'out',lambda im:s.cutout),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(s.talk(prompt) if "chatting on Telegram" in prompt else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
+                  mock.patch.object(M.look,'render',s.fake3d),mock.patch.object(M.photos,'find',s.fakefind),mock.patch.object(news,'fact_checks',lambda:s.checks),mock.patch.object(M.cut,'out',lambda im:s.cutout),mock.patch.object(M.cut,'mask',s.fakemask),mock.patch.object(news,"fetch",lambda:(s.items,[])),mock.patch.object(writer,"ask",lambda prompt,models=None:json.dumps(s.talk(prompt) if "chatting on Telegram" in prompt else s.ai)),mock.patch.object(M.time,"time",lambda r=time.time:r()+s.ph.clock[0]),mock.patch.dict(os.environ,{"GITHUB_REPOSITORY":"n/ev"})): p.start(); s.addCleanup(p.stop)
+    def fakemask(s,im):
+        import numpy as np; return np.zeros((im.height,im.width),"float32")
     def fakefind(s,p,used=(),count=lambda:None):
         from PIL import Image
         s.used=list(used)
@@ -444,6 +446,13 @@ class Dress(Rounds):
         from PIL import Image; import io; b=io.BytesIO(); Image.effect_noise((900,1100),60).convert("RGB").save(b,"JPEG")
         s.nopic=True; M.run(); s.cutout=(s.pic(),True); s.ph.file=b.getvalue(); s.ph.ev=["pic:"+json.dumps(dict(file="f",credit="Ravi, cut out",to=77))]; M.run(); d=s.st()["drafts"][0]; s.assertEqual((d["status"],d["story"]["credit"]),("waiting","Ravi"))
         s.cutout=None; s.ph.ev=["pic:"+json.dumps(dict(file="f",credit="no background",to=None))]; M.run(); s.assertIn("could not cut it out",s.ph.drafts[-1][1])
+    def test_small_far_thing_comes_closer_and_sticker_finds_a_free_corner(s):
+        import numpy as np; from PIL import Image; im=Image.new("RGB",(2000,3000))
+        def m(x0,x1,y0,y1): a=np.zeros((3000,2000),"float32"); a[y0:y1,x0:x1]=1; return lambda i:a if i.size==(2000,3000) else np.zeros((i.height,i.width),"float32")
+        with mock.patch.object(M.cut,"mask",m(500,1300,2500,2950)): i,f=M.cut.frame(im,(.5,.4)); s.assertLess(i.height,1400); s.assertTrue(.3<f[0]<.7)
+        with mock.patch.object(M.cut,"mask",m(0,2000,0,3000)): s.assertEqual(M.cut.frame(im,(.5,.4)),(im,(.5,.4))); s.assertIsNone(M.cut.corner(im,(.5,.4),0))
+        with mock.patch.object(M.cut,"mask",m(1300,2000,0,3000)): s.assertEqual(M.cut.corner(im,(.5,.4),0),"left")
+        with mock.patch.object(M.cut,"mask",m(0,10,0,10)): s.assertEqual(M.cut.corner(im,(.5,.4),0),"right")
     def test_every_sticker_is_there(s):
         for c,_ in M.cut.STICKERS: s.assertTrue((M.cut.box()/f"{c}.webp").exists(),c)
     def test_one_clear_thing(s):
