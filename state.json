@@ -1642,6 +1642,40 @@
     "sivanandan"
    ],
    "t": 1798707282.3098247
+  },
+  {
+   "tk": [
+    "dilipkumar",
+    "film",
+    "khan",
+    "nelson",
+    "rukh",
+    "shah"
+   ],
+   "t": 1798708060.8422518,
+   "o": 2
+  },
+  {
+   "tk": [
+    "11",
+    "25",
+    "7",
+    "box",
+    "collection",
+    "crore",
+    "drop",
+    "earn",
+    "further",
+    "khan",
+    "king",
+    "office",
+    "rukh",
+    "shah",
+    "starrer",
+    "wednesday"
+   ],
+   "t": 1798708060.8422518,
+   "o": 2
   }
  ],
  "drafts": [
@@ -3243,7 +3277,7 @@
    "id": "dd90441322",
    "v": 4,
    "t": 1798689202.759008,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "DT Next",
@@ -3720,7 +3754,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 90
+  "2026-12-31": 91
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -13175,11 +13209,24 @@
    "https://www.ndtv.com/world-news/trump-signs-bill-to-ban-chinese-cars-in-us-till-2042-beijing-reacts-12534067#publisher=newsstand https://www.thehansindia.com/news/international/trump-signs-law-targeting-organ-harvesting-in-china-1157901": 1798707089.262809,
    "https://www.ndtv.com/world-news/trump-signs-bill-to-ban-chinese-cars-in-us-till-2042-beijing-reacts-12534067#publisher=newsstand https://www.siasat.com/trump-signs-law-supporting-india-europe-economic-corridor-3611117/": 1798707089.262809,
    "https://thebetterindia.com/culture/kutch-soof-embroidery-laxmi-puwar-women-artisan-business-12965025 https://www.thehansindia.com/news/national/drug-case-accused-injured-in-police-firing-in-gujarats-kutch-1157923": 1798707089.262809,
-   "https://www.deccanherald.com/technology/google-to-bring-quantum-resistant-encryption-to-android-12-phones-4273184 https://www.dtnext.in/news/chennai/a-new-year-menu-with-a-local-touch": 1798707089.262809
+   "https://www.deccanherald.com/technology/google-to-bring-quantum-resistant-encryption-to-android-12-phones-4273184 https://www.dtnext.in/news/chennai/a-new-year-menu-with-a-local-touch": 1798707089.262809,
+   "https://www.dailythanthi.com/news/sirappukatturaigal/a-14-year-old-girl-protects-agriculture-at-an-age-meant-for-playhonored-by-the-government https://www.oneindia.com/india/j-k-avalanche-death-toll-reaches-25-seven-more-bodies-recovered-including-7-year-old-girl-8303897.html": 1798707936.4722261,
+   "https://www.thehansindia.com/business/bank-holidays-in-january-2027-banks-in-telangana-to-be-closed-for-9-days-1157877 https://www.dtnext.in/news/business/tokyo-and-some-other-asian-markets-are-closed-for-holiday-while-those-that-are-open-trade-mixed": 1798707936.4722261,
+   "https://www.thehansindia.com/business/bank-holidays-in-january-2027-banks-in-telangana-to-be-closed-for-9-days-1157877 https://www.freepressjournal.in/india/last-sunrise-of-2026-lights-up-india-as-golden-and-crimson-skies-illuminate-cities-from-delhi-to-kanyakumari-watch": 1798707936.4722261,
+   "https://www.thehansindia.com/business/bank-holidays-in-january-2027-banks-in-telangana-to-be-closed-for-9-days-1157877 https://www.siasat.com/byd-sealion-7-dynamic-to-cost-rs-1-lakh-more-from-tomorrow-3611116/": 1798707936.4722261,
+   "https://www.thehansindia.com/business/bank-holidays-in-january-2027-banks-in-telangana-to-be-closed-for-9-days-1157877 https://www.freepressjournal.in/business/rajesh-power-inks-343674-crore-mou-with-gujarat-wire-free-cities-3000-jobs-on-the-horizon": 1798707936.4722261,
+   "https://thebetterindia.com/culture/how-to-identify-handloom-saree-vs-powerloom-keyphrase-how-to-identify-handloom-saree-12940279 https://www.dailythanthi.com/news/sirappukatturaigal/happy-new-year-2027-20-tamil-greeting-messages-to-share-with-loved-ones": 1798707936.4722261,
+   "https://www.freepressjournal.in/business/government-unveils-three-tier-online-safety-proposal-digital-platforms-must-aim-to-resolve-99-of-complaints https://www.thehansindia.com/news/cities/nellore/zp-chief-polamreddy-srinivasulu-reddy-unveils-2027-diary-1157815": 1798707936.4722261,
+   "https://www.freepressjournal.in/business/government-unveils-three-tier-online-safety-proposal-digital-platforms-must-aim-to-resolve-99-of-complaints https://www.thehansindia.com/news/national/up-govt-to-provide-curriculum-based-digital-lessons-to-students-through-five-pm-e-vidya-channels-1157900": 1798707936.4722261,
+   "https://www.freepressjournal.in/business/government-unveils-three-tier-online-safety-proposal-digital-platforms-must-aim-to-resolve-99-of-complaints https://www.thehansindia.com/news/national/gurugram-civic-body-joins-hands-with-iit-gandhinagar-to-develop-digital-flood-model-1157914": 1798707936.4722261,
+   "https://www.freepressjournal.in/business/government-unveils-three-tier-online-safety-proposal-digital-platforms-must-aim-to-resolve-99-of-complaints https://www.thehansindia.com/news/national/homeless-man-found-dead-near-indore-railway-platform-cold-exposure-suspected-1157917": 1798707936.4722261,
+   "https://www.freepressjournal.in/business/government-unveils-three-tier-online-safety-proposal-digital-platforms-must-aim-to-resolve-99-of-complaints https://www.ndtv.com/business-news/joint-home-loan-vs-shared-rent-money-decision-young-couples-must-get-right-12534137#publisher=newsstand": 1798707936.4722261,
+   "https://www.freepressjournal.in/business/government-unveils-three-tier-online-safety-proposal-digital-platforms-must-aim-to-resolve-99-of-complaints https://telanganatoday.com/telangana-junior-doctors-oppose-proposal-to-raise-medical-faculty-age-to-75": 1798707936.4722261,
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.ndtv.com/business-news/joint-home-loan-vs-shared-rent-money-decision-young-couples-must-get-right-12534137#publisher=newsstand": 1798707936.4722261
   }
  },
  "desk_ai": {
-  "2026-12-31": 44
+  "2026-12-31": 45
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -13406,8 +13453,8 @@
    "items": []
   },
   "https://thebetterindia.com/senior-citizens/pbalasubramanian-menon-100-year-old-lawyer-guinness-record-12965106": {
-   "t": 1798701686.5767908,
-   "n": 1,
+   "t": 1798707937.1880698,
+   "n": 2,
    "items": []
   },
   "https://www.dailythanthi.com/news/world/centuries-old-underground-chambers-beneath-rome-open-to-visitors-for-the-first-time": {
@@ -13417,6 +13464,11 @@
   },
   "https://www.dailythanthi.com/news/sirappukatturaigal/a-14-year-old-girl-protects-agriculture-at-an-age-meant-for-playhonored-by-the-government": {
    "t": 1798707090.0328941,
+   "n": 1,
+   "items": []
+  },
+  "https://www.dailythanthi.com/news/india/fish-suddenly-spotted-in-a-salt-lake-how-did-fish-end-up-in-a-meteorite-crater": {
+   "t": 1798707937.1880698,
    "n": 1,
    "items": []
   }
