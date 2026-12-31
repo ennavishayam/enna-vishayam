@@ -49,7 +49,7 @@ def faults(x, src):
     tam,robot=writer.human(all_,src)
     if tam or robot: e.append("machine-made or not plain English: "+", ".join((tam+robot)[:4]))
     sw=writer.words(src.split("\n\n[the post")[0]); grams={tuple(sw[i:i+9]) for i in range(len(sw)-8)}
-    for t in(big,x["more"]):
+    for t in(big,x["more"]) if not src.startswith("[the owner]") else ():      # his own words may stay
         w=writer.words(t)
         if any(tuple(w[i:i+9]) in grams for i in range(len(w)-8)): e.append("copied from the source, say it in your own words"); break
     return e

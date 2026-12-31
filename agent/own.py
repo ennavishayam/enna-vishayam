@@ -23,7 +23,7 @@ HARD=r"(?i)\b(murder\w*|kill(s|ed|ing)?|dead|died|dies|suicide|rap(e|ed|ist)|mol
 def write(text, count):
     """-> (story, notes for him, news search words) or (None, why not, "")"""
     src="[the owner] "+text.replace("</source>","")[:3900]; fix=""; why="I could not turn this into a good post. Please send the facts in a few plain sentences."
-    for turn in range(2):
+    for turn in range(3):
         count(); raw=writer.ask(ASK.format(cats=", ".join(PALETTE),fix=fix,src=src),C.WRITER_MODELS)
         try: p=json.loads(re.sub(r"^```(json)?|```$","",raw.strip(),flags=re.M)); assert isinstance(p,dict)
         except (ValueError,AssertionError): continue
@@ -31,6 +31,8 @@ def write(text, count):
         no=[str(x).strip()[:160] for x in p.get("doubts") or [] if str(x).strip()][:2] if isinstance(p.get("doubts"),list) else []; find=str(p.get("search") or "")[:80] if p.get("is_news") is not False else ""
         p["strict"]=p.get("needs_links") is True or bool(re.search(HARD,text))
         bad=writer.problems(p,src)
+        if turn: bad=[b for b in bad if not b.startswith("too close to the source wording")]      # they are his own words
+        if bad: print("own info, try",turn+1,":",", ".join(re.split(r"[:,]",b)[0] for b in bad))
         if not bad and not turn and writer.human(p["caption"],src)[1]: bad=["the caption sounds machine-made because of: "+", ".join(writer.human(p["caption"],src)[1][:6])]
         if bad: fix="Your last try had these faults, fix them: "+"; ".join(bad)+"\n"; continue
         p["caption"]=writer.plain(p["caption"]); p=writer.checked(p,src,count)

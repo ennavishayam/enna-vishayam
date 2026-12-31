@@ -28,6 +28,7 @@ def swipe(out):
     """Series posts with today's real news, the real AI and real photos: one the bot plans itself, then "only 4", then one from his own words."""
     s=M.load(); s.update(drafts=[],nophoto={}); s.setdefault("prefs",{}); ph=Quiet(); count=lambda:None
     def keep(name):
+        if not s["drafts"]: print(name,"made nothing"); return
         d=s["drafts"][-1]; print(time.strftime("%H:%M:%S"),name,len(d.get("images",[])),"pictures")
         for x in d["story"].get("slides") or []: print("  *",x["figure"],"|",x["big"],"|",x["more"],"|",(x.get("photo") or {}).get("title"),x.get("deco"))
         print("  last:",d["story"].get("impact") or d["story"].get("points"))
