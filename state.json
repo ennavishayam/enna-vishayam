@@ -965,6 +965,57 @@
     "trump"
    ],
    "t": 1798683451.8793087
+  },
+  {
+   "tk": [
+    "blitz",
+    "carlsen",
+    "championship",
+    "fide",
+    "praggnanandhaa",
+    "race",
+    "stay",
+    "stun",
+    "title",
+    "world"
+   ],
+   "t": 1798686789.5673947,
+   "o": 3
+  },
+  {
+   "tk": [
+    "10th",
+    "blitz",
+    "carlsen",
+    "championship",
+    "clinch",
+    "crown",
+    "defend",
+    "fifth",
+    "jiner",
+    "magnu",
+    "record",
+    "straight",
+    "title",
+    "wins",
+    "women",
+    "world",
+    "zhu"
+   ],
+   "t": 1798686789.5673947,
+   "o": 3
+  },
+  {
+   "tk": [
+    "blitz",
+    "carlsen",
+    "championship",
+    "ches",
+    "wins",
+    "world"
+   ],
+   "t": 1798686789.5673947,
+   "o": 3
   }
  ],
  "drafts": [
@@ -2636,7 +2687,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 30
+  "2026-12-31": 31
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -9061,6 +9112,11 @@
   },
   "https://thebetterindia.com/culture/kutch-soof-embroidery-laxmi-puwar-women-artisan-business-12965025": {
    "t": 1798685482.6126251,
+   "n": 1,
+   "items": []
+  },
+  "https://www.deccanherald.com/india/karnataka/celebrating-frogs-through-art-and-storytelling-karnatakas-karkala-hosts-kappe-habba-4273015": {
+   "t": 1798686708.857078,
    "n": 1,
    "items": []
   }
