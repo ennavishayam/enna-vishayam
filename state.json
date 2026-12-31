@@ -1016,6 +1016,34 @@
    ],
    "t": 1798686789.5673947,
    "o": 3
+  },
+  {
+   "tk": [
+    "app",
+    "chennai",
+    "digital",
+    "kaaval",
+    "karangal",
+    "launch",
+    "police",
+    "scheme"
+   ],
+   "t": 1798689202.7589986
+  },
+  {
+   "tk": [
+    "app",
+    "chennai",
+    "effort",
+    "kaaval",
+    "karangal",
+    "launch",
+    "mobile",
+    "police",
+    "rescue",
+    "strengthen"
+   ],
+   "t": 1798689202.7589986
   }
  ],
  "drafts": [
@@ -2612,6 +2640,76 @@
     "AI marked it risky"
    ],
    "msg": 65
+  },
+  {
+   "id": "dd90441322",
+   "v": 4,
+   "t": 1798689202.759008,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "DT Next",
+     "The Hindu"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Chennai Police launch app to rescue people from streets",
+    "highlight": [
+     "Chennai Police"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Chennai Police have launched a mobile app to strengthen rescue efforts under the Kaaval Karangal scheme.",
+    "button": "caption",
+    "hashtags": [
+     "#ChennaiPolice",
+     "#KaavalKarangal",
+     "#Chennai",
+     "#TamilNadu",
+     "#TamilNews"
+    ],
+    "photo_search": [
+     "Chennai police vehicle",
+     "police car India",
+     "police station Chennai"
+    ],
+    "category": "safety",
+    "character": "phone",
+    "mood": "cool",
+    "effect": "none",
+    "count": 1,
+    "line": "App ready na, rescue fast!",
+    "risk": "low",
+    "sources": [
+     "DT Next",
+     "The Hindu"
+    ],
+    "look": {
+     "character": "phone",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "pink"
+    },
+    "photo": {
+     "id": "c:File:Chennai City Police.JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Chennai_City_Police.JPG",
+     "lic": "CC BY-SA 3.0",
+     "title": "Chennai City Police",
+     "short": "Jpullokaran / CC BY-SA 3.0"
+    },
+    "credit": "Jpullokaran, CC BY-SA 3.0, Wikimedia Commons (cropped)"
+   },
+   "caption": "Chennai Police have launched a mobile app to strengthen rescue efforts under the Kaaval Karangal scheme.\n\n#ChennaiPolice #KaavalKarangal #Chennai #TamilNadu #TamilNews\n\nSources: DT Next, The Hindu\nFile photo: Jpullokaran, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.dtnext.in/news/chennai/chennai-police-launch-mobile-app-to-strengthen-kaaval-karangal-rescue-efforts",
+    "https://www.thehindu.com/news/cities/chennai/chennai-police-launch-digital-app-for-kaaval-karangal-scheme/article71872269.ece"
+   ],
+   "image": "posts/2026-12-31/dd90441322.jpg",
+   "why": [],
+   "msg": 67
   }
  ],
  "posted": [
@@ -2687,7 +2785,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 31
+  "2026-12-31": 37
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -9194,11 +9292,21 @@
    "https://thebetterindia.com/culture/kutch-soof-embroidery-laxmi-puwar-women-artisan-business-12965025 https://www.freepressjournal.in/tech/zoho-customer-data-breach-exposes-business-records-after-two-employee-accounts-compromised-in-cyberattack": 1798688481.9109824,
    "https://www.dailythanthi.com/news/tamilnadu/new-cars-for-the-singappen-womens-police-task-force-chief-minister-vijay-to-hand-them-over-today https://www.deccanchronicle.com/southern-states/tamil-nadu/chennai-cop-amalraj-promoted-to-dgp-rank-2018775": 1798688481.9109824,
    "https://www.dnaindia.com/india/report-new-year-eve-in-delhi-20000-police-personnel-on-duty-vehicular-movement-restricted-around-cp-india-gate-check-advisory-here-3226215 https://www.deccanchronicle.com/southern-states/tamil-nadu/govt-caps-personal-cash-limit-for-staff-on-duty-at-rs-10000-2018774": 1798688481.9109824,
-   "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-inward-facing-dashboard-cams-mooted-to-check-crimes-in-cabs-4273019 https://www.freepressjournal.in/indore/indore-year-ender-2026-from-deadly-accidents-and-shocking-crimes-to-political-clashes-a-year-of-tragedies-that-shook-the-city": 1798688481.9109824
+   "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-inward-facing-dashboard-cams-mooted-to-check-crimes-in-cabs-4273019 https://www.freepressjournal.in/indore/indore-year-ender-2026-from-deadly-accidents-and-shocking-crimes-to-political-clashes-a-year-of-tragedies-that-shook-the-city": 1798688481.9109824,
+   "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs https://www.freepressjournal.in/bhopal/mp-guest-teachers-face-replacement-amid-ongoing-protest-in-bhopal-as-education-department-forms-committee-to-address-demands": 1798689084.2031868,
+   "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs https://tamil.oneindia.com/news/sports/cricket/young-indian-star-vaibhav-suryavanshi-faces-criticism-for-lacking-grace-despite-aggressive-batting-857153.html": 1798689084.2031868,
+   "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs https://telanganatoday.com/sundar-pichai-to-face-us-house-panel-over-ai-rules": 1798689084.2031868,
+   "https://www.dailythanthi.com/news/tamilnadu/as-the-price-of-silver-drops-orders-for-anklets-risemanufacturers-are-delighted https://www.ndtv.com/india-news/temperatures-to-drop-across-north-india-this-week-as-cold-wave-tightens-grip-12532814#publisher=newsstand": 1798689084.2031868,
+   "https://www.dtnext.in/news/chennai/613-beds-rs-574-crore-perambur-hospital-plan-scaled-up https://telanganatoday.com/jagadish-reddy-demands-clear-action-plan-on-el-nino-relief-measures": 1798689084.2031868,
+   "https://www.dtnext.in/news/chennai/613-beds-rs-574-crore-perambur-hospital-plan-scaled-up https://tamil.oneindia.com/news/international/china-explored-military-bases-in-pakistan-sri-lanka-myanmar-and-bangladesh-over-past-10-years-857541.html": 1798689084.2031868,
+   "https://www.dailythanthi.com/news/tamilnadu/new-cars-for-the-singappen-womens-police-task-force-chief-minister-vijay-to-hand-them-over-today https://www.polimernews.com/tamilnadunews/cm-vijay-condoles-the-death-of-a-sailor-from-thoothukudi-12964458": 1798689084.2031868,
+   "https://www.ndtv.com/india-news/andhra-pradesh-relaxes-liquor-sale-timings-for-new-year-bars-to-remain-open-till-1-am-12532523#publisher=newsstand https://telanganatoday.com/nrai-bars-coaches-from-accepting-private-fees": 1798689084.2031868,
+   "https://www.sciencedaily.com/releases/2026/12/261220230338.htm https://www.ndtv.com/education/ctet-answer-key-2026-live-updates-direct-link-to-response-sheet-objection-window-teacher-eligibility-test-certificate-12528857#publisher=newsstand": 1798689084.2031868,
+   "https://www.sciencedaily.com/releases/2026/12/261220230338.htm https://telanganatoday.com/revanth-reddy-family-links-medicover-former-promoters-admit-relationships-explain-business-interests": 1798689084.2031868
   }
  },
  "desk_ai": {
-  "2026-12-31": 22
+  "2026-12-31": 23
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -9346,6 +9454,28 @@
   },
   "https://www.dailythanthi.com/news/tamilnadu/12-gram-gold-chain-left-behind-on-a-government-bus-recovered-police-return-it-to-the-rightful-owner": {
    "t": 1798688489.1665204,
+   "n": 1,
+   "items": []
+  },
+  "https://www.dtnext.in/news/chennai/chennai-police-launch-mobile-app-to-strengthen-kaaval-karangal-rescue-efforts": {
+   "t": 1798689085.4863913,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "The Hindu",
+     "base": 0,
+     "title": "Chennai Police launch digital app for Kaaval Karangal scheme",
+     "en": "Chennai Police launch digital app for Kaaval Karangal scheme",
+     "link": "https://www.thehindu.com/news/cities/chennai/chennai-police-launch-digital-app-for-kaaval-karangal-scheme/article71872269.ece",
+     "ts": 1798627500,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
+  },
+  "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs": {
+   "t": 1798689085.4863913,
    "n": 1,
    "items": []
   }
