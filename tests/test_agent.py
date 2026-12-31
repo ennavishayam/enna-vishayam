@@ -547,6 +547,9 @@ class Series(Change):
         for n in(0,1,2): Image.effect_noise((1080,1350),80).convert("RGB").save(r/f"posts/w{n}.jpg")
         (r/"inbox"/"w.post").write_text(json.dumps(dict(id="w",story=dict(GOOD,sources=[],look={},slides=[]),caption="Happy New Year",image="posts/w0.jpg",images=["posts/w1.jpg","posts/w2.jpg"],at=time.time()+90)))
         s.later("ok:ID"); M.run(); s.assertEqual(len(s.ig.posts),1); s.assertGreaterEqual(s.ph.clock[0],89); s.assertFalse(list((r/"inbox").glob("*"))); s.assertTrue(any("sharp" in t for t in s.ph.said))
+    def test_numbers_as_words(s):
+        from agent import series as S; s.assertEqual(writer.numbers("4 days")-writer.told("It runs for four days"),set()); f=lambda b,src="[A] x\nThe stretch is 15 km long":S.faults(dict(big=b,more="",figure="",highlight=[]),src)
+        s.assertTrue(any("digits" in e for e in f("The stretch covers fifteen kilometres now"))); s.assertEqual(f("The new stretch covers 15 km"),[])
     def test_numbers_in_his_words(s):
         from agent.series import asked as a
         for t,n in (("make it 6 slides",6),("give this as a series post",-1),("5 picture post",5),("India won the series",0),("only three slides",3),("slides: 7",7),("make 15 slides",10),("shorter headline",0)): s.assertEqual(a(t),n,t)
