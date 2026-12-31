@@ -505,7 +505,7 @@ class Series(Change):
             return base(prompt,models) if not images else base(prompt,models,images)
         def carousel(u,c,alts=(),ai=False): s.ig.posts.append((u,c)); s.alts=alts; s.ig.ai=ai; return "m2"
         s.ig.carousel=carousel; q=mock.patch.object(writer,"ask",ask); q.start(); s.addCleanup(q.stop)
-        q=mock.patch.object(news,"search",lambda *a:[]); q.start(); s.addCleanup(q.stop)
+        q=mock.patch.object(news,"search",lambda *a:[]); q.start(); s.addCleanup(q.stop); from agent import series as E; s.twin=E.twin; q=mock.patch.object(E,"twin",lambda *a:False); q.start(); s.addCleanup(q.stop)      # the test photos are all grey noise
     def files(s,d): return [(Path(s.d.name)/i).exists() for i in d["images"]]
     def test_bot_makes_a_series_when_the_story_deserves_one_and_posts_it(s):
         s.ph.ev=["/auto"]; M.run(); d=s.st()["drafts"][0]; s.assertEqual(len(d["images"]),6); s.assertTrue(all(s.files(d))); s.assertEqual([len(s.ig.posts),len(s.ig.posts[0][0]),len(s.alts)],[1,6,6]); s.assertTrue(s.ig.posts[0][0][1].endswith("-2.jpg"))
@@ -538,6 +538,15 @@ class Series(Change):
     def test_accusation_without_links_is_refused(s):
         s.items=[]; s.own=dict(s.own,needs_links=True); s.acts(dict(do="make",slides=-1)); s.ph.ev=["txt:"+s.INFO]; M.run(); s.assertFalse(s.ph.drafts); s.assertTrue(any("2 links" in t for t in s.ph.said))
     def test_only_a_topic(s): s.items=[]; s.own=dict(enough=False); s.acts(dict(do="make",slides=-1)); s.ph.ev=["txt:"+s.INFO]; M.run(); s.assertFalse(s.ph.drafts); s.assertTrue(any("send me the facts" in t for t in s.ph.said))
+    def test_capitals_and_no_photo_twice(s):
+        from agent import series as S; from PIL import Image
+        src="[the owner] x\nPongal is held in places like Alanganallur near Madurai. In Chennai many go to Marina Beach."; s.assertEqual(S.caps("families visit marina beach near madurai",src),"Families visit Marina Beach near Madurai")
+        a=Image.linear_gradient("L").convert("RGB"); b=Image.radial_gradient("L").convert("RGB"); s.assertTrue(s.twin(a.resize((900,700)),dict(title="x"),[(a,{})])); s.assertFalse(s.twin(b,dict(title="x"),[(a,{})])); s.assertTrue(s.twin(b,dict(title="Sakkarai pongal pot",by="Ravi"),[(a,dict(title="Sakkarai Pongal",by="Ravi"))]))
+    def test_finished_post_waits_for_its_time(s):
+        import shutil; s.items=[]; r=Path(s.d.name); (r/"posts").mkdir(); (r/"inbox").mkdir(); from PIL import Image
+        for n in(0,1,2): Image.effect_noise((1080,1350),80).convert("RGB").save(r/f"posts/w{n}.jpg")
+        (r/"inbox"/"w.post").write_text(json.dumps(dict(id="w",story=dict(GOOD,sources=[],look={},slides=[]),caption="Happy New Year",image="posts/w0.jpg",images=["posts/w1.jpg","posts/w2.jpg"],at=time.time()+90)))
+        s.later("ok:ID"); M.run(); s.assertEqual(len(s.ig.posts),1); s.assertGreaterEqual(s.ph.clock[0],89); s.assertFalse(list((r/"inbox").glob("*"))); s.assertTrue(any("sharp" in t for t in s.ph.said))
     def test_numbers_in_his_words(s):
         from agent.series import asked as a
         for t,n in (("make it 6 slides",6),("give this as a series post",-1),("5 picture post",5),("India won the series",0),("only three slides",3),("slides: 7",7),("make 15 slides",10),("shorter headline",0)): s.assertEqual(a(t),n,t)
