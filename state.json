@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742471,
+ "offset": 636742475,
  "seen": [
   {
    "tk": [
@@ -5241,7 +5241,7 @@
    "id": "newyear2027",
    "v": 4,
    "t": 1798741504.9538627,
-   "status": "waiting",
+   "status": "publishing",
    "story": {
     "headline": "The biggest news of 2026 never made the news",
     "highlight": [],
@@ -5321,7 +5321,8 @@
     112,
     113,
     114
-   ]
+   ],
+   "sure": true
   }
  ],
  "posted": [
@@ -5412,7 +5413,7 @@
   "gap": 25,
   "taps": {
    "india": [
-    1,
+    2,
     1
    ],
    "tamilnadu": [
