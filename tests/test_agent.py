@@ -476,6 +476,9 @@ class Change(Rounds):
         except FileNotFoundError: return []
     def test_new_headline_keeps_the_rest(s):
         d=s.go(headline="Gold gets ₹960 cheaper in Chennai",highlight=["₹960 cheaper"]); s.assertEqual((d["story"]["headline"],d["status"]),("Gold gets ₹960 cheaper in Chennai","waiting")); s.assertIn("✏️ Shorter headline",s.new[0][1]); s.assertTrue(d["story"]["photo"]["id"].startswith("c:")); s.assertIn("make it shorter",s.seen)
+    def test_shorter_version_of_his_own_caption_is_not_copying(s):
+        long="Gold rate fell by ₹960 in Chennai today and jewellers say that many more families are coming in to buy."; s.ai=dict(GOOD,caption=long)
+        d=s.go(caption="Gold rate fell by ₹960 in Chennai today and jewellers say that many more families are coming."); s.assertTrue(s.new,s.ph.said); s.assertTrue(d["story"]["caption"].endswith("are coming."))
     def test_invented_number_is_refused(s):
         d=s.go(headline="Gold falls ₹5,000 in Chennai today"); s.assertNotIn("5,000",d["story"]["headline"]); s.assertFalse(s.new); s.assertTrue(any("broke a rule" in x for x in s.ph.said))
     def test_no_strip_and_sticker_and_plain(s):
