@@ -1,6 +1,8 @@
 name: Enna Vishayam agent
 on:
   workflow_dispatch:            # started every 10 minutes by cron-job.org
+  push:
+    paths: ["inbox/**"]         # Claude left a story: check it at once
   schedule:
     - cron: "7,37 * * * *"      # backup only: GitHub's own timer often runs late
 concurrency:
