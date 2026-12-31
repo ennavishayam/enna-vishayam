@@ -22,8 +22,9 @@ def real(out):
         if not got: print("real",i,"no photo"); continue
         im,info=got; print("real",i,info["title"],"|",info["by"],info["lic"])
         with tempfile.TemporaryDirectory() as t, M.Renderer() as r:
-            f=Path(t)/"p.jpg"; im.save(f,quality=92); x=M.dress(dict(posted=[],drafts=[]),p,im,t,lambda:None); print("extra:",p["deco"]); r.shot(M.real_html(p,f,info["focus"],C.HANDLE,**x),out/f"real{i}.jpg")
-            y=M.cut.sticker(p); y and r.shot(M.real_html(p,f,info["focus"],C.HANDLE,sticker=y),out/f"realsticker{i}.jpg")
+            im,info["focus"]=M.cut.frame(im,info["focus"]); print("frame",im.size,info["focus"])
+            f=Path(t)/"p.jpg"; im.save(f,quality=92); x=M.dress(dict(posted=[],drafts=[]),p,im,t,lambda:None,info["focus"]); print("extra:",p["deco"]); r.shot(M.real_html(p,f,info["focus"],C.HANDLE,**x),out/f"real{i}.jpg")
+            y=M.cut.sticker(p); y and r.shot(M.real_html(p,f,info["focus"],C.HANDLE,sticker=y,side=M.cut.corner(im,info["focus"],0)),out/f"realsticker{i}.jpg")
 def samples(out):
     """Shows what AI pictures look like on our design. Samples only, never posted."""
     import tempfile; from pathlib import Path; n=[0]

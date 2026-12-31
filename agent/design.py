@@ -77,12 +77,12 @@ BT=".bt{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weig
 
 # ---------- the main post: one real photo of the thing in the news ----------
 DEEP={"weather":("#0e3557","#134670","#071c30","#7fd0ff"),"safety":("#1d2438","#28324c","#10141f","#ff7a7a"),"jobs":("#0c4032","#11553f","#06241b","#ffd76a"),"health":("#54162a","#6b1d36","#2c0a15","#ffb0b8")}      # these topics had pale colours; over a photo the text is always white
-def real_html(s, photo, focus=(.5,.4), handle="@ennavishayam", cut=None, low_edge=False, sticker=None):
+def real_html(s, photo, focus=(.5,.4), handle="@ennavishayam", cut=None, low_edge=False, sticker=None, side=None):
     """Headline on top, the real photo big below it. The colour behind the headline comes from the photo itself.
     cut: the main thing without its background, shown large instead of the photo. sticker: one small one beside the photo."""
     b64=lambda f,t:f"data:image/{t};base64,"+base64.b64encode(Path(f).read_bytes()).decode()
     extra=(f'<div class=disc id=dc></div><div class=cb id=cb><img src="{b64(cut,"png")}"></div>' if cut else "")
-    pin=f'<img class=st id=st src="{b64(sticker,"webp")}">' if sticker else ""; right=focus[0]<=.62
+    pin=f'<img class=st id=st src="{b64(sticker,"webp")}">' if sticker else ""; right=side!="left" if side else focus[0]<=.62
     k=s.get("look") or {}; cat=s.get("category") if s.get("category") in PALETTE else "india"
     kind="serious" if k.get("tone")=="serious" else "tamilnadu" if k.get("tone")=="festive" else cat
     c0,c1,c2,num=DEEP[kind] if kind in DEEP else (lambda p:(p[0],p[1],p[2],p[4]))(SERIOUS if kind=="serious" else PALETTE[kind])

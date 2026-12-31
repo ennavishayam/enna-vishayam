@@ -239,7 +239,7 @@ def second_source(s,cs,rank):
             v=f[l]=dict(t=now,n=(v or {}).get("n",0)+1,items=got); print("second source for:",c["title"][:80],"|",", ".join(i["publisher"] for i in got) or "none yet")
         if v and v["items"]: news.add(c,[dict(i) for i in v["items"]])
 
-def dress(s,p,im,folder,count):
+def dress(s,p,im,folder,count,focus=(.5,.4)):
     """Now and then something special: the main thing without its background, or one small sticker. Never on serious news, never twice in a row.
     -> extra settings for the design. Any trouble here simply gives the normal post."""
     last=[x["story"].get("deco","") for x in sorted(s["posted"][-12:]+[d for d in s["drafts"] if d["status"] in("waiting","approved")],key=lambda x:x["t"])][-8:]; p["deco"]=""
@@ -254,8 +254,11 @@ def dress(s,p,im,folder,count):
         except Exception as e: print("cut-out left out:",type(e).__name__,e)
     if any(last[-1:]) and last[-1]!="cut": return {}                 # the last one had a sticker
     f=cut.sticker(p,[x[8:] for x in last if x.startswith("sticker:")])
-    if f: p["deco"]="sticker:"+f.stem; return dict(sticker=f)
-    return {}
+    if not f: return {}
+    try: side=cut.corner(im,focus,176 if p.get("impact") else 0)
+    except Exception as e: print("sticker place:",type(e).__name__); side="right"
+    if not side: return {}                                            # it would hide the main thing
+    p["deco"]="sticker:"+f.stem; return dict(sticker=f,side=side)
 
 def draw(s,ph,c,p,count,asked_for=False):
     """Turns a checked story into a draft with its picture. None: no fitting photo (then he is asked for one)."""
@@ -283,7 +286,9 @@ def draw(s,ph,c,p,count,asked_for=False):
     im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]="AI" if p.get("ai_image") else f"{info['by']} / {info['lic']}"; p["credit"]="" if p.get("ai_image") else f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
     import tempfile
     with tempfile.TemporaryDirectory() as t, Renderer() as r:
-        f=Path(t)/"p.jpg"; im.save(f,quality=92); extra=dress(s,p,im,t,count)
+        try: im,info["focus"]=cut.frame(im,info["focus"])
+        except Exception as e: print("framing left out:",type(e).__name__)
+        f=Path(t)/"p.jpg"; im.save(f,quality=92); extra=dress(s,p,im,t,count,info["focus"])
         if extra.get("cut") and p["credit"]: p["credit"]=p["credit"].replace("(cropped)","(background removed)"); d["caption"]=writer.caption(p)
         if not r.shot(real_html(p,f,info["focus"],C.HANDLE,**extra),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); return None
     flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])

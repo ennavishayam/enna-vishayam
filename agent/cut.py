@@ -21,9 +21,31 @@ def net():
 def mask(im):
     """How much each point belongs to the main thing, 0 to 1, at the size of the picture."""
     import numpy as np; from PIL import Image
+    key=(im.size,im.convert("L").resize((24,24)).tobytes())
+    if _seen and _seen[0]==key: return _seen[1]
     n=net(); a=np.asarray(im.convert("RGB").resize((1024,1024),Image.LANCZOS),np.float32); a=(a/max(a.max(),1e-6)-.5).transpose(2,0,1)[None]
     m=n.run(None,{n.get_inputs()[0].name:a.astype(np.float32)})[0][0,0]; lo,hi=float(m.min()),float(m.max()); m=(m-lo)/max(hi-lo,1e-6)
-    return np.asarray(Image.fromarray((m*255).astype("uint8")).resize(im.size,Image.LANCZOS),np.float32)/255
+    _seen[:]=[key,np.asarray(Image.fromarray((m*255).astype("uint8")).resize(im.size,Image.LANCZOS),np.float32)/255]; return _seen[1]
+_seen=[]
+def frame(im, focus):
+    """A small thing far away or in a corner: come closer, so it is large and in the middle. -> (picture, focus)"""
+    import numpy as np; from PIL import Image
+    s=np.asarray(Image.fromarray((mask(im)*255).astype("uint8")).resize((128,128),Image.BOX),np.float32)/255; b=s>.5; n=int(b.sum())
+    if not 160<=n<=3600: return im,focus                              # about 1% to 22% of the picture
+    size,tag=_parts(b); k=int(np.argmax(size))
+    if size[k]<.75*n: return im,focus
+    ys,xs=np.nonzero(tag==k); W,H=im.size; x0,x1,y0,y1=xs.min()/128*W,(xs.max()+1)/128*W,ys.min()/128*H,(ys.max()+1)/128*H
+    w=max((x1-x0)*1.55,(y1-y0)*1.5*1.15); w=max(w,820); h=w/1.15; w,h=min(w,W),min(h,H)
+    if w*h>.8*W*H: return im,((x0+x1)/2/W,(y0+y1)/2/H)
+    if w<700 or h<600: return im,focus
+    l=min(max((x0+x1)/2-w/2,0),W-w); t=min(max((y0+y1)/2-h*.52,0),H-h)
+    return im.crop((round(l),round(t),round(l+w),round(t+h))),((((x0+x1)/2)-l)/w,(((y0+y1)/2)-t)/h)
+def corner(im, focus, low):
+    """The upper corner of the photo where a sticker hides least of the main thing: "right", "left" or None."""
+    m=mask(im); W,H=im.size; bw,bh=1080,1350-low-470; k=max(bw/W,bh/H); ox,oy=(W*k-bw)*focus[0],(H*k-bh)*focus[1]
+    part=lambda x:float(m[int(max(0,(80+oy)/k)):int((270+oy)/k)+1,int(max(0,(x+ox)/k)):int((x+180+ox)/k)+1].mean())
+    a=dict(right=part(850),left=part(50)); best="right" if a["right"]<=a["left"]+.08 else "left"
+    return best if a[best]<.3 else None
 def _parts(b):
     """Sizes of the separate pieces of a small true/false grid, biggest first, and which piece each point is in."""
     import numpy as np
@@ -52,7 +74,9 @@ def judge(m):
 def out(im):
     """-> (picture without its background, with a thin white edge like a sticker; does it stand on the bottom edge) or None"""
     import numpy as np; from PIL import Image, ImageFilter
-    im=im.convert("RGB"); im.thumbnail((1500,1500)); m=mask(im); ok,why,low=judge(m)
+    im=im.convert("RGB"); m=mask(im)
+    if max(im.size)>1500: k=1500/max(im.size); im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS); m=np.asarray(Image.fromarray((m*255).astype("uint8")).resize(im.size,Image.LANCZOS),np.float32)/255
+    ok,why,low=judge(m)
     if not ok: print("no cut-out:",why); return None
     W,H=im.size; size,tag=_parts(np.asarray(Image.fromarray((m*255).astype("uint8")).resize((256,256),Image.BOX))>90); main=int(np.argmax(size))
     keep=np.asarray(Image.fromarray(((tag==main)*255).astype("uint8")).resize((W,H),Image.BICUBIC).filter(ImageFilter.MaxFilter(9)),np.float32)/255      # crumbs in the background go away
@@ -63,7 +87,7 @@ def out(im):
     big=Image.new("L",full.size,0); big.paste(cut.getchannel("A"),(pad,pad)); ring=big.point(lambda v:255*(v>110)).filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(3)).point(lambda v:max(0,min(255,(v-96)*4)))
     white=Image.new("RGBA",full.size,(255,255,255,0)); white.putalpha(ring); return Image.alpha_composite(white,full),low
 
-LOOK="""The background of a photo was removed for a news post. Look at the result on a plain colour.
+LOOK="""The background of a photo was removed for a news post. Look at the result on a plain colour. The thin white line around the thing is wanted, it is our style, never a fault.
 HEADLINE: {head}
 Say ok only if all of this is true: one complete thing is shown and nothing important is missing or cut off; the edge is clean, with no leftover pieces of background; a reader understands at once what it is and why it is there; it looks good standing alone.
 Reply with one JSON object: {{"ok": true or false, "why": "under 12 words"}}"""
