@@ -1,13 +1,25 @@
 """Live rehearsal, started by hand: does a full round with today's real news, the real AI and real photos, and saves the sample posts in posts/check.
 It sends nothing to the phone, posts nothing and leaves the agent's own memory (state.json) alone."""
 import contextlib, io, json, shutil
-from . import config as C, main as M, news
+from . import config as C, main as M, news, aipic
 class Quiet:
     """Stands in for the phone."""
     on=True
     def say(s,t): print("would say:",t[:200])
     def ask(s,t): print("would ask for a photo:",t[:160]); return 1
 class Notes: cands=[]
+SAMPLES=[dict(category="safety",headline="That call from your bank asking for an OTP is a scam",highlight=["your bank","scam"],impact="Never share an OTP on a call. Dial 1930 if you lost money.",caption="Banks never ask for a one-time password on a phone call. If a caller hurries you, hang up and dial the number printed on your card."),
+ dict(category="money",headline="Why gold gets costly every wedding season",highlight=["gold gets costly"],impact="",caption="Jewellers buy more gold before the wedding months, so the price often moves up when demand is high."),
+ dict(category="science",headline="Your phone battery hates a full charge",highlight=["phone battery","full charge"],impact="Charging to about 80% helps the battery last longer.",caption="Lithium batteries age faster when they stay completely full and warm. Unplugging a little early slows this down.")]
+def samples(out):
+    """Shows what AI pictures look like on our design. Samples only, never posted."""
+    import tempfile; from pathlib import Path; n=[0]
+    def used(k=0): n[0]+=k; return n[0]
+    for i,p in enumerate(SAMPLES):
+        p=dict(p,hashtags=[],sources=["sample"],button="caption",look={}); ok=aipic.allowed(p); first,scene=aipic.plan(p,lambda:None); print("sample",i,ok,first,scene)
+        im=aipic.picture(p,scene,used,lambda:None) if ok and scene else None
+        if not im: continue
+        with tempfile.TemporaryDirectory() as t, M.Renderer() as r: f=Path(t)/"p.jpg"; im.save(f,quality=92); print("made",r.shot(M.real_html(p,f,(.5,.45),C.HANDLE),out/f"ai{i}.jpg"))
 def main():
     out=M.ROOT/"posts"/"check"; shutil.rmtree(out,ignore_errors=True); out.mkdir(parents=True)
     s=M.load(); s.update(seen=[],drafts=[],desk=dict(t=0,same=[],stars={},old={},n=0),found={},ai={},nophoto={}); s.setdefault("prefs",{})
@@ -16,6 +28,7 @@ def main():
     try:
         with contextlib.redirect_stdout(b): made=M.find(s,Quiet(),Notes())
     finally: print(b.getvalue()); (out/"run.txt").write_text(b.getvalue())
+    if aipic.on(): samples(out)
     log=[]
     for n,d in enumerate(made):
         shutil.move(M.ROOT/d["image"],out/f"{n}.jpg"); log.append(dict(headline=d["story"]["headline"],highlight=d["story"]["highlight"],button=d["story"]["button"],sources=d["story"]["sources"],photo=d["story"]["photo"],links=d["links"],caption=d["caption"]))

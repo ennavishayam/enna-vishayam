@@ -100,6 +100,10 @@ LISTEN_MINUTES    = 30    # after a new draft it keeps listening for his tap thi
 UNDO_SECONDS      = 10    # after Post he can still tap Skip for this long
 IDEAS_WEEKDAY     = 6     # Sunday: it sends its plan for the week
 GROQ_MODEL    = "openai/gpt-oss-120b"
+AI_PICTURE_MODELS   = ["@cf/black-forest-labs/flux-2-klein-9b","@cf/black-forest-labs/flux-2-klein-4b"]      # free: 10,000 units a day. The first costs about 1,360 a picture, the second about 110
+AI_PICTURES_BEST    = 6
+AI_PICTURES_PER_DAY = 18
+AI_PICTURE_FINE     = "scam fraud virus vaccine disease cancer cure drug drugs hospital medicine body missing".split()      # sensitive words that are still fine for an AI picture
 KEYS_END      = {"the 10-minute timer (cron-job.org)": "2027-01-29", "the Claude News desk connector": "2027-12-31"}      # GitHub keys and their last day: it warns a week before. Change the date after renewing.
 
 LOCAL_WORDS = """chennai tamil tamilnadu nadu coimbatore madurai trichy tiruchi tiruchirappalli salem tirunelveli

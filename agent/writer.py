@@ -287,5 +287,6 @@ def write(cluster, count=lambda:None, notes=()):
     return None,(UNVERIFIED if bad[0].startswith("only one source") else "")+"; ".join(bad)
 
 def caption(p):
+    if p.get("ai_image"): p=dict(p,credit="")
     pic=("\nFile photo: " if p.get("photo") else "\nPhoto: ")+p["credit"] if p.get("credit") else ""
-    return f"{p['caption'].strip()}\n\n{' '.join(p['hashtags'])}{chr(10)*2 if p['hashtags'] else ''}Sources: {', '.join(p['sources'])}{pic}"
+    return f"{p['caption'].strip()}\n\n{' '.join(p['hashtags'])}{chr(10)*2 if p['hashtags'] else ''}Sources: {', '.join(p['sources'])}{pic}"+("\nImage: AI generated" if p.get("ai_image") else "")

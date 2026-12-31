@@ -41,7 +41,7 @@ class Instagram:
         except IGError as e:
             if str(e).startswith(("network","HTTP 5")): raise Unsure(str(e))
             raise
-    def photo(s,url,cap,alt=""): return s._publish(s._r("POST",f"{s.id}/media",image_url=url,caption=cap,alt_text=alt[:900])["id"])
+    def photo(s,url,cap,alt="",ai=False): return s._publish(s._r("POST",f"{s.id}/media",image_url=url,caption=cap,alt_text=alt[:900],**({"is_ai_generated":"true"} if ai else {}))["id"])
     def link(s,mid):
         try: return s._r("GET",mid,fields="permalink").get("permalink","")
         except IGError: return ""

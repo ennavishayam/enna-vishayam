@@ -1,7 +1,7 @@
 """One run = one round of work. A timer starts it every 10 minutes."""
 import json, os, re, subprocess, sys, time, datetime as dt, traceback
 from pathlib import Path
-from . import config as C, news, writer, look, photos, handoff, chat as talk
+from . import config as C, news, writer, look, photos, aipic, handoff, chat as talk
 from .design import Renderer, real_html, photo_html
 from .telegram import Phone
 from .instagram import Instagram, IGError, Unsure
@@ -67,7 +67,7 @@ def picture(s,ph,e):
     try: im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw or b""))).convert("RGB")
     except Exception: ph.say("I couldn't open that photo. Please send it again as a normal photo."); return
     if min(im.size)<400: ph.say("That photo is too small and would look blurry. Please send a bigger one."); return
-    im.thumbnail((1800,1800)); p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); p.pop("photo",None); art=ROOT/d["image"].replace(".jpg",".webp"); ob=(p.get("look") or {}).get("object")
+    im.thumbnail((1800,1800)); p=json.loads(json.dumps(d["story"])); p["credit"]=e.get("credit",""); p.pop("photo",None); p.pop("ai_image",None); art=ROOT/d["image"].replace(".jpg",".webp"); ob=(p.get("look") or {}).get("object")
     if p.get("person") and ob=="candle" and not art.exists(): look.render({"object":"candle","count":1},art)
     with tempfile.TemporaryDirectory() as t:                                  # only the finished post is saved, not his original
         f=Path(t)/"p.jpg"; im.save(f,quality=92)
@@ -145,7 +145,7 @@ def publish(s,d,ph,ig):
         s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],manual=True)); return
     d["status"]="publishing"; save(s); sha=push("ready "+d["id"])
     if not sha: d["status"]="approved"; d.pop("sure",None); ph.say("Can't post from a PC run: pictures need the GitHub link."); return
-    try: mid=ig.photo(url(ROOT/d["image"],sha),d["caption"],d["story"]["headline"]+". "+d["story"]["impact"])
+    try: mid=ig.photo(url(ROOT/d["image"],sha),d["caption"],d["story"]["headline"]+". "+d["story"]["impact"],**({"ai":True} if d["story"].get("ai_image") else {}))
     except Unsure: d["status"]="unsure"; ph.say(f"⚠️ Not sure this went out, please check Instagram: {d['story']['headline']}"); mid=None
     except IGError as e: d["status"]="failed"; ph.say(f"❌ Instagram refused: {d['story']['headline']}\n{e}"); return
     else:
@@ -241,21 +241,29 @@ def draw(s,ph,c,p,count,asked_for=False):
     p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])
     if not p["look"]["character"]: p["line"]=""
     used=[(x["story"].get("photo") or {}).get("id") for x in s["posted"][-80:]+s["drafts"]]
-    try: got=photos.find(p,used,count)
-    except writer.QuotaError as e: print("AI unavailable for photos:",e); got=None
+    got=None; scene=""; first=False
+    def made(n=0):
+        k=s.setdefault("cf",{}); s["cf"]=k={day:k.get(day,0)+n}; return k[day]
+    def ai():
+        im=aipic.picture(p,scene,made,count) if scene else None
+        if im: p["ai_image"]=True; return im,dict(id="ai:"+c["id"],page="",lic="",title="AI picture",by="",site="",focus=[.5,.45])
+    try:
+        if aipic.on() and aipic.allowed(p,news.titles(c)): first,scene=aipic.plan(p,count); print("picture plan:","AI" if first else "photo",'|',scene[:90])
+        got=(first and ai()) or photos.find(p,used,count) or (not first and ai()) or None
+    except writer.QuotaError as e: print("AI unavailable for photos:",e)
     if not got:                                    # every post needs a real photo: ask him for one, but not all day long
         asked=s.setdefault("nophoto",{}); n=asked.get(day,0); print("no fitting free photo:",c["title"])
         if (asked_for or n<C.ASK_PHOTO_PER_DAY) and ph.on:
             s["nophoto"]={day:n+1}; d.update(status="needphoto",why=[]); d["ask"]=ph.ask(f"📷 Verified story, but I found no free photo that fits:\n\n{p['headline']}\n\nSend me a photo as a reply to this message and I'll make the post. Use one you're allowed to use, with the owner's name as its caption. If you don't want this story, ignore it.\n\nSources: {', '.join(p['sources'])}") or 1
             s["drafts"].append(d)
         return None
-    im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]=f"{info['by']} / {info['lic']}"; p["credit"]=f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
+    im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]="AI" if p.get("ai_image") else f"{info['by']} / {info['lic']}"; p["credit"]="" if p.get("ai_image") else f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
     import tempfile
     with tempfile.TemporaryDirectory() as t, Renderer() as r:
         f=Path(t)/"p.jpg"; im.save(f,quality=92)
         if not r.shot(real_html(p,f,info["focus"],C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); return None
     flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
-    d["why"]=[]
+    d["why"]=["the picture is made by AI"] if p.get("ai_image") else []
     if p["look"].get("object")=="gavel": p["person"]=""                 # never ask for a face in a crime or court story
     if p.get("person"): d["why"].append("about "+p["person"]+", you can add a photo")
     if p.pop("unchecked",None): d["why"].append("the fact check gave no answer, please read the caption carefully")
