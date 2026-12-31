@@ -1,7 +1,7 @@
 """One run = one round of work. A timer starts it every 10 minutes."""
-import json, os, subprocess, sys, time, datetime as dt, traceback
+import json, os, re, subprocess, sys, time, datetime as dt, traceback
 from pathlib import Path
-from . import config as C, news, writer, look, photos, chat as talk
+from . import config as C, news, writer, look, photos, handoff, chat as talk
 from .design import Renderer, real_html, photo_html
 from .telegram import Phone
 from .instagram import Instagram, IGError, Unsure
@@ -24,7 +24,7 @@ def push(msg):
     if not os.getenv("GITHUB_ACTIONS"): return None
     g=lambda *a:subprocess.run(["git",*a],cwd=ROOT,check=True,capture_output=True,text=True).stdout.strip()
     POSTS.mkdir(exist_ok=True); (POSTS/".gitkeep").touch()      # git needs the folder to exist
-    g("add","-A","state.json","posts")
+    g("add","-A","state.json","posts",*(["inbox"] if (ROOT/"inbox").exists() or g("ls-files","inbox") else []))
     if g("status","--porcelain","--untracked-files=no"):
         g("commit","-m",msg)
         for n in range(4):                                  # a file saved on GitHub in the same second must not stop a post
@@ -123,6 +123,9 @@ def orders(s,ph,ch,wait=0):
         elif e=="/plan":
             p=talk.prefs(s); ph.say(f"Topics: {p['topics'] or 'normal'}\nFollowing: {', '.join(p['follow']) or '-'}\nMuted: {', '.join(p['mute']) or '-'}\nLooking for: {', '.join(w['q'] for w in p['wants']) or '-'}\nStyle notes: {' | '.join(p['notes']) or '-'}\nMax posts a day: {p['per_day']}, gap {p['gap']} min")
         elif e.startswith("pic:"): said=True; picture(s,ph,json.loads(e[4:]))
+        elif e.startswith("txt:") and handoff.links(re.sub(r"(?s)^\[he is replying to this message: .*?\] ","",e[4:])):      # news links: check them and make the post
+            l=handoff.links(re.sub(r"(?s)^\[he is replying to this message: .*?\] ","",e[4:])); s["asked"]=s.get("asked",[])+[dict(name="your message",links=l)]; said=True
+            ph.say(f"🔎 Got {len(l)} link{'s' if len(l)>1 else ''}. I'm checking the story now, give me a minute or two.")
         elif e.startswith("txt:"): said=True; reply(s,ph,ch,e[4:])
         elif e[:3] in("ok:","no:"):
             for d in [d for d in s["drafts"] if d["id"]==e[3:]][:1]: decide(s,ph,d,e[:2]=="ok")
@@ -228,6 +231,35 @@ def second_source(s,cs,rank):
             v=f[l]=dict(t=now,n=(v or {}).get("n",0)+1,items=got); print("second source for:",c["title"][:80],"|",", ".join(i["publisher"] for i in got) or "none yet")
         if v and v["items"]: news.add(c,[dict(i) for i in v["items"]])
 
+def draw(s,ph,c,p,count,asked_for=False):
+    """Turns a checked story into a draft with its picture. None: no fitting photo (then he is asked for one)."""
+    day=nowist().date().isoformat()
+    d=dict(id=c["id"],v=4,t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
+    p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])
+    if not p["look"]["character"]: p["line"]=""
+    used=[(x["story"].get("photo") or {}).get("id") for x in s["posted"][-80:]+s["drafts"]]
+    try: got=photos.find(p,used,count)
+    except writer.QuotaError as e: print("AI unavailable for photos:",e); got=None
+    if not got:                                    # every post needs a real photo: ask him for one, but not all day long
+        asked=s.setdefault("nophoto",{}); n=asked.get(day,0); print("no fitting free photo:",c["title"])
+        if (asked_for or n<C.ASK_PHOTO_PER_DAY) and ph.on:
+            s["nophoto"]={day:n+1}; d.update(status="needphoto",why=[]); d["ask"]=ph.ask(f"📷 Verified story, but I found no free photo that fits:\n\n{p['headline']}\n\nSend me a photo as a reply to this message and I'll make the post. Use one you're allowed to use, with the owner's name as its caption. If you don't want this story, ignore it.\n\nSources: {', '.join(p['sources'])}") or 1
+            s["drafts"].append(d)
+        return None
+    im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]=f"{info['by']} / {info['lic']}"; p["credit"]=f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
+    import tempfile
+    with tempfile.TemporaryDirectory() as t, Renderer() as r:
+        f=Path(t)/"p.jpg"; im.save(f,quality=92)
+        if not r.shot(real_html(p,f,info["focus"],C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); return None
+    flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
+    d["why"]=[]
+    if p["look"].get("object")=="gavel": p["person"]=""                 # never ask for a face in a crime or court story
+    if p.get("person"): d["why"].append("about "+p["person"]+", you can add a photo")
+    if p.pop("unchecked",None): d["why"].append("the fact check gave no answer, please read the caption carefully")
+    if flags: d["why"].append("sensitive words: "+", ".join(flags[:5]))
+    if str(p.get("risk")).lower()!="low": d["why"].append("AI marked it risky")
+    s["drafts"].append(d); return d
+
 def find(s,ph,ch,make=True):
     items,dead=news.fetch(); day=nowist().date().isoformat()
     print(f"{len(items)} items, dead feeds: {dead}")
@@ -257,31 +289,8 @@ def find(s,ph,ch,make=True):
         if not p and why.startswith(writer.UNVERIFIED): mark["o"]=len(c["origins"])      # look again only when one more source reports it
         s["seen"]+=[dict(mark,tk=sorted(k)) for k in {frozenset(k) for k in c["tks"]}]
         if not p: print("skip:",c["title"],"|",why); continue
-        d=dict(id=c["id"],v=4,t=time.time(),status="new",story=p,caption=writer.caption(p),links=[i["link"] for i in c["items"]],image=f"posts/{day}/{c['id']}.jpg")
-        p["look"]=look.choose(p,c,s["posted"]+[x for x in s["drafts"] if x["status"]=="waiting"])
-        if not p["look"]["character"]: p["line"]=""
-        used=[(x["story"].get("photo") or {}).get("id") for x in s["posted"][-80:]+s["drafts"]]
-        try: got=photos.find(p,used,count)
-        except writer.QuotaError as e: print("AI unavailable for photos:",e); got=None
-        if not got:                                    # every post needs a real photo: ask him for one, but not all day long
-            asked=s.setdefault("nophoto",{}); n=asked.get(day,0); print("no fitting free photo:",c["title"])
-            if n<C.ASK_PHOTO_PER_DAY and ph.on:
-                s["nophoto"]={day:n+1}; d.update(status="needphoto",why=[]); d["ask"]=ph.ask(f"📷 Verified story, but I found no free photo that fits:\n\n{p['headline']}\n\nSend me a photo as a reply to this message and I'll make the post. Use one you're allowed to use, with the owner's name as its caption. If you don't want this story, ignore it.\n\nSources: {', '.join(p['sources'])}") or 1
-                s["drafts"].append(d)
-            continue
-        im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]=f"{info['by']} / {info['lic']}"; p["credit"]=f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
-        import tempfile
-        with tempfile.TemporaryDirectory() as t, Renderer() as r:
-            f=Path(t)/"p.jpg"; im.save(f,quality=92)
-            if not r.shot(real_html(p,f,info["focus"],C.HANDLE),ROOT/d["image"]): print("skip, text does not fit:",c["title"]); continue
-        flags=news.sensitive(news._all(c)+" "+p["headline"]+" "+p["caption"])
-        d["why"]=[]
-        if p["look"].get("object")=="gavel": p["person"]=""                 # never ask for a face in a crime or court story
-        if p.get("person"): d["why"].append("about "+p["person"]+", you can add a photo")
-        if p.pop("unchecked",None): d["why"].append("the fact check gave no answer, please read the caption carefully")
-        if flags: d["why"].append("sensitive words: "+", ".join(flags[:5]))
-        if str(p.get("risk")).lower()!="low": d["why"].append("AI marked it risky")
-        s["drafts"].append(d); made.append(d); talk.tidy(s,c)
+        d=draw(s,ph,c,p,count)
+        if d: made.append(d); talk.tidy(s,c)
     return made
 
 def evening(s,ph,ig):
@@ -338,6 +347,29 @@ def weekly(s,ph,ch):
     if n.weekday()!=C.IDEAS_WEEKDAY or n.hour<10 or s.get("ideas")==day or not ph.on or not s["posted"]: return
     s["ideas"]=day; find(s,ph,ch,make=False); reply(s,ph,ch,talk.IDEAS)
 
+def requests_(s,ph):
+    """Stories he asked for: links from Telegram and files Claude left in inbox/."""
+    s["asked"]=s.get("asked",[])+handoff.inbox(ROOT)
+    while s["asked"]:
+        r=s["asked"].pop(0); ls=r["links"]
+        if not ls: ph.say(f"📥 {r['name']}: there are no links in it, so I can't check the story."); continue
+        try: c,doubts,why=handoff.check(ls)
+        except Exception as e: print("handoff:",type(e).__name__,e); c,doubts,why=None,[],"Something went wrong while reading the links. Please send them again."
+        if c and any(news.disputed(k,facts(s,ph)) for k in c["tks"]): c,why=None,"A fact-checker says this is false or misleading: "+c["title"]
+        if not c: ph.say("📥 I didn't make this post. "+why); continue
+        old=next((d for d in s["drafts"]+s["posted"] if d.get("status","posted") in("waiting","approved","posted","needphoto") and any(news.same(news.tokens(d["story"]["headline"]),k) for k in c["tks"])),None)
+        if old: ph.say(f"📥 We already have this story: {old['story']['headline']}"); continue
+        count=counter(s)
+        try: p,no=writer.write(c,count,talk.prefs(s)["notes"])
+        except writer.QuotaError: ph.say("📥 The free AI is out of calls right now. Please send it again later: "+c["title"]); continue
+        if not p: ph.say(f"📥 I didn't make this post: {c['title']}\nReason: {no.replace(writer.UNVERIFIED,'')}"); continue
+        n=len(s["drafts"]); d=draw(s,ph,c,p,count,True)
+        if not d:
+            if len(s["drafts"])==n: ph.say("📥 The story is fine, but I could not make its picture: "+p["headline"])
+            continue
+        d["why"]=doubts+d["why"]; s["seen"].append(dict(tk=sorted(c["tk"]),t=time.time()))
+        d["status"]="waiting" if send(ph,d,f"📥 You asked for this one. Verified by {', '.join(p['sources'])}. Needs your OK"+(": "+"; ".join(d["why"]) if d["why"] else ".")) else "unsent"
+
 def work(s,ph,ig,ch):
     token(s,ph,ig)
     for d in s["drafts"]:
@@ -348,6 +380,7 @@ def work(s,ph,ig,ch):
     evening(s,ph,ig); weekly(s,ph,ch)
     for d in s["drafts"]:                                # a draft that never reached his phone: send it now
         if d["status"]=="unsent" and d.get("v")==4 and ph.on and time.time()-d["t"]<C.DRAFT_EXPIRES_HOURS*3600 and (ROOT/d["image"]).exists() and send(ph,d,f"Verified by {', '.join(d['story']['sources'])}. Needs your OK."): d["status"]="waiting"
+    requests_(s,ph)
     waiting=sum(d["status"] in("waiting","approved") for d in s["drafts"])
     why=slot(s)
     if why in("quiet hours","daily limit reached") or waiting>=4: print("not searching:",why or "enough drafts waiting"); return
@@ -366,6 +399,7 @@ def converse(s,ph,ig,ch,said):
         before=s["offset"]; now=time.time()
         fresh=now-start<9*60 and any(d["status"]=="waiting" and now-d["t"]<C.LISTEN_MINUTES*60 for d in s["drafts"])      # the next round takes over after 10 minutes
         orders(s,ph,ch,wait)         # the first look is immediate: he may have tapped while a picture was being drawn
+        if s.get("asked"): requests_(s,ph)
         if not s["stopped"]: release(s,ph,ig,ch)
         if s["offset"]!=before: said=True; last=time.time(); save(s); push("round")
         if not fresh and (not said or time.time()-last>=C.CHAT_IDLE_MINUTES*60): break
