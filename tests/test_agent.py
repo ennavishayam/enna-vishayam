@@ -39,7 +39,7 @@ class Rounds(unittest.TestCase):
     def fakefind(s,p,used=(),count=lambda:None):
         from PIL import Image
         s.used=list(used)
-        return None if s.nopic else (Image.effect_noise((1280,850),70).convert('RGB'),dict(id='c:File:Gold %d.jpg'%len(s.used),title='Gold',by='Ravi',lic='CC BY-SA 4.0',site='Wikimedia Commons',page='https://c/1',focus=[.5,.5]))
+        return None if s.nopic else (Image.effect_noise((1280,850),70).convert('RGB'),dict(id='c:File:Gold %d.jpg'%len(s.used),title='Gold',by='Ravi',lic='CC BY-SA 4.0',site='Wikimedia Commons',page='https://c/1',url='https://c/1.jpg',focus=[.5,.5]))
     def fake3d(s,k,out,*a):
         from PIL import Image
         if s.broken: return False
@@ -460,6 +460,34 @@ class Dress(Rounds):
         c=z.copy(); c[100:300,0:200]=1; s.assertIn("side",M.cut.judge(c)[1]); d=z.copy(); d[50:170,50:200]=1; d[230:350,200:350]=1; s.assertIn("several",M.cut.judge(d)[1])
 for _n in dir(Rounds):
     if _n.startswith('test_') and _n not in Dress.__dict__: setattr(Dress,_n,None)
+class Change(Rounds):
+    """He tells the bot what to change in a post."""
+    def go(s,say="make it shorter",to=None,**j):
+        from agent import edit as E, photos
+        M.run() if not s.st_("drafts") else None; d=s.st()["drafts"][0]; old=d["story"]; ans=dict({k:old.get(k) for k in E.KEYS},picture="keep",style="keep",photo_search=[],scene="",sticker_word="",did="Shorter headline",cannot="",**{}); ans.update(j); base=writer.ask
+        def ask(prompt,models=None,images=()):
+            if "You change one Instagram" in prompt: s.seen=prompt; return json.dumps(ans)
+            return base(prompt,models) if not images else base(prompt,models,images)
+        from PIL import Image
+        for q in (mock.patch.object(writer,"ask",ask),mock.patch.object(E,"sources",lambda l:"[DT Next] Gold falls Rs 960 in Chennai to Rs 92,360"),mock.patch.object(photos,"load",lambda u,least=600:Image.effect_noise((1280,850),70).convert("RGB"))): q.start(); s.addCleanup(q.stop)
+        s.acts(dict(do="edit",say=say)); s.ph.to={"txt:"+say:to} if to else {}; s.ph.ev=["txt:"+say]; n=len(s.ph.drafts); M.run(); s.new=s.ph.drafts[n:]; return s.st()["drafts"][0]
+    def st_(s,k):
+        try: return s.st()[k]
+        except FileNotFoundError: return []
+    def test_new_headline_keeps_the_rest(s):
+        d=s.go(headline="Gold gets ₹960 cheaper in Chennai",highlight=["₹960 cheaper"]); s.assertEqual((d["story"]["headline"],d["status"]),("Gold gets ₹960 cheaper in Chennai","waiting")); s.assertIn("✏️ Shorter headline",s.new[0][1]); s.assertTrue(d["story"]["photo"]["id"].startswith("c:")); s.assertIn("make it shorter",s.seen)
+    def test_invented_number_is_refused(s):
+        d=s.go(headline="Gold falls ₹5,000 in Chennai today"); s.assertNotIn("5,000",d["story"]["headline"]); s.assertFalse(s.new); s.assertTrue(any("broke a rule" in x for x in s.ph.said))
+    def test_no_strip_and_sticker_and_plain(s):
+        d=s.go(impact="",style="sticker",sticker_word="cricket"); s.assertEqual((d["story"]["impact"],d["story"]["deco"]),("","sticker:1f3cf"))
+        d=s.go(style="plain"); s.assertEqual(d["story"]["deco"],"")
+    def test_cut_out_that_does_not_work_is_said(s): d=s.go(style="cut"); s.assertIn("can't be cut out",s.new[0][1])
+    def test_another_photo(s): s.go(picture="new_photo",photo_search=["gold coins"]); s.assertTrue(s.new); s.assertTrue(any(str(x).startswith("c:") for x in s.used))
+    def test_reply_to_a_posted_one(s):
+        M.run(); x=M.load(); x["drafts"][0].update(status="posted",msg=5); M.save(x); s.go(to=5,headline="Gold is cheaper in Chennai now"); s.assertFalse(s.new); s.assertTrue(any("already on Instagram" in t for t in s.ph.said))
+    def test_what_he_cannot_have(s): s.go(cannot="I can't add music to a picture post."); s.assertFalse(s.new); s.assertTrue(any("music" in t for t in s.ph.said))
+for _n in dir(Rounds):
+    if _n.startswith('test_') and _n not in Change.__dict__: setattr(Change,_n,None)
 class Night(unittest.TestCase):
     def test_no_sound_at_night(s):
         from agent import telegram as T
