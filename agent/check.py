@@ -11,6 +11,19 @@ class Notes: cands=[]
 SAMPLES=[dict(category="safety",headline="That call from your bank asking for an OTP is a scam",highlight=["your bank","scam"],impact="Never share an OTP on a call. Dial 1930 if you lost money.",caption="Banks never ask for a one-time password on a phone call. If a caller hurries you, hang up and dial the number printed on your card."),
  dict(category="money",headline="Why gold gets costly every wedding season",highlight=["gold gets costly"],impact="",caption="Jewellers buy more gold before the wedding months, so the price often moves up when demand is high."),
  dict(category="science",headline="Your phone battery hates a full charge",highlight=["phone battery","full charge"],impact="Charging to about 80% helps the battery last longer.",caption="Lithium batteries age faster when they stay completely full and warm. Unplugging a little early slows this down.")]
+REAL=[dict(category="india",headline="Why elephants never forget a face",highlight=["elephants","never forget"],impact="",caption="Elephants remember people and places for decades.",photo_search=["Indian elephant","Asian elephant standing","elephant India"]),
+ dict(category="travel",headline="The auto rickshaw is going fully electric",highlight=["auto rickshaw","electric"],impact="",caption="Electric three-wheelers are cheaper to run.",photo_search=["auto rickshaw India","Chennai auto rickshaw","yellow auto rickshaw"]),
+ dict(category="health",headline="Is a coconut a day good for you?",highlight=["coconut"],impact="",caption="Coconut water has potassium and very little sugar.",photo_search=["coconut fruit","green coconut","coconut half"])]
+def real(out):
+    """Cut-outs and stickers on real free photos. Samples only, never posted."""
+    import tempfile; from pathlib import Path
+    for i,p in enumerate(REAL):
+        p=dict(p,hashtags=[],sources=["sample"],button="caption",look={},risk="low"); got=M.photos.find(p)
+        if not got: print("real",i,"no photo"); continue
+        im,info=got; print("real",i,info["title"],"|",info["by"],info["lic"])
+        with tempfile.TemporaryDirectory() as t, M.Renderer() as r:
+            f=Path(t)/"p.jpg"; im.save(f,quality=92); x=M.dress(dict(posted=[],drafts=[]),p,im,t,lambda:None); print("extra:",p["deco"]); r.shot(M.real_html(p,f,info["focus"],C.HANDLE,**x),out/f"real{i}.jpg")
+            y=M.cut.sticker(p); y and r.shot(M.real_html(p,f,info["focus"],C.HANDLE,sticker=y),out/f"realsticker{i}.jpg")
 def samples(out):
     """Shows what AI pictures look like on our design. Samples only, never posted."""
     import tempfile; from pathlib import Path; n=[0]
@@ -25,7 +38,7 @@ def samples(out):
             y=M.cut.sticker(q); y and r.shot(M.real_html(q,f,(.5,.45),C.HANDLE,sticker=y),out/f"sticker{i}.jpg")
 def main():
     out=M.ROOT/"posts"/"check"; shutil.rmtree(out,ignore_errors=True); out.mkdir(parents=True)
-    if aipic.on() and os.getenv("PICTURES_ONLY")=="true": samples(out); M.push("rehearsal"); return
+    if aipic.on() and os.getenv("PICTURES_ONLY")=="true": real(out); samples(out); M.push("rehearsal"); return
     s=M.load(); s.update(seen=[],drafts=[],desk=dict(t=0,same=[],stars={},old={},n=0),found={},ai={},nophoto={}); s.setdefault("prefs",{})
     C.NEW_DRAFTS_PER_RUN,C.TRIES_PER_RUN,C.LOOKUPS_PER_RUN,C.ASK_PHOTO_PER_DAY=4,12,2,9
     b=io.StringIO()

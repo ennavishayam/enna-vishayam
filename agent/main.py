@@ -266,12 +266,12 @@ def draw(s,ph,c,p,count,asked_for=False):
     used=[(x["story"].get("photo") or {}).get("id") for x in s["posted"][-80:]+s["drafts"]]
     got=None; scene=""; first=False
     def made(n=0):
-        k=s.setdefault("cf",{}); s["cf"]=k={day:k.get(day,0)+n}; return k[day]
+        k=s.setdefault("cf",{}); u=dt.datetime.now(dt.timezone.utc).date().isoformat(); s["cf"]=k={u:k.get(u,0)+n}; return k[u]      # Cloudflare counts days in world time
     def ai():
         im=aipic.picture(p,scene,made,count) if scene else None
         if im: p["ai_image"]=True; return im,dict(id="ai:"+c["id"],page="",lic="",title="AI picture",by="",site="",focus=[.5,.45])
     try:
-        if aipic.on() and aipic.allowed(p,news.titles(c)): first,scene=aipic.plan(p,count); print("picture plan:","AI" if first else "photo",'|',scene[:90])
+        if aipic.on() and made()<C.AI_PICTURES_PER_DAY and aipic.allowed(p,news.titles(c)): first,scene=aipic.plan(p,count); print("picture plan:","AI" if first else "photo",'|',scene[:90])
         got=(first and ai()) or photos.find(p,used,count) or (not first and ai()) or None
     except writer.QuotaError as e: print("AI unavailable for photos:",e)
     if not got:                                    # every post needs a real photo: ask him for one, but not all day long

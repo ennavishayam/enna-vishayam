@@ -3,6 +3,7 @@ Never for deaths, crimes, accidents, politics, religion or a real person: there 
 The caption says "Image: AI generated" and Instagram's own "AI info" label is switched on."""
 import base64, io, json, os, re, requests
 from . import config as C, news, writer
+class UsedUp(Exception): """Cloudflare's free share for today is gone. It starts again at 5.30 am Indian time."""
 def on(): return bool(os.getenv("CF_AI_TOKEN") and os.getenv("CF_ACCOUNT_ID"))
 def allowed(p, titles=""):
     """Plain code decides this first; the AI cannot overrule it."""
@@ -32,7 +33,9 @@ def make(scene, model):
     if not r.ok:
         try: why="; ".join(str(e.get("message")) for e in r.json().get("errors",[]))[:200]
         except ValueError: why=""
-        print("AI picture:",model.split("/")[-1],r.status_code,why); return None
+        print("AI picture:",model.split("/")[-1],r.status_code,why)
+        if "daily free allocation" in why: raise UsedUp()
+        return None
     try:
         b=r.content if r.headers.get("content-type","").startswith("image/") else base64.b64decode(r.json()["result"]["image"].split(",")[-1])
         return Image.open(io.BytesIO(b)).convert("RGB")
@@ -51,8 +54,10 @@ def picture(p, scene, used, count):
     for n in range(2):
         if used()>=C.AI_PICTURES_PER_DAY: print("AI picture: today's free share is used"); return None
         say=scene+(" Very simple composition with only two or three objects. No people, no hands. Any screen is a plain single-colour glow." if n else "")
-        im=make(say,C.AI_PICTURE_MODELS[0 if used()<C.AI_PICTURES_BEST else 1]); used(1)
-        if im is None: im=make(say,C.AI_PICTURE_MODELS[1])
+        try:
+            im=make(say,C.AI_PICTURE_MODELS[0 if used()<C.AI_PICTURES_BEST else 1]); used(1)
+            if im is None: im=make(say,C.AI_PICTURE_MODELS[1])
+        except UsedUp: used(C.AI_PICTURES_PER_DAY); return None
         if im is None: return None
         if min(im.size)>=600 and good(p,im,count): return im
     return None
