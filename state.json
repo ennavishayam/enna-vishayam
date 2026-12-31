@@ -5269,7 +5269,7 @@
    "id": "305b1119c7",
    "v": 4,
    "t": 1798731463.6308143,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "The Hans India",
@@ -21481,8 +21481,8 @@
    "items": []
   },
   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html": {
-   "t": 1798681880.036376,
-   "n": 1,
+   "t": 1798760480.1701453,
+   "n": 2,
    "items": []
   },
   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579": {
