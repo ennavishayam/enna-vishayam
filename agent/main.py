@@ -278,7 +278,7 @@ def again(p):
     old=json.loads(json.dumps(p.get("slides") or [])); p["slides"]=[dict(x,was=n,pic="keep",search=[]) for n,x in enumerate(old,1)]; return old
 def swipe(s,ph,d,p,r,f,focus,first,folder,count,old=None):
     """Draws all pictures of a swipe post from the slides in p. False: a text did not fit, and the post stays one picture."""
-    have=series.gather(p,p["slides"],old,used_photos(s)+[(p.get("photo") or {}).get("id")],count,lambda k:source_picture(ph,k)); got=series.paint(r,p,first,f,focus,ROOT/d["image"],have,folder,count)
+    have=series.gather(p,p["slides"],old,used_photos(s)+[(p.get("photo") or {}).get("id")],count,lambda k:source_picture(ph,k),__import__("PIL.Image").Image.open(f).convert("RGB")); got=series.paint(r,p,first,f,focus,ROOT/d["image"],have,folder,count)
     for x in p["slides"]: [x.pop(k,None) for k in("was","pic","search")]
     if not got: single(d,p); return False
     d["images"]=[g.relative_to(ROOT).as_posix() for g in got]; return True

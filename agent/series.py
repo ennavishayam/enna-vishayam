@@ -15,7 +15,7 @@ Rules:
 - One slide = one fact, one that a reader would really want to know next. Go in the order you would tell it to a friend: what happened, how, who, how much, since when, what comes next.
 - Use ONLY facts in the sources. Never add numbers, names, dates, reasons or background from your own memory. A number that only one report gives needs that report's name ("NDTV reports 23 deaths"), or leave it out.
 - Every slide says something new. Never repeat the headline, another slide, or the same number twice. Never a slide without a real fact ("Officials are watching closely").
-- big: the fact in 5 to 14 words, a full plain sentence in lively everyday English, sentence case, no full stop at the end. A stranger understands it without the other slides.
+- big: the fact in 5 to 14 words, a full plain sentence in lively everyday English, with a capital at the start and in names, no full stop at the end. A stranger understands it without the other slides.
 - highlight: 1 or 2 short phrases of 1 to 3 words copied exactly from big.
 - more: one short sentence (under 100 characters) with one more real detail, or "" if there is none.
 - figure: only if the number itself is the fact, short: "₹960", "14 years", "3%". Then big says what the number means, without repeating the number. Otherwise "". At most every second slide has one.
@@ -53,17 +53,24 @@ def faults(x, src):
         w=writer.words(t)
         if any(tuple(w[i:i+9]) in grams for i in range(len(w)-8)): e.append("copied from the source, say it in your own words"); break
     return e
+def caps(t, src):
+    """A capital at the start, and names the way the reports write them (madurai -> Madurai)."""
+    body=" ".join(r.split("\n",1)[-1] for r in _reports(src)); low=set(re.findall(r"\b[a-z]+\b",body)); form={}
+    for m in re.finditer(r"(?<=[a-z,] )([A-Z][a-z]{2,}(?: [A-Z][a-z]{2,}){0,2})\b(?! [A-Z])",body):
+        for w in m[1].split():
+            if w.lower() not in low: form.setdefault(w.lower(),w)
+    t=re.sub(r"\b[a-z]{3,}\b",lambda m:form.get(m[0],m[0]),t); return t[:1].upper()+t[1:]
 def _tidy(j, src):
     """The AI's answer as clean slides. Broken ones are dropped here."""
     out=[]; plain=lambda v:writer.clean(re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]","",re.sub(r"\s*[\u2014\u2013]\s*",", ",re.sub(r"(?<=\d)\s*[\u2014\u2013]\s*(?=[\d₹])","-",str(v or ""))))).replace("!","").strip()
     for s in j.get("slides") if isinstance(j.get("slides"),list) else []:
         if not isinstance(s,dict) or not plain(s.get("big")): continue
-        big=writer.names(plain(s["big"]).rstrip("."),src); low=big.lower(); hl=[h for h in (s.get("highlight") if isinstance(s.get("highlight"),list) else []) if isinstance(h,str) and h.strip() and h.strip().lower() in low][:2]
-        x=dict(big=big,highlight=[big[low.index(h.strip().lower()):][:len(h.strip())] for h in hl],more=writer.names(plain(s.get("more")),src),figure=plain(s.get("figure"))[:12],
+        big=caps(writer.names(plain(s["big"]).rstrip("."),src),src); low=big.lower(); hl=[h for h in (s.get("highlight") if isinstance(s.get("highlight"),list) else []) if isinstance(h,str) and h.strip() and h.strip().lower() in low][:2]
+        x=dict(big=big,highlight=[big[low.index(h.strip().lower()):][:len(h.strip())] for h in hl],more=(lambda t:t if not t or t[-1] in ".?" else t+".")(caps(writer.names(plain(s.get("more")),src),src)),figure=plain(s.get("figure"))[:12],
             search=[str(q) for q in s.get("photo_search") or [] if str(q).strip()][:3] if isinstance(s.get("photo_search"),list) else [],was=s["was"] if type(s.get("was")) is int else 0,pic=s.get("pic") if s.get("pic") in("new","none") else "keep")
         if x["figure"] and writer.numbers(x["figure"])&writer.numbers(big): x["figure"]=""
         out.append(x)
-    pts=[writer.names(plain(q).rstrip("."),src) for q in j.get("points") or [] if isinstance(q,str) and 2<=len(q.split())<=13] if isinstance(j.get("points"),list) else []
+    pts=[caps(writer.names(plain(q).rstrip("."),src),src) for q in j.get("points") or [] if isinstance(q,str) and 2<=len(q.split())<=13] if isinstance(j.get("points"),list) else []
     return out,pts[:3]
 def source(items, names=()):
     """The reports of a story as one text, like the writer sees them, only longer."""
@@ -138,9 +145,14 @@ def last_html(p, points, n, back, focus=(.5,.4)):
 def alts(p):
     """What each picture says, for people who can't see it."""
     return [f"{p['headline']}. {p.get('impact','')}"]+[f"{x['figure']+' ' if x.get('figure') else ''}{x['big']}. {x.get('more','')}" for x in p["slides"]]+[p.get("impact") or ". ".join(p.get("points") or []) or p["headline"]]
-def gather(p, xs, old, used, count, get):
+def _look(im): return list(im.convert("L").resize((12,12)).tobytes())
+def twin(im, info, others):
+    """Is this the same picture as one we already have, maybe from another library or cut differently?"""
+    a=_look(im); t=set(writer.words(info.get("title","")))
+    return any(sum(abs(x-y) for x,y in zip(a,_look(o)))/144<9 or info.get("by") and info["by"]==i.get("by") and len(t&set(writer.words(i.get("title",""))))>=2 for o,i in others)
+def gather(p, xs, old, used, count, get, first=None):
     """A photo for the slides that need one. Slides that did not change keep theirs. get(src) fetches a kept photo again."""
-    left=max(C.SERIES_PHOTOS,len(xs)//2); have={}; used=list(used)
+    left=max(C.SERIES_PHOTOS,len(xs)//2); have={}; used=list(used); others=[(first,dict(title=(p.get("photo") or {}).get("title",""),by=str(p.get("credit") or "").split(", ")[0]))] if first is not None else []
     for x in xs:
         b=old[x["was"]-1] if old and 1<=x.get("was",0)<=len(old) else {}
         if b.get("src") and x.get("pic")=="keep" and not (x["figure"] and x["figure"]!=b.get("figure")):
@@ -148,9 +160,14 @@ def gather(p, xs, old, used, count, get):
             if im is not None: x.update({k:b[k] for k in("src","credit","photo","focus","deco") if k in b}); have[id(x)]=im; left-=1
     for x in xs:
         if left<=0 or id(x) in have or x["figure"] and x.get("pic")!="new" or x.get("pic")=="none" or not x.get("search"): continue
-        try: got=photos.find(dict(headline=x["big"],category=p.get("category"),photo_search=x["search"],look=p.get("look"),risk=p.get("risk","low")),used,count)
+        try:
+            for turn in range(2):
+                got=photos.find(dict(headline=x["big"],category=p.get("category"),photo_search=x["search"],look=p.get("look"),risk=p.get("risk","low")),used,count)
+                if not got or not twin(got[0],got[1],others): break
+                print("the same photo again, left out:",got[1]["title"][:60]); used.append(got[1]["id"]); got=None
         except writer.QuotaError as e: print("AI unavailable for slide photos:",e); break
         if not got: continue
+        others.append(got)
         im,i=got; left-=1; used.append(i["id"]); have[id(x)]=im
         x.update(src=dict(url=i.get("url","")),credit=f"{i['by']}, {i['lic']}, {i['site']} (cropped)",photo=dict(id=i["id"],title=i["title"]),focus=list(i["focus"]),deco="?")
     return have
