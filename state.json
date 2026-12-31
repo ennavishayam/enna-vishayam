@@ -5251,7 +5251,8 @@
     2
    ]
   },
-  "v2": 1
+  "v2": 1,
+  "series": true
  },
  "tr": {
   "https://www.maalaimalar.com/news/tamilnadu/virudhachalam-virudhagireswarar-temple": [
@@ -18524,11 +18525,14 @@
    "https://www.thehansindia.com/business/no-charges-for-email-address-updates-through-aadhaar-mobile-app-till-dec-2027-uidai-1158025 https://www.dtnext.in/news/chennai/avadi-police-stations-to-come-under-direct-monitoring-through-cctv-system": 1798739051.1835873,
    "https://www.thehansindia.com/business/no-charges-for-email-address-updates-through-aadhaar-mobile-app-till-dec-2027-uidai-1158025 https://www.dtnext.in/news/tamilnadu/northeast-monsoon-not-done-yet-in-tamil-nadu-may-stay-till-mid-jan-says-weather-department": 1798739051.1835873,
    "https://india.mongabay.com/2026/12/a-new-jungle-cat-captured-on-camera-spotlights-melanism-in-wildcats/ https://www.freepressjournal.in/mumbai/kalyan-gym-trainer-bodybuilder-and-kdmc-employee-dies-of-suspected-heart-attack-after-collapsing-on-road-incident-captured-on-cctv": 1798739051.1835873,
-   "https://www.thehansindia.com/tech/upi-sms-alerts-to-stop-for-small-payments-from-january-1-2027-1157983 https://www.freepressjournal.in/uttar-pradesh/uttar-pradesh-protests-intensify-over-ugc-regulations-teacher-recruitment-police-stop-demonstrators-from-marching-ahead": 1798739051.1835873
+   "https://www.thehansindia.com/tech/upi-sms-alerts-to-stop-for-small-payments-from-january-1-2027-1157983 https://www.freepressjournal.in/uttar-pradesh/uttar-pradesh-protests-intensify-over-ugc-regulations-teacher-recruitment-police-stop-demonstrators-from-marching-ahead": 1798739051.1835873,
+   "https://thebetterindia.com/parenting/dad-son-discussion-about-women-awkward-questions-from-parents-content-creator-anuj-paul-12968490 https://www.gadgets360.com/mobiles/news/vivo-t6-lite-5g-india-launch-date-expected-price-leak-specifications-12529571": 1798739735.9611213,
+   "https://thebetterindia.com/parenting/dad-son-discussion-about-women-awkward-questions-from-parents-content-creator-anuj-paul-12968490 https://www.freepressjournal.in/mumbai/bhiwandi-powerloom-industry-needs-online-registration-modernisation-and-product-diversification-to-survive-says-tirupati-siripuram": 1798739735.9611213,
+   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.onmanorama.com/kerala/top-news/2026/12/31/reporter-tv-license-cancelled-by-ministry.html": 1798739735.9611213
   }
  },
  "desk_ai": {
-  "2026-12-31": 76
+  "2026-12-31": 77
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -18824,8 +18828,8 @@
    ]
   },
   "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html": {
-   "t": 1798735278.0848534,
-   "n": 2,
+   "t": 1798739737.2875059,
+   "n": 3,
    "items": []
   },
   "https://www.goodnewsnetwork.org/trees-are-absorbing-25-more-carbon-now-than-a-century-ago-100-year-analysis-shows/": {
@@ -18840,6 +18844,11 @@
   },
   "https://www.goodnewsnetwork.org/private-landowners-in-south-africas-flower-kingdom-volunteer-their-properties-to-conservation/": {
    "t": 1798737434.2478702,
+   "n": 1,
+   "items": []
+  },
+  "https://www.dtnext.in/news/chennai/air-india-launches-dedicated-domestic-cargo-service-to-transport-organs-medicines": {
+   "t": 1798739737.2875059,
    "n": 1,
    "items": []
   }
