@@ -1488,6 +1488,135 @@
     "turkey"
    ],
    "t": 1798704950.4348128
+  },
+  {
+   "tk": [
+    "60",
+    "avalanche",
+    "buri",
+    "dead",
+    "fear",
+    "gurez",
+    "massive",
+    "village"
+   ],
+   "t": 1798705880.4595454
+  },
+  {
+   "tk": [
+    "60",
+    "avalanche",
+    "buri",
+    "fear",
+    "gurez",
+    "massive",
+    "village"
+   ],
+   "t": 1798705880.4595454
+  },
+  {
+   "tk": [
+    "11",
+    "army",
+    "avalanche",
+    "base",
+    "buri",
+    "fear",
+    "gurez",
+    "heavy",
+    "hits",
+    "kill",
+    "massive",
+    "sheet",
+    "snow"
+   ],
+   "t": 1798705880.4595454
+  },
+  {
+   "tk": [
+    "also",
+    "army",
+    "avalanche",
+    "buri",
+    "camp",
+    "gurez",
+    "hits",
+    "jammu",
+    "kashmir",
+    "massive",
+    "valley",
+    "village"
+   ],
+   "t": 1798705880.4595454
+  },
+  {
+   "tk": [
+    "attack",
+    "city",
+    "hyderabad",
+    "injur",
+    "knife",
+    "old",
+    "two"
+   ],
+   "t": 1798705951.7771406,
+   "o": 3
+  },
+  {
+   "tk": [
+    "attack",
+    "hyderabad",
+    "injur",
+    "knife",
+    "santoshnagar",
+    "three"
+   ],
+   "t": 1798705951.7771406,
+   "o": 3
+  },
+  {
+   "tk": [
+    "attack",
+    "bihar",
+    "death",
+    "injur",
+    "knife",
+    "law",
+    "man",
+    "mother",
+    "stab",
+    "wife"
+   ],
+   "t": 1798705951.7771406,
+   "o": 3
+  },
+  {
+   "tk": [
+    "arrest",
+    "cardiac",
+    "dies",
+    "pilgrim",
+    "sabarimala"
+   ],
+   "t": 1798706073.7926807,
+   "o": 2
+  },
+  {
+   "tk": [
+    "arrest",
+    "officer",
+    "pass",
+    "pilgrim",
+    "police",
+    "sabarimala",
+    "sell",
+    "temporary",
+    "token",
+    "two",
+    "women"
+   ],
+   "t": 1798706073.7926807,
+   "o": 2
   }
  ],
  "drafts": [
@@ -3495,7 +3624,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 75
+  "2026-12-31": 85
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -12487,11 +12616,15 @@
    "https://www.freepressjournal.in/tech/smartphone-average-selling-price-in-india-more-than-doubles-to-34500-in-q3-2026-from-14500-in-2021-amid-rising-memory-costs https://www.ndtv.com/offbeat/government-vs-private-job-iitian-earning-10-times-more-than-railway-employee-father-says-he-had-more-stability-12529759#publisher=newsstand": 1798704679.7408047,
    "https://www.freepressjournal.in/tech/smartphone-average-selling-price-in-india-more-than-doubles-to-34500-in-q3-2026-from-14500-in-2021-amid-rising-memory-costs https://www.onmanorama.com/kerala/top-news/2026/12/30/temporary-police-officers-arrested-sabarimala-token-scam.html": 1798704679.7408047,
    "https://www.gadgets360.com/mobiles/news/oppo-a7c-price-launch-availability-specifications-features-12533779 https://www.thehansindia.com/tech/january-2027-upcoming-smartphone-launches-xiaomi-iqoo-oppo-and-more-1157885": 1798704679.7408047,
-   "https://www.gadgets360.com/mobiles/news/oppo-a7c-price-launch-availability-specifications-features-12533779 https://www.freepressjournal.in/world/us-ice-arrests-28-year-old-indian-national-in-california-over-child-cruelty-and-sexual-misconduct-convictions-faces-deportation": 1798704679.7408047
+   "https://www.gadgets360.com/mobiles/news/oppo-a7c-price-launch-availability-specifications-features-12533779 https://www.freepressjournal.in/world/us-ice-arrests-28-year-old-indian-national-in-california-over-child-cruelty-and-sexual-misconduct-convictions-faces-deportation": 1798704679.7408047,
+   "https://www.freepressjournal.in/india/tamil-nadu-elephant-attack-36-year-old-man-trampled-to-death-while-walking-with-friend-along-forest-road https://www.freepressjournal.in/india/haryana-highway-accident-3-killed-as-speeding-scorpio-rams-motorcycle-drags-it-along-road-video": 1798705614.9243143,
+   "https://www.ndtv.com/india-news/karnataka-ballari-baby-selling-racket-case-doctor-involved-in-premature-deliveries-arrested-12533988#publisher=newsstand https://www.freepressjournal.in/tech/smartphone-average-selling-price-in-india-more-than-doubles-to-34500-in-q3-2026-from-14500-in-2021-amid-rising-memory-costs": 1798705614.9243143,
+   "https://thebetterindia.com/culture/kutch-soof-embroidery-laxmi-puwar-women-artisan-business-12965025 https://www.gadgets360.com/mobiles/news/qualcomm-mobile-chipset-business-notable-decline-2027-report-12534000": 1798705614.9243143,
+   "https://www.deccanherald.com/technology/google-to-bring-quantum-resistant-encryption-to-android-12-phones-4273184 https://www.gadgets360.com/mobiles/news/qualcomm-mobile-chipset-business-notable-decline-2027-report-12534000": 1798705614.9243143
   }
  },
  "desk_ai": {
-  "2026-12-31": 41
+  "2026-12-31": 42
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
