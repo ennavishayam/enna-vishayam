@@ -491,6 +491,66 @@ class Change(Rounds):
     def test_what_he_cannot_have(s): s.go(cannot="I can't add music to a picture post."); s.assertFalse(s.new); s.assertTrue(any("music" in t for t in s.ph.said))
 for _n in dir(Rounds):
     if _n.startswith('test_') and _n not in Change.__dict__: setattr(Change,_n,None)
+class Series(Change):
+    """Several pictures in one post."""
+    SL=[dict(big="Gold now costs far less than last week",highlight=["far less"],more="",figure="",photo_search=["gold coins"]),dict(big="is the new price of one sovereign",highlight=["new price"],more="",figure="₹92,360",photo_search=[]),dict(big="Shops in Chennai opened with the lower rate",highlight=[],more="",figure="",photo_search=["jewellery shop"]),dict(big="Jewellers will change the rate again tomorrow",highlight=[],more="",figure="",photo_search=[])]
+    def setUp(s):
+        super().setUp(); s.slides=s.SL; s.wrong=[]; s.asks=[]; s.own=dict(GOOD,enough=True,is_news=True,search="gold price chennai",needs_links=False,doubts=[]); s.ai=dict(GOOD,series=True)
+        s.items=[dict(GOLD[0]),dict(GOLD[1],text="Gold fell by Rs 960. One sovereign is sold for Rs 92,360 in the city now.")]; base=writer.ask
+        def ask(prompt,models=None,images=()):
+            if "You write the slides" in prompt:
+                import re; s.asks.append(prompt); k=re.search(r"Write exactly (\d+)",prompt); return json.dumps(dict(slides=s.slides[:int(k[1])] if k else s.slides,points=["Gold is cheaper in Chennai today"]))
+            if "Compare each numbered SLIDE" in prompt: return json.dumps({"wrong":s.wrong,"repeat":[],"wrong_points":[]})
+            if "sent the information inside" in prompt: s.seen=prompt; return json.dumps(s.own)
+            return base(prompt,models) if not images else base(prompt,models,images)
+        def carousel(u,c,alts=(),ai=False): s.ig.posts.append((u,c)); s.alts=alts; s.ig.ai=ai; return "m2"
+        s.ig.carousel=carousel; q=mock.patch.object(writer,"ask",ask); q.start(); s.addCleanup(q.stop)
+        q=mock.patch.object(news,"search",lambda *a:[]); q.start(); s.addCleanup(q.stop)
+    def files(s,d): return [(Path(s.d.name)/i).exists() for i in d["images"]]
+    def test_bot_makes_a_series_when_the_story_deserves_one_and_posts_it(s):
+        s.ph.ev=["/auto"]; M.run(); d=s.st()["drafts"][0]; s.assertEqual(len(d["images"]),6); s.assertTrue(all(s.files(d))); s.assertEqual([len(s.ig.posts),len(s.ig.posts[0][0]),len(s.alts)],[1,6,6]); s.assertTrue(s.ig.posts[0][0][1].endswith("-2.jpg"))
+        self=d["story"]; s.assertEqual(self["slides"][0]["credit"],"Ravi, CC BY-SA 4.0, Wikimedia Commons (cropped)"); s.assertNotIn("was",self["slides"][0]); s.assertEqual(self["slides"][1]["figure"],"₹92,360"); s.assertTrue((Path(s.d.name)/d["image"]).exists())
+    def test_ordinary_news_stays_one_picture(s): s.ai=GOOD; M.run(); s.assertNotIn("images",s.st()["drafts"][0]); s.assertFalse(s.asks)
+    def test_he_can_switch_it_off(s): s.acts(dict(do="series",on=False)); s.ph.ev=["txt:no swipe posts please"]; M.run(); s.assertNotIn("images",s.st()["drafts"][0])
+    def test_wrong_and_invented_slides_are_left_out(s):
+        s.slides=s.SL+[dict(big="Gold will cost ₹50,000 next month",highlight=[],more="",figure="",photo_search=[])]; s.wrong=[1]; M.run(); d=s.st()["drafts"][0]; s.assertEqual(len(d["images"]),5); s.assertFalse(any("50,000" in x["big"] for x in d["story"]["slides"]))
+    def test_no_good_slides_gives_a_normal_post(s): s.wrong=[1,2,3,4]; M.run(); d=s.st()["drafts"][0]; s.assertNotIn("images",d); s.assertNotIn("slides",d["story"])
+    def test_he_makes_it_shorter_then_one_then_longer(s):
+        s.ai=dict(GOOD,series=True); d=s.go("only 4",slides=4); s.assertEqual((len(d["images"]),len(d["story"]["slides"])),(4,2)); s.assertTrue(all(s.files(d))); s.assertIn("Write exactly 2",s.asks[-1]); s.assertIn("pictures_2_and_later",s.seen)
+        d=s.go("one picture",slides=1); s.assertNotIn("images",d); s.assertNotIn("slides",d["story"]); s.assertFalse(list(Path(s.d.name).glob("posts/*/*-2.jpg")))
+        d=s.go("make it 9 slides",slides=9); s.assertEqual(len(d["images"]),6); s.assertIn("facts for only 6 pictures",s.new[0][1])
+    def test_changing_the_headline_keeps_the_slides_and_their_photos(s):
+        d=s.go("other headline",headline="Gold gets ₹960 cheaper in Chennai",highlight=[]); s.assertEqual(len(s.asks),1); s.assertEqual([len(d["images"]),d["story"]["slides"][0]["photo"]["title"]],[6,"Gold"])
+    def test_his_photo_on_slide_three(s):
+        from PIL import Image; import io; M.run(); x=M.load(); x["drafts"][0]["album"]=[61,62,63]; M.save(x); b=io.BytesIO(); Image.effect_noise((900,1100),60).convert("RGB").save(b,"JPEG"); s.ph.file=b.getvalue()
+        with mock.patch.object(M.photos,"load",lambda u,least=600:Image.effect_noise((1280,850),70).convert("RGB")): s.ph.ev=["pic:"+json.dumps(dict(file="f",credit="slide 2, Kumar",to=62))]; M.run()
+        d=s.st()["drafts"][0]; s.assertEqual((d["story"]["slides"][0]["src"],d["story"]["slides"][0]["credit"]),(dict(tg="f"),"Kumar")); s.assertIn("Kumar",d["caption"]); s.assertEqual(len(d["images"]),6); s.assertIn("on picture 2",s.ph.drafts[-1][1])
+    INFO="Make this a series post. Gold rate fell by ₹960 in Chennai today. A sovereign costs ₹92,360 now. Shops opened with the lower rate and jewellers will change it again tomorrow. Last week it was much higher than this."
+    def test_his_own_info_becomes_a_series(s):
+        s.items=[]; s.acts(dict(do="make",slides=-1)); s.ph.ev=["txt:"+s.INFO]; M.run(); d=s.st()["drafts"][0]; s.assertEqual((len(d["images"]),d["story"]["sources"],d["links"],d["status"]),(6,[],[],"waiting")); s.assertNotIn("Sources",d["caption"]); s.assertIn("no news report",s.ph.drafts[0][1]); s.assertNotIn("Last week it was much",json.dumps(s.st(),ensure_ascii=False)); s.assertIn("Last week it was much",s.seen)
+    def test_his_info_with_reports_uses_the_reports(s):
+        s.acts(dict(do="make",slides=4)); s.ph.ev=["/stop","txt:"+s.INFO]; base=writer.match
+        with mock.patch.object(writer,"match",lambda st:{0:list(range(len(st[0][1])))}): M.run()
+        d=s.st()["drafts"][0]; s.assertEqual((len(d["images"]),set(d["story"]["sources"])>={"DT Next"}),(4,True)); s.assertIn("confirm it",s.ph.drafts[0][1])
+    def test_chat_ai_missed_it_but_the_words_are_clear(s): s.items=[]; s.acts(); s.ph.ev=["txt:"+s.INFO]; M.run(); s.assertEqual(len(s.st()["drafts"][0]["images"]),6)
+    def test_he_points_at_his_earlier_message(s):
+        s.items=[]; s.acts(dict(do="make",slides=5)); e="txt:[he is replying to his own earlier message: Gold rate] make this 5 slides"; s.ph.full={e:s.INFO[25:]}; s.ph.ev=[e]; M.run(); s.assertEqual(len(s.st()["drafts"][0]["images"]),5)
+    def test_accusation_without_links_is_refused(s):
+        s.items=[]; s.own=dict(s.own,needs_links=True); s.acts(dict(do="make",slides=-1)); s.ph.ev=["txt:"+s.INFO]; M.run(); s.assertFalse(s.ph.drafts); s.assertTrue(any("2 links" in t for t in s.ph.said))
+    def test_only_a_topic(s): s.items=[]; s.own=dict(enough=False); s.acts(dict(do="make",slides=-1)); s.ph.ev=["txt:"+s.INFO]; M.run(); s.assertFalse(s.ph.drafts); s.assertTrue(any("send me the facts" in t for t in s.ph.said))
+    def test_numbers_in_his_words(s):
+        from agent.series import asked as a
+        for t,n in (("make it 6 slides",6),("give this as a series post",-1),("5 picture post",5),("India won the series",0),("only three slides",3),("slides: 7",7),("make 15 slides",10),("shorter headline",0)): s.assertEqual(a(t),n,t)
+    def test_album_on_the_phone(s):
+        from agent import telegram as P; M.run(); d=s.st()["drafts"][0]; ph=P.Phone(); ph.t,ph.me="t","1"; sent=[]
+        def c(m,files=None,**k): sent.append((m,k,len(files or {}))); return [dict(message_id=n) for n in range(6)] if m=="sendMediaGroup" else dict(message_id=99)
+        ph._c=c; r=ph.draft(d,Path(s.d.name)/d["image"],"Verified"); s.assertEqual((r["message_id"],r["album"]),(99,list(range(6)))); s.assertEqual([x[0] for x in sent],["sendMediaGroup","sendMessage","sendMessage"]); s.assertEqual(sent[0][2],6); s.assertIn("reply_markup",sent[1][1]); s.assertIn(d["caption"][:40],sent[1][1]["text"])
+    def test_instagram_gets_all_pictures(s):
+        from agent.instagram import Instagram; i=Instagram.__new__(Instagram); i.t="EAA"; i.id="9"; i.name=""; calls=[]
+        def r(m,path,**k): calls.append((path,k)); return dict(id=str(len(calls)),status_code="FINISHED")
+        i._r=r; i.carousel(["a","b","c"],"cap",["x","y"],True); made=[k for p,k in calls if p=="9/media"]; s.assertEqual([k.get("alt_text") for k in made],["x","y",None,None]); s.assertEqual((made[-1]["children"].count(","),made[-1]["is_ai_generated"]),(2,"true")); s.assertNotIn("is_ai_generated",made[0])
+for _n in dir(Change):
+    if _n.startswith('test_') and _n not in Series.__dict__: setattr(Series,_n,None)
 class Night(unittest.TestCase):
     def test_no_sound_at_night(s):
         from agent import telegram as T
