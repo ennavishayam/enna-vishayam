@@ -352,6 +352,18 @@ class Handoff(Rounds):
         s.web(**{}); s.pages={k:page("Minor boy drowns in agricultural well in Tiruvallur",["A boy drowned in a well near Tiruvallur on Wednesday, the police said after a long search. "*5+k],"2024-11-29T03:40:00+05:30") for k in s.pages}; s.ph.ev=["txt:"+s.TWO]; M.run(); s.assertFalse(s.ph.drafts); s.assertIn("29 November 2024",s.ph.said[-1])
     def test_no_date_is_told(s):
         s.web(); s.pages={k:v.replace("datePublished","x").replace("article:published_time","y") for k,v in s.pages.items()}; s.ph.ev=["txt:"+s.TWO]; M.run(); s.assertIn("could not read the date",s.ph.drafts[0][1])
+    def test_his_request_works_after_the_daily_limit(s):
+        s.web(); day=M.nowist().date().isoformat(); st=M.load(); st["ai"]={day:C.AI_CALLS_PER_DAY}; M.save(st); s.ph.ev=["txt:"+s.TWO]; M.run(); s.assertEqual(len(s.ph.drafts),1)
+    def test_asking_again_when_only_the_photo_was_missing(s):
+        s.web(); s.ph.ev=["txt:"+s.TWO]; M.run(); st=M.load(); st["drafts"][0]["status"]="needphoto"; M.save(st); s.ph.ev=["txt:"+s.TWO]; M.run(); s.assertEqual(len(s.ph.drafts),2); s.assertEqual([d["status"] for d in s.st()["drafts"]],["expired","waiting"])
+    def test_sees_a_new_hand_over_while_listening(s):
+        import subprocess as P
+        with tempfile.TemporaryDirectory() as t:
+            t=Path(t); g=lambda d,*a:P.run(["git","-c","user.name=x","-c","user.email=x@x",*a],cwd=d,check=True,capture_output=True)
+            (t/"a").mkdir(); g(t/"a","init","-q","-b","main"); (t/"a/x").write_text("1"); g(t/"a","add","."); g(t/"a","commit","-qm","1"); g(t,"clone","-q","a","b")
+            with mock.patch.object(M,"ROOT",t/"b"),mock.patch.dict(os.environ,GITHUB_ACTIONS="true"):
+                s.assertFalse(M.handed_over()); (t/"a/x").write_text("2"); g(t/"a","commit","-qam","2"); s.assertFalse(M.handed_over())
+                (t/"a/inbox").mkdir(); (t/"a/inbox/n.json").write_text("{}"); g(t/"a","add","."); g(t/"a","commit","-qm","3"); s.assertTrue(M.handed_over())
     def test_dead_page_and_file_without_links(s):
         s.web(); s.ph.ev=["txt:https://www.ndtv.com/x"]; M.run(); s.assertIn("error 404",s.ph.said[-1]); b=Path(s.d.name)/"inbox"; b.mkdir(); (b/"a.txt").write_text("boy in drain"); M.run(); s.assertIn("no links",s.ph.said[-1])
     def test_links_inside_a_quoted_message_are_not_a_request(s):
