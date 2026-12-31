@@ -315,6 +315,10 @@ def token(s,ph,ig):
     day=nowist().date(); last=dt.date.fromisoformat(s["token_day"]) if s["token_day"] else None
     why=getattr(ig,"why","")
     if why and s.get("ig_said")!=why+day.isoformat(): s["ig_said"]=why+day.isoformat(); ph.say("⚠️ Instagram is not connected: "+why+"\nUntil it is fixed I send you the posts here.")
+    if s.get("key_said")!=day.isoformat() and 9<=nowist().hour<22:
+        for what,end in C.KEYS_END.items():
+            left=(dt.date.fromisoformat(end)-day).days
+            if -3<=left<=7: s["key_said"]=day.isoformat(); ph.say(f"🔑 The GitHub key for {what} "+(f"runs out in {left} days, on {end}" if left>0 else f"ran out on {end}")+". Please make a new one, or ask Claude to help you renew it.")
     if not ig.on: return
     if getattr(ig,"name","") and s.get("ig_said")!=ig.name: s["ig_said"]=ig.name; ph.say(f"✅ Instagram connected: @{ig.name}\nWhen you tap Post, I publish it myself now. For safe stories without your tap, send /auto. /review switches back, /stop stops everything.")
     if not last: s["token_day"]=day.isoformat(); return

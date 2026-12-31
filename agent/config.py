@@ -97,6 +97,7 @@ LISTEN_MINUTES    = 30    # after a new draft it keeps listening for his tap thi
 UNDO_SECONDS      = 10    # after Post he can still tap Skip for this long
 IDEAS_WEEKDAY     = 6     # Sunday: it sends its plan for the week
 GROQ_MODEL    = "openai/gpt-oss-120b"
+KEYS_END      = {"the 10-minute timer (cron-job.org)": "2027-01-29", "the Claude News desk connector": "2027-12-31"}      # GitHub keys and their last day: it warns a week before. Change the date after renewing.
 
 LOCAL_WORDS = """chennai tamil tamilnadu nadu coimbatore madurai trichy tiruchi tiruchirappalli salem tirunelveli
 vellore thanjavur kancheepuram chengalpattu tambaram guindy adyar kovai hosur ooty nilgiris kanyakumari rameswaram puducherry
