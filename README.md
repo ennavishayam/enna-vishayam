@@ -61,6 +61,10 @@ and every number in the post is found in the source. Everything else waits for y
 
 ## The look
 **Posts: professional.** A clear headline with 2 or 3 coloured key phrases, one real free-licence photo, a small button, and "நமக்கு என்ன?" only when it matters.
+Now and then the main thing stands without its background, or one small sticker is added; never on serious news, never twice in a row.
+If no real photo fits, or a scene explains it better, a free AI (Cloudflare Workers AI) makes the picture. The caption then ends with "Image: AI generated". Never for deaths, crimes, accidents, politics, religion or real people.
+Send a photo with the words "cut out" and it is used without its background.
+Cut-outs: IS-Net (Apache 2.0). Stickers: Microsoft Fluent Emoji (MIT).
 Each topic has its own colour. The sources are at the end of the caption.
 **Evening reel: characters.** The same objects come alive and say one line (`agent/three/cast.py`). The reel has no sound.
 - Deaths, crime, politics, religion and anything risky get a quiet dark card, in posts and in the reel.
