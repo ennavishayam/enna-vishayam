@@ -5001,7 +5001,7 @@
    "id": "b21c35e63b",
    "v": 4,
    "t": 1798726195.2541947,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "DT Next",
@@ -21168,6 +21168,23 @@
    "t": 1798754541.4919333,
    "n": 1,
    "items": []
+  },
+  "https://www.onmanorama.com/kerala/top-news/2026/12/31/sabarimala-pilgrim-safety-enhanced-with-drones.html": {
+   "t": 1798755090.7478714,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "Moneycontrol",
+     "base": 0,
+     "title": "Pongal 2027 : Tamil Nadu CM Vijay announces Rs 1 , 000 cash gift , rice , sugar and sugarcane for 2 . 26 crore families",
+     "en": "Pongal 2027 : Tamil Nadu CM Vijay announces Rs 1 , 000 cash gift , rice , sugar and sugarcane for 2 . 26 crore families",
+     "link": "https://www.moneycontrol.com/news/india/pongal-2027-tamil-nadu-cm-vijay-announces-rs-1-000-cash-gift-rice-sugar-and-sugarcane-for-2-26-crore-families-14114344.html",
+     "ts": 1798699500,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
   }
  },
  "ig_said": "ennavishayam",
