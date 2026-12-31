@@ -2801,6 +2801,34 @@
     "wish"
    ],
    "t": 1798756403.6603994
+  },
+  {
+   "tk": [
+    "anand",
+    "commissionerate",
+    "congratulat",
+    "cyberabad",
+    "dgp",
+    "national",
+    "police",
+    "recognition",
+    "staff"
+   ],
+   "t": 1798759356.7617807
+  },
+  {
+   "tk": [
+    "achievement",
+    "anand",
+    "best",
+    "dgp",
+    "hail",
+    "named",
+    "narsingi",
+    "police",
+    "station"
+   ],
+   "t": 1798759356.7617807
   }
  ],
  "drafts": [
@@ -5761,6 +5789,67 @@
    ],
    "msg": 123,
    "album": []
+  },
+  {
+   "id": "53ae772589",
+   "v": 4,
+   "t": 1798759356.761878,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "Telangana Today",
+     "Deccan Chronicle"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Narsingi police station ranked best in India",
+    "highlight": [
+     "Narsingi police station"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "The Narsingi police station in the Cyberabad commissionerate has been named the best police station in the country.\n\nState DGP C.V. Anand visited the station on Thursday to review its functioning, public service delivery, and complaint registration procedures. He inspected the reception counter, the cybercrime wing, and the Bharosa Centre during his visit.\n\nMore than 17,000 police stations nationwide were evaluated before the station secured the top position.",
+    "button": "caption",
+    "hashtags": [
+     "#Narsingi",
+     "#TelanganaPolice",
+     "#Hyderabad",
+     "#IndiaNews"
+    ],
+    "photo_search": [
+     "Narsingi police station",
+     "Cyberabad police station",
+     "police station India"
+    ],
+    "category": "safety",
+    "character": "building",
+    "mood": "happy",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "Best in India!",
+    "risk": "low",
+    "sources": [
+     "Telangana Today",
+     "Deccan Chronicle"
+    ],
+    "look": {
+     "character": "building",
+     "mood": "happy",
+     "effect": "sparkle",
+     "count": 1,
+     "bg": "purple"
+    }
+   },
+   "caption": "The Narsingi police station in the Cyberabad commissionerate has been named the best police station in the country.\n\nState DGP C.V. Anand visited the station on Thursday to review its functioning, public service delivery, and complaint registration procedures. He inspected the reception counter, the cybercrime wing, and the Bharosa Centre during his visit.\n\nMore than 17,000 police stations nationwide were evaluated before the station secured the top position.\n\n#Narsingi #TelanganaPolice #Hyderabad #IndiaNews\n\nSources: Telangana Today, Deccan Chronicle",
+   "links": [
+    "https://telanganatoday.com/narsingi-police-station-named-indias-best-dgp-anand-hails-achievement",
+    "https://www.deccanchronicle.com/southern-states/telangana/dgp-cv-anand-congratulates-cyberabad-police-commissionerate-staff-for-national-recognition-2019043"
+   ],
+   "image": "posts/2027-01-01/53ae772589.jpg",
+   "why": [],
+   "ask": 125
   }
  ],
  "posted": [
@@ -5897,7 +5986,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 19
+  "2027-01-01": 24
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -6019,7 +6108,7 @@
   "2026-12-30": 2
  },
  "nophoto": {
-  "2027-01-01": 1
+  "2027-01-01": 2
  },
  "tr_ai": {
   "2026-12-31": 5
@@ -7870,6 +7959,13 @@
      "https://www.thehansindia.com/news/national/ghosh-removed-as-haryana-governor-1158101"
     ],
     1798758145.3603997
+   ],
+   [
+    [
+     "https://telanganatoday.com/narsingi-police-station-named-indias-best-dgp-anand-hails-achievement",
+     "https://www.deccanchronicle.com/southern-states/telangana/dgp-cv-anand-congratulates-cyberabad-police-commissionerate-staff-for-national-recognition-2019043"
+    ],
+    1798759280.5278866
    ]
   ],
   "stars": {
@@ -21160,11 +21256,19 @@
    "https://telanganatoday.com/narsingi-police-station-named-indias-best-dgp-anand-hails-achievement https://telanganatoday.com/cyberabad-cp-inspects-medchal-police-station": 1798758149.1767678,
    "https://telanganatoday.com/narsingi-police-station-named-indias-best-dgp-anand-hails-achievement https://www.dnaindia.com/india/report-former-sc-judge-satish-sharma-to-lead-delimitation-commission-cec-gyanesh-kumar-named-member-3226213": 1798758149.1767678,
    "https://telanganatoday.com/narsingi-police-station-named-indias-best-dgp-anand-hails-achievement https://www.oneindia.com/india/mha-eliminating-naxalism-setting-target-for-drug-free-india-among-key-achievements-in-2026-8304733.html": 1798758149.1767678,
-   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.thehansindia.com/telangana/bhadrachalam-tribal-museums-modernisation-to-begin-in-a-week-1158203": 1798758680.3546994
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.thehansindia.com/telangana/bhadrachalam-tribal-museums-modernisation-to-begin-in-a-week-1158203": 1798758680.3546994,
+   "https://www.freepressjournal.in/business/sky-high-spreads-domestic-airfare-gap-exceeds-900-per-cent-in-2026-as-entry-level-ticket-prices-surge-over-94-pc-on-select-routes https://www.deccanchronicle.com/southern-states/andhra-pradesh/dwaraka-tirumala-temple-to-introduce-dress-code-for-select-sevas-2019014": 1798759280.5278866,
+   "https://www.freepressjournal.in/business/sky-high-spreads-domestic-airfare-gap-exceeds-900-per-cent-in-2026-as-entry-level-ticket-prices-surge-over-94-pc-on-select-routes https://telanganatoday.com/hyderabad-cybercrime-cases-rise-47-per-cent-decline-in-three-other-commissionerates": 1798759280.5278866,
+   "https://www.freepressjournal.in/business/sky-high-spreads-domestic-airfare-gap-exceeds-900-per-cent-in-2026-as-entry-level-ticket-prices-surge-over-94-pc-on-select-routes https://tamil.oneindia.com/news/sports/cricket/if-yashasvi-jaiswal-is-not-selected-for-world-cup-its-a-injustice-to-him-says-dilip-vengsarkar-857563.html": 1798759280.5278866,
+   "https://www.freepressjournal.in/business/sky-high-spreads-domestic-airfare-gap-exceeds-900-per-cent-in-2026-as-entry-level-ticket-prices-surge-over-94-pc-on-select-routes https://www.ndtv.com/offbeat/baba-vangas-2027-predictions-superhumans-mysterious-disease-and-gold-price-surge-12534134#publisher=newsstand": 1798759280.5278866,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.deccanchronicle.com/southern-states/telangana/15th-century-inscription-discovered-at-chalimeda-2019000": 1798759280.5278866,
+   "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.deccanchronicle.com/southern-states/telangana/15th-century-inscription-discovered-at-chalimeda-2019000": 1798759280.5278866,
+   "https://www.ndtv.com/india-news/no-otp-24-transactions-rs-8-13-crore-stolen-from-bandhan-bank-account-in-cyberfraud-12536270#publisher=newsstand https://www.deccanchronicle.com/southern-states/telangana/neredmet-15-tola-gold-stolen-from-locked-house-2019019": 1798759280.5278866,
+   "https://telanganatoday.com/narsingi-police-station-named-indias-best-dgp-anand-hails-achievement https://www.deccanchronicle.com/southern-states/telangana/dgp-cv-anand-congratulates-cyberabad-police-commissionerate-staff-for-national-recognition-2019043": 1798759280.5278866
   }
  },
  "desk_ai": {
-  "2027-01-01": 37
+  "2027-01-01": 38
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -21597,8 +21701,8 @@
    ]
   },
   "https://thebetterindia.com/wildlife/bar-headed-goose-himalayan-migration-india-12967631": {
-   "t": 1798752082.3041742,
-   "n": 1,
+   "t": 1798759281.1160047,
+   "n": 2,
    "items": []
   },
   "https://www.deccanherald.com/world/west-asia/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-4273910": {
@@ -21661,6 +21765,6 @@
  "ig_said": "ennavishayam",
  "asked": [],
  "cf": {
-  "2026-12-31": 0
+  "2026-12-31": 18
  }
 }
