@@ -25,9 +25,9 @@ class Fake:
 class IG:
     on=True
     def __init__(s,err=None): s.posts=[];s.err=err
-    def photo(s,u,c,a=""):
+    def photo(s,u,c,a="",ai=False):
         if s.err: raise s.err
-        s.posts.append((u,c)); return "m1"
+        s.posts.append((u,c)); s.ai=ai; return "m1"
     def link(s,m): return "https://instagram.com/p/"+m
 class Rounds(unittest.TestCase):
     def setUp(s):
@@ -396,6 +396,34 @@ class Handoff(Rounds):
         for l,w in (("https://tamil.oneindia.com/a","OneIndia Tamil"),("https://www.thehindu.com/a","The Hindu"),("https://thehindu.com.evil.example/a",None),("https://notndtv.com/a",None),("https://timesofindia.indiatimes.com/a","Times of India")): s.assertEqual(H.newsroom(l),w)
 for _n in dir(Rounds):                       # Handoff only borrows the set-up, it does not repeat those tests
     if _n.startswith('test_') and _n not in Handoff.__dict__: setattr(Handoff,_n,None)
+class AiPicture(Rounds):
+    def go(s,photo,plan=dict(want="ai",allowed=True,scene="A close view of a gold coin on a jeweller's wooden table in warm morning light, simple background"),ok=True,fine=True):
+        from PIL import Image
+        from agent import aipic as A, photos
+        s.made=[]; pic=Image.new("RGB",(1024,1024),(200,150,60)); old=writer.ask
+        def ask(prompt,models=None,images=()):
+            if "picture editor of" in prompt: return json.dumps(plan)
+            if "made by an AI" in prompt: return json.dumps(dict(ok=fine,why="x"))
+            return old(prompt,models) if not images else old(prompt,models,images)
+        for q in (mock.patch.dict(os.environ,CF_AI_TOKEN="x",CF_ACCOUNT_ID="y"),mock.patch.object(writer,"ask",ask),mock.patch.object(A,"make",lambda sc,m:(s.made.append((sc,m)),pic)[1]),mock.patch.object(photos,"find",photo)): q.start(); s.addCleanup(q.stop)
+        M.run(); return (s.st()["drafts"] or [None])[-1]
+    def test_ai_first_when_a_scene_explains_it_better(s):
+        d=s.go(lambda *a:s.fail("no photo search needed")); s.assertTrue(d["story"]["ai_image"]); s.assertTrue(d["caption"].endswith("Image: AI generated")); s.assertNotIn("File photo",d["caption"]); s.assertIn("made by AI",s.ph.drafts[0][1]); s.assertEqual(len(s.made),1)
+        s.ph.ev=["ok:"+d["id"]]; M.run(); s.assertTrue(s.ig.posts); s.assertTrue(s.ig.ai)
+    def test_only_when_no_photo_is_found(s):
+        d=s.go(lambda *a:None,dict(want="photo",allowed=True,scene="A close view of a gold coin on a jeweller's wooden table in warm morning light")); s.assertTrue(d["story"]["ai_image"])
+    def test_never_when_refused_or_ugly(s):
+        d=s.go(lambda *a:None,dict(want="ai",allowed=False,scene="x"*80)); s.assertEqual((s.made,d["status"]),([],"needphoto"))
+    def test_two_bad_pictures_then_it_asks_him(s):
+        d=s.go(lambda *a:None,fine=False); s.assertEqual((len(s.made),d["status"]),(2,"needphoto"))
+    def test_code_blocks_real_people_and_tragedy(s):
+        from agent import aipic as A; ok=lambda h,**k:A.allowed(dict(GOOD,headline=h,**k))
+        s.assertTrue(ok("OTP scam: never share this code")); s.assertTrue(ok("New vaccine drive starts"))
+        for h in ("Boy dies in drain in Tiruvallur","Bus crash near Salem","Minister opens a park","Two arrested for theft","கொலை வழக்கு"): s.assertFalse(ok(h),h)
+        s.assertFalse(ok("Actor buys a new car",person="Some Actor"))
+    def test_his_own_photo_replaces_it(s): s.assertNotIn("AI generated",writer.caption(dict(GOOD,sources=["A"],credit="Ravi")))
+for _n in dir(Rounds):
+    if _n.startswith('test_') and _n not in AiPicture.__dict__: setattr(AiPicture,_n,None)
 class Night(unittest.TestCase):
     def test_no_sound_at_night(s):
         from agent import telegram as T
