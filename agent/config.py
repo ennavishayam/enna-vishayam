@@ -104,7 +104,7 @@ AI_PICTURE_MODELS   = ["@cf/black-forest-labs/flux-2-klein-9b","@cf/black-forest
 AI_PICTURES_BEST    = 6
 AI_PICTURES_PER_DAY = 18
 AI_PICTURE_FINE     = "scam fraud virus vaccine disease cancer cure drug drugs hospital medicine body missing".split()      # sensitive words that are still fine for an AI picture
-KEYS_END      = {"the 10-minute timer (cron-job.org)": "2027-01-29", "the Claude News desk connector": "2027-12-31"}      # GitHub keys and their last day: it warns a week before. Change the date after renewing.
+KEYS_END      = {"the Claude News desk connector": "2027-12-31"}      # GitHub keys and their last day: it warns a week before. Change the date after renewing. The key of the 10-minute timer has no end date.
 
 LOCAL_WORDS = """chennai tamil tamilnadu nadu coimbatore madurai trichy tiruchi tiruchirappalli salem tirunelveli
 vellore thanjavur kancheepuram chengalpattu tambaram guindy adyar kovai hosur ooty nilgiris kanyakumari rameswaram puducherry

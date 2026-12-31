@@ -18,7 +18,7 @@ WISHES=["make the headline shorter and more catchy","remove the namakku enna lin
 def wishes():
     """Tries his kind of wishes with the real AI. Nothing is sent."""
     from . import edit
-    p=dict(REAL[1],hashtags=["#Auto","#Electric","#Chennai","#EV","#India"],sources=["sample"],button="caption",impact="Your next auto ride may be quieter.",figure="",figure_label="",look={},risk="low",caption="Electric three-wheelers are becoming common in Indian cities. Drivers say they cost less to run than CNG ones, because charging is cheaper than fuel. Many drivers charge at home overnight and drive through the day.")
+    p=dict(REAL[1],headline="Electric autos cost less to run than CNG ones",highlight=["Electric autos","less to run"],hashtags=["#Auto","#Electric","#Chennai","#EV","#India"],sources=["sample"],button="caption",impact="Your next auto ride may be quieter.",figure="",figure_label="",look={},risk="low",caption="Electric three-wheelers are becoming common in Indian cities. Drivers say they cost less to run than CNG ones, because charging is cheaper than fuel. Many drivers charge at home overnight and drive through the day.")
     for w in WISHES:
         new,do,msg=edit.change(p,w,[],lambda:None,"a real photo: auto rickshaw, with a sticker"); print("WISH:",w,"|",msg,"|",do,"|",{k:new[k] for k in edit.KEYS if new[k]!=p.get(k)} if new else None)
 def real(out):
