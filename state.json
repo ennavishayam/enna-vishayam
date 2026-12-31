@@ -941,6 +941,30 @@
     "old"
    ],
    "t": 1798682644.95664
+  },
+  {
+   "tk": [
+    "airstrike",
+    "cuba",
+    "kneel",
+    "never",
+    "vows",
+    "wake"
+   ],
+   "t": 1798683451.8793087
+  },
+  {
+   "tk": [
+    "cuba",
+    "fiery",
+    "kneel",
+    "message",
+    "never",
+    "president",
+    "strik",
+    "trump"
+   ],
+   "t": 1798683451.8793087
   }
  ],
  "drafts": [
@@ -2612,7 +2636,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 28
+  "2026-12-31": 30
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -8399,11 +8423,13 @@
    "https://www.thehansindia.com/news/cities/new-delhi/1k-tourists-evacuated-from-sonamarg-after-13-avalanches-1157779 https://www.dnaindia.com/india/report-kashmir-freezes-at-12-c-roads-turn-into-ice-sheets-800-tourists-stranded-in-sonamarg-3226146": 1798682516.6486945,
    "https://www.thehansindia.com/news/cities/new-delhi/1k-tourists-evacuated-from-sonamarg-after-13-avalanches-1157779 https://www.oneindia.com/bengaluru/bengaluru-beats-chennai-hyderabad-and-kochi-as-south-indias-top-gateway-for-foreign-tourists-8304563.html": 1798682516.6486945,
    "https://www.thehansindia.com/news/cities/new-delhi/1k-tourists-evacuated-from-sonamarg-after-13-avalanches-1157779 https://www.dnaindia.com/india/report-nature-unleashes-fury-on-kashmir-with-13-feet-snow-multiple-avalanches-kill-at-least-24-3226179": 1798682516.6486945,
-   "https://www.thehansindia.com/news/cities/new-delhi/1k-tourists-evacuated-from-sonamarg-after-13-avalanches-1157779 https://www.dnaindia.com/india/report-after-kashmir-severe-avalanche-hits-himachal-uttarakhand-roads-closed-tourists-stranded-red-warning-issued-3226184": 1798682516.6486945
+   "https://www.thehansindia.com/news/cities/new-delhi/1k-tourists-evacuated-from-sonamarg-after-13-avalanches-1157779 https://www.dnaindia.com/india/report-after-kashmir-severe-avalanche-hits-himachal-uttarakhand-roads-closed-tourists-stranded-red-warning-issued-3226184": 1798682516.6486945,
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://telanganatoday.com/rannvijay-shares-zurich-holiday-moments": 1798683300.3218515,
+   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://telanganatoday.com/student-dies-after-clash-over-sharing-egg-in-kothagudem": 1798683300.3218515
   }
  },
  "desk_ai": {
-  "2026-12-31": 11
+  "2026-12-31": 12
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -8509,6 +8535,11 @@
   },
   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html": {
    "t": 1798681880.036376,
+   "n": 1,
+   "items": []
+  },
+  "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579": {
+   "t": 1798683300.8398833,
    "n": 1,
    "items": []
   }
