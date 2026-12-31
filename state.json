@@ -872,6 +872,45 @@
    ],
    "t": 1798680578.3905163,
    "o": 2
+  },
+  {
+   "tk": [
+    "1",
+    "300",
+    "commerce",
+    "dark",
+    "etretail",
+    "expand",
+    "flipkart",
+    "fourfold",
+    "minut",
+    "order",
+    "quick",
+    "stor",
+    "surge"
+   ],
+   "t": 1798681579.3523436,
+   "o": 2
+  },
+  {
+   "tk": [
+    "1",
+    "2026",
+    "3",
+    "31533",
+    "54",
+    "86",
+    "blinkit",
+    "dhaniya",
+    "lakh",
+    "order",
+    "shopp",
+    "single",
+    "tips",
+    "zepto"
+   ],
+   "t": 1798681579.3523436,
+   "o": 2
   }
  ],
  "drafts": [
@@ -2472,7 +2511,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 21
+  "2026-12-31": 22
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -2500,6 +2539,10 @@
   "https://www.polimernews.com/bigstoriesnews/fake-rape-issue-12961506": [
    "Woman fakes sexual assault drama against 3rd lover, shocks husband via Instagram post",
    1798677127.3801157
+  ],
+  "https://www.vikatan.com/science/history/2026-importent-pictures": [
+   "Puducherry Rewind 2026 covers leaders' visits, protests, elections, and a girl's murder.",
+   1798681513.209353
   ]
  },
  "checks": [],
@@ -2510,7 +2553,7 @@
   "2026-12-31": 1
  },
  "tr_ai": {
-  "2026-12-31": 1
+  "2026-12-31": 2
  },
  "desk": {
   "t": 1798680500.6830559,
@@ -8139,6 +8182,28 @@
   },
   "https://www.dailythanthi.com/news/india/central-government-aims-to-implement-a-seamless-automated-toll-collection-system-across-the-country-within-the-next-6-months": {
    "t": 1798680505.0308058,
+   "n": 1,
+   "items": []
+  },
+  "https://www.ndtv.com/offbeat/rs-3-86-lakh-single-order-rs-1-54-lakh-in-tips-and-rs-31-533-on-dhaniya-how-india-shopped-on-blinkit-zepto-in-2026-12532330#publisher=newsstand": {
+   "t": 1798681514.6948075,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "The Economic Times",
+     "base": 0,
+     "title": "Flipkart Minutes Expands to 1 , 300 Dark Stores as Quick Commerce Orders Surge Fourfold , ETRetail",
+     "en": "Flipkart Minutes Expands to 1 , 300 Dark Stores as Quick Commerce Orders Surge Fourfold , ETRetail",
+     "link": "https://retail.economictimes.indiatimes.com/news/e-commerce/e-tailing/flipkart-minutes-scales-to-1300-dark-stores-as-quick-commerce-growth-accelerates/137108997",
+     "ts": 1798467300,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
+  },
+  "https://www.sciencedaily.com/releases/2026/12/261229020627.htm": {
+   "t": 1798681514.6948075,
    "n": 1,
    "items": []
   }
