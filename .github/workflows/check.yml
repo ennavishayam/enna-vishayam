@@ -1,6 +1,8 @@
 name: Photo check
 on:
   workflow_dispatch:
+    inputs:
+      pictures_only: {description: "Only three AI picture samples", type: boolean, default: true}
 permissions:
   contents: write
 jobs:
@@ -17,6 +19,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -m agent.check
         env:
+          PICTURES_ONLY: ${{ inputs.pictures_only }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
