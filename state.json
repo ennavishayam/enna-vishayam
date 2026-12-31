@@ -4246,6 +4246,72 @@
    "image": "posts/2026-12-31/0aa98ecbaa.jpg",
    "why": [],
    "msg": 85
+  },
+  {
+   "id": "b21c35e63b",
+   "v": 4,
+   "t": 1798725713.9824085,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "DT Next",
+     "The Daily Jagran",
+     "Times Now"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Chennai metro to run on Sunday timetable on New Year Day",
+    "highlight": [
+     "Chennai metro",
+     "Sunday timetable"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "Check the revised train timings and frequencies before heading out for New Year celebrations.",
+    "person": "",
+    "caption": "Chennai metro trains will operate according to the Sunday timetable on Friday, January 1, for New Year's Day. This revised schedule applies across all three corridors including the Blue, Green, and Yellow lines.\n\nOn the Blue and Green lines, services run from 5 am to 11 pm with trains every 10 minutes during morning and evening hours, and every 7 minutes from noon to 8 pm. The Yellow Line operates from 7 am to 9 pm with a 15-minute frequency throughout the day.",
+    "button": "save",
+    "hashtags": [
+     "#ChennaiMetro",
+     "#NewYear2027",
+     "#CMRL",
+     "#ChennaiNews",
+     "#TamilNadu"
+    ],
+    "photo_search": [
+     "Chennai metro train",
+     "Chennai metro station",
+     "train station India"
+    ],
+    "category": "travel",
+    "character": "metro",
+    "mood": "cool",
+    "effect": "none",
+    "count": 1,
+    "line": "Sunday timing today, machan!",
+    "risk": "low",
+    "sources": [
+     "DT Next",
+     "The Daily Jagran",
+     "Times Now"
+    ],
+    "look": {
+     "character": "metro",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "orange"
+    }
+   },
+   "caption": "Chennai metro trains will operate according to the Sunday timetable on Friday, January 1, for New Year's Day. This revised schedule applies across all three corridors including the Blue, Green, and Yellow lines.\n\nOn the Blue and Green lines, services run from 5 am to 11 pm with trains every 10 minutes during morning and evening hours, and every 7 minutes from noon to 8 pm. The Yellow Line operates from 7 am to 9 pm with a 15-minute frequency throughout the day.\n\n#ChennaiMetro #NewYear2027 #CMRL #ChennaiNews #TamilNadu\n\nSources: DT Next, The Daily Jagran, Times Now",
+   "links": [
+    "https://www.dtnext.in/news/chennai/chennai-metro-rail-to-follow-sunday-timetable-on-new-years-day",
+    "https://www.thedailyjagran.com/india/news/chennai-metro-timings-for-jan-1-check-revised-schedule-for-blue-green-yellow-lines-amid-new-year-celebrations-10342001",
+    "https://tamil.timesnownews.com/tamil-nadu/chennai-metro-new-year-jan-1-2027-timings-sunday-schedule-for-all-3-lines-article-156744285"
+   ],
+   "image": "posts/2026-12-31/b21c35e63b.jpg",
+   "why": [],
+   "ask": 90
   }
  ],
  "posted": [
@@ -4321,7 +4387,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 116
+  "2026-12-31": 120
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -4445,7 +4511,7 @@
   "2026-12-30": 2
  },
  "nophoto": {
-  "2026-12-31": 4
+  "2026-12-31": 5
  },
  "tr_ai": {
   "2026-12-31": 5
@@ -15799,11 +15865,27 @@
    "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.freepressjournal.in/india/fpj-quick-take-at-5-pm-jk-avalanche-leaves-at-least-28-dead-fadnavis-discusses-maha-drought-with-pm-your-daily-evening-guide-to-news-headlines-31-december-2026": 1798725293.4707701,
    "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.deccanherald.com/world/rest-of-world/cuban-officials-say-they-are-digging-in-for-a-fight-2-4273483": 1798725293.4707701,
    "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.freepressjournal.in/sports/will-do-the-best-possible-crpf-chief-reacts-to-assam-hockey-captain-sumitra-swargiarys-financial-struggles-promises-to-explore-help": 1798725293.4707701,
-   "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://phys.org/news/2026-12-method-cities-sources-neighborhood-air.html": 1798725293.4707701
+   "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://phys.org/news/2026-12-method-cities-sources-neighborhood-air.html": 1798725293.4707701,
+   "https://www.ndtv.com/offbeat/chinese-actor-turns-to-food-delivery-for-survival-as-ai-dramas-shrink-acting-jobs-12533767#publisher=newsstand https://www.thehansindia.com/cinema/dear-astronaut-movie-review-an-inspiring-family-drama-about-dreams-motherhood-and-determination-1157996": 1798725735.0331454,
+   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.thehansindia.com/news/national/cpim-has-documents-to-establish-ownership-of-akg-centre-land-govindan-1157905": 1798725735.0331454,
+   "https://www.onmanorama.com/kerala/top-news/2026/12/31/keralam-fishing-fleet-registration-deadline.html https://www.thehansindia.com/business/rupee-ends-2026-at-9345us-dollar-registers-ninth-annual-drop-1157961": 1798725735.0331454,
+   "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.thehansindia.com/odisha/odisha-vigilance-warns-private-aides-contractors-against-helping-officials-conceal-illegal-wealth-1157994": 1798725735.0331454,
+   "https://www.oneindia.com/international/japan-considers-bronze-statue-for-punch-the-baby-monkey-who-won-hearts-online-8304763.html https://www.ndtv.com/offbeat/watch-heroic-indian-man-jumps-into-french-canal-to-save-drowning-dog-wins-praise-12534784#publisher=newsstand": 1798725735.0331454,
+   "https://www.oneindia.com/international/japan-considers-bronze-statue-for-punch-the-baby-monkey-who-won-hearts-online-8304763.html https://www.thehansindia.com/sports/17-year-old-saki-matsumoto-knocks-out-three-time-world-champion-yamaguchi-in-japan-nationals-upset-1157990": 1798725735.0331454,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.gadgets360.com/mobiles/news/oppo-reno-17c-price-in-india-specifications-leak-january-7-launch-12528684": 1798725735.0331454,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.gadgets360.com/mobiles/news/redmi-a8-pro-snapdragon-chipset-performance-upgrade-announced-specifications-features-12534135": 1798725735.0331454,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.dailythanthi.com/news/world/two-medieval-paintings-nearly-sold-for-214-each-could-now-fetch-600000-apiece": 1798725735.0331454,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.freepressjournal.in/business/centre-releases-152-lakh-crore-in-food-subsidy-to-fci-and-states-till-december-14-nearly-two-thirds-of-fy27-allocation": 1798725735.0331454,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.freepressjournal.in/india/up-new-year-2027-rush-hotels-in-ayodhya-mathura-and-varanasi-nearly-full-room-tariffs-triple-luxury-stays-hit-154-lakh-per-night": 1798725735.0331454,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.freepressjournal.in/bhopal/mp-stf-busts-wildlife-smuggling-gang-in-balaghat-9-arrested-with-tiger-and-leopard-skins": 1798725735.0331454,
+   "https://www.thehansindia.com/business/telecom-reforms-impact-indias-teledensity-rises-to-9552-pc-internet-connections-cross-113-crore-1157902 https://www.ndtv.com/offbeat/harsh-goenka-shares-5-questions-to-ask-before-2027-internet-agrees-12534819#publisher=newsstand": 1798725735.0331454,
+   "https://www.thehansindia.com/business/telecom-reforms-impact-indias-teledensity-rises-to-9552-pc-internet-connections-cross-113-crore-1157902 https://www.deccanherald.com/technology/biz-icici-outage-4273447": 1798725735.0331454,
+   "https://www.thehansindia.com/business/telecom-reforms-impact-indias-teledensity-rises-to-9552-pc-internet-connections-cross-113-crore-1157902 https://www.thehansindia.com/life-style/health/what-is-cross-addiction-understanding-dependence-on-multiple-substances-1157987": 1798725735.0331454,
+   "https://www.thehansindia.com/business/telecom-reforms-impact-indias-teledensity-rises-to-9552-pc-internet-connections-cross-113-crore-1157902 https://www.gadgets360.com/ai/news/google-gemini-ai-offline-chat-feature-launch-soon-development-report-12529468": 1798725735.0331454
   }
  },
  "desk_ai": {
-  "2026-12-31": 56
+  "2026-12-31": 57
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -16061,6 +16143,11 @@
   },
   "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5": {
    "t": 1798725294.192576,
+   "n": 1,
+   "items": []
+  },
+  "https://www.dtnext.in/news/tamilnadu/cm-vijay-writes-to-eam-jaishankar-seeks-immediate-release-of-68-tn-fishermen-from-sri-lankan-custody": {
+   "t": 1798725735.8424969,
    "n": 1,
    "items": []
   }
