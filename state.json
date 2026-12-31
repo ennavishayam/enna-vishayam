@@ -2201,6 +2201,34 @@
     "stock"
    ],
    "t": 1798731463.63079
+  },
+  {
+   "tk": [
+    "2028",
+    "angel",
+    "confirm",
+    "cricket",
+    "five",
+    "icc",
+    "los",
+    "men",
+    "olympic",
+    "qualify",
+    "team"
+   ],
+   "t": 1798732315.0515242
+  },
+  {
+   "tk": [
+    "cricket",
+    "la28",
+    "men",
+    "olympic",
+    "plac",
+    "secure",
+    "women"
+   ],
+   "t": 1798732315.0515242
   }
  ],
  "drafts": [
@@ -4706,6 +4734,80 @@
    "image": "posts/2026-12-31/305b1119c7.jpg",
    "why": [],
    "msg": 99
+  },
+  {
+   "id": "f39bf31606",
+   "v": 4,
+   "t": 1798732315.0515509,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Telangana Today",
+     "Free Press Journal"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "India qualifies for cricket at the 2028 Los Angeles Olympics",
+    "highlight": [
+     "India qualifies",
+     "2028",
+     "Los Angeles Olympics"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "India has secured a direct spot for cricket at the 2028 Los Angeles Olympic Games. The International Cricket Council confirmed the automatic qualification based on regional rankings.\n\nThe matches will take place at the Fairgrounds Cricket Stadium in Southern California. Along with India, teams from Australia, Great Britain, South Africa, and host country United States are set to feature in the men's tournament.\n\nA qualifier in Bangladesh will decide the final sixth spot.",
+    "button": "send",
+    "hashtags": [
+     "#Cricket",
+     "#Olympics",
+     "#LA28",
+     "#TeamIndia",
+     "#India"
+    ],
+    "category": "sports",
+    "photo_search": [
+     "cricket stadium",
+     "cricket ball bat",
+     "Olympic rings"
+    ],
+    "character": "cricket",
+    "mood": "excited",
+    "effect": "confetti",
+    "count": 1,
+    "line": "Namma cricket Olympics-la!",
+    "risk": "low",
+    "sources": [
+     "Telangana Today",
+     "Free Press Journal"
+    ],
+    "look": {
+     "character": "cricket",
+     "mood": "excited",
+     "effect": "confetti",
+     "count": 1,
+     "bg": "sky"
+    },
+    "photo": {
+     "id": "c:File:Vizag2ndInnings-2016Nov21.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Vizag2ndInnings-2016Nov21.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Vizag2ndInnings-2016Nov21",
+     "short": "Trace / CC BY-SA 4.0"
+    },
+    "credit": "Trace, CC BY-SA 4.0, Wikimedia Commons (cropped)"
+   },
+   "caption": "India has secured a direct spot for cricket at the 2028 Los Angeles Olympic Games. The International Cricket Council confirmed the automatic qualification based on regional rankings.\n\nThe matches will take place at the Fairgrounds Cricket Stadium in Southern California. Along with India, teams from Australia, Great Britain, South Africa, and host country United States are set to feature in the men's tournament.\n\nA qualifier in Bangladesh will decide the final sixth spot.\n\n#Cricket #Olympics #LA28 #TeamIndia #India\n\nSources: Telangana Today, Free Press Journal\nFile photo: Trace, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://telanganatoday.com/india-secure-places-in-men-s-and-women-s-cricket-at-la28-olympics",
+    "https://www.freepressjournal.in/sports/india-qualify-for-2028-los-angeles-olympics-as-icc-confirms-five-mens-cricket-teams"
+   ],
+   "image": "posts/2026-12-31/f39bf31606.jpg",
+   "why": [
+    "sensitive words: bangladesh, pakistan"
+   ],
+   "msg": 101
   }
  ],
  "posted": [
@@ -4781,7 +4883,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 139
+  "2026-12-31": 145
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -17090,11 +17192,16 @@
    "https://www.oneindia.com/new-delhi/delhi-new-year-2027-traffic-advisory-12-road-restrictions-diversions-and-parking-rules-you-know-8305297.html https://www.deccanherald.com/india/karnataka/revaluation-and-challenge-valuation-must-be-treated-distinctly-under-kslu-rules-karnataka-high-court-4273682": 1798731118.9479122,
    "https://www.oneindia.com/new-delhi/delhi-new-year-2027-traffic-advisory-12-road-restrictions-diversions-and-parking-rules-you-know-8305297.html https://www.dnaindia.com/india/report-new-year-eve-in-delhi-20000-police-personnel-on-duty-vehicular-movement-restricted-around-cp-india-gate-check-advisory-here-3226215": 1798731118.9479122,
    "https://www.oneindia.com/new-delhi/delhi-new-year-2027-traffic-advisory-12-road-restrictions-diversions-and-parking-rules-you-know-8305297.html https://www.polimernews.com/districtnews/pyro-park-to-be-established-in-sivakasi-at-a-cost-of-300-crore-12971386": 1798731118.9479122,
-   "https://www.oneindia.com/new-delhi/delhi-new-year-2027-traffic-advisory-12-road-restrictions-diversions-and-parking-rules-you-know-8305297.html https://www.deccanherald.com/technology/artificial-intelligence/india-needs-risk-based-ai-regulation-not-restrictions-on-innovation-lexlegis-founder-saakar-yadav-4273588": 1798731118.9479122
+   "https://www.oneindia.com/new-delhi/delhi-new-year-2027-traffic-advisory-12-road-restrictions-diversions-and-parking-rules-you-know-8305297.html https://www.deccanherald.com/technology/artificial-intelligence/india-needs-risk-based-ai-regulation-not-restrictions-on-innovation-lexlegis-founder-saakar-yadav-4273588": 1798731118.9479122,
+   "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html https://www.onmanorama.com/kerala/top-news/2026/12/31/wayanad-tourism-surges-new-year.html": 1798732172.4781296,
+   "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html https://www.ndtv.com/india-news/gujarat-deploys-10-000-cops-seals-borders-ahead-of-new-years-eve-12535681#publisher=newsstand": 1798732172.4781296,
+   "https://www.goodnewsnetwork.org/trees-are-absorbing-25-more-carbon-now-than-a-century-ago-100-year-analysis-shows/ https://www.dtnext.in/news/world/mob-lynching-political-clashes-and-violence-against-women-killed-more-than-228-in-bangladesh-in-2026-rights-group": 1798732172.4781296,
+   "https://www.onmanorama.com/kerala/top-news/2026/12/31/keralam-fishing-fleet-registration-deadline.html https://www.freepressjournal.in/pune/pmc-approves-80-crore-for-land-acquisition-to-develop-30-metre-wide-road-between-prayeja-city-nanded-city": 1798732172.4781296,
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://telanganatoday.com/rare-greater-white-fronted-goose-spotted-for-first-time-in-telangana": 1798732172.4781296
   }
  },
  "desk_ai": {
-  "2026-12-31": 64
+  "2026-12-31": 65
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -17204,8 +17311,8 @@
    "items": []
   },
   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579": {
-   "t": 1798702305.8375168,
-   "n": 2,
+   "t": 1798732173.4464698,
+   "n": 3,
    "items": []
   },
   "https://www.dailythanthi.com/news/tamilnadu/the-final-sunrise-of-2026-tourists-flock-to-kanyakumari": {
