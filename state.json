@@ -2299,6 +2299,95 @@
     "warn"
    ],
    "t": 1798736051.3946471
+  },
+  {
+   "tk": [
+    "commission",
+    "delimit",
+    "delimitation",
+    "democracy",
+    "formation"
+   ],
+   "t": 1798738069.679031
+  },
+  {
+   "tk": [
+    "cec",
+    "commission",
+    "delimitation",
+    "former",
+    "gyanesh",
+    "judge",
+    "kumar",
+    "lead",
+    "member",
+    "named",
+    "satish",
+    "sharma"
+   ],
+   "t": 1798738069.679031
+  },
+  {
+   "tk": [
+    "attack",
+    "chandra",
+    "commission",
+    "delimitation",
+    "former",
+    "head",
+    "judge",
+    "opposition",
+    "satish",
+    "sharma",
+    "take"
+   ],
+   "t": 1798738069.679031
+  },
+  {
+   "tk": [
+    "appoint",
+    "cec",
+    "centre",
+    "commission",
+    "delimitation",
+    "gyanesh",
+    "head",
+    "judge",
+    "kumar",
+    "member",
+    "officio",
+    "serve"
+   ],
+   "t": 1798738069.679031
+  },
+  {
+   "tk": [
+    "back",
+    "bjp",
+    "commission",
+    "congres",
+    "delimitation",
+    "democracy",
+    "fraud",
+    "gandhi",
+    "hits",
+    "only",
+    "rahul",
+    "row"
+   ],
+   "t": 1798738069.679031
+  },
+  {
+   "tk": [
+    "appointment",
+    "cancell",
+    "commission",
+    "delimitation",
+    "must",
+    "thirumavalavan",
+    "urge"
+   ],
+   "t": 1798738069.679031
   }
  ],
  "drafts": [
@@ -5026,7 +5115,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 154
+  "2026-12-31": 155
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -18104,11 +18193,33 @@
    "https://www.thehansindia.com/business/property-registrations-in-mumbai-rise-4-pc-to-15k-units-in-dec-hit-14-year-high-of-158-lakh-units-in-2026-1158022 https://www.freepressjournal.in/focused-view/mortgage-loan-turning-property-assets-into-financial-opportunities": 1798737433.5873177,
    "https://www.ndtv.com/offbeat/uk-learner-driver-fails-theory-test-176-times-spends-over-rs-4-75-lakh-without-passing-12533148#publisher=newsstand https://www.freepressjournal.in/mumbai/kalyan-crime-company-owners-hr-staff-booked-over-drivers-death-after-more-than-2-years-wife-alleges-workplace-harassment": 1798737433.5873177,
    "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.freepressjournal.in/mumbai/mumbai-local-train-woes-12-car-locals-halt-at-15-car-markers-leaving-kalyan-kasara-commuters-scrambling": 1798737433.5873177,
-   "https://www.ndtv.com/india-news/daman-mps-new-years-eve-offer-to-drunk-drivers-600-beds-and-lemonade-12535760#publisher=newsstand https://www.freepressjournal.in/mumbai/kalyan-crime-company-owners-hr-staff-booked-over-drivers-death-after-more-than-2-years-wife-alleges-workplace-harassment": 1798737433.5873177
+   "https://www.ndtv.com/india-news/daman-mps-new-years-eve-offer-to-drunk-drivers-600-beds-and-lemonade-12535760#publisher=newsstand https://www.freepressjournal.in/mumbai/kalyan-crime-company-owners-hr-staff-booked-over-drivers-death-after-more-than-2-years-wife-alleges-workplace-harassment": 1798737433.5873177,
+   "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 https://www.freepressjournal.in/pune/muhs-completes-transfer-selection-for-280-of-888-navale-medical-students-in-just-two-days": 1798737946.3844981,
+   "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 https://www.siasat.com/kea-completes-recruitment-exams-for-12071-govt-posts-in-5-months-3611381/": 1798737946.3844981,
+   "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html https://www.freepressjournal.in/india/gurez-avalanche-bjp-targets-omar-abdullah-over-delayed-response-nc-hits-back-as-political-blame-game-erupts": 1798737946.3844981,
+   "https://www.dtnext.in/news/tamilnadu/dri-seizes-146-tonnes-of-subsidised-urea-in-chennai-foils-export-to-sri-lanka https://www.siasat.com/four-drug-peddling-networks-busted-narcotics-worth-rs-45l-seized-3611158/": 1798737946.3844981,
+   "https://www.dtnext.in/news/tamilnadu/dri-seizes-146-tonnes-of-subsidised-urea-in-chennai-foils-export-to-sri-lanka https://www.freepressjournal.in/pune/pune-airport-drug-bust-customs-seizes-4225-kg-of-suspected-hydroponic-weed-worth-148-crore-passenger-arriving-from-bangkok-arrested": 1798737946.3844981,
+   "https://www.dtnext.in/news/tamilnadu/dri-seizes-146-tonnes-of-subsidised-urea-in-chennai-foils-export-to-sri-lanka https://www.freepressjournal.in/bhopal/mp-stf-busts-wildlife-smuggling-gang-in-balaghat-9-arrested-with-tiger-and-leopard-skins": 1798737946.3844981,
+   "https://www.dtnext.in/news/tamilnadu/dri-seizes-146-tonnes-of-subsidised-urea-in-chennai-foils-export-to-sri-lanka https://www.ndtv.com/telangana-news/interstate-airline-job-fraud-racket-busted-thousands-cheated-of-rs-41-crore-12528916#publisher=newsstand": 1798737946.3844981,
+   "https://www.dtnext.in/news/tamilnadu/dri-seizes-146-tonnes-of-subsidised-urea-in-chennai-foils-export-to-sri-lanka https://www.oneindia.com/india/kochi-drug-racket-tip-off-exposes-whatsapp-groups-couple-swapping-and-prostitution-racket-4-arrest-8304983.html": 1798737946.3844981,
+   "https://www.dtnext.in/news/tamilnadu/dri-seizes-146-tonnes-of-subsidised-urea-in-chennai-foils-export-to-sri-lanka https://www.onmanorama.com/kerala/top-news/2026/12/31/kozhikode-police-bust-interstate-drug-ring.html": 1798737946.3844981,
+   "https://www.sciencedaily.com/releases/2026/12/261215010430.htm https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html": 1798737946.3844981,
+   "https://www.freepressjournal.in/mumbai/dombivli-runners-shine-at-jaisalmers-hell-border-race-teacher-shilpa-chheda-completes-161-km-ultra-marathon-3-others-finish-100-km https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5": 1798737946.3844981,
+   "https://www.freepressjournal.in/mumbai/dombivli-runners-shine-at-jaisalmers-hell-border-race-teacher-shilpa-chheda-completes-161-km-ultra-marathon-3-others-finish-100-km https://www.siasat.com/kea-completes-recruitment-exams-for-12071-govt-posts-in-5-months-3611381/": 1798737946.3844981,
+   "https://thebetterindia.com/parenting/dad-son-discussion-about-women-awkward-questions-from-parents-content-creator-anuj-paul-12968490 https://india.mongabay.com/2026/12/coal-mine-blast-raises-questions-over-worker-safety-and-mine-allocation/": 1798737946.3844981,
+   "https://thebetterindia.com/parenting/dad-son-discussion-about-women-awkward-questions-from-parents-content-creator-anuj-paul-12968490 https://www.dnaindia.com/india/report-10-deadliest-avalanches-in-india-history-gurez-lahaul-world-deadliest-avalanches-3226238": 1798737946.3844981,
+   "https://www.deccanherald.com/business/markets/gold-rises-rs-700-to-127-lakh-per-10-gm-silver-rebounds-on-positive-global-cues-4273516 https://telanganatoday.com/imt-hyderabad-hosts-doctoral-colloquium-at-isdsi-global-conference": 1798737946.3844981,
+   "https://tamil.oneindia.com/news/international/will-petrol-and-diesel-prices-rise-in-india-as-us-iran-tensions-push-crude-oil-higher-857829.html https://www.onmanorama.com/kerala/top-news/2026/12/31/lakshadweep-scholarship-delay-threatens-students.html": 1798737946.3844981,
+   "https://tamil.oneindia.com/news/international/will-petrol-and-diesel-prices-rise-in-india-as-us-iran-tensions-push-crude-oil-higher-857829.html https://telanganatoday.com/farmers-demand-higher-compensation-for-lands-to-be-acquired-for-adilabad-airport": 1798737946.3844981,
+   "https://www.ndtv.com/education/neet-pg-2026-cut-off-reduced-by-10-percentile-points-across-all-categories-check-details-12535410#publisher=newsstand https://www.siasat.com/bjp-abvp-protest-across-karnataka-over-ministers-remarks-on-vande-mataram-3611161/": 1798737946.3844981,
+   "https://www.ndtv.com/education/neet-pg-2026-cut-off-reduced-by-10-percentile-points-across-all-categories-check-details-12535410#publisher=newsstand https://thebetterindia.com/conservation/nature/new-year-2027-nature-experiences-india-12970374": 1798737946.3844981,
+   "https://www.ndtv.com/education/neet-pg-2026-cut-off-reduced-by-10-percentile-points-across-all-categories-check-details-12535410#publisher=newsstand https://www.freepressjournal.in/mumbai/mumbai-new-year-celebrations-over-3000-traffic-police-personnel-254-breath-analysers-to-curb-drunk-driving-across-city": 1798737946.3844981,
+   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.dtnext.in/news/chennai/two-killed-as-mtc-bus-runs-over-two-wheeler-after-tyre-burst-on-pallavaram-radial-road": 1798737946.3844981,
+   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.deccanherald.com/world/rest-of-world/armed-military-vehicles-soldiers-posted-in-cubas-capital-report-4273805": 1798737946.3844981
   }
  },
  "desk_ai": {
-  "2026-12-31": 72
+  "2026-12-31": 73
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
