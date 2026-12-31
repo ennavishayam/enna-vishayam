@@ -1330,6 +1330,54 @@
     "surge"
    ],
    "t": 1798701205.316855
+  },
+  {
+   "tk": [
+    "2027",
+    "centre",
+    "city",
+    "date",
+    "district",
+    "engineer",
+    "exam",
+    "highlight",
+    "jee",
+    "main",
+    "releas",
+    "slip"
+   ],
+   "t": 1798701817.7572665
+  },
+  {
+   "tk": [
+    "1",
+    "13",
+    "2027",
+    "admit",
+    "card",
+    "city",
+    "intimation",
+    "january",
+    "jee",
+    "main",
+    "releas",
+    "session",
+    "slip"
+   ],
+   "t": 1798701817.7572665
+  },
+  {
+   "tk": [
+    "2027",
+    "city",
+    "date",
+    "exam",
+    "jee",
+    "main",
+    "shift",
+    "slip"
+   ],
+   "t": 1798701817.7572665
   }
  ],
  "drafts": [
@@ -3264,7 +3312,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 61
+  "2026-12-31": 66
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -11527,11 +11575,14 @@
    "https://www.ndtv.com/business-news/stock-market-sensex-share-market-nifty-live-updates-today-31-december-oil-price-12533030#publisher=newsstand https://telanganatoday.com/musetti-defeats-djokovic-in-deciding-set-tiebreak-to-win-riyadh-title": 1798701085.1195343,
    "https://www.ndtv.com/business-news/stock-market-sensex-share-market-nifty-live-updates-today-31-december-oil-price-12533030#publisher=newsstand https://www.thehansindia.com/news/cities/new-delhi/massive-fire-guts-six-flats-in-rajs-kotputli-1157801": 1798701085.1195343,
    "https://www.ndtv.com/business-news/stock-market-sensex-share-market-nifty-live-updates-today-31-december-oil-price-12533030#publisher=newsstand https://www.freepressjournal.in/business/india-incs-profit-engine-set-to-rev-up-kotak-mf-sees-158-nifty-eps-growth-in-fy27": 1798701085.1195343,
-   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.freepressjournal.in/lifestyle/solar-eclipse-2027-rare-ring-of-fire-to-last-nearly-8-minutes-check-date-and-visibility": 1798701085.1195343
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.freepressjournal.in/lifestyle/solar-eclipse-2027-rare-ring-of-fire-to-last-nearly-8-minutes-check-date-and-visibility": 1798701085.1195343,
+   "https://www.freepressjournal.in/lifestyle/solar-eclipse-2027-rare-ring-of-fire-to-last-nearly-8-minutes-check-date-and-visibility https://www.ndtv.com/world-news/us-embassy-in-cuba-asks-americans-to-leave-island-nation-limit-visibility-12533272#publisher=newsstand": 1798701684.0232005,
+   "https://www.thehansindia.com/business/bank-holidays-in-january-2027-banks-in-telangana-to-be-closed-for-9-days-1157877 https://www.ndtv.com/business-news/are-banks-open-on-new-years-day-2027-check-state-wise-holiday-list-12533663#publisher=newsstand": 1798701684.0232005,
+   "https://www.ndtv.com/business-news/stock-market-sensex-share-market-nifty-live-updates-today-31-december-oil-price-12533030#publisher=newsstand https://www.ndtv.com/education/jee-main-2027-city-slip-live-updates-engineering-exam-centre-district-to-be-announced-today-check-next-steps-12528519#publisher=newsstand": 1798701684.0232005
   }
  },
  "desk_ai": {
-  "2026-12-31": 33
+  "2026-12-31": 34
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -11733,8 +11784,8 @@
    ]
   },
   "https://www.dailythanthi.com/news/world/scientists-create-wooden-jewellery-that-glows-without-electricity-using-fungi": {
-   "t": 1798698085.022806,
-   "n": 1,
+   "t": 1798701686.5767908,
+   "n": 2,
    "items": []
   },
   "https://www.dailythanthi.com/news/tamilnadu/cake-festival-in-full-swing-in-dharmapuri-30000-cakes-across-45-varieties-on-sale": {
@@ -11754,6 +11805,11 @@
   },
   "https://thebetterindia.com/culture/how-to-identify-handloom-saree-vs-powerloom-keyphrase-how-to-identify-handloom-saree-12940279": {
    "t": 1798701086.1270027,
+   "n": 1,
+   "items": []
+  },
+  "https://thebetterindia.com/senior-citizens/pbalasubramanian-menon-100-year-old-lawyer-guinness-record-12965106": {
+   "t": 1798701686.5767908,
    "n": 1,
    "items": []
   }
