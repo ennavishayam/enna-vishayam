@@ -83,6 +83,7 @@ CONFIRM_HOURS       = 48      # an older report may still be the second source o
 LOOKUPS_PER_RUN     = 2       # good stories with one source: how many it searches a second source for, each round
 TRANSLATE_PER_DAY   = 90      # Tamil video titles turned into English so stories can be matched
 AI_CALLS_PER_DAY    = 120     # stays well inside the free quota
+AI_CALLS_ASKED      = 60      # extra calls kept only for stories he asks for
 DIGEST_HOUR     = 20          # evening round-up (24h clock)
 
 GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]

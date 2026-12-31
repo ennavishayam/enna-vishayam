@@ -357,9 +357,11 @@ def requests_(s,ph):
         except Exception as e: print("handoff:",type(e).__name__,e); c,doubts,why=None,[],"Something went wrong while reading the links. Please send them again."
         if c and any(news.disputed(k,facts(s,ph)) for k in c["tks"]): c,why=None,"A fact-checker says this is false or misleading: "+c["title"]
         if not c: ph.say("📥 I didn't make this post. "+why); continue
-        old=next((d for d in s["drafts"]+s["posted"] if d.get("status","posted") in("waiting","approved","posted","needphoto") and any(news.same(news.tokens(d["story"]["headline"]),k) for k in c["tks"])),None)
+        old=next((d for d in s["drafts"]+s["posted"] if d.get("status","posted") in("waiting","approved","posted") and any(news.same(news.tokens(d["story"]["headline"]),k) for k in c["tks"])),None)
         if old: ph.say(f"📥 We already have this story: {old['story']['headline']}"); continue
-        count=counter(s)
+        for d in s["drafts"]:                            # it only waited for a photo: a new request means "try once more"
+            if d["status"]=="needphoto" and any(news.same(news.tokens(d["story"]["headline"]),k) for k in c["tks"]): d["status"]="expired"
+        count=counter(s,limit=C.AI_CALLS_PER_DAY+C.AI_CALLS_ASKED)      # the bot's own search must never use up what his requests need
         try: p,no=writer.write(c,count,talk.prefs(s)["notes"])
         except writer.QuotaError: ph.say("📥 The free AI is out of calls right now. Please send it again later: "+c["title"]); continue
         if not p: ph.say(f"📥 I didn't make this post: {c['title']}\nReason: {no.replace(writer.UNVERIFIED,'')}"); continue
@@ -391,6 +393,13 @@ def work(s,ph,ig,ch):
         elif send(ph,d,f"Verified by {', '.join(d['story']['sources'])}. Needs your OK: "+("; ".join(d["why"]) or "review mode")): d["status"]="waiting"
         else: d["status"]="unsent"; print("draft made, phone not connected:",d["image"])
 
+def handed_over():
+    """Did a new file land in inbox/ on GitHub since this round started?"""
+    if not os.getenv("GITHUB_ACTIONS"): return False
+    g=lambda *a:subprocess.run(["git",*a],cwd=ROOT,capture_output=True,text=True,timeout=60)
+    try: return g("fetch","-q","origin","main").returncode==0 and bool(g("diff","--name-only","--diff-filter=A","HEAD","FETCH_HEAD","--","inbox").stdout.strip())
+    except subprocess.SubprocessError: return False
+
 def converse(s,ph,ig,ch,said):
     """After a new draft, a tap or a message: stay awake a few minutes and answer within seconds.
     Not all day: GitHub's free runners are not meant for a bot that never sleeps."""
@@ -402,6 +411,7 @@ def converse(s,ph,ig,ch,said):
         if s.get("asked"): requests_(s,ph)
         if not s["stopped"]: release(s,ph,ig,ch)
         if s["offset"]!=before: said=True; last=time.time(); save(s); push("round")
+        if handed_over(): break          # a story from Claude is waiting: the next round starts right away and makes it
         if not fresh and (not said or time.time()-last>=C.CHAT_IDLE_MINUTES*60): break
         wait=25
 
