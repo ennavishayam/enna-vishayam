@@ -12,7 +12,7 @@ def keys(d):
     if d.get("link"): return [[{"text":"✅ Posted. See it on Instagram","url":d["link"]}]]
     return [[b("✅ Post","ok"),b("❌ Skip","no")]] if st in("waiting","unsent","needphoto","new") else []
 class Phone:
-    def __init__(s): s.t=os.getenv("TELEGRAM_TOKEN"); s.me=str(os.getenv("TELEGRAM_CHAT_ID",""))
+    def __init__(s): s.to={}; s.t=os.getenv("TELEGRAM_TOKEN"); s.me=str(os.getenv("TELEGRAM_CHAT_ID",""))
     @property
     def on(s): return bool(s.t and s.me)
     def _c(s,m,files=None,**d):
@@ -38,7 +38,7 @@ class Phone:
         with open(path,"rb") as f: r=s._c("sendPhoto",files={"photo":f},chat_id=s.me,caption=f"{why}\n\n{d['caption']}" if len(why)+len(d["caption"])<1000 else why[:1000],reply_markup=json.dumps(kb))
         if r and len(why)+len(d["caption"])>=1000: s._c("sendMessage",chat_id=s.me,text="Caption:\n\n"+d["caption"][:3900])      # too long to sit under a picture
         src=list(dict.fromkeys(x.split("#")[0] for x in d["links"]))[:3]
-        if r: s._c("sendMessage",chat_id=s.me,text=("Read the source first:\n"+"\n".join(src)+"\n\n" if src else "")+"No answer after you tap? I was asleep. Reply to the picture with the word post or skip, that always reaches me.",disable_web_page_preview="true")
+        if r: s._c("sendMessage",chat_id=s.me,text=("Read the source first:\n"+"\n".join(src)+"\n\n" if src else "")+"No answer after you tap? I was asleep. Reply to the picture with the word post or skip, that always reaches me. Want something changed? Reply with what to change.",disable_web_page_preview="true")
         return r
     def mark(s,d):
         """Shows his choice on the buttons under the picture."""
@@ -75,4 +75,5 @@ class Phone:
                 x=m["text"].strip(); w=WORDS.get(x.lower().replace("’","'").strip(" .!✅❌"))
                 if w: ev.append(f"word:{w}:{(m.get('reply_to_message') or {}).get('message_id','')}"); continue      # a written answer is kept for 24 hours, a tap only 150 seconds
                 ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+(f"[he is replying to this message: {quoted(m)}] " if quoted(m) else "")+x)
+                s.to[ev[-1]]=(m.get("reply_to_message") or {}).get("message_id")      # which post he means
         return ev,offset

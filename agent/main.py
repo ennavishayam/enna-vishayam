@@ -1,7 +1,7 @@
 """One run = one round of work. A timer starts it every 10 minutes."""
 import json, os, re, subprocess, sys, time, datetime as dt, traceback
 from pathlib import Path
-from . import config as C, news, writer, look, photos, aipic, cut, handoff, chat as talk
+from . import config as C, news, writer, look, photos, aipic, cut, edit, handoff, chat as talk
 from .design import Renderer, real_html, photo_html
 from .telegram import Phone
 from .instagram import Instagram, IGError, Unsure
@@ -81,7 +81,7 @@ def picture(s,ph,e):
             new=Path(t)/"n.jpg"
             if not r.shot(doc,new): ph.say("The headline doesn't fit with this photo. Please try another one."); return
             (ROOT/d["image"]).parent.mkdir(parents=True,exist_ok=True); (ROOT/d["image"]).write_bytes(new.read_bytes())
-    p["look"]=dict(p.get("look") or {},character=None,photo=True); d["story"]=p; d["caption"]=writer.caption(p); d["status"]="waiting"
+    p["look"]=dict(p.get("look") or {},character=None,photo=True); p["src"]=dict(tg=e["file"]); p["focus"]=[.5,.35]; p["deco"]="cut" if got else ""; d["story"]=p; d["caption"]=writer.caption(p); d["status"]="waiting"
     send(ph,d,"With your photo."+(" I could not cut it out cleanly, so this is the normal version. A photo with one clear person or thing works best." if alone and not got else "")+("" if p["credit"] else " To add a photo credit, send the photo again with the photographer's or owner's name as its caption."),again=True)
 
 def when(s):
@@ -134,7 +134,9 @@ def orders(s,ph,ch,wait=0):
         elif e.startswith("txt:") and handoff.links(re.sub(r"(?s)^\[he is replying to this message: .*?\] ","",e[4:])):      # news links: check them and make the post
             l=handoff.links(re.sub(r"(?s)^\[he is replying to this message: .*?\] ","",e[4:])); s["asked"]=s.get("asked",[])+[dict(name="your message",links=l)]; said=True
             ph.say(f"🔎 Got {len(l)} link{'s' if len(l)>1 else ''}. I'm checking the story now, give me a minute or two.")
-        elif e.startswith("txt:"): said=True; reply(s,ph,ch,e[4:])
+        elif e.startswith("txt:"):
+            said=True; ch.edits=[]; reply(s,ph,ch,e[4:])
+            for say in getattr(ch,"edits",[]): rework(s,ph,say,getattr(ph,"to",{}).get(e))
         elif e[:3] in("ok:","no:"):
             for d in [d for d in s["drafts"] if d["id"]==e[3:]][:1]: decide(s,ph,d,e[:2]=="ok")
         elif e.startswith("word:"):                         # he wrote post or skip
@@ -143,6 +145,81 @@ def orders(s,ph,ch,wait=0):
             if d: decide(s,ph,d,w=="ok")
             else: ph.say("Which story? Please send that word as a reply to its picture.")
     return said
+
+def source_picture(ph,d):
+    """The photo behind a post, fetched again: from the photo library, his own message, or the AI picture we kept."""
+    from PIL import Image, ImageOps
+    import io
+    k=d["story"].get("src") or {}
+    try:
+        if k.get("url"): return photos.load(k["url"])
+        if k.get("tg"): im=ImageOps.exif_transpose(Image.open(io.BytesIO(ph.fetch(k["tg"]) or b""))).convert("RGB"); im.thumbnail((1800,1800)); return im
+        if k.get("file"): return Image.open(ROOT/k["file"]).convert("RGB")
+    except Exception as e: print("edit: picture",type(e).__name__)
+    return None
+
+def rework(s,ph,say,to=None):
+    """He wants something changed in a post: do it, check it, and send the new version with its buttons."""
+    import tempfile
+    live=[d for d in s["drafts"] if d["status"] in("waiting","approved","skipped","expired","needphoto")]
+    d=next((d for d in s["drafts"] if to and to in(d.get("msg"),d.get("ask"),*d.get("msgs",[]))),None) or (None if to else next((d for d in reversed(live) if d["status"]=="waiting"),None))
+    if not d: ph.say("Which post should I change? Please write it as a reply to its picture."); return
+    if d not in live: ph.say("That one is already on Instagram, and Instagram does not let me change it any more."); return
+    was=d["status"]; p=json.loads(json.dumps(d["story"])); count=counter(s,limit=C.AI_CALLS_PER_DAY+C.AI_CALLS_ASKED)
+    try: new,do,msg=edit.change(p,say,d["links"],count,("AI-made" if p.get("ai_image") else "his own photo" if (p.get("src") or {}).get("tg") else "a real photo: "+str((p.get("photo") or {}).get("title","")))+", "+("shown without background" if p.get("deco")=="cut" else "with a sticker" if str(p.get("deco")).startswith("sticker") else "normal"))
+    except writer.QuotaError as e: print("AI busy, edit:",e); ph.say("⏳ The free AI is busy, so I could not change it now. Please send your wish again in a few minutes."); return
+    if not new: ph.say("✏️ "+msg); return
+    focus=new.get("focus") or [.5,.4]; im=None; note=[]
+    try:
+        if do["picture"]=="new_photo" or (do["picture"]=="keep" and not new.get("src") and was!="needphoto"):
+            if do["picture"]=="keep": note.append("I no longer had the old photo, so I took another one")
+            used=[(x["story"].get("photo") or {}).get("id") for x in s["posted"][-80:]+s["drafts"]]; got=photos.find(dict(new,photo_search=do["search"] or new.get("photo_search") or []),used,count)
+            if got: im,i=got; credited(new,i)
+            else: note.append("I found no other free photo that fits")
+        elif do["picture"]=="ai":
+            u=dt.datetime.now(dt.timezone.utc).date().isoformat()
+            def made(n=0): s["cf"]={u:s.setdefault("cf",{}).get(u,0)+n}; return s["cf"][u]
+            if not aipic.on() or not aipic.allowed(new): note.append("an AI picture is not right for this kind of story")
+            else:
+                scene=do["scene"] if len(do["scene"])>40 else aipic.plan(new,count)[1]; im=aipic.picture(new,scene,made,count) if scene else None
+                if im: f=Path(d["image"]).with_suffix(".src.jpg"); (ROOT/f).parent.mkdir(parents=True,exist_ok=True); im.save(ROOT/f,quality=90); new.update(ai_image=True,photo=dict(id="ai:"+d["id"],page="",lic="",title="AI picture",short="AI"),credit="",src=dict(file=f.as_posix()))
+                else: note.append("the AI picture did not come out well, or today's free ones are used up")
+            focus=[.5,.45] if im else focus
+        if do["picture"]=="new_photo" and im: focus=i["focus"]
+    except writer.QuotaError: note.append("the free AI is busy, so the picture stayed the same")
+    im=im or source_picture(ph,d)
+    if im is None: ph.say("✏️ I could not get the picture for this one again. Please send me a photo as a reply to that post, then I can change it."); return
+    want=do["style"]; was_cut=new.get("deco")=="cut"; person=new.get("person") and (new.get("look") or {}).get("photo") and im.height>=im.width*.95
+    with tempfile.TemporaryDirectory() as t, Renderer() as r:
+        extra={}
+        if want=="cut" or (want=="keep" and was_cut):
+            try: got=cut.out(im)
+            except Exception as e: print("cut-out failed:",type(e).__name__); got=None
+            if got: got[0].save(Path(t)/"cut.png"); extra=dict(cut=Path(t)/"cut.png",low_edge=got[1]); new["deco"]="cut"
+            else: note.append("this picture can't be cut out cleanly"); new["deco"]=""
+        elif want=="sticker" or (want=="keep" and str(new.get("deco")).startswith("sticker:")):
+            f=(cut.box()/(new["deco"][8:]+".webp")) if want=="keep" else cut.sticker(dict(headline=do["word"] or new["headline"],risk="low"))
+            if f and f.exists():
+                try: side=cut.corner(im,focus,176 if new.get("impact") else 0)
+                except Exception: side=None
+                extra=dict(sticker=f,side=side or "right"); new["deco"]="sticker:"+f.stem
+            else: note.append("I have no sticker for that")
+        elif want=="plain": new["deco"]=""
+        keep=list(focus)
+        if not extra.get("cut") and not person and not (new.get("src") or {}).get("tg"):
+            try: im,focus=cut.frame(im,focus)
+            except Exception as e: print("framing left out:",type(e).__name__)
+        if new.get("credit"): new["credit"]=re.sub(r"\((cropped|background removed)\)","(background removed)" if extra.get("cut") else "(cropped)",new["credit"])
+        g=Path(t)/"p.jpg"; im.save(g,quality=92); out=Path(t)/"n.jpg"
+        if not r.shot(photo_html(new,g,None,C.HANDLE) if person and not extra else real_html(new,g,focus,C.HANDLE,**extra),out): ph.say("✏️ The new text does not fit on the picture. Please ask for something shorter."); return
+        (ROOT/d["image"]).parent.mkdir(parents=True,exist_ok=True); (ROOT/d["image"]).write_bytes(out.read_bytes())
+    if isinstance(d.get("msg"),int): ph.mark(dict(d,status="expired")); d["msgs"]=(d.get("msgs",[])+[d["msg"]])[-6:]      # the old version loses its buttons
+    new["focus"]=keep; d.update(story=new,caption=writer.caption(new),status="waiting",t=time.time())
+    if send(ph,d,"✏️ "+msg+("\n⚠️ "+"; ".join(note)+"." if note else ""),again=True) is False: d["status"]="unsent"
+
+def credited(p,info):
+    """Writes down whose photo it is and where to get it again."""
+    p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]=f"{info['by']} / {info['lic']}"; p["credit"]=f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; p["src"]=dict(url=info.get("url","")); p.pop("ai_image",None)
 
 def publish(s,d,ph,ig):
     if not ig.on:
@@ -284,8 +361,11 @@ def draw(s,ph,c,p,count,asked_for=False):
             s["drafts"].append(d)
         return None
     im,info=got; p["photo"]={k:info[k] for k in("id","page","lic","title")}; p["photo"]["short"]="AI" if p.get("ai_image") else f"{info['by']} / {info['lic']}"; p["credit"]="" if p.get("ai_image") else f"{info['by']}, {info['lic']}, {info['site']} (cropped)"; d["caption"]=writer.caption(p)
+    if p.get("ai_image"): f=Path(d["image"]).with_suffix(".src.jpg"); (ROOT/f).parent.mkdir(parents=True,exist_ok=True); im.save(ROOT/f,quality=90); p["src"]=dict(file=f.as_posix())
+    else: p["src"]=dict(url=info.get("url",""))
     import tempfile
     with tempfile.TemporaryDirectory() as t, Renderer() as r:
+        p["focus"]=list(info["focus"])
         try: im,info["focus"]=cut.frame(im,info["focus"])
         except Exception as e: print("framing left out:",type(e).__name__)
         f=Path(t)/"p.jpg"; im.save(f,quality=92); extra=dress(s,p,im,t,count,info["focus"])

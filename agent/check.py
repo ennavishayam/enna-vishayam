@@ -14,6 +14,13 @@ SAMPLES=[dict(category="safety",headline="That call from your bank asking for an
 REAL=[dict(category="india",headline="Why elephants never forget a face",highlight=["elephants","never forget"],impact="",caption="Elephants remember people and places for decades.",photo_search=["Indian elephant","Asian elephant standing","elephant India"]),
  dict(category="travel",headline="The auto rickshaw is going fully electric",highlight=["auto rickshaw","electric"],impact="",caption="Electric three-wheelers are cheaper to run.",photo_search=["auto rickshaw India","Chennai auto rickshaw","yellow auto rickshaw"]),
  dict(category="health",headline="Is a coconut a day good for you?",highlight=["coconut"],impact="",caption="Coconut water has potassium and very little sugar.",photo_search=["coconut fruit","green coconut","coconut half"])]
+WISHES=["make the headline shorter and more catchy","remove the namakku enna line and use another photo","caption ah konjam short pannu, sticker vendam","add that the price will be 5 lakh"]
+def wishes():
+    """Tries his kind of wishes with the real AI. Nothing is sent."""
+    from . import edit
+    p=dict(REAL[1],hashtags=["#Auto","#Electric","#Chennai","#EV","#India"],sources=["sample"],button="caption",impact="Your next auto ride may be quieter.",figure="",figure_label="",look={},risk="low",caption="Electric three-wheelers are becoming common in Indian cities. Drivers say they cost less to run than CNG ones, because charging is cheaper than fuel. Many drivers charge at home overnight and drive through the day.")
+    for w in WISHES:
+        new,do,msg=edit.change(p,w,[],lambda:None,"a real photo: auto rickshaw, with a sticker"); print("WISH:",w,"|",msg,"|",do,"|",{k:new[k] for k in edit.KEYS if new[k]!=p.get(k)} if new else None)
 def real(out):
     """Cut-outs and stickers on real free photos. Samples only, never posted."""
     import tempfile; from pathlib import Path
@@ -39,7 +46,7 @@ def samples(out):
             y=M.cut.sticker(q); y and r.shot(M.real_html(q,f,(.5,.45),C.HANDLE,sticker=y),out/f"sticker{i}.jpg")
 def main():
     out=M.ROOT/"posts"/"check"; shutil.rmtree(out,ignore_errors=True); out.mkdir(parents=True)
-    if aipic.on() and os.getenv("PICTURES_ONLY")=="true": real(out); samples(out); M.push("rehearsal"); return
+    if aipic.on() and os.getenv("PICTURES_ONLY")=="true": wishes(); real(out); samples(out); M.push("rehearsal"); return
     s=M.load(); s.update(seen=[],drafts=[],desk=dict(t=0,same=[],stars={},old={},n=0),found={},ai={},nophoto={}); s.setdefault("prefs",{})
     C.NEW_DRAFTS_PER_RUN,C.TRIES_PER_RUN,C.LOOKUPS_PER_RUN,C.ASK_PHOTO_PER_DAY=4,12,2,9
     b=io.StringIO()
