@@ -90,8 +90,9 @@ def picture(s,ph,e):
     send(ph,d,"With your photo."+(" I could not cut it out cleanly, so this is the normal version. A photo with one clear person or thing works best." if alone and not got else "")+("" if p["credit"] else " To add a photo credit, send the photo again with the photographer's or owner's name as its caption."),again=True)
     if d.pop("want_slides",0): rework(s,ph,"make it a swipe post"+(f" with {d['n']} pictures" if d.get("n",0)>1 else ", you decide how many pictures"),d.get("msg"))
 
-def when(s):
+def when(s,d=None):
     """In words: when an accepted post can go out."""
+    if d and d.get("at",0)>time.time(): return "at "+dt.datetime.fromtimestamp(d["at"],IST).strftime("%I:%M %p").lstrip("0")+" sharp. Until then you can still tap Skip"
     w=slot(s)
     if w=="too soon after last post": return "at about "+(nowist()+dt.timedelta(seconds=max(60,talk.prefs(s)["gap"]*60-(time.time()-s["posted"][-1]["t"])))).strftime("%I:%M %p").lstrip("0").lower()+f", because I leave {talk.prefs(s)['gap']} minutes between posts"
     if w=="quiet hours": return f"after {C.QUIET_HOURS[1]} am, because I don't post at night"
@@ -108,7 +109,7 @@ def decide(s,ph,d,ok):
         if st==want: ph.say(("👍 Already accepted: " if ok else "👍 Already skipped: ")+h); return
         if st!="waiting" and taps.get(cat): i=0 if st=="approved" else 1; taps[cat][i]=max(0,taps[cat][i]-1)      # he changed his mind: forget the first answer
         d["status"]=want; d.pop("sure",None); talk.tap(s,cat,ok); ph.mark(d)
-        if ok and not s["stopped"]: ph.say(f"✅ Accepted: {h}\nI'll post it {when(s)}.")
+        if ok and not s["stopped"]: ph.say(f"✅ Accepted: {h}\nI'll post it {when(s,d)}.")
         elif ok: ph.say(f"✅ Accepted: {h}\nI'm stopped now. Send /start and I'll post it.")
         else: ph.say(f"❌ Skipped: {h}\nIt won't be posted."+(" I stopped it in time." if st=="approved" else ""))
     elif st in("posted","publishing"): ph.say(f"👍 This is already on Instagram: {h}"+("" if ok else "\nI can't take it back. To remove it, open the post in Instagram, tap ⋯ and choose Delete."))
@@ -551,8 +552,8 @@ def release(s,ph,ig,ch=None):
         return
     for d in [d for d in s["drafts"] if d["status"]=="approved"]:
         if slot(s): print("hold:",slot(s)); break
-        end=time.time()+C.UNDO_SECONDS
-        while ph.on and not d.get("sure") and time.time()<end: orders(s,ph,ch,max(1,round(end-time.time())))      # a last chance to tap Skip
+        end=max(time.time()+C.UNDO_SECONDS,d.get("at",0))      # at: a fixed time, like midnight for a wish
+        while ph.on and not d.get("sure") and time.time()<end: orders(s,ph,ch,min(25,max(1,round(end-time.time()))))      # a last chance to tap Skip
         if s["stopped"]: break
         if d["status"]=="approved": d["sure"]=True; publish(s,d,ph,ig)
 
@@ -591,8 +592,19 @@ def requests_(s,ph):
         d["why"]=doubts+d["why"]; s["seen"].append(dict(tk=sorted(c["tk"]),t=time.time()))
         d["status"]="waiting" if send(ph,d,f"📥 You asked for this one. Verified by {', '.join(p['sources'])}. Needs your OK"+(": "+"; ".join(d["why"]) if d["why"] else ".")) else "unsent"
 
+def finished(s,ph):
+    """A post that is already designed (made with Claude): inbox/*.post, with its pictures in posts/. It only needs his tap."""
+    for f in sorted((ROOT/"inbox").glob("*.post")) if (ROOT/"inbox").exists() else []:
+        try: d=json.loads(f.read_text())
+        except ValueError: d={}
+        f.unlink(); im=d.get("images") or [d.get("image","")]
+        if not d.get("caption") or not all(i.startswith("posts/") and (ROOT/i).exists() for i in im) or any(x["id"]==d["id"] for x in s["drafts"]): continue
+        d=dict(id=d["id"],v=4,t=time.time(),status="new",story=d["story"],caption=d["caption"],links=[],image=d["image"],why=[],own_info=1,**({"images":im} if len(im)>1 else {}),**({"at":d["at"]} if d.get("at") else {})); s["drafts"].append(d)
+        d["status"]="waiting" if send(ph,d,"✨ Ready for you. Tap Post"+(" now and it goes out at "+dt.datetime.fromtimestamp(d["at"],IST).strftime("%I:%M %p").lstrip("0") if d.get("at",0)>time.time() else "")+".",again=True) else "unsent"
+
 def work(s,ph,ig,ch):
-    token(s,ph,ig)
+    token(s,ph,ig); finished(s,ph)
+    if any(d["status"]=="waiting" and d.get("at",0)>time.time()-600 for d in s["drafts"]): save(s); push("round"); return      # first his answer, everything else later
     for d in s["drafts"]:
         if d["status"] in("waiting","approved","needphoto") and time.time()-d["t"]>(C.DRAFT_EXPIRES_HOURS+(8 if d["status"]=="approved" else 0))*3600: d["status"]="expired"; ph.mark(d)      # what he accepted at night may go out in the morning
     for d in s["drafts"]:                                # drafts in an older style

@@ -77,6 +77,6 @@ def inbox(root):
     """What Claude left for us. Each file is read once and then removed."""
     out=[]; box=root/"inbox"
     for f in sorted(box.glob("*")) if box.exists() else []:
-        if f.name.lower()=="readme.md" or f.name.startswith(".") or not f.is_file(): continue
+        if f.name.lower()=="readme.md" or f.suffix==".post" or f.name.startswith(".") or not f.is_file(): continue
         t=f.read_text(errors="ignore")[:20000]; k=re.search(r"(?im)^\W*slides\W+(\d{1,2}|auto)\b",t); out.append(dict(name=f.stem[:60],links=links(t),**({"n":-1 if k[1].lower()=="auto" else max(1,min(10,int(k[1])))} if k else {}))); f.unlink()
     return out
