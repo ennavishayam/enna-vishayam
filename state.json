@@ -800,6 +800,35 @@
     "rescu"
    ],
    "t": 1798679052.8178022
+  },
+  {
+   "tk": [
+    "10",
+    "challeng",
+    "christian",
+    "convert",
+    "entri",
+    "madra",
+    "nadu",
+    "order",
+    "reservation",
+    "strik",
+    "tamil"
+   ],
+   "t": 1798679838.3904953
+  },
+  {
+   "tk": [
+    "against",
+    "christian",
+    "communiti",
+    "fish",
+    "move",
+    "order",
+    "quota",
+    "strik"
+   ],
+   "t": 1798679838.3904953
   }
  ],
  "drafts": [
@@ -2253,6 +2282,78 @@
     "AI marked it risky"
    ],
    "msg": 57
+  },
+  {
+   "id": "5b840883b7",
+   "v": 4,
+   "t": 1798679838.390506,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "The Hans India",
+     "OneIndia"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Tamil Nadu appeals Supreme Court ruling on Christian fishing quotas",
+    "highlight": [
+     "Tamil Nadu appeals",
+     "Supreme Court ruling"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "The Tamil Nadu government has approached the Supreme Court against a recent Madras High Court verdict. The high Court bench in Madurai had struck down 10 Backward Class and Most Backward Class reservation entries for Christian convert communities from traditional fishing groups in state government jobs.\n\nThe Court order protected appointments that had already been made under these categories. The state government is now challenging the removal of these reservation entries before the top Court.",
+    "button": "caption",
+    "hashtags": [
+     "#TamilNadu",
+     "#SupremeCourt",
+     "#Reservations",
+     "#Chennai",
+     "#TamilNews"
+    ],
+    "photo_search": [
+     "Supreme Court of India",
+     "Chennai high court building",
+     "Tamil Nadu government office"
+    ],
+    "category": "tamilnadu",
+    "character": "building",
+    "mood": "serious",
+    "effect": "none",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "The Hans India",
+     "OneIndia"
+    ],
+    "look": {
+     "character": null,
+     "object": "gavel",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "o:3e06fb33-e926-4693-a2eb-efd7d8990186",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=84854220",
+     "lic": "CC BY-SA 4.0",
+     "title": "Supreme Court of India 01",
+     "short": "Subhashish Panigrahi / CC BY-SA 4.0"
+    },
+    "credit": "Subhashish Panigrahi, CC BY-SA 4.0, Wikimedia (cropped)"
+   },
+   "caption": "The Tamil Nadu government has approached the Supreme Court against a recent Madras High Court verdict. The high Court bench in Madurai had struck down 10 Backward Class and Most Backward Class reservation entries for Christian convert communities from traditional fishing groups in state government jobs.\n\nThe Court order protected appointments that had already been made under these categories. The state government is now challenging the removal of these reservation entries before the top Court.\n\n#TamilNadu #SupremeCourt #Reservations #Chennai #TamilNews\n\nSources: The Hans India, OneIndia\nFile photo: Subhashish Panigrahi, CC BY-SA 4.0, Wikimedia (cropped)",
+   "links": [
+    "https://www.thehansindia.com/news/cities/new-delhi/tn-moves-sc-against-hc-order-striking-down-quota-for-christian-fishing-communities-1157757",
+    "https://www.oneindia.com/india/tamil-nadu-challenges-madras-hc-order-striking-down-10-reservation-entries-for-christian-converts-8304251.html"
+   ],
+   "image": "posts/2026-12-31/5b840883b7.jpg",
+   "why": [
+    "sensitive words: christian, court, verdict",
+    "AI marked it risky"
+   ],
+   "msg": 59
   }
  ],
  "posted": [
@@ -2328,7 +2429,7 @@
   }
  ],
  "ai": {
-  "2026-12-31": 15
+  "2026-12-31": 20
  },
  "digest": "",
  "warned": "2026-12-30",
@@ -7817,11 +7918,20 @@
    "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.gadgets360.com/tablets/news/vivo-pad-fe-google-play-listing-features-expected-launch-report-12525996": 1798678923.0398908,
    "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.gadgets360.com/mobiles/news/samsung-galaxy-a18-5g-ised-gcf-listing-satellite-connectivity-expected-battery-life-report-12526487": 1798678923.0398908,
    "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://telanganatoday.com/nearly-6-in-10-americans-oppose-us-strikes-on-cuba-poll": 1798678923.0398908,
-   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.gadgets360.com/mobiles/news/motorola-razr-flex-27-design-spotted-official-looking-renders-specifications-features-12529913": 1798678923.0398908
+   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.gadgets360.com/mobiles/news/motorola-razr-flex-27-design-spotted-official-looking-renders-specifications-features-12529913": 1798678923.0398908,
+   "https://www.ndtv.com/india-news/icy-new-year-ahead-cold-wave-conditions-to-persist-across-north-india-fog-alert-issued-12532047#publisher=newsstand https://www.oneindia.com/new-delhi/delhi-cold-wave-temperature-drops-to-2-8-c-in-palam-ahead-of-new-years-eve-8303885.html": 1798679717.8404992,
+   "https://www.ndtv.com/india-news/icy-new-year-ahead-cold-wave-conditions-to-persist-across-north-india-fog-alert-issued-12532047#publisher=newsstand https://www.dnaindia.com/india/report-delhi-ncr-weather-update-dense-fog-engulfs-national-capital-imd-issues-cold-day-warning-igi-airport-releases-advisory-3226180": 1798679717.8404992,
+   "https://www.ndtv.com/india-news/icy-new-year-ahead-cold-wave-conditions-to-persist-across-north-india-fog-alert-issued-12532047#publisher=newsstand https://www.dnaindia.com/india/report-after-kashmir-severe-avalanche-hits-himachal-uttarakhand-roads-closed-tourists-stranded-red-warning-issued-3226184": 1798679717.8404992,
+   "https://www.ndtv.com/india-news/icy-new-year-ahead-cold-wave-conditions-to-persist-across-north-india-fog-alert-issued-12532047#publisher=newsstand https://www.siasat.com/medical-condition-of-3-indians-injured-in-saudi-attack-better-3610956/": 1798679717.8404992,
+   "https://www.ndtv.com/india-news/icy-new-year-ahead-cold-wave-conditions-to-persist-across-north-india-fog-alert-issued-12532047#publisher=newsstand https://phys.org/news/2026-12-simple-roots.html": 1798679717.8404992,
+   "https://www.ndtv.com/india-news/icy-new-year-ahead-cold-wave-conditions-to-persist-across-north-india-fog-alert-issued-12532047#publisher=newsstand https://telanganatoday.com/hanamkonda-rowdy-sheeter-sent-to-jail-for-violating-bind-over-conditions": 1798679717.8404992,
+   "https://www.ndtv.com/world-news/snapchat-reaches-deal-with-us-states-over-teen-screen-time-12532469#publisher=newsstand https://www.oneindia.com/entertainment/arijit-singh-ditches-car-for-scooty-to-reach-goa-concert-amid-heavy-traffic-video-goes-viral-8303789.html": 1798679717.8404992,
+   "https://www.ndtv.com/world-news/snapchat-reaches-deal-with-us-states-over-teen-screen-time-12532469#publisher=newsstand https://www.oneindia.com/india/up-elections-2027-priyanka-gandhi-hopes-congress-sp-seat-sharing-deal-will-be-announced-today-8303889.html": 1798679717.8404992,
+   "https://www.ndtv.com/world-news/snapchat-reaches-deal-with-us-states-over-teen-screen-time-12532469#publisher=newsstand https://www.oneindia.com/india/j-k-avalanche-death-toll-reaches-25-seven-more-bodies-recovered-including-7-year-old-girl-8303897.html": 1798679717.8404992
   }
  },
  "desk_ai": {
-  "2026-12-31": 5
+  "2026-12-31": 6
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
