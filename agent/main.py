@@ -41,7 +41,9 @@ def today(s): return [p for p in s["posted"] if p["day"]==nowist().date().isofor
 def slot(s):
     h=nowist().hour
     if C.QUIET_HOURS and (h>=C.QUIET_HOURS[0] or h<C.QUIET_HOURS[1]): return "quiet hours"
-    if len(today(s))>=talk.prefs(s)["per_day"]: return "daily limit reached"
+    most=talk.prefs(s)["per_day"]
+    if most and len(today(s))>=most: return "daily limit reached"
+    if sum(time.time()-p["t"]<86400 for p in s["posted"])>=C.INSTAGRAM_PER_24H: return "Instagram's own limit"
     if s["posted"] and time.time()-s["posted"][-1]["t"]<talk.prefs(s)["gap"]*60: return "too soon after last post"
 
 def counter(s,kind="ai",limit=None):
@@ -82,6 +84,7 @@ def when(s):
     w=slot(s)
     if w=="too soon after last post": return "at about "+(nowist()+dt.timedelta(seconds=max(60,talk.prefs(s)["gap"]*60-(time.time()-s["posted"][-1]["t"])))).strftime("%I:%M %p").lstrip("0").lower()+f", because I leave {talk.prefs(s)['gap']} minutes between posts"
     if w=="quiet hours": return f"after {C.QUIET_HOURS[1]} am, because I don't post at night"
+    if w=="Instagram's own limit": return "in a few hours, because Instagram allows only about 50 posts in 24 hours"
     if w: return "tomorrow, because today's limit is reached"
     return f"now. You have {C.UNDO_SECONDS} seconds to tap Skip"
 
@@ -118,10 +121,10 @@ def orders(s,ph,ch,wait=0):
         if e=="/stop": s["stopped"]=True; ph.say("🛑 Stopped. Nothing will be posted. Send /start to continue.")
         elif e=="/start": s["stopped"]=False; ph.say(f"▶️ Running in {s['mode']} mode.\n/stop  /status\n/auto = safe topics post by themselves\n/review = you approve everything\n/ideas = my suggestions\n/plan = your saved settings\nOr just type anything and we can discuss it.")
         elif e in("/auto","/review"): s["mode"]=e[1:]; ph.say(f"Mode is now: {s['mode']}")
-        elif e=="/status": ph.say(f"{'🛑 Stopped' if s['stopped'] else '▶️ Running'}, {s['mode']} mode\nPosted today: {len(today(s))}/{talk.prefs(s)["per_day"]}\nWaiting for you: {sum(d['status']=='waiting' for d in s['drafts'])}\nAI calls today: {s['ai'].get(nowist().date().isoformat(),0)}")
+        elif e=="/status": ph.say(f"{'🛑 Stopped' if s['stopped'] else '▶️ Running'}, {s['mode']} mode\nPosted today: {len(today(s))}{'/'+str(talk.prefs(s)['per_day']) if talk.prefs(s)['per_day'] else ''}\nWaiting for you: {sum(d['status']=='waiting' for d in s['drafts'])}\nAI calls today: {s['ai'].get(nowist().date().isoformat(),0)}")
         elif e=="/ideas": said=True; reply(s,ph,ch,talk.IDEAS)
         elif e=="/plan":
-            p=talk.prefs(s); ph.say(f"Topics: {p['topics'] or 'normal'}\nFollowing: {', '.join(p['follow']) or '-'}\nMuted: {', '.join(p['mute']) or '-'}\nLooking for: {', '.join(w['q'] for w in p['wants']) or '-'}\nStyle notes: {' | '.join(p['notes']) or '-'}\nMax posts a day: {p['per_day']}, gap {p['gap']} min")
+            p=talk.prefs(s); ph.say(f"Topics: {p['topics'] or 'normal'}\nFollowing: {', '.join(p['follow']) or '-'}\nMuted: {', '.join(p['mute']) or '-'}\nLooking for: {', '.join(w['q'] for w in p['wants']) or '-'}\nStyle notes: {' | '.join(p['notes']) or '-'}\nMax posts a day: {p['per_day'] or 'no limit'}, gap {p['gap']} min")
         elif e.startswith("pic:"): said=True; picture(s,ph,json.loads(e[4:]))
         elif e.startswith("txt:") and handoff.links(re.sub(r"(?s)^\[he is replying to this message: .*?\] ","",e[4:])):      # news links: check them and make the post
             l=handoff.links(re.sub(r"(?s)^\[he is replying to this message: .*?\] ","",e[4:])); s["asked"]=s.get("asked",[])+[dict(name="your message",links=l)]; said=True
@@ -394,7 +397,7 @@ def work(s,ph,ig,ch):
     requests_(s,ph)
     waiting=sum(d["status"] in("waiting","approved") for d in s["drafts"])
     why=slot(s)
-    if why in("quiet hours","daily limit reached") or waiting>=4: print("not searching:",why or "enough drafts waiting"); return
+    if why in("quiet hours","daily limit reached","Instagram's own limit") or waiting>=C.MAX_WAITING: print("not searching:",why or "enough drafts waiting"); return
     for d in find(s,ph,ch):
         if s["mode"]=="auto" and not d["why"]:
             d["status"]="approved"

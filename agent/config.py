@@ -70,7 +70,9 @@ WEAK_LINK = r"(?i)/(opinion|editorials?|columns?|blogs?|brand[\w-]*|partner[\w-]
 
 MAX_AGE_HOURS   = 10     # older than this is not news any more
 SLOW_FEEDS      = {"NASA": 30, "ScienceDaily": 36, "RBI": 12, "The Better India": 36, "Mongabay India": 40, "Good News Network": 40, "Phys.org": 36}
-MAX_POSTS_DAY   = 8      # raise to 10-15 after two good weeks
+MAX_POSTS_DAY   = 0      # 0 = no limit of our own
+INSTAGRAM_PER_24H = 48   # Instagram itself refuses more than about 50 posts in 24 hours
+MAX_WAITING     = 20     # it stops looking for stories only when this many wait for his tap
 MIN_GAP_MINUTES = 25
 QUIET_HOURS     = None        # it works and posts day and night. (23, 6) = nothing from 11 pm to 6 am
 SILENT_HOURS    = (23, 6)     # at night its Telegram messages arrive without a sound
@@ -83,7 +85,7 @@ EDITOR_PER_DAY      = 100     # reading headlines and comparing similar ones
 CONFIRM_HOURS       = 48      # an older report may still be the second source of a fresh story
 LOOKUPS_PER_RUN     = 2       # good stories with one source: how many it searches a second source for, each round
 TRANSLATE_PER_DAY   = 90      # Tamil video titles turned into English so stories can be matched
-AI_CALLS_PER_DAY    = 200     # stays well inside the free quota (about 500 a day for each of the two small models)
+AI_CALLS_PER_DAY    = 450     # stays well inside the free quota (about 500 a day for each of the two small models)
 AI_CALLS_ASKED      = 60      # extra calls kept only for stories he asks for
 ASKED_TRIES         = 12      # the AI is busy: a story he asked for is tried again this often, every ASKED_WAIT minutes
 ASKED_WAIT          = 5
