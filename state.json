@@ -4644,6 +4644,130 @@
     "upgrad"
    ],
    "t": 1798808751.9063997
+  },
+  {
+   "tk": [
+    "946",
+    "book",
+    "case",
+    "driv",
+    "drunk",
+    "eve",
+    "malkajgiri",
+    "police"
+   ],
+   "t": 1798809590.7966158,
+   "o": 3
+  },
+  {
+   "tk": [
+    "3000",
+    "case",
+    "driv",
+    "drunk",
+    "eve",
+    "greater",
+    "hyderabad"
+   ],
+   "t": 1798809590.7966158,
+   "o": 3
+  },
+  {
+   "tk": [
+    "160",
+    "book",
+    "driv",
+    "drunk",
+    "eve",
+    "motorist",
+    "police",
+    "pune"
+   ],
+   "t": 1798809590.7966158,
+   "o": 3
+  },
+  {
+   "tk": [
+    "3",
+    "bystander",
+    "car",
+    "delhi",
+    "hits",
+    "kill",
+    "park",
+    "rohini",
+    "speed",
+    "vehicle"
+   ],
+   "t": 1798809594.5534554,
+   "o": 2
+  },
+  {
+   "tk": [
+    "asi",
+    "bike",
+    "car",
+    "delhi",
+    "hits",
+    "kill",
+    "metro",
+    "near",
+    "police",
+    "speed",
+    "station",
+    "welcome"
+   ],
+   "t": 1798809594.5534554,
+   "o": 2
+  },
+  {
+   "tk": [
+    "account",
+    "anywhere",
+    "assur",
+    "balance",
+    "bank",
+    "deduct",
+    "employe",
+    "glitch",
+    "maharashtra",
+    "mantralaya",
+    "official",
+    "salary",
+    "zero"
+   ],
+   "t": 1798809626.5314448
+  },
+  {
+   "tk": [
+    "balance",
+    "bank",
+    "credit",
+    "employe",
+    "flag",
+    "glitch",
+    "maharashtra",
+    "mantralaya",
+    "panick",
+    "resolv",
+    "salary",
+    "technical",
+    "zero"
+   ],
+   "t": 1798809626.5314448
+  },
+  {
+   "tk": [
+    "0",
+    "balance",
+    "bank",
+    "employe",
+    "govt",
+    "maharashtra",
+    "suddenly",
+    "turn"
+   ],
+   "t": 1798809626.5314448
   }
  ],
  "drafts": [
@@ -9058,6 +9182,89 @@
    "why": [],
    "msg": 213,
    "album": []
+  },
+  {
+   "id": "fea9bd92c3",
+   "v": 4,
+   "t": 1798809626.5315433,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Free Press Journal",
+     "The Siasat Daily"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Mantralaya employees reportedly saw zero balance right after getting their salaries",
+    "highlight": [
+     "Mantralaya employees",
+     "zero balance"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "If your salary is in this bank, check your account and wait for an official update.",
+    "person": "",
+    "caption": "Government employees at Mantralaya in Mumbai found zero balance in their Bank of Maharashtra accounts shortly after their salaries were credited on Friday.\n\nThe salaries were credited around 10 am, and the balances dropped to zero an hour later. Staff gathered at the bank branch inside Mantralaya to ask what happened, while officials gave only verbal assurances without anything in writing.\n\nThe bank later said the technical glitch was fixed.",
+    "button": "caption",
+    "hashtags": [
+     "#BankOfMaharashtra",
+     "#Mumbai",
+     "#Mantralaya",
+     "#IndiaNews",
+     "#Banking"
+    ],
+    "photo_search": [
+     "Mantralaya Mumbai",
+     "Bank of Maharashtra branch",
+     "Mumbai bank building"
+    ],
+    "category": "money",
+    "character": "bank_hack",
+    "mood": "shocked",
+    "effect": "alert",
+    "count": 1,
+    "line": "Akkam aala! Where is salary?",
+    "risk": "low",
+    "sources": [
+     "Free Press Journal",
+     "The Siasat Daily"
+    ],
+    "look": {
+     "character": "pig",
+     "mood": "shocked",
+     "effect": "alert",
+     "count": 1,
+     "bg": "teal"
+    },
+    "photo": {
+     "id": "c:File:Mantralaya, Mumbai.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mantralaya,_Mumbai.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Mantralaya, Mumbai",
+     "short": "Archies2804 / CC BY-SA 4.0"
+    },
+    "credit": "Archies2804, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Mantralaya%2C_Mumbai.jpg/1280px-Mantralaya%2C_Mumbai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": ""
+   },
+   "caption": "Government employees at Mantralaya in Mumbai found zero balance in their Bank of Maharashtra accounts shortly after their salaries were credited on Friday.\n\nThe salaries were credited around 10 am, and the balances dropped to zero an hour later. Staff gathered at the bank branch inside Mantralaya to ask what happened, while officials gave only verbal assurances without anything in writing.\n\nThe bank later said the technical glitch was fixed.\n\n#BankOfMaharashtra #Mumbai #Mantralaya #IndiaNews #Banking\n\nSources: Free Press Journal, The Siasat Daily\nFile photo: Archies2804, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.freepressjournal.in/business/bank-of-maharashtra-says-technical-glitch-resolved-after-panicked-mantralaya-employees-flag-zero-balance-after-salary-credit",
+    "https://www.freepressjournal.in/business/no-salary-has-been-deducted-from-anywhere-bank-of-maharashtra-official-assures-after-zero-balance-glitch-in-mantralaya-employees-salary-accounts",
+    "https://www.siasat.com/maharashtra-bank-balance-of-govt-employees-suddenly-turns-0-3611874/"
+   ],
+   "image": "posts/2027-01-01/fea9bd92c3.jpg",
+   "why": [
+    "sensitive words: alleged, allegedly, arrested, attack, bomb"
+   ],
+   "msg": 219,
+   "album": []
   }
  ],
  "posted": [
@@ -10174,7 +10381,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 196
+  "2027-01-01": 205
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -27440,7 +27647,12 @@
    "items": []
   },
   "https://www.sciencedaily.com/releases/2026/12/261214215238.htm": {
-   "t": 1798803680.2770007,
+   "t": 1798809531.3639185,
+   "n": 2,
+   "items": []
+  },
+  "https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html": {
+   "t": 1798809531.3639185,
    "n": 1,
    "items": []
   }
