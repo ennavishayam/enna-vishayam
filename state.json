@@ -5076,6 +5076,32 @@
     "resistance"
    ],
    "t": 1798814173.580093
+  },
+  {
+   "tk": [
+    "franchis",
+    "ipl",
+    "leagu",
+    "meet",
+    "ministry",
+    "push",
+    "sport",
+    "sustainable"
+   ],
+   "t": 1798815767.1777356
+  },
+  {
+   "tk": [
+    "10",
+    "all",
+    "call",
+    "franchis",
+    "ipl",
+    "ministry",
+    "reportedly",
+    "sport"
+   ],
+   "t": 1798815767.1777356
   }
  ],
  "drafts": [
@@ -10925,7 +10951,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 245
+  "2027-01-01": 246
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
