@@ -6317,7 +6317,7 @@
    "id": "ef00540a67",
    "v": 4,
    "t": 1798776202.1620467,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "Polimer News",
@@ -6393,7 +6393,8 @@
    "why": [],
    "msg": 131,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhpDfZUj64k/"
   },
   {
    "id": "acf25025de",
@@ -6972,6 +6973,78 @@
     "deco": "sticker:1f4b0"
    },
    "media": "18131073449302468"
+  },
+  {
+   "id": "ef00540a67",
+   "t": 1798781419.3213913,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "Polimer News",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Six lane elevated road planned for Chennai airport terminal 5",
+    "guide": "",
+    "highlight": [
+     "Six lane elevated road",
+     "Chennai airport"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "A new six lane elevated road is planned to connect the Tambaram bypass with the fifth terminal of the Chennai airport.\n\nThe proposed route will run along the banks of the Adyar river. The Tamil Nadu Industrial Development Corporation has called for a detailed feasibility and economic study report for the project.\n\nThis road is intended to be used exclusively by vehicles heading to the airport.",
+    "button": "caption",
+    "hashtags": [
+     "#ChennaiAirport",
+     "#ChennaiNews",
+     "#TamilNadu",
+     "#Infrastructure",
+     "#Travel"
+    ],
+    "photo_search": [
+     "Chennai airport",
+     "Chennai traffic road",
+     "Indian airport terminal"
+    ],
+    "category": "travel",
+    "character": "car",
+    "mood": "excited",
+    "effect": "none",
+    "count": 1,
+    "line": "Seekiram flight pidikalam!",
+    "risk": "low",
+    "sources": [
+     "Polimer News",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": "car",
+     "mood": "excited",
+     "effect": "none",
+     "count": 1,
+     "bg": "yellow"
+    },
+    "photo": {
+     "id": "c:File:Chennai International Airport - 02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Chennai_International_Airport_-_02.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Chennai International Airport - 02",
+     "short": "Oleg Yunakov / CC BY-SA 4.0"
+    },
+    "credit": "Oleg Yunakov, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Chennai_International_Airport_-_02.jpg/1280px-Chennai_International_Airport_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.55,
+     0.55
+    ],
+    "deco": ""
+   },
+   "media": "18113765519261499"
   }
  ],
  "ai": {
