@@ -6317,7 +6317,7 @@
    "id": "ef00540a67",
    "v": 4,
    "t": 1798776202.1620467,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "Polimer News",
@@ -6392,7 +6392,8 @@
    "image": "posts/2027-01-01/ef00540a67.jpg",
    "why": [],
    "msg": 131,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "acf25025de",
@@ -24315,11 +24316,18 @@
    "https://telanganatoday.com/upi-transactions-up-16-pc-to-rs-32-37-lakh-crore-in-dec-volumes-rise-20-pc https://www.deccanherald.com/india/west-bengal/bengal-mine-blast-rescue-efforts-hit-fresh-hurdle-as-dewatering-exercise-halted-4274076": 1798780180.244119,
    "https://telanganatoday.com/upi-transactions-up-16-pc-to-rs-32-37-lakh-crore-in-dec-volumes-rise-20-pc https://telanganatoday.com/hyderabad-ccmb-young-innovators-programme-sees-threefold-rise-in-applicants": 1798780180.244119,
    "https://telanganatoday.com/upi-transactions-up-16-pc-to-rs-32-37-lakh-crore-in-dec-volumes-rise-20-pc https://www.oneindia.com/india/icici-bank-services-down-customers-report-app-login-and-transaction-failures-8304939.html": 1798780180.244119,
-   "https://telanganatoday.com/upi-transactions-up-16-pc-to-rs-32-37-lakh-crore-in-dec-volumes-rise-20-pc https://tamil.oneindia.com/news/international/will-petrol-and-diesel-prices-rise-in-india-as-us-iran-tensions-push-crude-oil-higher-857829.html": 1798780180.244119
+   "https://telanganatoday.com/upi-transactions-up-16-pc-to-rs-32-37-lakh-crore-in-dec-volumes-rise-20-pc https://tamil.oneindia.com/news/international/will-petrol-and-diesel-prices-rise-in-india-as-us-iran-tensions-push-crude-oil-higher-857829.html": 1798780180.244119,
+   "https://www.onmanorama.com/kerala/top-news/2027/01/01/home-department-block-illegal-sims-kerala-cyber-security.html https://www.ndtv.com/offbeat/x-user-flags-suspicious-group-asking-for-mobile-hotspots-near-malad-mumbai-police-responds-12534789#publisher=newsstand": 1798780979.949954,
+   "https://www.onmanorama.com/kerala/top-news/2027/01/01/home-department-block-illegal-sims-kerala-cyber-security.html https://www.siasat.com/hc-denies-interim-relief-to-ktrs-wife-in-illegal-egg-donation-case-3611351/": 1798780979.949954,
+   "https://www.dtnext.in/news/tamilnadu/kamal-haasan-calls-for-bilateral-fisheries-pact-as-centre-confirms-256-tn-boats-in-lankan-custody https://telanganatoday.com/rs-30-000-crore-el-nino-package-leans-on-centre": 1798780979.949954,
+   "https://www.dtnext.in/news/tamilnadu/kamal-haasan-calls-for-bilateral-fisheries-pact-as-centre-confirms-256-tn-boats-in-lankan-custody https://www.ndtv.com/telangana-news/telangana-assembly-passes-resolution-rejecting-centres-delimitation-bill-12530056#publisher=newsstand": 1798780979.949954,
+   "https://www.dtnext.in/news/tamilnadu/kamal-haasan-calls-for-bilateral-fisheries-pact-as-centre-confirms-256-tn-boats-in-lankan-custody https://www.gadgets360.com/internet/news/starlink-jio-oneweb-granted-satellite-broadband-licenses-in-india-spectrum-allocation-pending-12530641": 1798780979.949954,
+   "https://www.onmanorama.com/kerala/top-news/2027/01/01/kerala-rainfall-deficit-northeast-monsoon.html https://www.oneindia.com/international/trump-weighs-renewed-iran-strikes-tehran-warns-entire-middle-east-could-face-war-8305391.html": 1798780979.949954,
+   "https://www.sciencedaily.com/releases/2026/12/261221080228.htm https://www.deccanherald.com/india/keralam/major-fire-guts-industrial-spare-parts-shop-vehicles-in-kochi-firefighter-injured-4274091": 1798780979.949954
   }
  },
  "desk_ai": {
-  "2027-01-01": 78
+  "2027-01-01": 79
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -24843,8 +24851,8 @@
    "items": []
   },
   "https://www.dailythanthi.com/automobile/tamil-nadu-ranks-3rd-in-electric-vehicle-charging-infrastructure": {
-   "t": 1798776116.7520554,
-   "n": 2,
+   "t": 1798780981.2407742,
+   "n": 3,
    "items": []
   },
   "https://www.freepressjournal.in/indore/indore-doctors-launch-safed-coat-whatsapp-platform-offering-free-medical-guidance-around-1000-people-join": {
