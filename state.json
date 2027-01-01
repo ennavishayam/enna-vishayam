@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742485,
+ "offset": 636742486,
  "seen": [
   {
    "tk": [
@@ -6490,37 +6490,31 @@
      "Puthiya Thalaimurai"
     ],
     "look": {
-     "character": "clapper",
+     "character": null,
      "mood": "happy",
      "effect": "sparkle",
      "count": 1,
-     "bg": "pink"
+     "bg": "pink",
+     "photo": true
     },
-    "photo": {
-     "id": "c:File:Cinema theater-1-yercaud-salem-India.jpg",
-     "page": "https://commons.wikimedia.org/wiki/File:Cinema_theater-1-yercaud-salem-India.jpg",
-     "lic": "CC BY-SA 4.0",
-     "title": "Cinema theater-1-yercaud-salem-India",
-     "short": "Yercaud-elango / CC BY-SA 4.0"
-    },
-    "credit": "Yercaud-elango, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "credit": "",
     "src": {
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Cinema_theater-1-yercaud-salem-India.jpg/1280px-Cinema_theater-1-yercaud-salem-India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+     "tg": "AgACAgUAAxkBAAOVazczqhp4xrJ14K6caxJ2NER12VsAAv8Vaxur0LhVpcsO8lr8dzoBAAMCAAN4AAM9BA"
     },
     "focus": [
      0.5,
-     0.5
+     0.35
     ],
     "deco": ""
    },
-   "caption": "Reports show the movie has reached high earnings globally since it was released.\n\n#IranduVaanam #MamithaBaiju\n\nSources: Maalaimalar, Puthiya Thalaimurai\nFile photo: Yercaud-elango, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "caption": "Reports show the movie has reached high earnings globally since it was released.\n\n#IranduVaanam #MamithaBaiju\n\nSources: Maalaimalar, Puthiya Thalaimurai",
    "links": [
     "https://www.maalaimalar.com/cinema/cinemanews/irandu-vaanam-day-7-box-office-mamitha-baiju-film-continues-to-grow-nears-rs-100-crore-worldwide",
     "https://www.puthiyathalaimurai.com/cinema/irandu-vaanam-film-has-grossed-over-rs-90-crore-in-7-days"
    ],
    "image": "posts/2027-01-01/6a397a038a.jpg",
    "why": [],
-   "msg": 145,
+   "msg": 150,
    "album": []
   }
  ],
