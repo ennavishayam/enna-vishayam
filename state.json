@@ -4768,6 +4768,65 @@
     "turn"
    ],
    "t": 1798809626.5314448
+  },
+  {
+   "tk": [
+    "avalanche",
+    "ensure",
+    "evacuation",
+    "gurez",
+    "guv",
+    "hit",
+    "immediate",
+    "medical",
+    "official",
+    "swift",
+    "treatment"
+   ],
+   "t": 1798810386.5405135
+  },
+  {
+   "tk": [
+    "13",
+    "another",
+    "avalanche",
+    "died",
+    "gurez",
+    "official"
+   ],
+   "t": 1798810386.5405135
+  },
+  {
+   "tk": [
+    "13",
+    "another",
+    "avalanche",
+    "bodi",
+    "contact",
+    "found",
+    "gurez",
+    "hit",
+    "last",
+    "recover",
+    "since",
+    "six",
+    "village"
+   ],
+   "t": 1798810425.102388
+  },
+  {
+   "tk": [
+    "13",
+    "abdulahan",
+    "another",
+    "avalanche",
+    "bodi",
+    "gurez",
+    "hits",
+    "retriev",
+    "village"
+   ],
+   "t": 1798810425.102388
   }
  ],
  "drafts": [
@@ -9107,7 +9166,7 @@
    "id": "6c073f3ff0",
    "v": 4,
    "t": 1798808751.9065025,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "NDTV",
@@ -9181,7 +9240,8 @@
    "image": "posts/2027-01-01/6c073f3ff0.jpg",
    "why": [],
    "msg": 213,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "fea9bd92c3",
@@ -10381,7 +10441,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 205
+  "2027-01-01": 216
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -27653,6 +27713,11 @@
   },
   "https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html": {
    "t": 1798809531.3639185,
+   "n": 1,
+   "items": []
+  },
+  "https://www.sciencedaily.com/releases/2026/12/261222011751.htm": {
+   "t": 1798810304.4510372,
    "n": 1,
    "items": []
   }
