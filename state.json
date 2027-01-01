@@ -5020,6 +5020,62 @@
     "park"
    ],
    "t": 1798813219.6899793
+  },
+  {
+   "tk": [
+    "182",
+    "26",
+    "bonu",
+    "crore",
+    "employe",
+    "gift",
+    "govt",
+    "pensioner",
+    "pongal",
+    "sanction",
+    "vijay"
+   ],
+   "t": 1798814172.3921113
+  },
+  {
+   "tk": [
+    "182",
+    "26",
+    "bonu",
+    "crore",
+    "gift",
+    "pongal",
+    "sanction"
+   ],
+   "t": 1798814172.3921113
+  },
+  {
+   "tk": [
+    "182",
+    "26",
+    "approv",
+    "bonu",
+    "crore",
+    "joseph",
+    "nadu",
+    "package",
+    "pongal",
+    "tamil",
+    "vijay"
+   ],
+   "t": 1798814172.3921113
+  },
+  {
+   "tk": [
+    "2026",
+    "2027",
+    "continue",
+    "fight",
+    "message",
+    "rahul",
+    "resistance"
+   ],
+   "t": 1798814173.580093
   }
  ],
  "drafts": [
@@ -10869,7 +10925,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 242
+  "2027-01-01": 245
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -28146,6 +28202,11 @@
   },
   "https://www.sciencedaily.com/releases/2026/12/261222011751.htm": {
    "t": 1798810304.4510372,
+   "n": 1,
+   "items": []
+  },
+  "https://phys.org/news/2026-12-evidence-solar-neutrino-absorption-argon.html": {
+   "t": 1798814101.6083453,
    "n": 1,
    "items": []
   }
