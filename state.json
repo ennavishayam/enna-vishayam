@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742486,
+ "offset": 636742489,
  "seen": [
   {
    "tk": [
@@ -6674,7 +6674,7 @@
    "id": "cfdcb9e3c4",
    "v": 4,
    "t": 1798780273.5875595,
-   "status": "waiting",
+   "status": "publishing",
    "story": {
     "agree": [
      "Telangana Today",
@@ -6751,7 +6751,8 @@
     "sensitive words: minister"
    ],
    "msg": 153,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "cecba65327",
@@ -6826,7 +6827,7 @@
    "id": "fef8d65caa",
    "v": 4,
    "t": 1798783528.9619052,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "Deccan Herald",
@@ -6902,6 +6903,62 @@
    ],
    "msg": 158,
    "album": []
+  },
+  {
+   "id": "own54b2e31a",
+   "v": 4,
+   "t": 1798786396.5965238,
+   "status": "needphoto",
+   "story": {
+    "category": "science",
+    "risk": "low",
+    "headline": "Massive ozone hole opens over Antarctica and grows to 2.73 crore square kilometres",
+    "highlight": [
+     "ozone hole",
+     "2.73 crore",
+     "Antarctica"
+    ],
+    "figure": "31%",
+    "figure_label": "above average",
+    "impact": "",
+    "person": "",
+    "caption": "A massive ozone hole has formed over Antarctica, expanding to 2.73 crore square kilometres in size.\n\nThis makes it one of the largest ozone holes recorded in 48 years. The current size is 31 percent above the 20-year average for this region.",
+    "button": "caption",
+    "hashtags": [
+     "#Antarctica",
+     "#OzoneHole",
+     "#ScienceNews",
+     "#Environment",
+     "#India"
+    ],
+    "photo_search": [
+     "Antarctica landscape",
+     "ozone layer earth",
+     "atmosphere space view"
+    ],
+    "character": "",
+    "mood": "",
+    "effect": "",
+    "count": 1,
+    "line": "",
+    "sources": [],
+    "look": {
+     "character": "rocket",
+     "mood": "happy",
+     "effect": "none",
+     "count": 1,
+     "bg": "sky"
+    }
+   },
+   "caption": "A massive ozone hole has formed over Antarctica, expanding to 2.73 crore square kilometres in size.\n\nThis makes it one of the largest ozone holes recorded in 48 years. The current size is 31 percent above the 20-year average for this region.\n\n#Antarctica #OzoneHole #ScienceNews #Environment #India",
+   "links": [
+    ""
+   ],
+   "image": "posts/2027-01-01/own54b2e31a.jpg",
+   "why": [],
+   "want_slides": 1,
+   "n": 3,
+   "ask": 165
   }
  ],
  "posted": [
@@ -7388,7 +7445,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 74
+  "2027-01-01": 80
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -7415,11 +7472,11 @@
     1
    ],
    "safety": [
-    3,
+    4,
     0
    ],
    "money": [
-    1,
+    2,
     0
    ]
   },
@@ -7515,10 +7572,10 @@
   }
  ],
  "chat_ai": {
-  "2026-12-30": 2
+  "2027-01-01": 1
  },
  "nophoto": {
-  "2027-01-01": 3
+  "2027-01-01": 4
  },
  "tr_ai": {
   "2027-01-01": 1
@@ -25517,11 +25574,13 @@
    "https://www.ndtv.com/india-news/sim-binding-comes-into-effect-what-whatsapp-telegram-users-must-know-12537325#publisher=newsstand https://www.dtnext.in/news/world/post-cepa-canada-and-india-must-focus-on-skills-alignment-qualifications-mapping-to-drive-growth-cican": 1798785410.1565862,
    "https://www.onmanorama.com/kerala/top-news/2027/01/01/home-department-block-illegal-sims-kerala-cyber-security.html https://www.dtnext.in/news/world/post-cepa-canada-and-india-must-focus-on-skills-alignment-qualifications-mapping-to-drive-growth-cican": 1798785410.1565862,
    "https://www.ndtv.com/india-news/a-tiny-nuclear-start-up-ignites-indias-giant-thorium-dream-12537464#publisher=newsstand https://www.freepressjournal.in/bhopal/planning-a-spiritual-start-to-2027-check-out-7-famous-temples-of-madhya-pradesh": 1798785722.5864515,
-   "https://www.sciencedaily.com/releases/2026/12/261215010430.htm https://www.freepressjournal.in/india/jk-avalanche-eight-army-teams-trek-10-hours-through-snow-to-rescue-107-in-gurez-30-bodies-recovered-26-still-missing-video": 1798785722.5864515
+   "https://www.sciencedaily.com/releases/2026/12/261215010430.htm https://www.freepressjournal.in/india/jk-avalanche-eight-army-teams-trek-10-hours-through-snow-to-rescue-107-in-gurez-30-bodies-recovered-26-still-missing-video": 1798785722.5864515,
+   "https://www.ndtv.com/business-news/anthropics-indian-origin-engineering-head-rahul-patil-apologises-over-claude-privacy-what-happened-12537176#publisher=newsstand https://www.siasat.com/family-outing-turns-tragic-for-hyderabad-origin-in-australia-3611458/": 1798786281.4879992,
+   "https://www.sciencedaily.com/releases/2026/12/261215010430.htm https://www.thehansindia.com/kolkata/bengal-mine-disaster-dewatering-exercise-resumes-after-suspension-for-some-hours-1158299": 1798786281.4879992
   }
  },
  "desk_ai": {
-  "2027-01-01": 90
+  "2027-01-01": 91
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -26146,6 +26205,11 @@
   },
   "https://www.ndtv.com/india-news/a-tiny-nuclear-start-up-ignites-indias-giant-thorium-dream-12537464#publisher=newsstand": {
    "t": 1798785410.8064134,
+   "n": 1,
+   "items": []
+  },
+  "https://www.ndtv.com/business-news/gucci-owner-discards-1-57-lakh-luxury-goods-worth-millions-heres-why-12537350#publisher=newsstand": {
+   "t": 1798786282.066354,
    "n": 1,
    "items": []
   }
