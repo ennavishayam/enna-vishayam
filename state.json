@@ -7092,7 +7092,7 @@
    "id": "own54b2e31a",
    "v": 4,
    "t": 1798786758.0611448,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "category": "science",
     "risk": "low",
@@ -7156,7 +7156,8 @@
    "album": [],
    "msgs": [
     168
-   ]
+   ],
+   "sure": true
   }
  ],
  "posted": [
