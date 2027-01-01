@@ -6674,7 +6674,7 @@
    "id": "cfdcb9e3c4",
    "v": 4,
    "t": 1798780273.5875595,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "Telangana Today",
@@ -6752,7 +6752,8 @@
    ],
    "msg": 153,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhpNFj4HO-R/"
   },
   {
    "id": "cecba65327",
@@ -7442,6 +7443,77 @@
     "deco": ""
    },
    "media": "18123648851273450"
+  },
+  {
+   "id": "cfdcb9e3c4",
+   "t": 1798786444.7307596,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "Telangana Today",
+     "The Siasat Daily",
+     "DT Next"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Jet fuel prices drop by nearly twenty rupees per litre",
+    "highlight": [
+     "Jet fuel prices"
+    ],
+    "figure": "₹19.68",
+    "figure_label": "per litre cut",
+    "impact": "",
+    "person": "",
+    "caption": "State-run oil firms reduced aviation turbine fuel prices by ₹19.68 per litre on Friday.\n\nJet fuel prices dropped to ₹95,327 per kilolitre from ₹115,008 per kilolitre. Cooking gas and petrol prices remain unchanged.",
+    "button": "caption",
+    "hashtags": [
+     "#JetFuel",
+     "#Aviation",
+     "#Economy",
+     "#IndiaNews"
+    ],
+    "photo_search": [
+     "commercial aircraft Delhi airport",
+     "airplane wing in flight India",
+     "passenger plane takeoff"
+    ],
+    "category": "money",
+    "character": "plane",
+    "mood": "happy",
+    "effect": "down",
+    "count": 1,
+    "line": "Fuel sasta ho gaya!",
+    "risk": "low",
+    "sources": [
+     "Telangana Today",
+     "The Siasat Daily",
+     "DT Next"
+    ],
+    "look": {
+     "character": "plane",
+     "mood": "happy",
+     "effect": "down",
+     "count": 1,
+     "bg": "purple"
+    },
+    "photo": {
+     "id": "c:File:Chhatrapati Shivaji International Airport 3.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Chhatrapati_Shivaji_International_Airport_3.jpg",
+     "lic": "CC BY-SA 3.0",
+     "title": "Chhatrapati Shivaji International Airport 3",
+     "short": "Innocentbunny / CC BY-SA 3.0"
+    },
+    "credit": "Innocentbunny, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Chhatrapati_Shivaji_International_Airport_3.jpg/1280px-Chhatrapati_Shivaji_International_Airport_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.7
+    ],
+    "deco": ""
+   },
+   "media": "18411650395207957"
   }
  ],
  "ai": {
