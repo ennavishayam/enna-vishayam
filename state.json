@@ -7576,7 +7576,7 @@
    "id": "d0dbd4d727",
    "v": 4,
    "t": 1798791683.2211795,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "Telangana Today",
@@ -7653,7 +7653,8 @@
    "image": "posts/2027-01-01/d0dbd4d727.jpg",
    "why": [],
    "msg": 181,
-   "album": []
+   "album": [],
+   "sure": true
   }
  ],
  "posted": [
