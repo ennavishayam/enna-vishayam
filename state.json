@@ -2903,6 +2903,35 @@
     "trump"
    ],
    "t": 1798767158.4468975
+  },
+  {
+   "tk": [
+    "200",
+    "4",
+    "another",
+    "delhi",
+    "govt",
+    "next",
+    "plan",
+    "region",
+    "roll",
+    "train"
+   ],
+   "t": 1798773218.272087
+  },
+  {
+   "tk": [
+    "200",
+    "4",
+    "delhi",
+    "government",
+    "more",
+    "next",
+    "plan",
+    "region",
+    "train"
+   ],
+   "t": 1798773218.272087
   }
  ],
  "drafts": [
@@ -6225,7 +6254,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 35
+  "2027-01-01": 36
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -22546,11 +22575,15 @@
    "https://www.ndtv.com/delhi-news/government-plans-200-more-trains-for-delhi-region-over-next-4-years-12536395#publisher=newsstand https://telanganatoday.com/hyderabad-metro-services-to-run-until-1-am-on-new-year-s-eve": 1798772514.6282265,
    "https://www.ndtv.com/delhi-news/government-plans-200-more-trains-for-delhi-region-over-next-4-years-12536395#publisher=newsstand https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-a-city-of-a-million-stories-which-ones-should-we-tell-next-4273663": 1798772514.6282265,
    "https://www.ndtv.com/delhi-news/government-plans-200-more-trains-for-delhi-region-over-next-4-years-12536395#publisher=newsstand https://www.maalaimalar.com/cinema/cinemanews/venkat-prabhu-says-my-next-and-a-little-mystery-to-kick-off-2027": 1798772514.6282265,
-   "https://www.ndtv.com/delhi-news/government-plans-200-more-trains-for-delhi-region-over-next-4-years-12536395#publisher=newsstand https://tamil.oneindia.com/news/international/china-explored-military-bases-in-pakistan-sri-lanka-myanmar-and-bangladesh-over-past-10-years-857541.html": 1798772514.6282265
+   "https://www.ndtv.com/delhi-news/government-plans-200-more-trains-for-delhi-region-over-next-4-years-12536395#publisher=newsstand https://tamil.oneindia.com/news/international/china-explored-military-bases-in-pakistan-sri-lanka-myanmar-and-bangladesh-over-past-10-years-857541.html": 1798772514.6282265,
+   "https://www.freepressjournal.in/indore/indore-doctors-launch-safed-coat-whatsapp-platform-offering-free-medical-guidance-around-1000-people-join https://www.ndtv.com/offbeat/happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatgpt-and-meta-ai-on-whatsapp-12533996#publisher=newsstand": 1798773087.9916062,
+   "https://thebetterindia.com/senior-citizens/pbalasubramanian-menon-100-year-old-lawyer-guinness-record-12965106 https://www.freepressjournal.in/entertainment/spirit-pre-teaser-prabhas-intense-avatar-meets-triptii-dimris-affectionate-side-as-she-kisses-him-in-emotional-reunion-in-sandeep-reddy-vangas-film-watch": 1798773087.9916062,
+   "https://thebetterindia.com/senior-citizens/pbalasubramanian-menon-100-year-old-lawyer-guinness-record-12965106 https://www.thehansindia.com/tech/ai/ai-filmmaking-still-needs-filmmakers-what-making-air-indias-ai-ad-film-taught-us-1158266": 1798773087.9916062,
+   "https://www.ndtv.com/business-news/new-rules-january-1-2027-rbi-banking-whatsapp-sim-cyber-fraud-flights-online-shopping-income-tax-12536839#publisher=newsstand https://www.thehansindia.com/news/cities/anantapur/awareness-vital-against-consumer-fraud-1158235": 1798773087.9916062
   }
  },
  "desk_ai": {
-  "2027-01-01": 64
+  "2027-01-01": 65
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
