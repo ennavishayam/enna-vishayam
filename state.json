@@ -8814,7 +8814,7 @@
    "id": "9d8782c3de",
    "v": 4,
    "t": 1798803800.4723325,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "NDTV",
@@ -8887,7 +8887,8 @@
    "image": "posts/2027-01-01/9d8782c3de.jpg",
    "why": [],
    "msg": 194,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "164fad5199",
