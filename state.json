@@ -7576,7 +7576,7 @@
    "id": "d0dbd4d727",
    "v": 4,
    "t": 1798791683.2211795,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "Telangana Today",
@@ -7654,7 +7654,8 @@
    "why": [],
    "msg": 181,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/Dhpc2osD7c1/"
   }
  ],
  "posted": [
@@ -8478,6 +8479,79 @@
     "deco": ""
    },
    "media": "18137534950890083"
+  },
+  {
+   "id": "d0dbd4d727",
+   "t": 1798794711.9307346,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "Telangana Today",
+     "The Hans India",
+     "Polimer News"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "India hit a record in car sales as electric vehicle sales grew sharply",
+    "highlight": [
+     "record in car sales",
+     "electric vehicle sales"
+    ],
+    "figure": "50 lakh",
+    "figure_label": "cars sold in a year",
+    "impact": "",
+    "person": "",
+    "caption": "India registered over 53.74 lakh passenger vehicles in 2026, crossing the 50 lakh mark for the first time. Lower GST rates from late 2025 helped bring down prices for smaller cars and increased buyer interest.\n\nElectric vehicle sales grew by nearly 89 percent during the year to reach 3.70 lakh units. New vehicle launches and fuel price concerns in West Asia contributed to the increase.",
+    "button": "caption",
+    "hashtags": [
+     "#CarSales",
+     "#ElectricVehicles",
+     "#IndianAutomobile",
+     "#Economy",
+     "#India"
+    ],
+    "photo_search": [
+     "car dealership India",
+     "electric car charging",
+     "passenger cars road India"
+    ],
+    "category": "money",
+    "character": "car",
+    "mood": "excited",
+    "effect": "up",
+    "count": 1,
+    "line": "Ellarum car vangittanga!",
+    "risk": "low",
+    "sources": [
+     "Telangana Today",
+     "The Hans India",
+     "Polimer News"
+    ],
+    "look": {
+     "character": "car",
+     "mood": "excited",
+     "effect": "up",
+     "count": 1,
+     "bg": "teal"
+    },
+    "photo": {
+     "id": "c:File:Electric car charging station in Begumpet, Hyderabad.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Electric_car_charging_station_in_Begumpet,_Hyderabad.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Electric car charging station in Begumpet, Hyderabad",
+     "short": "iMahesh / CC BY-SA 4.0"
+    },
+    "credit": "iMahesh, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Electric_car_charging_station_in_Begumpet%2C_Hyderabad.jpg/1280px-Electric_car_charging_station_in_Begumpet%2C_Hyderabad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.42,
+     0.62
+    ],
+    "deco": ""
+   },
+   "media": "17995979058104935"
   }
  ],
  "ai": {
