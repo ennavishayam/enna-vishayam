@@ -6204,7 +6204,7 @@
    "id": "0d6d3fd2a7",
    "v": 4,
    "t": 1798767158.4469755,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "Maalaimalar",
@@ -6281,7 +6281,8 @@
    ],
    "msg": 128,
    "album": [],
-   "ask": 130
+   "ask": 130,
+   "sure": true
   },
   {
    "id": "ef00540a67",
