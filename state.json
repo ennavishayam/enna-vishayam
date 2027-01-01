@@ -10216,7 +10216,7 @@
    "id": "e2023c06a7",
    "v": 4,
    "t": 1798812408.6507108,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "Telangana Today",
@@ -29192,11 +29192,15 @@
    "https://www.freepressjournal.in/business/indias-domestic-air-traffic-hits-3-year-low-in-november-air-travel-trails-2025-by-33-lakh-flyers-as-indian-airlines-record-6-month-traffic-slump https://telanganatoday.com/upi-transactions-up-16-pc-to-rs-32-37-lakh-crore-in-dec-volumes-rise-20-pc": 1798840918.9709816,
    "https://www.freepressjournal.in/business/indias-domestic-air-traffic-hits-3-year-low-in-november-air-travel-trails-2025-by-33-lakh-flyers-as-indian-airlines-record-6-month-traffic-slump https://telanganatoday.com/pakistans-saim-ayub-hits-unbeaten-264-sets-national-list-a-batting-record": 1798840918.9709816,
    "https://www.freepressjournal.in/business/indias-domestic-air-traffic-hits-3-year-low-in-november-air-travel-trails-2025-by-33-lakh-flyers-as-indian-airlines-record-6-month-traffic-slump https://www.goodnewsnetwork.org/lost-in-the-woods-a-hansel-and-gretel-trail-of-hotdogs-brought-a-womans-beloved-dog-home/": 1798840918.9709816,
-   "https://www.freepressjournal.in/business/indias-domestic-air-traffic-hits-3-year-low-in-november-air-travel-trails-2025-by-33-lakh-flyers-as-indian-airlines-record-6-month-traffic-slump https://thebetterindia.com/sustainability/sustainable-tourism-destinations-india-2027-12970873": 1798840918.9709816
+   "https://www.freepressjournal.in/business/indias-domestic-air-traffic-hits-3-year-low-in-november-air-travel-trails-2025-by-33-lakh-flyers-as-indian-airlines-record-6-month-traffic-slump https://thebetterindia.com/sustainability/sustainable-tourism-destinations-india-2027-12970873": 1798840918.9709816,
+   "https://www.deccanherald.com/specials/pecky-back-ride-how-a-flameback-woodpecker-saved-a-field-mouse-from-the-smoke-4274856 https://phys.org/news/2026-12-emperor-penguin-bone-antwerp-dock.html": 1798841479.3252122,
+   "https://www.deccanherald.com/specials/pecky-back-ride-how-a-flameback-woodpecker-saved-a-field-mouse-from-the-smoke-4274856 https://telanganatoday.com/brs-leader-backs-farmers-protesting-land-retrieval-in-kannepalli": 1798841479.3252122,
+   "https://www.deccanherald.com/specials/pecky-back-ride-how-a-flameback-woodpecker-saved-a-field-mouse-from-the-smoke-4274856 https://www.ndtv.com/offbeat/time-travel-37-flights-take-passengers-from-2027-back-to-2026-12537425#publisher=newsstand": 1798841479.3252122,
+   "https://www.thehansindia.com/news/cities/hyderabad/women-lift-spirits-on-new-years-eve-telangana-gulps-down-rs-346-cr-liquor-in-a-single-day-1158450 https://www.deccanchronicle.com/southern-states/telangana/mithun-reddy-set-for-ap-delimitation-panel-brs-split-over-single-ts-slot-2019280": 1798841479.3252122
   }
  },
  "desk_ai": {
-  "2027-01-02": 27
+  "2027-01-02": 28
  },
  "found": {
   "https://www.dailythanthi.com/news/india/selection-of-the-first-female-driver-for-the-mumbai-ahmedabad-bullet-train-set-to-launch-on-independence-day": {
@@ -29926,8 +29930,8 @@
    ]
   },
   "https://www.dailythanthi.com/news/tamilnadu/bamboo-raft-with-myanmar-language-inscriptions-washes-ashore-near-velankanni": {
-   "t": 1798834288.902981,
-   "n": 2,
+   "t": 1798841479.8586423,
+   "n": 3,
    "items": []
   },
   "https://www.dtnext.in/news/tamilnadu/cm-vijay-sanctions-rs-18226-crore-for-pongal-bonus-gifts-to-govt-employees-pensioners": {
@@ -30014,6 +30018,11 @@
      "confirm": true
     }
    ]
+  },
+  "https://thebetterindia.com/startup/new-year-bamboo-anna-startup-five-year-impact-rajasthan-12970802": {
+   "t": 1798841479.8586423,
+   "n": 1,
+   "items": []
   }
  },
  "ig_said": "ennavishayam",
