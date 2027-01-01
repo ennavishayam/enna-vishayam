@@ -4199,6 +4199,33 @@
     "visit"
    ],
    "t": 1798800782.7027059
+  },
+  {
+   "tk": [
+    "boxing",
+    "federation",
+    "golf",
+    "government",
+    "order",
+    "recognition",
+    "suspension",
+    "union"
+   ],
+   "t": 1798801484.788178
+  },
+  {
+   "tk": [
+    "administrative",
+    "boxing",
+    "failure",
+    "federation",
+    "golf",
+    "recognition",
+    "revok",
+    "temporarily",
+    "union"
+   ],
+   "t": 1798801484.788178
   }
  ],
  "drafts": [
@@ -9261,7 +9288,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 160
+  "2027-01-01": 161
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -28612,8 +28639,8 @@
    "items": []
   },
   "https://www.sciencedaily.com/releases/2026/12/261215010430.htm": {
-   "t": 1798746107.116513,
-   "n": 1,
+   "t": 1798801321.9638689,
+   "n": 2,
    "items": []
   },
   "https://phys.org/news/2026-12-efficient-biofactories.html": {
