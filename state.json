@@ -3632,6 +3632,34 @@
     "rare"
    ],
    "t": 1798793720.1443827
+  },
+  {
+   "tk": [
+    "crude",
+    "diesel",
+    "higher",
+    "iran",
+    "oil",
+    "petrol",
+    "pric",
+    "push",
+    "rise",
+    "tension"
+   ],
+   "t": 1798794244.3800435
+  },
+  {
+   "tk": [
+    "crude",
+    "decline",
+    "due",
+    "market",
+    "oil",
+    "pric",
+    "rise",
+    "stock"
+   ],
+   "t": 1798794244.3800435
   }
  ],
  "drafts": [
@@ -8452,7 +8480,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 123
+  "2027-01-01": 124
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -28022,8 +28050,8 @@
    "items": []
   },
   "https://www.ndtv.com/india-news/a-tiny-nuclear-start-up-ignites-indias-giant-thorium-dream-12537464#publisher=newsstand": {
-   "t": 1798789298.718487,
-   "n": 2,
+   "t": 1798794116.891534,
+   "n": 3,
    "items": []
   },
   "https://www.ndtv.com/business-news/gucci-owner-discards-1-57-lakh-luxury-goods-worth-millions-heres-why-12537350#publisher=newsstand": {
@@ -28080,6 +28108,11 @@
   },
   "https://www.dailythanthi.com/news/sirappukatturaigal/self-healing-concrete-discovery-belgium-132-year-old-building": {
    "t": 1798793822.9980817,
+   "n": 1,
+   "items": []
+  },
+  "https://www.onmanorama.com/kerala/top-news/2027/01/01/sabarinath-malappuram-karate-champion-paralysis-survivor.html": {
+   "t": 1798794116.891534,
    "n": 1,
    "items": []
   }
