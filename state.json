@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742500,
+ "offset": 636742501,
  "seen": [
   {
    "tk": [
@@ -8665,7 +8665,7 @@
    "id": "99f1d48e2c",
    "v": 4,
    "t": 1798798755.9481668,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "Free Press Journal",
@@ -8743,7 +8743,8 @@
    ],
    "msg": 191,
    "album": [],
-   "ask": 193
+   "ask": 193,
+   "sure": true
   },
   {
    "id": "9d8782c3de",
@@ -10029,7 +10030,7 @@
   }
  ],
  "chat_ai": {
-  "2027-01-01": 2
+  "2027-01-01": 3
  },
  "nophoto": {
   "2027-01-01": 4
