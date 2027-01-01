@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742480,
+ "offset": 636742482,
  "seen": [
   {
    "tk": [
@@ -5990,7 +5990,7 @@
    "id": "7ff5380a8b",
    "v": 4,
    "t": 1798761836.514721,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "The Siasat Daily",
@@ -6072,7 +6072,7 @@
    "id": "0d6d3fd2a7",
    "v": 4,
    "t": 1798767158.4469755,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "Maalaimalar",
@@ -6463,6 +6463,10 @@
     1
    ],
    "safety": [
+    2,
+    0
+   ],
+   "money": [
     1,
     0
    ]
