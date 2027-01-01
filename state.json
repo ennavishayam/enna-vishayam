@@ -4610,6 +4610,40 @@
     "state"
    ],
    "t": 1798808501.6976707
+  },
+  {
+   "tk": [
+    "1",
+    "24",
+    "5",
+    "big",
+    "lakh",
+    "minute",
+    "railway",
+    "ticket",
+    "train",
+    "upgrade"
+   ],
+   "t": 1798808751.9063997
+  },
+  {
+   "tk": [
+    "1",
+    "5",
+    "book",
+    "lakh",
+    "minute",
+    "more",
+    "passenger",
+    "per",
+    "point",
+    "reservation",
+    "system",
+    "than",
+    "ticket",
+    "upgrad"
+   ],
+   "t": 1798808751.9063997
   }
  ],
  "drafts": [
@@ -8942,6 +8976,86 @@
    "album": [],
    "sure": true,
    "link": "https://www.instagram.com/p/DhpyG0EG8js/"
+  },
+  {
+   "id": "6c073f3ff0",
+   "v": 4,
+   "t": 1798808751.9065025,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Maalaimalar"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Indian railways upgrades ticket booking system to handle massive rush",
+    "highlight": [
+     "Indian railways",
+     "ticket booking system"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "The Indian Railways is upgrading its Passenger Reservation System, which has been used for nearly four decades.\n\nThe updated platform will support a booking capacity of more than 1.5 lakh tickets per minute.",
+    "button": "caption",
+    "hashtags": [
+     "#IndianRailways",
+     "#TrainTickets",
+     "#RailNews",
+     "#TravelNews",
+     "#India"
+    ],
+    "photo_search": [
+     "Indian Railways train",
+     "Railway station India",
+     "train reservation counter India"
+    ],
+    "category": "tech",
+    "character": "train",
+    "mood": "cool",
+    "effect": "up",
+    "count": 1,
+    "line": "Inime ticket speed ah varum!",
+    "risk": "low",
+    "sources": [
+     "NDTV",
+     "Maalaimalar"
+    ],
+    "look": {
+     "character": "phone",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "pink"
+    },
+    "photo": {
+     "id": "c:File:Rail Bhavan in New Delhi 05.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Rail_Bhavan_in_New_Delhi_05.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Rail Bhavan in New Delhi 05",
+     "short": "Pinakpani / CC BY-SA 4.0"
+    },
+    "credit": "Pinakpani, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Rail_Bhavan_in_New_Delhi_05.jpg/1280px-Rail_Bhavan_in_New_Delhi_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "deco": "sticker:1f682"
+   },
+   "caption": "The Indian Railways is upgrading its Passenger Reservation System, which has been used for nearly four decades.\n\nThe updated platform will support a booking capacity of more than 1.5 lakh tickets per minute.\n\n#IndianRailways #TrainTickets #RailNews #TravelNews #India\n\nSources: NDTV, Maalaimalar\nFile photo: Pinakpani, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.ndtv.com/india-news/2-new-amrit-bharat-trains-every-month-railways-big-expansion-plan-12538572#publisher=newsstand",
+    "https://www.maalaimalar.com/news/national/passenger-reservation-system-upgraded-to-book-more-than-1-point-5-lakh-tickets-per-minute"
+   ],
+   "image": "posts/2027-01-01/6c073f3ff0.jpg",
+   "why": [],
+   "msg": 213,
+   "album": []
   }
  ],
  "posted": [
@@ -9988,7 +10102,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 189
+  "2027-01-01": 196
  },
  "digest": "",
  "warned": "2026-12-31",
