@@ -5631,6 +5631,62 @@
    ],
    "t": 1798840992.484206,
    "o": 2
+  },
+  {
+   "tk": [
+    "18",
+    "children",
+    "gaza",
+    "includ",
+    "israeli",
+    "kill",
+    "least",
+    "official",
+    "strik",
+    "two"
+   ],
+   "t": 1798845158.1951346
+  },
+  {
+   "tk": [
+    "13",
+    "children",
+    "gaza",
+    "includ",
+    "israeli",
+    "kill",
+    "rescue",
+    "servic",
+    "strik",
+    "two"
+   ],
+   "t": 1798845158.1951346
+  },
+  {
+   "tk": [
+    "10",
+    "children",
+    "gaza",
+    "includ",
+    "israeli",
+    "kill",
+    "rescue",
+    "servic",
+    "strik",
+    "two"
+   ],
+   "t": 1798845158.1951346
+  },
+  {
+   "tk": [
+    "14",
+    "gaza",
+    "israeli",
+    "kill",
+    "least",
+    "strik"
+   ],
+   "t": 1798845158.1951346
   }
  ],
  "drafts": [
@@ -11480,7 +11536,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 6
+  "2027-01-02": 8
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -29585,11 +29641,13 @@
    "https://india.mongabay.com/2026/12/a-new-jungle-cat-captured-on-camera-spotlights-melanism-in-wildcats/ https://www.deccanchronicle.com/southern-states/telangana/delimitation-panel-congress-gets-2-telangana-mla-slots-spotlight-on-harish-2019243": 1798844577.2485745,
    "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://www.deccanchronicle.com/southern-states/telangana/airfield-farmers-say-revenue-officials-adjust-funds-by-offering-low-prices-for-lands-2019247": 1798844577.2485745,
    "https://www.sciencedaily.com/releases/2026/12/261215010430.htm https://www.deccanchronicle.com/southern-states/telangana/tg-police-academy-earns-5-star-quality-rating-2019250": 1798844577.2485745,
-   "https://www.deccanchronicle.com/nation/india-to-spend-rs-31000-crore-on-underground-military-facilities-along-western-borders-2019258 https://www.dailythanthi.com/news/world/120-houthis-killed-in-a-military-offensive-in-yemen": 1798844577.2485745
+   "https://www.deccanchronicle.com/nation/india-to-spend-rs-31000-crore-on-underground-military-facilities-along-western-borders-2019258 https://www.dailythanthi.com/news/world/120-houthis-killed-in-a-military-offensive-in-yemen": 1798844577.2485745,
+   "https://www.ndtv.com/world-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-12540047#publisher=newsstand https://telanganatoday.com/cbi-court-fines-two-postal-officials-rs-33000-each-in-demonetisation-case": 1798845089.062571,
+   "https://www.ndtv.com/world-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-12540047#publisher=newsstand https://www.thehansindia.com/news/national/ensure-immediate-medical-treatment-swift-evacuation-in-avalanche-hit-gurez-jk-guv-to-officials-1158356": 1798845089.062571
   }
  },
  "desk_ai": {
-  "2027-01-02": 34
+  "2027-01-02": 35
  },
  "found": {
   "https://www.dailythanthi.com/news/india/selection-of-the-first-female-driver-for-the-mumbai-ahmedabad-bullet-train-set-to-launch-on-independence-day": {
@@ -30427,6 +30485,56 @@
    "t": 1798843278.5609744,
    "n": 1,
    "items": []
+  },
+  "https://www.ndtv.com/world-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-12540047#publisher=newsstand": {
+   "t": 1798845090.7013118,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "Hindustan Times",
+     "base": 0,
+     "title": "Gaza officials say Israeli strikes kill at least 18 including two children",
+     "en": "Gaza officials say Israeli strikes kill at least 18 including two children",
+     "link": "https://www.hindustantimes.com/world-news/us-news/gaza-officials-say-israeli-strikes-kill-at-least-18-including-two-children-101798834387276.html",
+     "ts": 1798841700,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "The Guardian",
+     "base": 0,
+     "title": "Israeli strikes in Gaza kill at least 14",
+     "en": "Israeli strikes in Gaza kill at least 14",
+     "link": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+     "ts": 1798819200,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "The Hindu",
+     "base": 0,
+     "title": "Israeli strikes in Gaza kill 13 including two children : rescue services",
+     "en": "Israeli strikes in Gaza kill 13 including two children : rescue services",
+     "link": "https://www.thehindu.com/news/international/israeli-strikes-in-gaza-kill-13-including-two-children-rescue-services/article71879624.ece",
+     "ts": 1798795800,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "The New Indian Express",
+     "base": 0,
+     "title": "Israeli strikes in Gaza kill 10 including two children : Rescue services",
+     "en": "Israeli strikes in Gaza kill 10 including two children : Rescue services",
+     "link": "https://www.newindianexpress.com/world/2027/Jan/01/israeli-strikes-in-gaza-kill-10-including-two-children-rescue-services",
+     "ts": 1798794000,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
   }
  },
  "ig_said": "ennavishayam",
