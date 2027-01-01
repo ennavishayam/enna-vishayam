@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742503,
+ "offset": 636742504,
  "seen": [
   {
    "tk": [
@@ -8983,7 +8983,7 @@
    "id": "6c073f3ff0",
    "v": 4,
    "t": 1798808751.9065025,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "NDTV",
@@ -10224,6 +10224,10 @@
    "sports": [
     0,
     1
+   ],
+   "tech": [
+    1,
+    0
    ]
   },
   "v2": 1,
