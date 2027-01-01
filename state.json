@@ -5846,7 +5846,7 @@
    "id": "66651bca08",
    "v": 4,
    "t": 1798752174.5098248,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "Deccan Herald",
@@ -5922,7 +5922,8 @@
    ],
    "msg": 123,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/Dho6rRmD2dD/"
   },
   {
    "id": "53ae772589",
@@ -6363,6 +6364,75 @@
     ]
    },
    "media": "18113584178369578"
+  },
+  {
+   "id": "66651bca08",
+   "t": 1798776793.3237343,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "Deccan Herald",
+     "Moneycontrol"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Indian seafarer killed and two missing after ship attacked in Strait of Hormuz",
+    "highlight": [
+     "Indian seafarer killed",
+     "two missing"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "An Indian seafarer was killed and two others are missing following a drone attack on an oil tanker in the Strait of Hormuz.\n\nThe ship was carrying seventeen Indian nationals when the strike took place. Authorities have launched search operations for the missing crew members in the area.\n\nFurther updates on the condition of the remaining crew are awaited.",
+    "button": "caption",
+    "hashtags": [
+     "#StraitOfHormuz",
+     "#IndianNavy",
+     "#OilTanker",
+     "#WorldNews",
+     "#India"
+    ],
+    "photo_search": [
+     "oil tanker ship sea",
+     "cargo ship ocean",
+     "commercial vessel water"
+    ],
+    "category": "safety",
+    "character": "bus",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "Deccan Herald",
+     "Moneycontrol"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Nyk Aphrodite p2 approaching Port of Rotterdam, Holland 09-Apr-2007.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam,_Holland_09-Apr-2007.jpg",
+     "lic": "CC0",
+     "title": "Nyk Aphrodite p2 approaching Port of Rotterdam, Holland 09-Apr-2007",
+     "short": "AlfvanBeem / CC0"
+    },
+    "credit": "AlfvanBeem, CC0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam%2C_Holland_09-Apr-2007.jpg/1280px-Nyk_Aphrodite_p2_approaching_Port_of_Rotterdam%2C_Holland_09-Apr-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "deco": ""
+   },
+   "media": "18121598882169753"
   }
  ],
  "ai": {
