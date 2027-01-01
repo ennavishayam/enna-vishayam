@@ -8803,7 +8803,7 @@
    "id": "164fad5199",
    "v": 4,
    "t": 1798804534.9494958,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "DT Next",
@@ -8884,7 +8884,8 @@
    "why": [],
    "msg": 196,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhpyG0EG8js/"
   }
  ],
  "posted": [
@@ -9781,6 +9782,81 @@
     "deco": ""
    },
    "media": "17995979058104935"
+  },
+  {
+   "id": "164fad5199",
+   "t": 1798805853.3813224,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "DT Next",
+     "Free Press Journal",
+     "Deccan Herald",
+     "The Hindu"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "India GST collection jumps 24 percent in December",
+    "highlight": [
+     "GST collection",
+     "24 percent"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "India's gross GST collection reached over ₹2.16 lakh crore in December, marking a 24 percent jump compared to the previous year.\n\nThe rise in tax revenue was driven by strong domestic transactions and imports during the month.",
+    "button": "caption",
+    "hashtags": [
+     "#GST",
+     "#IndianEconomy",
+     "#BusinessNews",
+     "#Finance",
+     "#India"
+    ],
+    "photo_search": [
+     "Indian currency notes",
+     "finance building India",
+     "business news India"
+    ],
+    "category": "money",
+    "character": "bank_hack",
+    "mood": "happy",
+    "effect": "up",
+    "count": 1,
+    "line": "Paisa aagaya!",
+    "risk": "low",
+    "sources": [
+     "DT Next",
+     "Free Press Journal",
+     "Deccan Herald",
+     "The Hindu"
+    ],
+    "look": {
+     "character": "pig",
+     "mood": "happy",
+     "effect": "up",
+     "count": 1,
+     "bg": "sky"
+    },
+    "photo": {
+     "id": "c:File:Delhi India Government.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Delhi_India_Government.jpg",
+     "lic": "CC BY-SA 2.0",
+     "title": "Delhi India Government",
+     "short": "Laurie Jones aka ljonesimages on / CC BY-SA 2.0"
+    },
+    "credit": "Laurie Jones aka ljonesimages on, CC BY-SA 2.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Delhi_India_Government.jpg/1280px-Delhi_India_Government.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "deco": ""
+   },
+   "media": "18482243257191547"
   }
  ],
  "ai": {
