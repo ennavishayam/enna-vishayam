@@ -5209,6 +5209,34 @@
     "truck"
    ],
    "t": 1798817614.1318614
+  },
+  {
+   "tk": [
+    "2027",
+    "canada",
+    "fewer",
+    "issue",
+    "permit",
+    "should",
+    "student",
+    "study"
+   ],
+   "t": 1798818713.28392,
+   "o": 2
+  },
+  {
+   "tk": [
+    "2027",
+    "canada",
+    "cap",
+    "ircc",
+    "permit",
+    "student",
+    "study",
+    "target"
+   ],
+   "t": 1798818713.28392,
+   "o": 2
   }
  ],
  "drafts": [
@@ -11058,7 +11086,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 249
+  "2027-01-01": 251
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -28329,8 +28357,8 @@
    "items": []
   },
   "https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html": {
-   "t": 1798813131.8829515,
-   "n": 2,
+   "t": 1798818694.3731048,
+   "n": 3,
    "items": []
   },
   "https://www.sciencedaily.com/releases/2026/12/261222011751.htm": {
@@ -28344,7 +28372,7 @@
    "items": []
   }
  },
- "ig_said": "API access blocked.2027-01-01",
+ "ig_said": "ennavishayam",
  "asked": [],
  "cf": {
   "2027-01-01": 18
