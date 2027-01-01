@@ -3027,6 +3027,40 @@
    ],
    "t": 1798778103.1139452,
    "o": 2
+  },
+  {
+   "tk": [
+    "2",
+    "4",
+    "alert",
+    "cold",
+    "district",
+    "khajuraho",
+    "madhya",
+    "pradesh",
+    "record",
+    "severe",
+    "shiver",
+    "state",
+    "wave",
+    "weather"
+   ],
+   "t": 1798778787.9345286,
+   "o": 2
+  },
+  {
+   "tk": [
+    "cold",
+    "friday",
+    "imd",
+    "northwest",
+    "severe",
+    "warn",
+    "wave",
+    "weather"
+   ],
+   "t": 1798778787.9345286,
+   "o": 2
   }
  ],
  "drafts": [
@@ -6654,7 +6688,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 51
+  "2027-01-01": 52
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -23663,11 +23697,20 @@
    "https://www.sciencedaily.com/releases/2026/12/261216074032.htm https://phys.org/news/2026-12-life-survive-mars-harsh-conditions.html": 1798777983.954452,
    "https://www.sciencedaily.com/releases/2026/12/261215010430.htm https://www.puthiyathalaimurai.com/health/why-do-you-feel-hungry-again-just-2-4-hours-after-eating-doctors-explain": 1798777983.954452,
    "https://www.sciencedaily.com/releases/2026/12/261215010430.htm https://telanganatoday.com/srujana-trisha-star-as-hyderabad-beat-goa-by-nine-wickets": 1798777983.954452,
-   "https://phys.org/news/2026-12-eggs-survive-story-inch-gel.html https://www.dailythanthi.com/business/gold-rate-chennai/gold-price-drops-today-on-new-years-day": 1798777983.954452
+   "https://phys.org/news/2026-12-eggs-survive-story-inch-gel.html https://www.dailythanthi.com/business/gold-rate-chennai/gold-price-drops-today-on-new-years-day": 1798777983.954452,
+   "https://www.maalaimalar.com/cinema/cinemanews/irandu-vaanam-day-7-box-office-mamitha-baiju-film-continues-to-grow-nears-rs-100-crore-worldwide https://www.thehansindia.com/business/a-practical-guide-to-customs-compliance-for-growing-businesses-1158262": 1798778719.9841502,
+   "https://www.dtnext.in/news/tamilnadu/kamal-haasan-calls-for-bilateral-fisheries-pact-as-centre-confirms-256-tn-boats-in-lankan-custody https://www.thehansindia.com/news/national/mp-guv-cm-call-for-drug-free-society-highlight-womens-empowerment-in-new-year-messages-1158188": 1798778719.9841502,
+   "https://www.ndtv.com/education/csir-net-december-2026-answer-key-response-sheet-out-objection-window-closes-january-3-12536898#publisher=newsstand https://www.thehansindia.com/cinema/rendu-aakashalu-team-thanks-telugu-audience-for-tremendous-response-1158170": 1798778719.9841502,
+   "https://www.ndtv.com/education/csir-net-december-2026-answer-key-response-sheet-out-objection-window-closes-january-3-12536898#publisher=newsstand https://www.thehansindia.com/business/year-end-cheer-rupee-closes-higher-eyes-calmer-2027-1158173": 1798778719.9841502,
+   "https://phys.org/news/2026-12-unusual-high-energy-nuclear-recoil.html https://www.freepressjournal.in/world/trump-wants-to-go-all-in-to-topple-iran-regime-weighs-fresh-us-strikes-as-aides-warn-of-global-energy-crisis": 1798778719.9841502,
+   "https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html https://www.thehansindia.com/news/national/sports-builds-confidence-discipline-and-teamwork-among-youth-says-prez-murmu-1158187": 1798778719.9841502,
+   "https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html https://www.freepressjournal.in/lifestyle/happy-new-year-sir-virat-kohli-surprises-fans-with-unexpected-appearance-at-mumbais-gateway-of-india": 1798778719.9841502,
+   "https://www.sciencedaily.com/releases/2026/12/261215010430.htm https://www.dtnext.in/news/national/eight-army-teams-reach-avalanche-hit-gurez-village-after-10-hour-trek-death-toll-31-25-missing": 1798778719.9841502,
+   "https://www.thehansindia.com/news/international/trump-signs-law-banning-china-linked-cars-1158269 https://tamil.oneindia.com/news/international/cut-my-hand-but-wont-sign-says-pakistan-president-and-against-asim-munirs-split-sindh-province-857857.html": 1798778719.9841502
   }
  },
  "desk_ai": {
-  "2027-01-01": 74
+  "2027-01-01": 75
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
@@ -24186,8 +24229,8 @@
    "items": []
   },
   "https://www.dailythanthi.com/education-and-employment/recruitment-for-positions-in-municipal-corporations-and-municipalities-will-henceforth-be-conducted-through-the-tnpsc-tamil-nadu-government-order": {
-   "t": 1798770720.3432739,
-   "n": 1,
+   "t": 1798778721.901038,
+   "n": 2,
    "items": []
   },
   "https://www.dailythanthi.com/automobile/tamil-nadu-ranks-3rd-in-electric-vehicle-charging-infrastructure": {
@@ -24236,6 +24279,11 @@
      "confirm": true
     }
    ]
+  },
+  "https://www.vikatan.com/features/human-stories/five-generations-of-folk-art-a-unique-family-legacy": {
+   "t": 1798778721.901038,
+   "n": 1,
+   "items": []
   }
  },
  "ig_said": "ennavishayam",
