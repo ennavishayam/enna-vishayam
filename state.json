@@ -4133,6 +4133,72 @@
     "whatsapp"
    ],
    "t": 1798799998.3299384
+  },
+  {
+   "tk": [
+    "16",
+    "196",
+    "acces",
+    "consular",
+    "fishermen",
+    "other",
+    "pakistan",
+    "prisoner",
+    "release",
+    "seek"
+   ],
+   "t": 1798800691.1742904
+  },
+  {
+   "tk": [
+    "asks",
+    "custody",
+    "expedite",
+    "pakistan",
+    "prisoner",
+    "release"
+   ],
+   "t": 1798800691.1742904
+  },
+  {
+   "tk": [
+    "120",
+    "12500",
+    "beer",
+    "customer",
+    "himachal",
+    "liquor",
+    "overcharg",
+    "pay",
+    "shop",
+    "told"
+   ],
+   "t": 1798800699.0396185
+  },
+  {
+   "tk": [
+    "governor",
+    "gurez",
+    "row",
+    "tirupati",
+    "tragedy",
+    "unfortunate",
+    "visit"
+   ],
+   "t": 1798800782.7027059
+  },
+  {
+   "tk": [
+    "governor",
+    "gurez",
+    "jammu",
+    "kashmir",
+    "row",
+    "tirupati",
+    "unfortunate",
+    "visit"
+   ],
+   "t": 1798800782.7027059
   }
  ],
  "drafts": [
@@ -9195,7 +9261,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 152
+  "2027-01-01": 160
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -9246,6 +9312,10 @@
   "https://www.maalaimalar.com/spirituality/worship/pillayarpatti-temple-worship": [
    "Devotees throng Pillayarpatti temple for New Year",
    1798780177.1814923
+  ],
+  "https://www.maalaimalar.com/spirituality/worship/kondathukaliamman-temple-festival": [
+   "Gobi Pariyoor Kondathu Kaliamman Temple Festival",
+   1798800625.493859
   ]
  },
  "checks": [
@@ -9337,7 +9407,7 @@
   "2027-01-01": 4
  },
  "tr_ai": {
-  "2027-01-01": 1
+  "2027-01-01": 2
  },
  "desk": {
   "t": 1798790635.7221308,
@@ -28447,8 +28517,8 @@
    "items": []
   },
   "https://www.goodnewsnetwork.org/trees-are-absorbing-25-more-carbon-now-than-a-century-ago-100-year-analysis-shows/": {
-   "t": 1798767114.603865,
-   "n": 2,
+   "t": 1798800630.4654288,
+   "n": 3,
    "items": []
   },
   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-fog-rain-in-northern-and-southern-districts-strong-winds-along-coast": {
@@ -28457,8 +28527,8 @@
    "items": []
   },
   "https://www.goodnewsnetwork.org/private-landowners-in-south-africas-flower-kingdom-volunteer-their-properties-to-conservation/": {
-   "t": 1798737434.2478702,
-   "n": 1,
+   "t": 1798800630.4654288,
+   "n": 2,
    "items": []
   },
   "https://www.dtnext.in/news/chennai/air-india-launches-dedicated-domestic-cargo-service-to-transport-organs-medicines": {
