@@ -3520,6 +3520,63 @@
     "vehicle"
    ],
    "t": 1798791683.2210755
+  },
+  {
+   "tk": [
+    "admitt",
+    "breach",
+    "candy",
+    "fourth",
+    "hospital",
+    "hospitalisation",
+    "mumbai",
+    "november",
+    "pawar",
+    "sharad",
+    "since"
+   ],
+   "t": 1798792532.6249633
+  },
+  {
+   "tk": [
+    "admitt",
+    "follow",
+    "hospital",
+    "mumbai",
+    "pawar",
+    "sharad",
+    "south",
+    "sule",
+    "supriya",
+    "test"
+   ],
+   "t": 1798792532.6249633
+  },
+  {
+   "tk": [
+    "chandragiri",
+    "crash",
+    "kill",
+    "road",
+    "three",
+    "women"
+   ],
+   "t": 1798792654.4444854,
+   "o": 2
+  },
+  {
+   "tk": [
+    "kill",
+    "overturn",
+    "speed",
+    "suv",
+    "techi",
+    "three",
+    "tirupati",
+    "women"
+   ],
+   "t": 1798792654.4444854,
+   "o": 2
   }
  ],
  "drafts": [
@@ -8266,7 +8323,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 116
+  "2027-01-01": 118
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -27874,6 +27931,23 @@
    "t": 1798790637.3877559,
    "n": 1,
    "items": []
+  },
+  "https://www.dtnext.in/news/business/gross-gst-collections-up-24-pc-to-over-rs-216-lakh-crore-in-december": {
+   "t": 1798792406.2860065,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "The Hindu",
+     "base": 0,
+     "title": "Gross GST collections up 24 % to over ₹2 . 16 lakh crore in December",
+     "en": "Gross GST collections up 24 % to over ₹2 . 16 lakh crore in December",
+     "link": "https://www.thehindu.com/business/Economy/gst-collections-december-data/article71879452.ece",
+     "ts": 1798790400,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
   }
  },
  "ig_said": "ennavishayam",
