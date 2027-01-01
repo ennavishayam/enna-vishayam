@@ -27980,11 +27980,18 @@
    "https://www.thehansindia.com/tech/who-is-rahul-patil-meet-anthropics-cto-behind-claudes-ai-ambitions-1158412 https://www.maalaimalar.com/cinema/cinemanews/the-team-behind-the-film-vettuvam-has-released-a-special-poster-to-mark-the-new-year": 1798830157.4107382,
    "https://www.thehansindia.com/tech/who-is-rahul-patil-meet-anthropics-cto-behind-claudes-ai-ambitions-1158412 https://www.dnaindia.com/india/report-up-polls-2027-will-rahul-gandhi-be-able-to-get-more-seats-from-akhilesh-yadav-as-he-enters-congress-sp-talks-3226220": 1798830157.4107382,
    "https://www.thehansindia.com/tech/who-is-rahul-patil-meet-anthropics-cto-behind-claudes-ai-ambitions-1158412 https://www.gadgets360.com/ai/news/india-warns-government-employees-against-uploading-sensitive-files-to-chatgpt-claude-12534895": 1798830157.4107382,
-   "https://www.thehansindia.com/tech/who-is-rahul-patil-meet-anthropics-cto-behind-claudes-ai-ambitions-1158412 https://tamil.oneindia.com/news/international/hidden-for-200-years-rare-jesus-christ-painting-discovered-behind-another-artwork-in-us-museum-857983.html": 1798830157.4107382
+   "https://www.thehansindia.com/tech/who-is-rahul-patil-meet-anthropics-cto-behind-claudes-ai-ambitions-1158412 https://tamil.oneindia.com/news/international/hidden-for-200-years-rare-jesus-christ-painting-discovered-behind-another-artwork-in-us-museum-857983.html": 1798830157.4107382,
+   "https://www.onmanorama.com/kerala/top-news/2027/01/01/mushroom-biryani-changed-life-kottayam-youth-mushroom-business.html https://www.thehansindia.com/news/national/bengal-police-finds-pak-bangla-links-of-driver-nabbed-for-issuing-life-threat-to-cm-1158405": 1798830691.371095,
+   "https://www.onmanorama.com/kerala/top-news/2027/01/01/mushroom-biryani-changed-life-kottayam-youth-mushroom-business.html https://www.freepressjournal.in/mumbai/bhiwandi-trader-alleges-threat-to-life-from-rajan-dubey-demands-fresh-investigation-into-2023-assault-case": 1798830691.371095,
+   "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://www.freepressjournal.in/mumbai/ngt-seeks-explanation-from-thane-police-commissioner-over-mangrove-damage-in-majiwade-considers-restoration-of-crz-ia-land": 1798830691.371095,
+   "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://www.deccanherald.com/india/gujarat/supreme-court-quashes-gujarat-land-sale-fraud-case-cites-complainants-repeated-litigation-4274755": 1798830691.371095,
+   "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://telanganatoday.com/brs-leader-backs-farmers-protesting-land-retrieval-in-kannepalli": 1798830691.371095,
+   "https://www.freepressjournal.in/bhopal/neet-pg-2026-27-qualifying-percentile-lowered-by-10-points-across-all-categories-counselling-registration-opens https://telanganatoday.com/shrivalli-sahaja-advance-in-pune-open-as-telangana-players-make-strong-showing": 1798830691.371095,
+   "https://www.deccanherald.com/india/karnataka/karnataka-revises-cab-fares-introduces-20-surge-pricing-4274778 https://telanganatoday.com/india-vs-australia-test-in-chennai-check-ticket-prices-booking-date-and-venue-details": 1798830691.371095
   }
  },
  "desk_ai": {
-  "2027-01-02": 6
+  "2027-01-02": 7
  },
  "found": {
   "https://www.dailythanthi.com/news/india/selection-of-the-first-female-driver-for-the-mumbai-ahmedabad-bullet-train-set-to-launch-on-independence-day": {
@@ -28717,6 +28724,34 @@
    "t": 1798830161.3101099,
    "n": 1,
    "items": []
+  },
+  "https://www.dtnext.in/news/tamilnadu/cm-vijay-sanctions-rs-18226-crore-for-pongal-bonus-gifts-to-govt-employees-pensioners": {
+   "t": 1798830694.421327,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "The Hindu",
+     "base": 0,
+     "title": "Here are the big stories from Tamil Nadu today",
+     "en": "Here are the big stories from Tamil Nadu today",
+     "link": "https://www.thehindu.com/newsletter/tamil-nadu-today/here-are-the-big-stories-from-tamil-nadu-today/article71880054.ece",
+     "ts": 1798812000,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "Moneycontrol",
+     "base": 0,
+     "title": "Pongal 2027 : Tamil Nadu CM Vijay announces Rs 1 , 000 cash gift , rice , sugar and sugarcane for 2 . 26 crore families",
+     "en": "Pongal 2027 : Tamil Nadu CM Vijay announces Rs 1 , 000 cash gift , rice , sugar and sugarcane for 2 . 26 crore families",
+     "link": "https://www.moneycontrol.com/news/india/pongal-2027-tamil-nadu-cm-vijay-announces-rs-1-000-cash-gift-rice-sugar-and-sugarcane-for-2-26-crore-families-14114344.html",
+     "ts": 1798699500,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
   }
  },
  "ig_said": "ennavishayam",
