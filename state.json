@@ -6204,7 +6204,7 @@
    "id": "0d6d3fd2a7",
    "v": 4,
    "t": 1798767158.4469755,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "Maalaimalar",
@@ -6282,7 +6282,8 @@
    "msg": 128,
    "album": [],
    "ask": 130,
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhpAjWzDuKY/"
   },
   {
    "id": "ef00540a67",
@@ -6788,6 +6789,77 @@
     "deco": ""
    },
    "media": "18095773844251751"
+  },
+  {
+   "id": "0d6d3fd2a7",
+   "t": 1798779873.6285658,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "Maalaimalar",
+     "The Hans India"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Donald Trump puts 15 percent import tax on refined copper",
+    "highlight": [
+     "Donald Trump",
+     "15 percent import tax"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "Donald Trump",
+    "caption": "Donald Trump has placed a 15 percent import tax on refined copper, which takes effect on Friday.\n\nThe tariff is scheduled to double to 30 percent in 2028. Copper futures jumped following the announcement, raising concerns about potential cost increases for housing and technology sectors.",
+    "button": "caption",
+    "hashtags": [
+     "#DonaldTrump",
+     "#Copper",
+     "#Trade",
+     "#Business",
+     "#India"
+    ],
+    "photo_search": [
+     "copper wire",
+     "copper metal",
+     "industrial raw material"
+    ],
+    "category": "money",
+    "character": "briefcase",
+    "mood": "shocked",
+    "effect": "up",
+    "count": 1,
+    "line": "Copper price romba aeruchu!",
+    "risk": "low",
+    "sources": [
+     "Maalaimalar",
+     "The Hans India"
+    ],
+    "look": {
+     "character": "briefcase",
+     "mood": "shocked",
+     "effect": "none",
+     "count": 1,
+     "bg": "sky"
+    },
+    "photo": {
+     "id": "c:File:Copper wire rod produced by LS Cable & System.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Copper_wire_rod_produced_by_LS_Cable_%26_System.jpg",
+     "lic": "CC BY-SA 3.0",
+     "title": "Copper wire rod produced by LS Cable & System",
+     "short": "Lsgeeks / CC BY-SA 3.0"
+    },
+    "credit": "Lsgeeks, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Copper_wire_rod_produced_by_LS_Cable_%26_System.jpg/1280px-Copper_wire_rod_produced_by_LS_Cable_%26_System.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.55,
+     0.45
+    ],
+    "deco": "sticker:1f4b0"
+   },
+   "media": "18131073449302468"
   }
  ],
  "ai": {
