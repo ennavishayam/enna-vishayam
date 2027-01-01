@@ -6903,7 +6903,7 @@
    "id": "fef8d65caa",
    "v": 4,
    "t": 1798783528.9619052,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "Deccan Herald",
@@ -6978,7 +6978,8 @@
     "AI marked it risky"
    ],
    "msg": 158,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "own54b2e31a",
