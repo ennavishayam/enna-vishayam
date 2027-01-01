@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742493,
+ "offset": 636742494,
  "seen": [
   {
    "tk": [
@@ -7434,7 +7434,7 @@
    "id": "d0dbd4d727",
    "v": 4,
    "t": 1798791683.2211795,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "Telangana Today",
@@ -8297,7 +8297,7 @@
     0
    ],
    "money": [
-    3,
+    4,
     0
    ],
    "science": [
