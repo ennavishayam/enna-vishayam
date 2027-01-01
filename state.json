@@ -5318,6 +5318,42 @@
    ],
    "t": 1798820524.2747872,
    "o": 2
+  },
+  {
+   "tk": [
+    "1",
+    "3",
+    "arrest",
+    "bank",
+    "bribery",
+    "cbi",
+    "crore",
+    "official",
+    "union"
+   ],
+   "t": 1798822939.4261608
+  },
+  {
+   "tk": [
+    "1",
+    "10",
+    "allegedly",
+    "arrest",
+    "bank",
+    "bribery",
+    "case",
+    "cbi",
+    "crore",
+    "demand",
+    "during",
+    "lakh",
+    "official",
+    "recover",
+    "three",
+    "trap",
+    "union"
+   ],
+   "t": 1798822939.4261608
   }
  ],
  "drafts": [
@@ -11167,7 +11203,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 254
+  "2027-01-01": 256
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -11330,66 +11366,6 @@
  "desk": {
   "t": 1798790635.7221308,
   "same": [
-   [
-    [
-     "https://www.dailythanthi.com/news/tamilnadu/sudden-protest-by-inmates-at-madurai-central-prison-chaos-ensues-as-items-are-thrown-about",
-     "https://www.vikatan.com/government-and-politics/unrest-among-inmates-at-madurai-central-prison-attempt-to-escape-by-pelting-stones",
-     "https://www.vikatan.com/crime/prisoners-riot-at-madurai-central-prison-3-prison-guards-injured-shots-fired-into-the-air",
-     "https://www.dtnext.in/news/tamilnadu/madurai-central-prison-inmates-go-on-rampage-attack-warden-200-police-personnel-deployed"
-    ],
-    1798649495.9837928
-   ],
-   [
-    [
-     "https://www.thehansindia.com/tech/starlink-jio-and-oneweb-get-satellite-licences-in-india-1157616",
-     "https://www.maalaimalar.com/news/national/internet-service-via-satellite-central-government-grants-licenses-to-starlink-and-reliance"
-    ],
-    1798649495.9837928
-   ],
-   [
-    [
-     "https://www.gadgets360.com/entertainment/news/irandu-vaanam-ott-release-cast-plot-when-where-to-watch-vishnu-vishal-mamitha-baiju-film-online-12530206",
-     "https://www.dailythanthi.com/cinema/cinemanews/not-just-to-be-seen-but-also-to-be-felt-nambi-narayanan-praises-the-film-irandu-vaanam",
-     "https://cinema.vikatan.com/kollywood/vishnu-vishal-shares-rajiniknath-praises-irandu-vanam-movie"
-    ],
-    1798649495.9837928
-   ],
-   [
-    [
-     "https://www.freepressjournal.in/business/maharashtra-charity-commissioner-seeks-full-board-meeting-records-on-neville-tatas-appointment-as-sir-dorabji-tata-trust-trustee-video",
-     "https://www.deccanherald.com/business/companies/charity-commissioner-asks-noel-tata-to-produce-papers-behind-nevilles-appointment-to-sdtt-4272596"
-    ],
-    1798649495.9837928
-   ],
-   [
-    [
-     "https://www.deccanherald.com/elections/uttar-pradesh/up-assembly-elections-2027-samajwadi-party-congress-top-leaders-resume-seat-sharing-talks-aims-to-seal-alliance-by-early-january-4272435",
-     "https://www.ndtv.com/india-news/samajwadi-partys-new-offer-is-45-why-the-congress-remains-unhappy-sources-reveal-12531035#publisher=newsstand",
-     "https://www.oneindia.com/india/up-polls-2027-congress-sp-alliance-faces-hurdles-as-akhilesh-yadav-offers-43-seats-rahul-wants-70-8304523.html"
-    ],
-    1798649495.9837928
-   ],
-   [
-    [
-     "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215",
-     "https://phys.org/news/2026-12-jaguar-arizona-species.html"
-    ],
-    1798649504.8161874
-   ],
-   [
-    [
-     "https://www.sciencedaily.com/releases/2026/12/261230080907.htm",
-     "https://phys.org/news/2026-12-life-survive-mars-harsh-conditions.html"
-    ],
-    1798649504.8161874
-   ],
-   [
-    [
-     "https://phys.org/news/2026-12-jaguar-arizona-species.html",
-     "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215"
-    ],
-    1798649504.8161874
-   ],
    [
     [
      "https://www.polimernews.com/justnownews/rs-1000-cash-along-with-pongal-gift-hamper-announced-by-chief-minister-vijay-12964982",
@@ -13728,11 +13704,6 @@
     "Zoho milk startup",
     1798651149.3844593
    ],
-   "https://www.polimernews.com/video/tamil-nadu-trucks-stranded-in-northern-states-due-to-driver-shortage-what-is-the-solution-12963042": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.dnaindia.com/india/report-akhilesh-yadav-drops-big-hint-on-people-s-alliance-as-seat-sharing-talks-with-congress-drag-on-3226186": [
     0,
     "",
@@ -13838,11 +13809,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.thehansindia.com/tech/starlink-jio-and-oneweb-get-satellite-licences-in-india-1157616": [
-    2,
-    "starlink jio oneweb satellite licences",
-    1798649495.9837928
-   ],
    "https://www.polimernews.com/worldnews/cyberattack-on-googles-ai-infrastructure-12963158": [
     0,
     "",
@@ -13872,11 +13838,6 @@
     0,
     "",
     1798704677.6364722
-   ],
-   "https://www.vikatan.com/government-and-politics/governance/water-for-chennai-from-206-private-wells-tender-for-4104-crore": [
-    0,
-    "",
-    1798649495.9837928
    ],
    "https://telanganatoday.com/hyderabad-police-issue-guidelines-for-new-year-celebrations": [
     0,
@@ -13918,11 +13879,6 @@
     "",
     1798763696.828536
    ],
-   "https://www.freepressjournal.in/entertainment/fpj-poll-ranveer-singh-starrer-dhurandhar-the-revenge-beats-ranbir-kapoors-ramayana-shraddha-kapoors-eetha-to-become-best-film-of-2026": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://phys.org/news/2026-12-arctic-rapid.html": [
     0,
     "",
@@ -13953,20 +13909,10 @@
     "Madurai prison riot",
     1798651149.3844593
    ],
-   "https://www.maalaimalar.com/news/tamilnadu/rs-1000-along-with-pongal-thohuppu-tamil-nadu-government-considers": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.dailythanthi.com/news/tamilnadu/bus-driver-attacked-in-chennai-young-man-arrested": [
     0,
     "",
     1798651149.3844593
-   ],
-   "https://www.freepressjournal.in/india/tamil-nadu-govt-moves-supreme-court-against-madras-hc-verdict-scrapping-reservation-entries-for-christian-converts": [
-    0,
-    "",
-    1798649495.9837928
    ],
    "https://www.dailythanthi.com/news/sirappukatturaigal/happy-new-year-2027-20-tamil-greeting-messages-to-share-with-loved-ones": [
     0,
@@ -14018,11 +13964,6 @@
     "Chief Minister Pongal gift cash hamper",
     1798678917.128181
    ],
-   "https://www.maalaimalar.com/news/puducherry/year-end-holiday-celebrations-puducherry-ranks-2nd-among-tourist-search-by-indians": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.dtnext.in/news/tamilnadu/cpi-highlights-ambulance-access-concerns-during-cm-vijays-tirunelveli-roadshow": [
     0,
     "",
@@ -14068,11 +14009,6 @@
     "",
     1798678917.128181
    ],
-   "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/": [
-    3,
-    "ballari baby trafficking newborns rescued",
-    1798649495.9837928
-   ],
    "https://www.thehansindia.com/news/national/mk-stalin-slams-rs-70-crore-victory-festival-amid-tn-drought-demands-cancellation-1157638": [
     0,
     "",
@@ -14103,11 +14039,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.gadgets360.com/entertainment/news/irandu-vaanam-ott-release-cast-plot-when-where-to-watch-vishnu-vishal-mamitha-baiju-film-online-12530206": [
-    1,
-    "irandu vaanam ott release vishnu vishal",
-    1798649495.9837928
-   ],
    "https://www.maalaimalar.com/cinema/cinemanews/santhosh-narayanan-deya-deya-indie-music-release": [
     0,
     "",
@@ -14118,20 +14049,10 @@
     "",
     1798651149.3844593
    ],
-   "https://telanganatoday.com/drunk-driving-check": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.ndtv.com/india-news/raghav-chadha-seeks-option-to-speak-to-humans-on-customer-care-helplines-12529985#publisher=newsstand": [
     0,
     "",
     1798651149.3844593
-   ],
-   "https://www.freepressjournal.in/sports/santos-goalkeeper-diogenes-vinicius-dies-at-25-in-brazil-boating-tragedy-mother-and-baby-son-among-victims": [
-    0,
-    "",
-    1798649495.9837928
    ],
    "https://www.ndtv.com/india-news/icy-new-year-ahead-cold-wave-conditions-to-persist-across-north-india-fog-alert-issued-12532047#publisher=newsstand": [
     0,
@@ -14208,16 +14129,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.dailythanthi.com/cinema/cinemanews/from-now-on-you-are-the-first-choice-rajinikanth-praises-vishnu-vishal": [
-    0,
-    "",
-    1798649495.9837928
-   ],
-   "https://www.maalaimalar.com/news/national/internet-service-via-satellite-central-government-grants-licenses-to-starlink-and-reliance": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.dailythanthi.com/news/tamilnadu/a-young-woman-attempted-to-sell-a-baby-boy-born-to-her-third-husband": [
     0,
     "",
@@ -14268,11 +14179,6 @@
     "Dhanush Root teaser",
     1798651149.3844593
    ],
-   "https://www.ndtv.com/india-news/from-upi-sms-alerts-to-tax-rules-credit-card-changes-money-changes-coming-in-january-2027-12531392#publisher=newsstand": [
-    2,
-    "upi sms alerts tax rules money changes",
-    1798649495.9837928
-   ],
    "https://www.goodnewsnetwork.org/mark-allison-365-half-marathons-hospice/": [
     0,
     "",
@@ -14308,11 +14214,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.ndtv.com/education/schools-closed-up-to-class-8-in-noida-for-a-week-due-to-severe-cold-12531245#publisher=newsstand": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.goodnewsnetwork.org/record-low-deforestation-in-2026-seen-in-not-just-the-amazon-but-another-critical-ecosystem/": [
     0,
     "",
@@ -14342,11 +14243,6 @@
     1,
     "Nelson Shah Rukh",
     1798651149.3844593
-   ],
-   "https://www.freepressjournal.in/business/gold-prices-fall-1900-to-one-month-low-of-126900-per-10-grams-silver-drops-3000-amid-firm-us-dollar-and-fed-rate-hike-worries": [
-    2,
-    "gold prices fall one month low",
-    1798649495.9837928
    ],
    "https://www.ndtv.com/india-news/on-camera-firing-outside-chandigarh-club-ahead-of-punjabi-singers-concert-12532050#publisher=newsstand": [
     0,
@@ -14413,11 +14309,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.dailythanthi.com/cinema/cinemanews/not-just-to-be-seen-but-also-to-be-felt-nambi-narayanan-praises-the-film-irandu-vaanam": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.dnaindia.com/india/report-mohammed-shami-vs-hasin-jahan-cricketer-estranged-wife-meets-former-congress-mp-ahead-of-up-polls-3226166": [
     0,
     "",
@@ -14438,11 +14329,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.dailythanthi.com/news/tamilnadu/ex-servicemen-and-former-police-personnel-to-be-appointed-to-operate-lifts-in-apartment-complexes-board-chairmans-announcement": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.siasat.com/11-flyovers-to-be-closed-for-new-years-eve-in-cyberabad-3610862/": [
     0,
     "",
@@ -14452,11 +14338,6 @@
     0,
     "",
     1798651149.3844593
-   ],
-   "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215": [
-    3,
-    "ladakh photographer friendship wild species",
-    1798649495.9837928
    ],
    "https://www.freepressjournal.in/mumbai/mumbai-siddhivinayak-temple-receives-36-gram-gold-chain-worth-5-lakh-from-devotee-as-an-offering-to-lord-ganesha": [
     0,
@@ -14633,11 +14514,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.sciencedaily.com/releases/2026/12/261230080907.htm": [
-    3,
-    "life mars hiding millimeters surface",
-    1798649495.9837928
-   ],
    "https://www.vikatan.com/humour-and-satire/politics/tvk-government-fails-to-answer-questions-cm-vijay-tvk-imperfect-show": [
     0,
     "",
@@ -14657,11 +14533,6 @@
     0,
     "",
     1798651149.3844593
-   ],
-   "https://www.ndtv.com/india-news/take-shirt-off-spend-night-in-lockup-manali-sdm-officer-warns-tourists-over-misconduct-12531381#publisher=newsstand": [
-    0,
-    "",
-    1798649495.9837928
    ],
    "https://www.deccanherald.com/education/operation-sindoor-pahalgam-attack-enter-ncerts-new-class-10-textbooks-4272415": [
     0,
@@ -14728,11 +14599,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.vikatan.com/government-and-politics/tirupattur-anna-nagar-sewage-problem-residents-suffer-for-3-years": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.thehansindia.com/andhra-pradesh/andhra-deputy-cm-pawan-kalyan-offers-prayers-at-dharmasthala-contributes-24-lakh-to-free-meal-scheme-1157654": [
     0,
     "",
@@ -14747,11 +14613,6 @@
     0,
     "",
     1798651149.3844593
-   ],
-   "https://www.vikatan.com/personal-finance/how-to-invest-property-sale-money": [
-    0,
-    "",
-    1798649495.9837928
    ],
    "https://www.puthiyathalaimurai.com/world/a-200-kmh-car-on-the-moon-china-tests-futuristic-maglev-vehicle": [
     0,
@@ -14797,11 +14658,6 @@
     0,
     "",
     1798772512.0106754
-   ],
-   "https://cinema.vikatan.com/kollywood/vishnu-vishal-shares-rajiniknath-praises-irandu-vanam-movie": [
-    0,
-    "",
-    1798649495.9837928
    ],
    "https://www.thehansindia.com/sports/world-girmitiya-games-ttindia-friendship-unit-first-international-delegation-to-reach-kolkata-1157655": [
     0,
@@ -14858,11 +14714,6 @@
     "",
     1798651149.3844593
    ],
-   "https://www.polimernews.com/worldnews/world-peace-is-what-matters-most-cristiano-ronaldo-12963092": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.oneindia.com/india/up-polls-2027-congress-sp-alliance-faces-hurdles-as-akhilesh-yadav-offers-43-seats-rahul-wants-70-8304523.html": [
     0,
     "",
@@ -14908,50 +14759,10 @@
     "",
     1798651149.3844593
    ],
-   "https://www.thehansindia.com/news/national/gujarat-over-23-crore-soil-health-cards-issued-to-farmers-fertiliser-usage-dips-crop-yields-rise-1157648": [
-    0,
-    "",
-    1798649495.9837928
-   ],
-   "https://www.onmanorama.com/kerala/top-news/2026/12/30/thrissur-elephant-rampage-pazhayannur.html": [
-    0,
-    "",
-    1798649495.9837928
-   ],
-   "https://www.siasat.com/telangana-ceo-reddy-gets-senior-grade-promotion-retains-post-3610860/": [
-    0,
-    "",
-    1798649495.9837928
-   ],
-   "https://www.deccanherald.com/world/west-asia/saudi-airstrike-kills-12-people-in-yemen-houthi-health-ministry-says-4272700": [
-    0,
-    "",
-    1798649495.9837928
-   ],
-   "https://www.freepressjournal.in/entertainment/shameless-sonakshi-sinha-zaheer-iqbal-face-backlash-over-attending-pakistani-singer-rahat-fateh-ali-khans-dubai-qawwali-night-video-goes-viral-watch": [
-    0,
-    "",
-    1798649495.9837928
-   ],
    "https://www.sciencedaily.com/releases/2026/12/261230080910.htm": [
     0,
     "",
     1798769049.1554382
-   ],
-   "https://www.thehansindia.com/news/international/ians-year-ender-un-pulled-back-from-precipitous-leadership-chaos-but-underlying-unsc-faultlines-persist-1157645": [
-    0,
-    "",
-    1798649495.9837928
-   ],
-   "https://www.siasat.com/food-raids-at-hyderabad-bakeries-1-suspended-11-to-get-notice-3610871/": [
-    0,
-    "",
-    1798649495.9837928
-   ],
-   "https://www.onmanorama.com/kerala/top-news/2026/12/30/idukki-market-raids-overcharging.html": [
-    0,
-    "",
-    1798649495.9837928
    ],
    "https://www.dtnext.in/news/tamilnadu/edappadi-k-palaniswami-questions-vettri-thiruvizha-amid-drought-in-tamil-nadu": [
     0,
@@ -25898,60 +25709,6 @@
   "n": 0,
   "ok": 1798790635.7221308,
   "asked": {
-   "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/ https://www.freepressjournal.in/mumbai/thane-special-cbi-court-sentences-woman-to-7-years-of-rigorous-imprisonment-in-minor-girls-trafficking-case-after-11-years-on-run": 1798649504.8161874,
-   "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/ https://www.goodnewsnetwork.org/after-coordinating-the-evacuation-of-hundreds-from-sinking-ferry-coast-guards-honored-as-heroes/": 1798649504.8161874,
-   "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/ https://www.goodnewsnetwork.org/hundreds-of-new-low-cost-incubators-have-saved-thousands-of-newborns-in-37-countries/": 1798649504.8161874,
-   "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/ https://www.freepressjournal.in/sports/santos-goalkeeper-diogenes-vinicius-dies-at-25-in-brazil-boating-tragedy-mother-and-baby-son-among-victims": 1798649504.8161874,
-   "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/ https://www.dailythanthi.com/news/world/ship-that-sank-73-years-ago-over-500-oil-covered-birds-rescued": 1798649504.8161874,
-   "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/ https://www.freepressjournal.in/india/uttar-pradesh-newborn-dies-after-ambulance-driver-allegedly-switches-off-oxygen-supply-following-dispute-over-hospital-choice": 1798649504.8161874,
-   "https://www.dailythanthi.com/news/world/67800-year-old-remarkable-painting-discovered-in-an-indonesian-cave https://thebetterindia.com/culture/winterline-phenomenon-sunsets-travel-mussoorie-india-12959625": 1798649504.8161874,
-   "https://www.dailythanthi.com/news/world/67800-year-old-remarkable-painting-discovered-in-an-indonesian-cave https://www.freepressjournal.in/mumbai/mumbai-100-children-from-four-states-to-showcase-remarkable-memory-skills-at-bal-shatavadhan-programme-in-vile-parle-on-sunday": 1798649504.8161874,
-   "https://www.dailythanthi.com/news/world/67800-year-old-remarkable-painting-discovered-in-an-indonesian-cave https://www.sciencedaily.com/releases/2026/12/261230080901.htm": 1798649504.8161874,
-   "https://www.dailythanthi.com/news/world/67800-year-old-remarkable-painting-discovered-in-an-indonesian-cave https://www.gadgets360.com/telecom/news/spacex-rewards-vienna-students-starlink-dish-bug-bounty-report-12525395": 1798649504.8161874,
-   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579 https://phys.org/news/2026-12-exposure-climate-extremes-soar-fast.html": 1798649504.8161874,
-   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579 https://phys.org/news/2026-12-aircraft-emissions-sulfur-aerosol-footprint.html": 1798649504.8161874,
-   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579 https://www.freepressjournal.in/entertainment/how-insensitive-ashoke-pandit-slams-neetu-kapoor-for-attending-rahet-fateh-ali-khans-dubai-show-with-pakistani-actor-humayun-saeed-video": 1798649504.8161874,
-   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579 https://www.freepressjournal.in/pune/water-cuts-hit-punes-gardens-supply-to-43-parks-stopped-civic-body-seeks-tankers-for-treated-water": 1798649504.8161874,
-   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579 https://www.vikatan.com/humour-and-satire/politics/tvk-government-fails-to-answer-questions-cm-vijay-tvk-imperfect-show": 1798649504.8161874,
-   "https://thebetterindia.com/gardening/grow-winter-vegetables-at-home-container-gardening-tips-abhinav-yadav-instagram-12960579 https://www.dnaindia.com/india/report-up-election-2027-congress-mp-s-plan-b-remark-exposes-growing-trust-deficit-with-samajwadi-party-3226152": 1798649504.8161874,
-   "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215 https://www.sciencedaily.com/releases/2026/12/261219225150.htm": 1798649504.8161874,
-   "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215 https://www.thehansindia.com/news/international/pakistan-stuck-in-dilemma-over-balancing-its-ties-between-us-china-1157592": 1798649504.8161874,
-   "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215 https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html": 1798649504.8161874,
-   "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215 https://phys.org/news/2026-12-jaguar-arizona-species.html": 1798649504.8161874,
-   "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215 https://www.thenewsminute.com/news/in-da-arathi-menon-captures-the-fragile-beauty-of-love-in-an-unequal-world": 1798649504.8161874,
-   "https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215 https://www.thehansindia.com/sports/world-girmitiya-games-ttindia-friendship-unit-first-international-delegation-to-reach-kolkata-1157655": 1798649504.8161874,
-   "https://www.sciencedaily.com/releases/2026/12/261230080907.htm https://phys.org/news/2026-12-life-survive-mars-harsh-conditions.html": 1798649504.8161874,
-   "https://www.sciencedaily.com/releases/2026/12/261230080907.htm https://www.gadgets360.com/mobiles/news/ios-27-code-10-unreleased-iphone-home-screen-features-new-editing-tools-leak-12529279": 1798649504.8161874,
-   "https://www.sciencedaily.com/releases/2026/12/261230080907.htm https://www.gadgets360.com/entertainment/news/irandu-vaanam-ott-release-cast-plot-when-where-to-watch-vishnu-vishal-mamitha-baiju-film-online-12530206": 1798649504.8161874,
-   "https://www.sciencedaily.com/releases/2026/12/261230080907.htm https://www.thehansindia.com/news/national/himachal-cm-advocates-for-expediting-survey-of-tunnel-beneath-kunzum-pass-1157643": 1798649504.8161874,
-   "https://www.sciencedaily.com/releases/2026/12/261230080907.htm https://tamil.oneindia.com/news/international/teach-layoffs-2026-meta-and-oracle-thousands-lose-jobs-with-just-one-early-morning-emails-857173.html": 1798649504.8161874,
-   "https://www.puthiyathalaimurai.com/world/a-200-kmh-car-on-the-moon-china-tests-futuristic-maglev-vehicle https://www.sciencedaily.com/releases/2026/12/261217201322.htm": 1798649504.8161874,
-   "https://www.puthiyathalaimurai.com/world/a-200-kmh-car-on-the-moon-china-tests-futuristic-maglev-vehicle https://telanganatoday.com/spacex-seeks-nod-for-605-satellites-for-moon": 1798649504.8161874,
-   "https://www.ndtv.com/india-news/from-upi-sms-alerts-to-tax-rules-credit-card-changes-money-changes-coming-in-january-2027-12531392#publisher=newsstand https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html": 1798649504.8161874,
-   "https://www.ndtv.com/india-news/from-upi-sms-alerts-to-tax-rules-credit-card-changes-money-changes-coming-in-january-2027-12531392#publisher=newsstand https://telanganatoday.com/from-rs-25-000-fraud-compensation-to-whatsapp-sim-rule-what-changes-from-jan-1": 1798649504.8161874,
-   "https://www.ndtv.com/india-news/from-upi-sms-alerts-to-tax-rules-credit-card-changes-money-changes-coming-in-january-2027-12531392#publisher=newsstand https://phys.org/news/2026-12-cell-links-mitochondrial-gene.html": 1798649504.8161874,
-   "https://www.ndtv.com/india-news/from-upi-sms-alerts-to-tax-rules-credit-card-changes-money-changes-coming-in-january-2027-12531392#publisher=newsstand https://www.polimernews.com/tamilnadunews/tamil-nadu-rain-alert-22-districts-fishermen-warning-12961048": 1798649504.8161874,
-   "https://www.ndtv.com/india-news/from-upi-sms-alerts-to-tax-rules-credit-card-changes-money-changes-coming-in-january-2027-12531392#publisher=newsstand https://www.dnaindia.com/india/report-after-kashmir-severe-avalanche-hits-himachal-uttarakhand-roads-closed-tourists-stranded-red-warning-issued-3226184": 1798649504.8161874,
-   "https://www.freepressjournal.in/business/gold-prices-fall-1900-to-one-month-low-of-126900-per-10-grams-silver-drops-3000-amid-firm-us-dollar-and-fed-rate-hike-worries https://www.thehansindia.com/business/gold-and-silver-rates-slashes-today-30-dec-2026-in-delhi-mumbai-check-gold-prices-of-18k-22k-24k-1157517": 1798649504.8161874,
-   "https://www.freepressjournal.in/business/gold-prices-fall-1900-to-one-month-low-of-126900-per-10-grams-silver-drops-3000-amid-firm-us-dollar-and-fed-rate-hike-worries https://www.thehansindia.com/business/no-hike-in-domestic-lpg-cylinder-prices-rs-33940-increase-reports-misleading-govt-1157641": 1798649504.8161874,
-   "https://www.freepressjournal.in/business/gold-prices-fall-1900-to-one-month-low-of-126900-per-10-grams-silver-drops-3000-amid-firm-us-dollar-and-fed-rate-hike-worries https://www.freepressjournal.in/mumbai/mumbai-siddhivinayak-temple-receives-36-gram-gold-chain-worth-5-lakh-from-devotee-as-an-offering-to-lord-ganesha": 1798649504.8161874,
-   "https://www.freepressjournal.in/business/gold-prices-fall-1900-to-one-month-low-of-126900-per-10-grams-silver-drops-3000-amid-firm-us-dollar-and-fed-rate-hike-worries https://www.oneindia.com/new-delhi/delhi-cold-wave-temperature-drops-to-2-8-c-in-palam-ahead-of-new-years-eve-8303885.html": 1798649504.8161874,
-   "https://www.freepressjournal.in/business/gold-prices-fall-1900-to-one-month-low-of-126900-per-10-grams-silver-drops-3000-amid-firm-us-dollar-and-fed-rate-hike-worries https://www.thehansindia.com/sports/olympic-silver-medallist-anastasia-nichita-kicks-off-pwl-season-6-training-camp-with-tiigers-of-mumbai-dangals-1157591": 1798649504.8161874,
-   "https://www.freepressjournal.in/business/gold-prices-fall-1900-to-one-month-low-of-126900-per-10-grams-silver-drops-3000-amid-firm-us-dollar-and-fed-rate-hike-worries https://www.dnaindia.com/india/report-8th-pay-commission-no-salary-pension-hike-announcement-likely-in-budget-2027-here-s-what-we-know-3226203": 1798649504.8161874,
-   "https://www.deccanherald.com/india/nhai-launches-barrier-free-multi-lane-free-flow-tolling-at-badarpur-plaza-on-nh-44-4272508 https://www.thehansindia.com/news/national/modi-govts-multi-pronged-strategy-renders-maoist-affected-areas-free-of-extremism-1157663": 1798649504.8161874,
-   "https://www.deccanherald.com/india/nhai-launches-barrier-free-multi-lane-free-flow-tolling-at-badarpur-plaza-on-nh-44-4272508 https://www.oneindia.com/india/j-k-avalanche-death-toll-reaches-25-seven-more-bodies-recovered-including-7-year-old-girl-8303897.html": 1798649504.8161874,
-   "https://www.deccanherald.com/india/nhai-launches-barrier-free-multi-lane-free-flow-tolling-at-badarpur-plaza-on-nh-44-4272508 https://www.dtnext.in/news/tamilnadu/nhais-32-tamil-nadu-projects-worth-rs-30300-cr-miss-deadline": 1798649504.8161874,
-   "https://www.deccanherald.com/india/nhai-launches-barrier-free-multi-lane-free-flow-tolling-at-badarpur-plaza-on-nh-44-4272508 https://www.gadgets360.com/audio/news/xiaomi-lightweight-wireless-microphone-for-smartphones-teaser-12524668": 1798649504.8161874,
-   "https://www.deccanherald.com/india/nhai-launches-barrier-free-multi-lane-free-flow-tolling-at-badarpur-plaza-on-nh-44-4272508 https://telanganatoday.com/kashmir-weather-toll-rises-to-24": 1798649504.8161874,
-   "https://www.thehansindia.com/news/national/gujarat-heeraba-bhavan-opens-at-ahmedabad-civil-hospital-to-offer-free-stay-and-meals-to-patients-families-1157626 https://www.thehansindia.com/andhra-pradesh/andhra-deputy-cm-pawan-kalyan-offers-prayers-at-dharmasthala-contributes-24-lakh-to-free-meal-scheme-1157654": 1798649504.8161874,
-   "https://www.thehansindia.com/news/national/gujarat-heeraba-bhavan-opens-at-ahmedabad-civil-hospital-to-offer-free-stay-and-meals-to-patients-families-1157626 https://thebetterindia.com/impact/zero-gravity-school-transformation-the-better-india-impact-12956248": 1798649504.8161874,
-   "https://www.thehansindia.com/news/national/gujarat-heeraba-bhavan-opens-at-ahmedabad-civil-hospital-to-offer-free-stay-and-meals-to-patients-families-1157626 https://www.freepressjournal.in/mumbai/mumbai-ahmedabad-bullet-train-project-enters-operational-preparation-phase-as-nhsrcl-invites-global-bids-for-consultant": 1798649504.8161874,
-   "https://www.thehansindia.com/news/national/gujarat-heeraba-bhavan-opens-at-ahmedabad-civil-hospital-to-offer-free-stay-and-meals-to-patients-families-1157626 https://www.goodnewsnetwork.org/new-commercial-ct-scanner-design-cuts-patient-radiation-exposure-by-90/": 1798649504.8161874,
-   "https://www.siasat.com/bhopal-doctor-gets-patent-for-device-to-hear-ones-own-voice-3610803/ https://telanganatoday.com/telangana-junior-doctors-oppose-proposal-to-raise-medical-faculty-age-to-75": 1798649504.8161874,
-   "https://phys.org/news/2026-12-jaguar-arizona-species.html https://www.oneindia.com/india/up-elections-2027-priyanka-gandhi-hopes-congress-sp-seat-sharing-deal-will-be-announced-today-8303889.html": 1798649504.8161874,
-   "https://phys.org/news/2026-12-jaguar-arizona-species.html https://india.mongabay.com/2026/12/coal-mine-blast-raises-questions-over-worker-safety-and-mine-allocation/": 1798649504.8161874,
-   "https://phys.org/news/2026-12-jaguar-arizona-species.html https://www.freepressjournal.in/mumbai/maharashtra-minority-certificate-row-sp-mla-rais-shaikh-seeks-scrutiny-of-75-educational-institutions-over-alleged-irregularities": 1798649504.8161874,
-   "https://phys.org/news/2026-12-jaguar-arizona-species.html https://thebetterindia.com/wildlife/himalayan-brown-bear-dogs-ladakh-karamjeet-singh-12965215": 1798649504.8161874,
    "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.ndtv.com/india-news/from-upi-sms-alerts-to-tax-rules-credit-card-changes-money-changes-coming-in-january-2027-12531392#publisher=newsstand": 1798650294.4038615,
    "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.deccanherald.com/elections/uttar-pradesh/up-assembly-elections-2027-samajwadi-party-congress-top-leaders-resume-seat-sharing-talks-aims-to-seal-alliance-by-early-january-4272435": 1798650294.4038615,
    "https://tamil.oneindia.com/news/business/new-rules-for-banks-and-nbfcs-from-january-1-reserve-bank-s-new-regulations-come-into-effect-857317.html https://www.ndtv.com/india-news/pm-modis-zero-effect-zero-defect-push-in-advice-to-council-of-ministers-12531925#publisher=newsstand": 1798650294.4038615,
@@ -27716,11 +27473,6 @@
   "2027-01-01": 100
  },
  "found": {
-  "https://www.dailythanthi.com/news/world/67800-year-old-remarkable-painting-discovered-in-an-indonesian-cave": {
-   "t": 1798649509.829466,
-   "n": 1,
-   "items": []
-  },
   "https://www.siasat.com/ballari-baby-trafficking-case-9-newborns-rescued-from-tamil-nadu-3610934/": {
    "t": 1798650295.954178,
    "n": 1,
