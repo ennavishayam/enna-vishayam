@@ -6400,7 +6400,7 @@
    "id": "acf25025de",
    "v": 4,
    "t": 1798777300.112576,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "OneIndia",
@@ -6477,7 +6477,8 @@
    ],
    "msg": 142,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhpHLhsDPfd/"
   },
   {
    "id": "6a397a038a",
@@ -7046,6 +7047,75 @@
     "deco": ""
    },
    "media": "18113765519261499"
+  },
+  {
+   "id": "acf25025de",
+   "t": 1798783347.5466049,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "OneIndia",
+     "NDTV"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Boy found alive after massive avalanche in Jammu and Kashmir village",
+    "highlight": [
+     "Boy found alive",
+     "massive avalanche"
+    ],
+    "figure": "31",
+    "figure_label": "killed in avalanche",
+    "impact": "",
+    "person": "",
+    "caption": "A massive avalanche destroyed a village in Jammu and Kashmir, leaving at least 31 people dead.\n\nRescue teams are clearing heavy snow to reach the cut-off hamlet. A boy named Suhail was found alive under the debris on Thursday, but bad weather delayed his rescue. Officials fear more people may be buried under the snow.",
+    "button": "caption",
+    "hashtags": [
+     "#Gurez",
+     "#Avalanche",
+     "#RescueOperation",
+     "#JammuAndKashmir",
+     "#IndiaNews"
+    ],
+    "photo_search": [
+     "avalanche rescue snow",
+     "Jammu Kashmir snow",
+     "snow covered village India"
+    ],
+    "category": "safety",
+    "character": "cloud",
+    "mood": "sad",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "OneIndia",
+     "NDTV"
+    ],
+    "look": {
+     "character": null,
+     "object": "candle",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Chandanwari, Jammu and Kashmir, India after snowfall.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Chandanwari,_Jammu_and_Kashmir,_India_after_snowfall.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Chandanwari, Jammu and Kashmir, India after snowfall",
+     "short": "Akigupta131 / CC BY-SA 4.0"
+    },
+    "credit": "Akigupta131, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Chandanwari%2C_Jammu_and_Kashmir%2C_India_after_snowfall.jpg/1280px-Chandanwari%2C_Jammu_and_Kashmir%2C_India_after_snowfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": ""
+   },
+   "media": "18123648851273450"
   }
  ],
  "ai": {
