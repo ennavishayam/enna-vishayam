@@ -6903,7 +6903,7 @@
    "id": "fef8d65caa",
    "v": 4,
    "t": 1798783528.9619052,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "Deccan Herald",
@@ -6979,7 +6979,8 @@
    ],
    "msg": 158,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhpQQVBievR/"
   },
   {
    "id": "own54b2e31a",
@@ -7604,6 +7605,75 @@
     "deco": ""
    },
    "media": "18411650395207957"
+  },
+  {
+   "id": "fef8d65caa",
+   "t": 1798788105.905181,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "Deccan Herald",
+     "Onmanorama"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "A major fire reportedly guts a Kochi spare parts shop",
+    "highlight": [
+     "major fire",
+     "spare parts shop"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "A massive fire destroyed an air conditioner spare parts shop and three vehicles in Kochi. The early-morning blaze caused multiple explosions and injured one firefighter.\n\nEmergency crews reached Thammanam to tackle the flames. Officials state the fire allegedly started outside the building before spreading inside.",
+    "button": "caption",
+    "hashtags": [
+     "#Kochi",
+     "#Kerala",
+     "#Fire",
+     "#KeralaNews",
+     "#Accident"
+    ],
+    "photo_search": [
+     "fire engine India",
+     "burnt shop building",
+     "fire accident street"
+    ],
+    "category": "safety",
+    "character": "building",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "Deccan Herald",
+     "Onmanorama"
+    ],
+    "look": {
+     "character": null,
+     "object": "cone",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "o:9b47456d-b1c4-406d-a751-428b3df49d5d",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=72510796",
+     "lic": "CC BY-SA 4.0",
+     "title": "Old fire engine, India (2018)",
+     "short": "Ahmed3111 / CC BY-SA 4.0"
+    },
+    "credit": "Ahmed3111, CC BY-SA 4.0, Wikimedia (cropped)",
+    "src": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Old_fire_engine%2C_India_%282018%29.jpg"
+    },
+    "focus": [
+     0.49,
+     0.54
+    ],
+    "deco": ""
+   },
+   "media": "17939068098422777"
   }
  ],
  "ai": {
