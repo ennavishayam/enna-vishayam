@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742495,
+ "offset": 636742497,
  "seen": [
   {
    "tk": [
@@ -4429,6 +4429,133 @@
     "strong"
    ],
    "t": 1798804534.9493744
+  },
+  {
+   "tk": [
+    "adani",
+    "aircraft",
+    "bets",
+    "big",
+    "five",
+    "future",
+    "gautam",
+    "unveil"
+   ],
+   "t": 1798805276.7562356
+  },
+  {
+   "tk": [
+    "5",
+    "adani",
+    "bets",
+    "big",
+    "energy",
+    "future",
+    "gautam",
+    "nuclear",
+    "outlin"
+   ],
+   "t": 1798805276.7562356
+  },
+  {
+   "tk": [
+    "anupam",
+    "chehre",
+    "dekh",
+    "emotional",
+    "fulfil",
+    "him",
+    "kher",
+    "khushi",
+    "maa",
+    "meet",
+    "modi",
+    "mother",
+    "note",
+    "par",
+    "pens",
+    "raha",
+    "tha",
+    "wish"
+   ],
+   "t": 1798805297.3058965
+  },
+  {
+   "tk": [
+    "anupam",
+    "express",
+    "happines",
+    "kher",
+    "meet",
+    "modi",
+    "mother"
+   ],
+   "t": 1798805297.3058965
+  },
+  {
+   "tk": [
+    "anupam",
+    "heartfelt",
+    "kher",
+    "meet",
+    "modi",
+    "mother",
+    "note",
+    "shar"
+   ],
+   "t": 1798805297.3058965
+  },
+  {
+   "tk": [
+    "actor",
+    "anupam",
+    "fulfil",
+    "heartfelt",
+    "kher",
+    "long",
+    "meet",
+    "modi",
+    "mother",
+    "note",
+    "shar",
+    "time",
+    "wish"
+   ],
+   "t": 1798805297.3058965
+  },
+  {
+   "tk": [
+    "15",
+    "council",
+    "ensure",
+    "member",
+    "national",
+    "panel",
+    "propos",
+    "sentenc",
+    "uniformity"
+   ],
+   "t": 1798805312.8887572,
+   "o": 2
+  },
+  {
+   "tk": [
+    "15",
+    "council",
+    "court",
+    "criminal",
+    "directive",
+    "ensure",
+    "follow",
+    "member",
+    "panel",
+    "propos",
+    "sentenc",
+    "supreme",
+    "uniformity"
+   ],
+   "t": 1798805312.8887572,
+   "o": 2
   }
  ],
  "drafts": [
@@ -8597,7 +8724,7 @@
    "id": "9d8782c3de",
    "v": 4,
    "t": 1798803800.4723325,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "NDTV",
@@ -8676,7 +8803,7 @@
    "id": "164fad5199",
    "v": 4,
    "t": 1798804534.9494958,
-   "status": "waiting",
+   "status": "publishing",
    "story": {
     "agree": [
      "DT Next",
@@ -8756,7 +8883,8 @@
    "image": "posts/2027-01-01/164fad5199.jpg",
    "why": [],
    "msg": 196,
-   "album": []
+   "album": [],
+   "sure": true
   }
  ],
  "posted": [
@@ -9656,7 +9784,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 181
+  "2027-01-01": 185
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -9676,7 +9804,7 @@
   "gap": 25,
   "taps": {
    "india": [
-    2,
+    3,
     1
    ],
    "tamilnadu": [
@@ -9692,7 +9820,7 @@
     0
    ],
    "money": [
-    4,
+    5,
     0
    ],
    "science": [
@@ -25813,17 +25941,6 @@
   "n": 0,
   "ok": 1798790635.7221308,
   "asked": {
-   "https://www.dailythanthi.com/news/tamilnadu/new-year-celebrations-permitted-only-until-1-am-100000-police-personnel-deployed-for-security-across-tamil-nadu https://telanganatoday.com/hyderabad-police-issue-guidelines-for-new-year-celebrations": 1798632175.6622267,
-   "https://www.dailythanthi.com/news/tamilnadu/new-year-celebrations-permitted-only-until-1-am-100000-police-personnel-deployed-for-security-across-tamil-nadu https://www.freepressjournal.in/india/will-stop-celebrations-manali-sdm-warns-tourists-over-indecent-behaviour-ahead-of-new-year-video": 1798632175.6622267,
-   "https://www.freepressjournal.in/business/mca-offers-new-year-relief-to-companies-fy26-financial-statement-filing-deadline-extended-to-january-31 https://www.polimernews.com/justnownews/statement-learned-about-covering-the-head-by-watching-a-web-series-12957321": 1798632175.6622267,
-   "https://www.siasat.com/new-rbi-rules-shared-your-otp-wrongly-you-may-still-get-up-to-rs-25k-3610788/ https://www.oneindia.com/business/bank-holidays-2027-check-the-complete-month-wise-list-of-bank-closures-across-india-8302825.html": 1798632175.6622267,
-   "https://www.siasat.com/new-rbi-rules-shared-your-otp-wrongly-you-may-still-get-up-to-rs-25k-3610788/ https://www.oneindia.com/india/timeline-map-reel-prompt-turn-your-2026-travel-memories-into-a-reel-try-this-google-maps-chatgpt-t-8303429.html": 1798632175.6622267,
-   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://telanganatoday.com/tgcsb-warns-of-cyber-fraud-targeting-new-year-party-bookings": 1798632175.6622267,
-   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://www.deccanherald.com/world/pakistan/pakistan-central-bank-says-financial-firms-may-suspend-online-services-due-to-cyberrisks-4272285": 1798632175.6622267,
-   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://tamil.oneindia.com/news/business/5-money-habits-of-india-wealthy-rs-10-crore-fds-sip-investments-and-separate-upi-accounts-857359.html": 1798632175.6622267,
-   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://www.gadgets360.com/ai/news/google-gemini-cyberattack-exposes-code-from-gemini-4-hydrogen-carbon-models-12529060": 1798632175.6622267,
-   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://www.freepressjournal.in/india/greater-noida-shocker-drunk-husband-allegedly-beats-32-year-old-wife-to-death-after-argument-over-crying-child": 1798632175.6622267,
-   "https://www.freepressjournal.in/business/bank-of-india-cyber-fraud-hackers-allegedly-steal-522-crore-from-67-customer-accounts https://www.oneindia.com/bengaluru/bengaluru-waiter-wearing-five-cameras-while-serving-customers-sparks-debate-on-ai-replacing-human-jo-8302845.html": 1798632175.6622267,
    "https://www.freepressjournal.in/tech/infosys-may-give-4-6-salary-hikes-to-mid-level-staff-in-january-2027-who-qualifies https://phys.org/news/2026-12-cell-links-mitochondrial-gene.html": 1798632689.55389,
    "https://www.freepressjournal.in/tech/infosys-may-give-4-6-salary-hikes-to-mid-level-staff-in-january-2027-who-qualifies https://www.ndtv.com/offbeat/ryanair-ceo-michael-oleary-turns-gate-staff-checks-boarding-passes-himself-12529528#publisher=newsstand": 1798632689.55389,
    "https://www.freepressjournal.in/tech/infosys-may-give-4-6-salary-hikes-to-mid-level-staff-in-january-2027-who-qualifies https://www.dtnext.in/news/tamilnadu/tamil-nadu-caps-personal-cash-carried-by-govt-staff-at-rs-10000-while-on-duty": 1798632689.55389,
@@ -27685,11 +27802,6 @@
   "2027-01-01": 100
  },
  "found": {
-  "https://www.dailythanthi.com/shorts/sri-lanka-in-30-minutes-green-signal-for-30-km-sea-bridge-what-happens-next-dailythanthi": {
-   "t": 1798632176.770669,
-   "n": 1,
-   "items": []
-  },
   "https://www.maalaimalar.com/news/national/new-deep-sea-fish-discovered-indian-scientists-identify-indian-mirror-dory-in-arabian-sea": {
    "t": 1798632691.3482883,
    "n": 1,
@@ -27988,8 +28100,8 @@
    "items": []
   },
   "https://www.goodnewsnetwork.org/private-landowners-in-south-africas-flower-kingdom-volunteer-their-properties-to-conservation/": {
-   "t": 1798800630.4654288,
-   "n": 2,
+   "t": 1798805193.938136,
+   "n": 3,
    "items": []
   },
   "https://www.dtnext.in/news/chennai/air-india-launches-dedicated-domestic-cargo-service-to-transport-organs-medicines": {
