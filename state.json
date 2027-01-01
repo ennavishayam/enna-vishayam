@@ -4981,6 +4981,45 @@
     "three"
    ],
    "t": 1798812408.650605
+  },
+  {
+   "tk": [
+    "5",
+    "68",
+    "cheetah",
+    "cubs",
+    "kuno",
+    "population",
+    "rise",
+    "welcom"
+   ],
+   "t": 1798813219.6899793
+  },
+  {
+   "tk": [
+    "5",
+    "68",
+    "born",
+    "cheetah",
+    "cubs",
+    "hits",
+    "kuno",
+    "park",
+    "tally"
+   ],
+   "t": 1798813219.6899793
+  },
+  {
+   "tk": [
+    "born",
+    "cheetah",
+    "cubs",
+    "five",
+    "kuno",
+    "national",
+    "park"
+   ],
+   "t": 1798813219.6899793
   }
  ],
  "drafts": [
@@ -8501,7 +8540,7 @@
    "id": "cecba65327",
    "v": 4,
    "t": 1798783487.278952,
-   "status": "needphoto",
+   "status": "expired",
    "story": {
     "agree": [
      "Daily Thanthi",
@@ -10830,7 +10869,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 236
+  "2027-01-01": 242
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -28101,8 +28140,8 @@
    "items": []
   },
   "https://phys.org/news/2026-12-giant-galaxy-cosmic-dawn-stars.html": {
-   "t": 1798809531.3639185,
-   "n": 1,
+   "t": 1798813131.8829515,
+   "n": 2,
    "items": []
   },
   "https://www.sciencedaily.com/releases/2026/12/261222011751.htm": {
@@ -28111,7 +28150,7 @@
    "items": []
   }
  },
- "ig_said": "ennavishayam",
+ "ig_said": "API access blocked.2027-01-01",
  "asked": [],
  "cf": {
   "2027-01-01": 18
