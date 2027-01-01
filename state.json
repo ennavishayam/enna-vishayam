@@ -5354,6 +5354,71 @@
     "union"
    ],
    "t": 1798822939.4261608
+  },
+  {
+   "tk": [
+    "check",
+    "drug",
+    "eight",
+    "positive",
+    "test"
+   ],
+   "t": 1798825292.850006
+  },
+  {
+   "tk": [
+    "acros",
+    "check",
+    "drug",
+    "eight",
+    "eve",
+    "hyderabad",
+    "positive",
+    "test"
+   ],
+   "t": 1798825292.850006
+  },
+  {
+   "tk": [
+    "8",
+    "among",
+    "check",
+    "drug",
+    "hyderabad",
+    "nye",
+    "positive",
+    "test"
+   ],
+   "t": 1798825292.850006
+  },
+  {
+   "tk": [
+    "1050",
+    "2026",
+    "capital",
+    "gets",
+    "ghmc",
+    "property",
+    "shift",
+    "system",
+    "tax",
+    "value"
+   ],
+   "t": 1798825298.2610826
+  },
+  {
+   "tk": [
+    "1",
+    "april",
+    "based",
+    "capital",
+    "ghmc",
+    "introduce",
+    "property",
+    "tax",
+    "value"
+   ],
+   "t": 1798825298.2610826
   }
  ],
  "drafts": [
@@ -11203,7 +11268,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 256
+  "2027-01-01": 260
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
