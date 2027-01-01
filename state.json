@@ -4581,6 +4581,35 @@
     "tobacco"
    ],
    "t": 1798806377.5522814
+  },
+  {
+   "tk": [
+    "assembli",
+    "associate",
+    "chief",
+    "delimitation",
+    "lok",
+    "member",
+    "nominate",
+    "panel",
+    "sabha",
+    "speaker",
+    "state",
+    "writ"
+   ],
+   "t": 1798808501.6976707
+  },
+  {
+   "tk": [
+    "asks",
+    "delimitation",
+    "member",
+    "nominate",
+    "panel",
+    "speaker",
+    "state"
+   ],
+   "t": 1798808501.6976707
   }
  ],
  "drafts": [
@@ -7945,7 +7974,7 @@
    "id": "6a397a038a",
    "v": 4,
    "t": 1798779356.934467,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "Maalaimalar",
@@ -9959,7 +9988,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 188
+  "2027-01-01": 189
  },
  "digest": "",
  "warned": "2026-12-31",
