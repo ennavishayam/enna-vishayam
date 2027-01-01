@@ -9166,7 +9166,7 @@
    "id": "6c073f3ff0",
    "v": 4,
    "t": 1798808751.9065025,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "NDTV",
@@ -9241,7 +9241,8 @@
    "why": [],
    "msg": 213,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/Dhp676MkqBz/"
   },
   {
    "id": "fea9bd92c3",
@@ -10438,6 +10439,77 @@
     "deco": "sticker:1f386"
    },
    "media": "18134097512310220"
+  },
+  {
+   "id": "6c073f3ff0",
+   "t": 1798810483.8768423,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Maalaimalar"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Indian railways upgrades ticket booking system to handle massive rush",
+    "highlight": [
+     "Indian railways",
+     "ticket booking system"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "The Indian Railways is upgrading its Passenger Reservation System, which has been used for nearly four decades.\n\nThe updated platform will support a booking capacity of more than 1.5 lakh tickets per minute.",
+    "button": "caption",
+    "hashtags": [
+     "#IndianRailways",
+     "#TrainTickets",
+     "#RailNews",
+     "#TravelNews",
+     "#India"
+    ],
+    "photo_search": [
+     "Indian Railways train",
+     "Railway station India",
+     "train reservation counter India"
+    ],
+    "category": "tech",
+    "character": "train",
+    "mood": "cool",
+    "effect": "up",
+    "count": 1,
+    "line": "Inime ticket speed ah varum!",
+    "risk": "low",
+    "sources": [
+     "NDTV",
+     "Maalaimalar"
+    ],
+    "look": {
+     "character": "phone",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "pink"
+    },
+    "photo": {
+     "id": "c:File:Rail Bhavan in New Delhi 05.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Rail_Bhavan_in_New_Delhi_05.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Rail Bhavan in New Delhi 05",
+     "short": "Pinakpani / CC BY-SA 4.0"
+    },
+    "credit": "Pinakpani, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Rail_Bhavan_in_New_Delhi_05.jpg/1280px-Rail_Bhavan_in_New_Delhi_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "deco": "sticker:1f682"
+   },
+   "media": "18620529859069270"
   }
  ],
  "ai": {
