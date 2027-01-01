@@ -3765,6 +3765,30 @@
     "women"
    ],
    "t": 1798797261.2281675
+  },
+  {
+   "tk": [
+    "4th",
+    "australia",
+    "chennai",
+    "sale",
+    "test",
+    "ticket"
+   ],
+   "t": 1798797829.5066383
+  },
+  {
+   "tk": [
+    "australia",
+    "book",
+    "chennai",
+    "date",
+    "pric",
+    "test",
+    "ticket",
+    "venue"
+   ],
+   "t": 1798797829.5066383
   }
  ],
  "drafts": [
@@ -7761,6 +7785,89 @@
    "album": [],
    "sure": true,
    "link": "https://www.instagram.com/p/Dhpc2osD7c1/"
+  },
+  {
+   "id": "c415e9fc53",
+   "v": 4,
+   "t": 1798797829.5067265,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Telangana Today",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Tickets for the India Australia Test in Chennai go on sale",
+    "highlight": [
+     "Tickets",
+     "India Australia Test",
+     "in Chennai"
+    ],
+    "figure": "4 Jan",
+    "figure_label": "booking opens online",
+    "impact": "",
+    "person": "",
+    "caption": "Tickets for the India against Australia Test match in Chennai will go on sale from January 4 at 10 am. The match is scheduled at the M.A. Chidambaram Stadium from January 29 to February 2.\n\nFans can book tickets only through the District by Zomato app and website. Season passes start at Rs 1,500 for lower and upper stands, going up to Rs 10,000 for hospitality boxes.\n\nGates open two hours before play begins. Only mobile phones will be permitted inside the stadium, and free drinking water will be available across all stands.",
+    "button": "caption",
+    "hashtags": [
+     "#Chepauk",
+     "#BorderGavaskarTrophy",
+     "#INDvAUS",
+     "#Cricket",
+     "#Chennai"
+    ],
+    "photo_search": [
+     "M A Chidambaram Stadium",
+     "Chepauk Stadium Chennai",
+     "cricket stadium crowd"
+    ],
+    "category": "sports",
+    "character": "cricket",
+    "mood": "excited",
+    "effect": "none",
+    "count": 1,
+    "line": "Ready-ah match paaka?",
+    "risk": "low",
+    "sources": [
+     "Telangana Today",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": "cricket",
+     "mood": "excited",
+     "effect": "none",
+     "count": 1,
+     "bg": "green"
+    },
+    "photo": {
+     "id": "c:File:MA Chidambaram Stadium In the Night during a CSK Game.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:MA_Chidambaram_Stadium_In_the_Night_during_a_CSK_Game.jpg",
+     "lic": "CC BY-SA 3.0",
+     "title": "MA Chidambaram Stadium In the Night during a CSK Game",
+     "short": "BCCI/Sportzpics / CC BY-SA 3.0"
+    },
+    "credit": "BCCI/Sportzpics, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/MA_Chidambaram_Stadium_In_the_Night_during_a_CSK_Game.jpg/1280px-MA_Chidambaram_Stadium_In_the_Night_during_a_CSK_Game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "deco": "sticker:1f3cf"
+   },
+   "caption": "Tickets for the India against Australia Test match in Chennai will go on sale from January 4 at 10 am. The match is scheduled at the M.A. Chidambaram Stadium from January 29 to February 2.\n\nFans can book tickets only through the District by Zomato app and website. Season passes start at Rs 1,500 for lower and upper stands, going up to Rs 10,000 for hospitality boxes.\n\nGates open two hours before play begins. Only mobile phones will be permitted inside the stadium, and free drinking water will be available across all stands.\n\n#Chepauk #BorderGavaskarTrophy #INDvAUS #Cricket #Chennai\n\nSources: Telangana Today, Daily Thanthi\nFile photo: BCCI/Sportzpics, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://telanganatoday.com/india-vs-australia-test-in-chennai-check-ticket-prices-booking-date-and-venue-details",
+    "https://www.dailythanthi.com/sports/cricket/india-vs-australia-test-in-chennai-tickets-to-go-on-sale-on-the-4th"
+   ],
+   "image": "posts/2027-01-01/c415e9fc53.jpg",
+   "why": [
+    "sensitive words: bangladesh, border"
+   ],
+   "msg": 189,
+   "album": []
   }
  ],
  "posted": [
@@ -8660,7 +8767,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 129
+  "2027-01-01": 134
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -28292,13 +28399,13 @@
    ]
   },
   "https://www.dailythanthi.com/news/sirappukatturaigal/self-healing-concrete-discovery-belgium-132-year-old-building": {
-   "t": 1798793822.9980817,
-   "n": 1,
+   "t": 1798797755.7256448,
+   "n": 2,
    "items": []
   },
   "https://www.onmanorama.com/kerala/top-news/2027/01/01/sabarinath-malappuram-karate-champion-paralysis-survivor.html": {
-   "t": 1798794116.891534,
-   "n": 1,
+   "t": 1798797755.7256448,
+   "n": 2,
    "items": []
   },
   "https://www.dtnext.in/news/business/new-rbi-rules-from-jan-1-key-changes-for-bank-customers-and-borrowers": {
