@@ -2962,6 +2962,41 @@
     "terminal"
    ],
    "t": 1798776202.1619554
+  },
+  {
+   "tk": [
+    "31",
+    "65",
+    "avalanche",
+    "battle",
+    "bodi",
+    "cut",
+    "dead",
+    "gurez",
+    "hamlet",
+    "off",
+    "ravag",
+    "reach",
+    "recover",
+    "rescue",
+    "snow",
+    "team"
+   ],
+   "t": 1798777300.1124895
+  },
+  {
+   "tk": [
+    "31",
+    "alive",
+    "avalanche",
+    "boy",
+    "entire",
+    "found",
+    "kill",
+    "village",
+    "wipe"
+   ],
+   "t": 1798777300.1124895
   }
  ],
  "drafts": [
@@ -6231,6 +6266,88 @@
    "why": [],
    "msg": 131,
    "album": []
+  },
+  {
+   "id": "acf25025de",
+   "v": 4,
+   "t": 1798777300.112576,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "OneIndia",
+     "NDTV"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Boy found alive after massive avalanche in Jammu and Kashmir village",
+    "highlight": [
+     "Boy found alive",
+     "massive avalanche"
+    ],
+    "figure": "31",
+    "figure_label": "killed in avalanche",
+    "impact": "",
+    "person": "",
+    "caption": "A massive avalanche destroyed a village in Jammu and Kashmir, leaving at least 31 people dead.\n\nRescue teams are clearing heavy snow to reach the cut-off hamlet. A boy named Suhail was found alive under the debris on Thursday, but bad weather delayed his rescue. Officials fear more people may be buried under the snow.",
+    "button": "caption",
+    "hashtags": [
+     "#Gurez",
+     "#Avalanche",
+     "#RescueOperation",
+     "#JammuAndKashmir",
+     "#IndiaNews"
+    ],
+    "photo_search": [
+     "avalanche rescue snow",
+     "Jammu Kashmir snow",
+     "snow covered village India"
+    ],
+    "category": "safety",
+    "character": "cloud",
+    "mood": "sad",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "OneIndia",
+     "NDTV"
+    ],
+    "look": {
+     "character": null,
+     "object": "candle",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Chandanwari, Jammu and Kashmir, India after snowfall.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Chandanwari,_Jammu_and_Kashmir,_India_after_snowfall.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Chandanwari, Jammu and Kashmir, India after snowfall",
+     "short": "Akigupta131 / CC BY-SA 4.0"
+    },
+    "credit": "Akigupta131, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Chandanwari%2C_Jammu_and_Kashmir%2C_India_after_snowfall.jpg/1280px-Chandanwari%2C_Jammu_and_Kashmir%2C_India_after_snowfall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": ""
+   },
+   "caption": "A massive avalanche destroyed a village in Jammu and Kashmir, leaving at least 31 people dead.\n\nRescue teams are clearing heavy snow to reach the cut-off hamlet. A boy named Suhail was found alive under the debris on Thursday, but bad weather delayed his rescue. Officials fear more people may be buried under the snow.\n\n#Gurez #Avalanche #RescueOperation #JammuAndKashmir #IndiaNews\n\nSources: OneIndia, NDTV\nFile photo: Akigupta131, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.oneindia.com/india/avalanche-ravages-gurez-over-65-dead-31-bodies-recovered-as-rescue-teams-battle-snow-to-reach-cut-8305549.html",
+    "https://www.ndtv.com/india-news/boy-found-alive-in-avalanche-hit-gurez-valley-6-days-after-tragedy-hit-jammu-and-kashmirs-gund-gul-sheikh-village-12536846#publisher=newsstand",
+    "https://www.ndtv.com/india-news/boy-found-alive-in-avalanche-hit-gurez-valley-6-days-after-tragedy-hit-jammu-and-kashmirs-gund-gul-sheikh-village-12536846#publisher=newsstand"
+   ],
+   "image": "posts/2027-01-01/acf25025de.jpg",
+   "why": [
+    "sensitive words: dead, death, killed",
+    "AI marked it risky"
+   ],
+   "msg": 142,
+   "album": []
   }
  ],
  "posted": [
@@ -6436,7 +6553,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 43
+  "2027-01-01": 49
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -23263,11 +23380,19 @@
    "https://www.thehansindia.com/news/international/trump-signs-law-banning-china-linked-cars-1158269 https://www.dailythanthi.com/sports/cricket/cricket-bat-signed-by-imran-khan-auctioned-for-rs-61-crore": 1798776115.5881631,
    "https://www.thehansindia.com/news/international/trump-signs-law-banning-china-linked-cars-1158269 https://www.maalaimalar.com/news/world/new-year-celebrations-australia-china-2027": 1798776115.5881631,
    "https://www.thehansindia.com/news/international/trump-signs-law-banning-china-linked-cars-1158269 https://telanganatoday.com/revanth-reddy-family-links-medicover-former-promoters-admit-relationships-explain-business-interests": 1798776115.5881631,
-   "https://www.thehansindia.com/news/international/trump-signs-law-banning-china-linked-cars-1158269 https://www.gadgets360.com/mobiles/news/iqoo-16r-pre-reservations-begin-in-china-ahead-of-january-launch-12530581": 1798776115.5881631
+   "https://www.thehansindia.com/news/international/trump-signs-law-banning-china-linked-cars-1158269 https://www.gadgets360.com/mobiles/news/iqoo-16r-pre-reservations-begin-in-china-ahead-of-january-launch-12530581": 1798776115.5881631,
+   "https://www.ndtv.com/business-news/new-year-cheer-for-airlines-as-jet-fuel-gets-cheaper-lpg-petrol-stay-put-12536923#publisher=newsstand https://telanganatoday.com/hyderabad-man-gets-life-term-for-sexually-assaulting-minor-over-six-months": 1798777197.925694,
+   "https://www.ndtv.com/business-news/new-year-cheer-for-airlines-as-jet-fuel-gets-cheaper-lpg-petrol-stay-put-12536923#publisher=newsstand https://www.oneindia.com/international/starlink-finally-gets-licence-to-operate-in-india-government-responds-to-elon-musks-monopoly-claim-8304607.html": 1798777197.925694,
+   "https://www.ndtv.com/business-news/new-year-cheer-for-airlines-as-jet-fuel-gets-cheaper-lpg-petrol-stay-put-12536923#publisher=newsstand https://www.oneindia.com/india/adani-wind-mwl-185-5mw-turbine-added-to-mnre-almm-wind-list-012-8304805.html": 1798777197.925694,
+   "https://www.dtnext.in/news/tamilnadu/kamal-haasan-calls-for-bilateral-fisheries-pact-as-centre-confirms-256-tn-boats-in-lankan-custody https://www.ndtv.com/india-news/jnu-murder-case-court-sends-accused-to-judicial-custody-in-b-tech-student-ravi-teja-murder-case-12536325#publisher=newsstand": 1798777197.925694,
+   "https://www.dtnext.in/news/tamilnadu/kamal-haasan-calls-for-bilateral-fisheries-pact-as-centre-confirms-256-tn-boats-in-lankan-custody https://telanganatoday.com/shreya-ghoshal-calls-every-new-year-a-fresh-melody-as-she-welcomes-2027": 1798777197.925694,
+   "https://www.dtnext.in/news/tamilnadu/kamal-haasan-calls-for-bilateral-fisheries-pact-as-centre-confirms-256-tn-boats-in-lankan-custody https://www.gadgets360.com/ai/news/meta-ai-chief-alexandr-wang-apologises-for-calling-humans-stupid-report-12533617": 1798777197.925694,
+   "https://www.dtnext.in/news/tamilnadu/kamal-haasan-calls-for-bilateral-fisheries-pact-as-centre-confirms-256-tn-boats-in-lankan-custody https://www.onmanorama.com/kerala/top-news/2026/12/31/cpm-targets-chief-minister-sivagiri-remarks.html": 1798777197.925694,
+   "https://www.goodnewsnetwork.org/record-low-deforestation-in-2026-seen-in-not-just-the-amazon-but-another-critical-ecosystem/ https://www.oneindia.com/international/from-kiribati-to-new-zealand-how-the-world-is-welcoming-new-year-2027-8305447.html": 1798777197.925694
   }
  },
  "desk_ai": {
-  "2027-01-01": 71
+  "2027-01-01": 72
  },
  "found": {
   "https://www.dailythanthi.com/news/india/new-tool-invented-for-the-benefit-of-farmers-13-year-old-boy-who-overcame-physical-disability-receives-a-national-award": {
