@@ -7236,7 +7236,7 @@
    "id": "822886605d",
    "v": 4,
    "t": 1798789988.3403714,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "NDTV",
@@ -7313,7 +7313,8 @@
    ],
    "msg": 175,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhpWl3zG-Ty/"
   },
   {
    "id": "4889816a3f",
@@ -8080,6 +8081,77 @@
     "deco": ""
    },
    "media": "18040783253855005"
+  },
+  {
+   "id": "822886605d",
+   "t": 1798791429.1481483,
+   "day": "2027-01-01",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Vikatan"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Trump plans to ban Chinese cars for 15 years",
+    "highlight": [
+     "Trump",
+     "15 years"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "China opposes the US move to ban the sale of Chinese cars for 15 years.\n\nBeijing says it will take countermeasures against this decision.",
+    "button": "caption",
+    "hashtags": [
+     "#China",
+     "#US",
+     "#Business",
+     "#WorldNews",
+     "#India"
+    ],
+    "photo_search": [
+     "Chinese car",
+     "electric car showroom",
+     "traffic Beijing"
+    ],
+    "category": "money",
+    "character": "car",
+    "mood": "shocked",
+    "effect": "down",
+    "count": 1,
+    "line": "Enna road-la vida maatanga pola!",
+    "risk": "low",
+    "sources": [
+     "NDTV",
+     "Vikatan"
+    ],
+    "look": {
+     "character": "car",
+     "mood": "shocked",
+     "effect": "none",
+     "count": 1,
+     "bg": "teal"
+    },
+    "photo": {
+     "id": "c:File:SZ 深圳 Shenzhen 龍崗 Longgang Blvd 佳兆業 Kaisa Plaza mall shop BYD car showroom October 2024 R12S 01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E5%B4%97_Longgang_Blvd_%E4%BD%B3%E5%85%86%E6%A5%AD_Kaisa_Plaza_mall_shop_BYD_car_showroom_October_2024_R12S_01.jpg",
+     "lic": "CC0",
+     "title": "SZ 深圳 Shenzhen 龍崗 Longgang Blvd 佳兆業 Kaisa Plaza mall shop BYD car showroom October 2024 R12S 01",
+     "short": "MPCROOYW GROAHMOIOE / CC0"
+    },
+    "credit": "MPCROOYW GROAHMOIOE, CC0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E5%B4%97_Longgang_Blvd_%E4%BD%B3%E5%85%86%E6%A5%AD_Kaisa_Plaza_mall_shop_BYD_car_showroom_October_2024_R12S_01.jpg/1280px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E5%B4%97_Longgang_Blvd_%E4%BD%B3%E5%85%86%E6%A5%AD_Kaisa_Plaza_mall_shop_BYD_car_showroom_October_2024_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.45,
+     0.65
+    ],
+    "deco": "sticker:1f697"
+   },
+   "media": "18093467981326496"
   }
  ],
  "ai": {
