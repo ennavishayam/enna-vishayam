@@ -5265,6 +5265,59 @@
    ],
    "t": 1798819971.8122747,
    "o": 2
+  },
+  {
+   "tk": [
+    "accident",
+    "dies",
+    "man",
+    "narsingi",
+    "party",
+    "road"
+   ],
+   "t": 1798820506.5372703,
+   "o": 2
+  },
+  {
+   "tk": [
+    "accident",
+    "brain",
+    "death",
+    "donat",
+    "follow",
+    "government",
+    "honor",
+    "man",
+    "organ",
+    "road"
+   ],
+   "t": 1798820506.5372703,
+   "o": 2
+  },
+  {
+   "tk": [
+    "2027",
+    "coming",
+    "january",
+    "month",
+    "smartphon",
+    "top"
+   ],
+   "t": 1798820524.2747872,
+   "o": 2
+  },
+  {
+   "tk": [
+    "01",
+    "2027",
+    "headlin",
+    "january",
+    "next",
+    "recap",
+    "top"
+   ],
+   "t": 1798820524.2747872,
+   "o": 2
   }
  ],
  "drafts": [
@@ -11114,7 +11167,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 252
+  "2027-01-01": 254
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -28390,8 +28443,8 @@
    "items": []
   },
   "https://www.sciencedaily.com/releases/2026/12/261222011751.htm": {
-   "t": 1798816279.5784082,
-   "n": 2,
+   "t": 1798820488.5367093,
+   "n": 3,
    "items": []
   },
   "https://phys.org/news/2026-12-evidence-solar-neutrino-absorption-argon.html": {
