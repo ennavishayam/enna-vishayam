@@ -4863,6 +4863,124 @@
     "salary"
    ],
    "t": 1798811595.1946156
+  },
+  {
+   "tk": [
+    "act",
+    "dont",
+    "gambhir",
+    "gautam",
+    "hitler",
+    "like",
+    "mohamm",
+    "shami",
+    "slam"
+   ],
+   "t": 1798812308.8761551
+  },
+  {
+   "tk": [
+    "criticiz",
+    "friend",
+    "gambhir",
+    "hitler",
+    "player",
+    "shami"
+   ],
+   "t": 1798812308.8761551
+  },
+  {
+   "tk": [
+    "1",
+    "43",
+    "56",
+    "702",
+    "billion",
+    "forex",
+    "jump",
+    "kitty",
+    "usd"
+   ],
+   "t": 1798812382.2086463
+  },
+  {
+   "tk": [
+    "1",
+    "3",
+    "429",
+    "56",
+    "621",
+    "702",
+    "asset",
+    "billion",
+    "currency",
+    "foreign",
+    "forex",
+    "increase",
+    "rbi",
+    "reserv",
+    "rise"
+   ],
+   "t": 1798812382.2086463
+  },
+  {
+   "tk": [
+    "403",
+    "44",
+    "acceptable",
+    "congres",
+    "contest",
+    "incharge",
+    "pradesh",
+    "prepar",
+    "seat",
+    "uttar"
+   ],
+   "t": 1798812385.2642837
+  },
+  {
+   "tk": [
+    "403",
+    "44",
+    "all",
+    "alliance",
+    "congres",
+    "contest",
+    "end",
+    "party",
+    "ready",
+    "reject",
+    "seat"
+   ],
+   "t": 1798812385.2642837
+  },
+  {
+   "tk": [
+    "40",
+    "buse",
+    "cyberabad",
+    "ease",
+    "hyderabad",
+    "launch",
+    "police",
+    "traffic"
+   ],
+   "t": 1798812408.650605
+  },
+  {
+   "tk": [
+    "40",
+    "bus",
+    "buse",
+    "connectivity",
+    "corridor",
+    "cyberabad",
+    "improve",
+    "launch",
+    "servic",
+    "three"
+   ],
+   "t": 1798812408.650605
   }
  ],
  "drafts": [
@@ -9443,6 +9561,88 @@
    ],
    "msg": 223,
    "album": []
+  },
+  {
+   "id": "e2023c06a7",
+   "v": 4,
+   "t": 1798812408.6507108,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Telangana Today",
+     "The Hans India"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Cyberabad adds 40 new buses for IT corridor traffic",
+    "highlight": [
+     "Cyberabad adds",
+     "40 new buses"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "If you work in the Hyderabad IT corridor, these new routes may offer a faster and cheaper commute than private cabs.",
+    "person": "",
+    "caption": "Cyberabad has introduced 40 new buses to improve public transport in the city's IT corridors. This includes a new airport service, a circular route, and electric AC buses.\n\nThe Metro Deluxe circular route connects Miyapur, Hitec City, and Gachibowli to cut travel time. Another route links Bachupally to Waverock with electric buses running every 12 minutes.\n\nThese services aim to help employees switch from private vehicles to public transport. The fleet covers hubs like Kondapur, Kukatpally, and the Knowledge City area.",
+    "button": "caption",
+    "hashtags": [
+     "#Hyderabad",
+     "#Cyberabad",
+     "#PublicTransport",
+     "#Telangana",
+     "#ITCorridor"
+    ],
+    "photo_search": [
+     "Hyderabad city bus",
+     "Public transport bus",
+     "Indian city traffic"
+    ],
+    "category": "india",
+    "character": "bus",
+    "mood": "happy",
+    "effect": "up",
+    "count": 1,
+    "line": "Innum seekiram office polam!",
+    "risk": "low",
+    "sources": [
+     "Telangana Today",
+     "The Hans India"
+    ],
+    "look": {
+     "character": "bus",
+     "mood": "happy",
+     "effect": "none",
+     "count": 1,
+     "bg": "orange"
+    },
+    "photo": {
+     "id": "c:File:Mahatma Gandhi Bus Station, Hyderabad - 1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mahatma_Gandhi_Bus_Station,_Hyderabad_-_1.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Mahatma Gandhi Bus Station, Hyderabad - 1",
+     "short": "LOVEofZ / CC BY-SA 4.0"
+    },
+    "credit": "LOVEofZ, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Mahatma_Gandhi_Bus_Station%2C_Hyderabad_-_1.jpg/1280px-Mahatma_Gandhi_Bus_Station%2C_Hyderabad_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.65,
+     0.65
+    ],
+    "deco": "sticker:1f68c"
+   },
+   "caption": "Cyberabad has introduced 40 new buses to improve public transport in the city's IT corridors. This includes a new airport service, a circular route, and electric AC buses.\n\nThe Metro Deluxe circular route connects Miyapur, Hitec City, and Gachibowli to cut travel time. Another route links Bachupally to Waverock with electric buses running every 12 minutes.\n\nThese services aim to help employees switch from private vehicles to public transport. The fleet covers hubs like Kondapur, Kukatpally, and the Knowledge City area.\n\n#Hyderabad #Cyberabad #PublicTransport #Telangana #ITCorridor\n\nSources: Telangana Today, The Hans India\nFile photo: LOVEofZ, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://telanganatoday.com/cyberabad-launches-three-new-bus-services-with-40-buses-to-improve-it-corridor-connectivity",
+    "https://www.thehansindia.com/news/cities/hyderabad/hyderabad-cyberabad-police-launches-40-buses-to-ease-traffic-1158398"
+   ],
+   "image": "posts/2027-01-01/e2023c06a7.jpg",
+   "why": [
+    "sensitive words: gandhi"
+   ],
+   "msg": 225,
+   "album": []
   }
  ],
  "posted": [
@@ -10630,7 +10830,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 226
+  "2027-01-01": 236
  },
  "digest": "",
  "warned": "2026-12-31",
