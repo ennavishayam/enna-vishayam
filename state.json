@@ -3789,6 +3789,180 @@
     "venue"
    ],
    "t": 1798797829.5066383
+  },
+  {
+   "tk": [
+    "10",
+    "100",
+    "20",
+    "announc",
+    "chang",
+    "note",
+    "rbi"
+   ],
+   "t": 1798798633.5705485
+  },
+  {
+   "tk": [
+    "10",
+    "100",
+    "20",
+    "announc",
+    "chang",
+    "must",
+    "note",
+    "rbi",
+    "you"
+   ],
+   "t": 1798798633.5705485
+  },
+  {
+   "tk": [
+    "10",
+    "20",
+    "3",
+    "chang",
+    "issue",
+    "note",
+    "rbi",
+    "security",
+    "upgrad",
+    "watermark"
+   ],
+   "t": 1798798633.5705485
+  },
+  {
+   "tk": [
+    "10",
+    "100",
+    "20",
+    "enhance",
+    "note",
+    "rbi",
+    "varnish"
+   ],
+   "t": 1798798633.5705485
+  },
+  {
+   "tk": [
+    "exchange",
+    "installation",
+    "list",
+    "nuclear",
+    "pakistan",
+    "strain",
+    "ties"
+   ],
+   "t": 1798798661.5224528
+  },
+  {
+   "tk": [
+    "exchange",
+    "faciliti",
+    "includ",
+    "list",
+    "nuclear",
+    "pakistan",
+    "plant",
+    "power",
+    "reactor",
+    "research"
+   ],
+   "t": 1798798661.5224528
+  },
+  {
+   "tk": [
+    "4",
+    "exchange",
+    "installation",
+    "list",
+    "nuclear",
+    "pakistan"
+   ],
+   "t": 1798798661.5224528
+  },
+  {
+   "tk": [
+    "exchange",
+    "installation",
+    "list",
+    "nuclear",
+    "pakistan"
+   ],
+   "t": 1798798661.5224528
+  },
+  {
+   "tk": [
+    "arrival",
+    "kolkata",
+    "odi",
+    "seri",
+    "zimbabwe"
+   ],
+   "t": 1798798736.38156
+  },
+  {
+   "tk": [
+    "1st",
+    "ahead",
+    "batter",
+    "car",
+    "fans",
+    "frenzy",
+    "ind",
+    "kohli",
+    "kolkata",
+    "odi",
+    "sea",
+    "send",
+    "star",
+    "swarm",
+    "virat",
+    "zim"
+   ],
+   "t": 1798798736.38156
+  },
+  {
+   "tk": [
+    "ahead",
+    "arriv",
+    "kohli",
+    "kolkata",
+    "odi",
+    "opener",
+    "seri",
+    "virat",
+    "zimbabwe"
+   ],
+   "t": 1798798736.38156
+  },
+  {
+   "tk": [
+    "2027",
+    "anil",
+    "astronaut",
+    "international",
+    "menon",
+    "nasa",
+    "shar",
+    "space",
+    "station",
+    "stunn",
+    "view"
+   ],
+   "t": 1798798755.9480803
+  },
+  {
+   "tk": [
+    "anil",
+    "iss",
+    "menon",
+    "space",
+    "stunn",
+    "view",
+    "welcom"
+   ],
+   "t": 1798798755.9480803
   }
  ],
  "drafts": [
@@ -7868,6 +8042,90 @@
    ],
    "msg": 189,
    "album": []
+  },
+  {
+   "id": "99f1d48e2c",
+   "v": 4,
+   "t": 1798798755.9481668,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Free Press Journal",
+     "Puthiya Thalaimurai"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "NASA astronaut Anil Menon shares view of India from space for New Year 2027",
+    "highlight": [
+     "Anil Menon",
+     "2027",
+     "India"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "Anil Menon",
+    "caption": "NASA astronaut Anil Menon shared a view of India from the International Space Station.\n\nHe posted the image to mark the arrival of New Year 2027 from orbit, showing city lights across the subcontinent.",
+    "button": "caption",
+    "hashtags": [
+     "#AnilMenon",
+     "#Space",
+     "#ISS",
+     "#NewYear2027",
+     "#India"
+    ],
+    "photo_search": [
+     "International Space Station",
+     "Earth view from space",
+     "night view of India from space"
+    ],
+    "category": "science",
+    "character": "rocket",
+    "mood": "excited",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "Super view from up here!",
+    "risk": "low",
+    "sources": [
+     "Free Press Journal",
+     "Puthiya Thalaimurai"
+    ],
+    "look": {
+     "character": "rocket",
+     "mood": "excited",
+     "effect": "sparkle",
+     "count": 1,
+     "bg": "night"
+    },
+    "photo": {
+     "id": "c:File:ISS-46 Northern India at night.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS-46_Northern_India_at_night.jpg",
+     "lic": "Public domain",
+     "title": "ISS-46 Northern India at night",
+     "short": "NASA / Public domain"
+    },
+    "credit": "NASA, Public domain, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/ISS-46_Northern_India_at_night.jpg/1280px-ISS-46_Northern_India_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": ""
+   },
+   "caption": "NASA astronaut Anil Menon shared a view of India from the International Space Station.\n\nHe posted the image to mark the arrival of New Year 2027 from orbit, showing city lights across the subcontinent.\n\n#AnilMenon #Space #ISS #NewYear2027 #India\n\nSources: Free Press Journal, Puthiya Thalaimurai\nFile photo: NASA, Public domain, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.freepressjournal.in/lifestyle/new-year-2027-nasa-astronaut-anil-menon-shares-stunning-view-of-india-from-international-space-station-watch",
+    "https://www.puthiyathalaimurai.com/world/anil-menon-welcomes-new-year-from-space-stunning-india-view-from-iss"
+   ],
+   "image": "posts/2027-01-01/99f1d48e2c.jpg",
+   "why": [
+    "about Anil Menon, you can add a photo"
+   ],
+   "msg": 191,
+   "album": [],
+   "ask": 193
   }
  ],
  "posted": [
@@ -8767,7 +9025,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 134
+  "2027-01-01": 144
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -28212,8 +28470,8 @@
    ]
   },
   "https://www.goodnewsnetwork.org/lost-in-the-woods-a-hansel-and-gretel-trail-of-hotdogs-brought-a-womans-beloved-dog-home/": {
-   "t": 1798759918.7890322,
-   "n": 1,
+   "t": 1798798502.0966027,
+   "n": 2,
    "items": []
   },
   "https://www.freepressjournal.in/business/sky-high-spreads-domestic-airfare-gap-exceeds-900-per-cent-in-2026-as-entry-level-ticket-prices-surge-over-94-pc-on-select-routes": {
