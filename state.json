@@ -4323,6 +4323,43 @@
     "vaishnaw"
    ],
    "t": 1798803469.4459054
+  },
+  {
+   "tk": [
+    "1",
+    "11",
+    "1716",
+    "8",
+    "biryani",
+    "cake",
+    "celebrat",
+    "eve",
+    "lakh",
+    "million",
+    "minute",
+    "order",
+    "per",
+    "point"
+   ],
+   "t": 1798803800.4722335
+  },
+  {
+   "tk": [
+    "1",
+    "11",
+    "1716",
+    "8",
+    "biryani",
+    "cake",
+    "celebrat",
+    "eve",
+    "lakh",
+    "million",
+    "minute",
+    "order",
+    "per"
+   ],
+   "t": 1798803800.4722335
   }
  ],
  "drafts": [
@@ -8486,6 +8523,85 @@
    "msg": 191,
    "album": [],
    "ask": 193
+  },
+  {
+   "id": "9d8782c3de",
+   "v": 4,
+   "t": 1798803800.4723325,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Maalaimalar"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Indians placed over 11 million delivery orders on New Year Eve!",
+    "highlight": [
+     "11 million delivery orders"
+    ],
+    "figure": "1,716",
+    "figure_label": "biryanis per minute",
+    "impact": "",
+    "person": "",
+    "caption": "Food delivery platforms across India saw high ordering numbers on New Year's Eve. Apps like Swiggy and Eternal logged over 11 million orders during the celebrations.\n\nPeople ordered 1,716 biryanis every minute across the country. Customers also bought 1.8 lakh cakes as they welcomed the new year. The spike set new record volumes for delivery services.",
+    "button": "send",
+    "hashtags": [
+     "#NewYear",
+     "#Swiggy",
+     "#FoodDelivery",
+     "#Biryani",
+     "#India"
+    ],
+    "photo_search": [
+     "biryani plate india",
+     "food delivery driver",
+     "delivery app phone"
+    ],
+    "category": "india",
+    "character": "phone",
+    "mood": "excited",
+    "effect": "up",
+    "count": 1,
+    "line": "Seriyana biryani pasasi!",
+    "risk": "low",
+    "sources": [
+     "NDTV",
+     "Maalaimalar"
+    ],
+    "look": {
+     "character": "phone",
+     "mood": "excited",
+     "effect": "none",
+     "count": 1,
+     "bg": "pink"
+    },
+    "photo": {
+     "id": "c:File:Food delivery driver in car.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Food_delivery_driver_in_car.jpg",
+     "lic": "CC BY 2.0",
+     "title": "Food delivery driver in car",
+     "short": "Meanwell Packaging / CC BY 2.0"
+    },
+    "credit": "Meanwell Packaging, CC BY 2.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Food_delivery_driver_in_car.jpg/1280px-Food_delivery_driver_in_car.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.45,
+     0.45
+    ],
+    "deco": "sticker:1f386"
+   },
+   "caption": "Food delivery platforms across India saw high ordering numbers on New Year's Eve. Apps like Swiggy and Eternal logged over 11 million orders during the celebrations.\n\nPeople ordered 1,716 biryanis every minute across the country. Customers also bought 1.8 lakh cakes as they welcomed the new year. The spike set new record volumes for delivery services.\n\n#NewYear #Swiggy #FoodDelivery #Biryani #India\n\nSources: NDTV, Maalaimalar\nFile photo: Meanwell Packaging, CC BY 2.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.ndtv.com/offbeat/1-716-biryanis-per-minute-1-8-lakh-cakes-and-11-million-orders-how-india-celebrated-new-years-eve-12538356#publisher=newsstand",
+    "https://www.maalaimalar.com/news/national/india-celebrated-new-year-eve-1716-biryanis-per-minute-1-point-8-lakh-cakes-and-11-million-orders"
+   ],
+   "image": "posts/2027-01-01/9d8782c3de.jpg",
+   "why": [],
+   "msg": 194,
+   "album": []
   }
  ],
  "posted": [
@@ -9385,7 +9501,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 170
+  "2027-01-01": 175
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -29071,6 +29187,11 @@
   },
   "https://www.dtnext.in/news/sports/real-madrid-reaches-an-agreement-with-manchester-united-to-sign-16-year-old-striker-jj-gabriel": {
    "t": 1798795898.9406111,
+   "n": 1,
+   "items": []
+  },
+  "https://www.sciencedaily.com/releases/2026/12/261214215238.htm": {
+   "t": 1798803680.2770007,
    "n": 1,
    "items": []
   }
