@@ -3660,6 +3660,75 @@
     "stock"
    ],
    "t": 1798794244.3800435
+  },
+  {
+   "tk": [
+    "1",
+    "alert",
+    "bank",
+    "book",
+    "chequ",
+    "cheque",
+    "january",
+    "old",
+    "stop",
+    "work",
+    "your"
+   ],
+   "t": 1798795396.554736,
+   "o": 4
+  },
+  {
+   "tk": [
+    "1",
+    "bank",
+    "borrower",
+    "chang",
+    "customer",
+    "jan",
+    "key",
+    "rbi",
+    "rule"
+   ],
+   "t": 1798795396.554736,
+   "o": 4
+  },
+  {
+   "tk": [
+    "2027",
+    "affect",
+    "bank",
+    "card",
+    "chang",
+    "charg",
+    "credit",
+    "financial",
+    "income",
+    "law",
+    "more",
+    "rule",
+    "tax",
+    "you"
+   ],
+   "t": 1798795396.554736,
+   "o": 4
+  },
+  {
+   "tk": [
+    "1",
+    "999",
+    "cheaper",
+    "deal",
+    "january",
+    "kick",
+    "last",
+    "online",
+    "rule",
+    "shopp",
+    "week"
+   ],
+   "t": 1798795396.554736,
+   "o": 4
   }
  ],
  "drafts": [
@@ -8555,7 +8624,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 124
+  "2027-01-01": 125
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -28190,6 +28259,45 @@
    "t": 1798794116.891534,
    "n": 1,
    "items": []
+  },
+  "https://www.dtnext.in/news/business/new-rbi-rules-from-jan-1-key-changes-for-bank-customers-and-borrowers": {
+   "t": 1798795287.06679,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "Moneycontrol",
+     "base": 0,
+     "title": "2027 financial changes : New income tax law , banking rules , credit card charges and more that will affect you",
+     "en": "2027 financial changes : New income tax law , banking rules , credit card charges and more that will affect you",
+     "link": "https://www.moneycontrol.com/explainers/personal-finanace/2027-financial-changes-new-income-tax-law-banking-rules-credit-card-charges-and-more-that-will-affect-you-article-14114443.html",
+     "ts": 1798772400,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "Mint",
+     "base": 0,
+     "title": "Bank of India cheque book alert : Check if your old cheques will stop working from January 1",
+     "en": "Bank of India cheque book alert : Check if your old cheques will stop working from January 1",
+     "link": "https://www.livemint.com/money/bank-of-india-cheque-book-alert-check-if-your-old-cheques-will-stop-working-from-january-1-11798729415774.html",
+     "ts": 1798733700,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "Business Today",
+     "base": 0,
+     "title": "Was that Rs 999 online deal cheaper last week ? New shopping rules kick in on January 1",
+     "en": "Was that Rs 999 online deal cheaper last week ? New shopping rules kick in on January 1",
+     "link": "https://www.businesstoday.in/india/story/was-that-rs-999-online-deal-cheaper-last-week-new-shopping-rules-kick-in-on-january-1-576492-2026-12-30",
+     "ts": 1798680600,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
   }
  },
  "ig_said": "ennavishayam",
