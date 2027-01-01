@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742475,
+ "offset": 636742480,
  "seen": [
   {
    "tk": [
@@ -5846,7 +5846,7 @@
    "id": "66651bca08",
    "v": 4,
    "t": 1798752174.5098248,
-   "status": "waiting",
+   "status": "publishing",
    "story": {
     "agree": [
      "Deccan Herald",
@@ -5921,7 +5921,8 @@
     "AI marked it risky"
    ],
    "msg": 123,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "53ae772589",
@@ -6390,6 +6391,10 @@
    "travel": [
     0,
     1
+   ],
+   "safety": [
+    1,
+    0
    ]
   },
   "v2": 1,
