@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742505,
+ "offset": 636742506,
  "seen": [
   {
    "tk": [
@@ -4827,6 +4827,42 @@
     "village"
    ],
    "t": 1798810425.102388
+  },
+  {
+   "tk": [
+    "gnanavel",
+    "movie",
+    "suriya",
+    "title",
+    "tomorrow",
+    "unveil"
+   ],
+   "t": 1798811552.5939572
+  },
+  {
+   "tk": [
+    "48th",
+    "alliance",
+    "film",
+    "gnanavel",
+    "suriya",
+    "title"
+   ],
+   "t": 1798811552.5939572
+  },
+  {
+   "tk": [
+    "10",
+    "account",
+    "credit",
+    "employe",
+    "empty",
+    "find",
+    "maharashtra",
+    "minut",
+    "salary"
+   ],
+   "t": 1798811595.1946156
   }
  ],
  "drafts": [
@@ -9248,7 +9284,7 @@
    "id": "fea9bd92c3",
    "v": 4,
    "t": 1798809626.5315433,
-   "status": "waiting",
+   "status": "skipped",
    "story": {
     "agree": [
      "Free Press Journal",
@@ -9325,6 +9361,87 @@
     "sensitive words: alleged, allegedly, arrested, attack, bomb"
    ],
    "msg": 219,
+   "album": []
+  },
+  {
+   "id": "7c8e1175ca",
+   "v": 4,
+   "t": 1798811595.1947215,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Maalaimalar"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Maharashtra government employees find bank accounts empty after salary credit",
+    "highlight": [
+     "Maharashtra government employees",
+     "bank accounts empty"
+    ],
+    "figure": "10",
+    "figure_label": "minutes after credit",
+    "impact": "",
+    "person": "",
+    "caption": "Government employees in Maharashtra were shocked to see their bank accounts empty minutes after their salaries were credited. Workers from the Home and Food and Civil Supplies departments reported that their money vanished within 10 to 15 minutes of the deposit arriving at 9 am.\n\nExisting savings in these accounts also disappeared. The issue is linked to the Bank of Maharashtra.",
+    "button": "caption",
+    "hashtags": [
+     "#Maharashtra",
+     "#BankOfMaharashtra",
+     "#Salary",
+     "#IndiaNews",
+     "#Banking"
+    ],
+    "photo_search": [
+     "Bank of Maharashtra branch",
+     "Indian bank counter",
+     "ATM machine India"
+    ],
+    "category": "money",
+    "character": "bank_hack",
+    "mood": "shocked",
+    "effect": "down",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "NDTV",
+     "Maalaimalar"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Bank of Maharashtra Pune Main branch with the ongoing metro pillar construction.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bank_of_Maharashtra_Pune_Main_branch_with_the_ongoing_metro_pillar_construction.jpg",
+     "lic": "CC BY 4.0",
+     "title": "Bank of Maharashtra Pune Main branch with the ongoing metro pillar construction",
+     "short": "DesiBoy101 / CC BY 4.0"
+    },
+    "credit": "DesiBoy101, CC BY 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Bank_of_Maharashtra_Pune_Main_branch_with_the_ongoing_metro_pillar_construction.jpg/1280px-Bank_of_Maharashtra_Pune_Main_branch_with_the_ongoing_metro_pillar_construction.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": ""
+   },
+   "caption": "Government employees in Maharashtra were shocked to see their bank accounts empty minutes after their salaries were credited. Workers from the Home and Food and Civil Supplies departments reported that their money vanished within 10 to 15 minutes of the deposit arriving at 9 am.\n\nExisting savings in these accounts also disappeared. The issue is linked to the Bank of Maharashtra.\n\n#Maharashtra #BankOfMaharashtra #Salary #IndiaNews #Banking\n\nSources: NDTV, Maalaimalar\nFile photo: DesiBoy101, CC BY 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.ndtv.com/india-news/salary-in-money-gone-panic-at-maharashtra-secretariat-over-zero-balances-12538558#publisher=newsstand",
+    "https://www.ndtv.com/india-news/salary-in-money-gone-panic-at-maharashtra-secretariat-over-zero-balances-12538558#publisher=newsstand",
+    "https://www.maalaimalar.com/news/national/10-minutes-after-salary-credit-maharashtra-employees-find-accounts-empty"
+   ],
+   "image": "posts/2027-01-01/7c8e1175ca.jpg",
+   "why": [
+    "AI marked it risky"
+   ],
+   "msg": 223,
    "album": []
   }
  ],
@@ -10513,7 +10630,7 @@
   }
  ],
  "ai": {
-  "2027-01-01": 216
+  "2027-01-01": 226
  },
  "digest": "",
  "warned": "2026-12-31",
@@ -10554,7 +10671,7 @@
    ],
    "money": [
     5,
-    0
+    1
    ],
    "science": [
     2,
