@@ -11747,7 +11747,7 @@
    "id": "32cfe3b83f",
    "v": 4,
    "t": 1798874647.9166288,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "The Siasat Daily",
@@ -11825,7 +11825,8 @@
    ],
    "msg": 327,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/Dhr9Fw9FwBG/"
   },
   {
    "id": "5972c3c385",
@@ -13667,6 +13668,77 @@
     "deco": ""
    },
    "media": "18123500177048073"
+  },
+  {
+   "id": "32cfe3b83f",
+   "t": 1798878725.1419585,
+   "day": "2027-01-02",
+   "story": {
+    "agree": [
+     "The Siasat Daily",
+     "The Hans India"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Seven devotees from Telangana burnt alive in highway crash",
+    "highlight": [
+     "Seven devotees",
+     "Telangana",
+     "highway crash"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Seven pilgrims from Telangana died when their car caught fire after a truck crash on the Bengaluru-Hyderabad highway in Andhra Pradesh on January 1.\n\nThe container truck lost control near Somandepalli after a tyre burst, crossed the median, and hit vehicles moving in the opposite direction. The collision triggered explosions in the fuel tanks of the cars, leading to a massive fire.\n\nThe victims were returning home after visiting Sabrimala. Police shifted the remains to a hospital in Penukonda.",
+    "button": "caption",
+    "hashtags": [
+     "#Telangana",
+     "#AndhraPradesh",
+     "#Sabrimala",
+     "#RoadSafety",
+     "#IndiaNews"
+    ],
+    "photo_search": [
+     "National Highway India",
+     "highway road India",
+     "container truck India"
+    ],
+    "category": "safety",
+    "world": false,
+    "character": "car",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "The Siasat Daily",
+     "The Hans India"
+    ],
+    "look": {
+     "character": null,
+     "object": "cone",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Jammu Srinagar Highway.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Jammu_Srinagar_Highway.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Jammu Srinagar Highway",
+     "short": "Akaravadra / CC BY-SA 4.0"
+    },
+    "credit": "Akaravadra, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Jammu_Srinagar_Highway.jpg/1280px-Jammu_Srinagar_Highway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.58,
+     0.44
+    ],
+    "deco": ""
+   },
+   "media": "18442969861149159"
   }
  ],
  "ai": {
