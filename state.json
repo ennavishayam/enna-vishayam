@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742554,
+ "offset": 636742555,
  "seen": [
   {
    "tk": [
@@ -12461,8 +12461,8 @@
   {
    "id": "296861131e",
    "v": 4,
-   "t": 1798886160.8404965,
-   "status": "needphoto",
+   "t": 1798888970.2662556,
+   "status": "waiting",
    "story": {
     "agree": [
      "NDTV",
@@ -12472,7 +12472,7 @@
     ],
     "conflict": "",
     "worth_posting": true,
-    "headline": "US embassies in Iraq and Saudi Arabia are on fire after attacks",
+    "headline": "US embassies in Iraq and Saudi Arabia on fire after attacks",
     "highlight": [
      "US embassies",
      "Iraq and Saudi Arabia"
@@ -12481,7 +12481,7 @@
     "figure_label": "",
     "impact": "",
     "person": "",
-    "caption": "US diplomatic missions in Iraq and Saudi Arabia caught fire following drone strikes. The strikes are reported as a retaliatory move by Iran, with tensions rising across the Gulf region.\n\nAir raid sirens were heard across the region through the night as the conflict escalated. One person was killed in Dubai after being hit by debris from an intercepted projectile.",
+    "caption": "US diplomatic missions in Iraq and Saudi Arabia caught fire following drone strikes. The strikes are reported as a retaliatory move by Iran, with tensions rising across the Gulf region.",
     "button": "caption",
     "hashtags": [
      "#Iran",
@@ -12512,10 +12512,20 @@
     "look": {
      "character": null,
      "object": "newspaper",
-     "tone": "serious"
-    }
+     "tone": "serious",
+     "photo": true
+    },
+    "credit": "",
+    "src": {
+     "tg": "AgACAgUAAxkBAAIBZGs43cs5rYJyoece1Ns9iY31DJuzAAI4EmsbaSrAVRIWuihDHkv1AQADAgADeAADPQQ"
+    },
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "deco": ""
    },
-   "caption": "US diplomatic missions in Iraq and Saudi Arabia caught fire following drone strikes. The strikes are reported as a retaliatory move by Iran, with tensions rising across the Gulf region.\n\nAir raid sirens were heard across the region through the night as the conflict escalated. One person was killed in Dubai after being hit by debris from an intercepted projectile.\n\n#Iran #USA #MiddleEast #InternationalNews #WorldNews\n\nSources: NDTV, Daily Thanthi, Maalaimalar, OneIndia Tamil",
+   "caption": "US diplomatic missions in Iraq and Saudi Arabia caught fire following drone strikes. The strikes are reported as a retaliatory move by Iran, with tensions rising across the Gulf region.\n\n#Iran #USA #MiddleEast #InternationalNews #WorldNews\n\nSources: NDTV, Daily Thanthi, Maalaimalar, OneIndia Tamil",
    "links": [
     "https://www.ndtv.com/world-news/us-embassies-in-iraqs-baghdad-saudi-arabias-riyadh-on-fire-after-iranian-drone-strikes-12541400#publisher=newsstand",
     "https://www.dailythanthi.com/news/world/drone-attacks-on-us-diplomatic-missions-in-saudi-arabia-and-iraq-iran-retaliates",
@@ -12524,9 +12534,13 @@
    ],
    "image": "posts/2027-01-02/296861131e.jpg",
    "why": [],
-   "want_slides": 1,
    "n": 3,
-   "ask": 355
+   "ask": 355,
+   "msg": 359,
+   "album": [],
+   "msgs": [
+    357
+   ]
   }
  ],
  "posted": [
@@ -14353,7 +14367,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 129
+  "2027-01-02": 133
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -32385,6 +32399,11 @@
   },
   "https://www.sciencedaily.com/releases/2026/12/261215010435.htm": {
    "t": 1798888278.0891757,
+   "n": 1,
+   "items": []
+  },
+  "https://www.sciencedaily.com/releases/2026/12/261222040400.htm": {
+   "t": 1798888879.6459332,
    "n": 1,
    "items": []
   }
