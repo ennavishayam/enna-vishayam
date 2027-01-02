@@ -7067,6 +7067,38 @@
     "tvk"
    ],
    "t": 1798896551.0769722
+  },
+  {
+   "tk": [
+    "bharat",
+    "hidden",
+    "idli",
+    "plastic",
+    "shock",
+    "train",
+    "vande"
+   ],
+   "t": 1798897410.9641151,
+   "o": 2
+  },
+  {
+   "tk": [
+    "action",
+    "bharat",
+    "complaint",
+    "expres",
+    "found",
+    "idli",
+    "inside",
+    "irctc",
+    "passenger",
+    "plastic",
+    "serv",
+    "take",
+    "vande"
+   ],
+   "t": 1798897410.9641151,
+   "o": 2
   }
  ],
  "drafts": [
@@ -14997,7 +15029,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 164
+  "2027-01-02": 165
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
