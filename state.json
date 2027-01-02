@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742540,
+ "offset": 636742541,
  "seen": [
   {
    "tk": [
@@ -11282,7 +11282,7 @@
    "id": "d4ee3f9df1",
    "v": 4,
    "t": 1798872253.253978,
-   "status": "waiting",
+   "status": "publishing",
    "story": {
     "agree": [
      "Daily Thanthi",
@@ -11357,7 +11357,8 @@
    "image": "posts/2027-01-02/d4ee3f9df1.jpg",
    "why": [],
    "msg": 314,
-   "album": []
+   "album": [],
+   "sure": true
   }
  ],
  "posted": [
@@ -12793,7 +12794,7 @@
     1
    ],
    "tamilnadu": [
-    0,
+    1,
     2
    ],
    "travel": [
@@ -29456,9 +29457,6 @@
   "n": 0,
   "ok": 1798872086.0709229,
   "asked": {
-   "https://www.freepressjournal.in/sports/former-new-zealand-captain-kane-williamson-knighted-in-2027-new-year-honours-for-services-to-cricket-after-illustrious-international-career https://www.ndtv.com/education/iit-kharagpur-leads-international-ai-rankings-2026-iit-ropar-bags-fourth-spot-12533403#publisher=newsstand": 1798699885.3434968,
-   "https://www.freepressjournal.in/business/india-battles-269-lakh-spam-complaints-in-seven-months-telecom-operators-disconnect-67561-resources https://www.dailythanthi.com/news/tamilnadu/dmk-files-breach-of-privilege-complaint-against-adhav-arjuna-and-nirmal-kumar": 1798699885.3434968,
-   "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html https://www.gadgets360.com/mobiles/news/ios-27-code-10-unreleased-iphone-home-screen-features-new-editing-tools-leak-12529279": 1798699885.3434968,
    "https://www.goodnewsnetwork.org/record-low-deforestation-in-2026-seen-in-not-just-the-amazon-but-another-critical-ecosystem/ https://telanganatoday.com/siddipet-groundwater-level-drops-4-28-metres-in-a-year-raises-concern-over-yasangi-crops": 1798700549.4442708,
    "https://www.ndtv.com/education/jee-main-2027-city-slip-live-updates-engineering-exam-centre-district-to-be-announced-today-check-next-steps-12528519#publisher=newsstand https://telanganatoday.com/harish-rao-seeks-removal-of-negative-marking-in-telangana-police-constable-exam": 1798700549.4442708,
    "https://thebetterindia.com/senior-citizens/pbalasubramanian-menon-100-year-old-lawyer-guinness-record-12965106 https://www.goodnewsnetwork.org/first-reintroduction-of-caracal-cat-in-saudi-arabia-at-royal-reserve/": 1798701085.1195343,
@@ -31496,11 +31494,20 @@
    "https://www.deccanherald.com/world/asia/nepal-records-highest-ever-foreign-tourist-arrivals-in-2026-indians-top-list-4275100 https://www.dtnext.in/news/business/sebi-scraps-additional-disclosure-framework-for-fpis-grants-compliance-relief-to-foreign-investors": 1798872088.3570464,
    "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://www.onmanorama.com/kerala/top-news/2027/01/02/thiruvananthapuram-homemaker-donates-land-for-health-sub-centre.html": 1798872088.3570464,
    "https://www.goodnewsnetwork.org/these-little-balls-of-fur-and-fury-are-breeding-in-england-for-the-first-time-in-a-century/ https://www.ndtv.com/world-news/video-moment-israel-us-struck-iranian-targets-under-operation-epic-fury-2-12540815#publisher=newsstand": 1798872088.3570464,
-   "https://phys.org/news/2026-12-early-farmers-spain-stone-blades.html https://www.onmanorama.com/kerala/top-news/2027/01/02/congress-aicc-seeks-dates-coordination-panel-first-meet-vd-satheesan-holds-out.html": 1798872088.3570464
+   "https://phys.org/news/2026-12-early-farmers-spain-stone-blades.html https://www.onmanorama.com/kerala/top-news/2027/01/02/congress-aicc-seeks-dates-coordination-panel-first-meet-vd-satheesan-holds-out.html": 1798872088.3570464,
+   "https://www.maalaimalar.com/news/national/delhi-startup-charges-rs-4500-to-hire-fake-relatives-for-weddings https://www.ndtv.com/india-news/gujarat-cops-bust-fake-note-racket-2-arrested-after-8-hour-raid-in-sabarkantha-12541041#publisher=newsstand": 1798872935.3811383,
+   "https://www.ndtv.com/india-news/one-tech-glitch-could-hit-multiple-banks-is-indias-banking-system-prepared-12540777#publisher=newsstand https://www.thehansindia.com/andhra-pradesh/adapt-to-tech-changes-embrace-ai-dgp-to-cops-1158552": 1798872935.3811383,
+   "https://www.freepressjournal.in/business/crude-oil-prices-surge-nearly-8-in-weekend-trading-after-us-israel-airstrikes-on-iran https://www.thehansindia.com/news/international/trump-announces-new-military-strikes-on-iran-warns-tehran-against-attacks-on-regional-energy-infrastructure-1158616": 1798872935.3811383,
+   "https://www.freepressjournal.in/business/crude-oil-prices-surge-nearly-8-in-weekend-trading-after-us-israel-airstrikes-on-iran https://www.thehansindia.com/news/international/us-democrats-plan-early-votes-to-end-iran-war-1158621": 1798872935.3811383,
+   "https://www.dtnext.in/news/national/india-favours-platform-led-child-safety-over-blanket-social-media-ban-proposes-algorithm-transparency-tighter-safeguards https://www.thehansindia.com/odisha/odisha-aims-to-end-child-marriage-by-2030-1158573": 1798872935.3811383,
+   "https://www.dtnext.in/news/national/india-favours-platform-led-child-safety-over-blanket-social-media-ban-proposes-algorithm-transparency-tighter-safeguards https://www.thehansindia.com/odisha/on-new-year-cm-unveils-27-for-27-action-plan-to-realise-samruddha-odisha-2036-vision-1158584": 1798872935.3811383,
+   "https://www.deccanherald.com/world/asia/nepal-records-highest-ever-foreign-tourist-arrivals-in-2026-indians-top-list-4275100 https://www.thehansindia.com/news/national/mp-high-court-to-induct-12-judges-in-a-day-highest-number-in-its-history-1158631": 1798872935.3811383,
+   "https://phys.org/news/2026-12-early-farmers-spain-stone-blades.html https://www.thehansindia.com/news/cities/new-delhi/delhi-youth-stabbed-with-knives-blades-while-resisting-robbery-in-welcome-area-on-new-years-night-1158671": 1798872935.3811383,
+   "https://www.goodnewsnetwork.org/teaching-himself-passionate-teen-leads-effort-to-repair-towns-136-year-old-church-organ/ https://telanganatoday.com/emma-raducanu-returns-after-seven-months-with-win-as-great-britain-beat-france-3-0-at-united-cup": 1798872935.3811383
   }
  },
  "desk_ai": {
-  "2027-01-02": 87
+  "2027-01-02": 88
  },
  "found": {
   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html": {
