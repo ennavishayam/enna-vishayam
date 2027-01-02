@@ -13744,6 +13744,10 @@
   "https://www.maalaimalar.com/video/gpay-maalaimalar": [
    "Theni minor girl case: Mother and TVK functionary caught via GPay",
    1798874557.1573303
+  ],
+  "https://www.maalaimalar.com/spirituality/manakkancharar-gurupooja-today": [
+   "Manakkacharar offered his daughter's hair to a devotee of Shiva",
+   1798878079.9162376
   ]
  },
  "checks": [
@@ -13835,7 +13839,7 @@
   "2027-01-02": 3
  },
  "tr_ai": {
-  "2027-01-02": 1
+  "2027-01-02": 2
  },
  "desk": {
   "t": 1798877165.6314678,
@@ -32243,11 +32247,14 @@
    "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://www.thehansindia.com/cinema/tollywood/anirudh-comes-on-board-for-mega-project-rc17-1158604": 1798877868.2944963,
    "https://www.sciencedaily.com/releases/2026/12/261222040400.htm https://www.freepressjournal.in/mumbai/thane-disaster-management-cell-rescues-157-people-handles-3993-emergency-calls-and-850-fire-incidents-in-2026": 1798877868.2944963,
    "https://www.sciencedaily.com/releases/2026/12/261215010435.htm https://www.thehansindia.com/news/cities/new-delhi/firing-at-residence-in-delhis-tajpur-kalan-three-empty-cartridges-recovered-no-one-injured-1158701": 1798877868.2944963,
-   "https://phys.org/news/2026-12-early-farmers-spain-stone-blades.html https://www.freepressjournal.in/mumbai/sharad-pawar-health-update-ncp-sp-chief-doing-well-at-breach-candy-hospital-may-be-discharged-early-next-week": 1798877868.2944963
+   "https://phys.org/news/2026-12-early-farmers-spain-stone-blades.html https://www.freepressjournal.in/mumbai/sharad-pawar-health-update-ncp-sp-chief-doing-well-at-breach-candy-hospital-may-be-discharged-early-next-week": 1798877868.2944963,
+   "https://www.freepressjournal.in/indore/scary-pair-of-6-foot-long-cobras-found-hiding-beneath-bedroom-floor-tiles-rescue-video-goes-viral https://www.vikatan.com/government-and-politics/vellore-lovers-video-extortion-case-vck-district-secretary-who-went-into-hiding-expelled-from-the-party": 1798878081.6145651,
+   "https://www.ndtv.com/india-news/delhi-mumbai-expressway-package-26-opens-for-trial-run-in-dahod-toll-free-travel-for-10-days-12541105#publisher=newsstand https://www.maalaimalar.com/news/national/hyderabad-free-tea-snacks-new-year": 1798878081.6145651,
+   "https://www.dtnext.in/news/business/sebi-scraps-additional-disclosure-framework-for-fpis-grants-compliance-relief-to-foreign-investors https://www.maalaimalar.com/news/tamilnadu/mekdatu-dam-issue-anbumani-urges-immediate-filing-of-a-case-in-the-supreme-court": 1798878081.6145651
   }
  },
  "desk_ai": {
-  "2027-01-02": 97
+  "2027-01-02": 98
  },
  "found": {
   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html": {
@@ -33196,6 +33203,16 @@
      "confirm": true
     }
    ]
+  },
+  "https://www.dailythanthi.com/news/world/last-seen-in-1963-eskimo-curlew-declared-extinct-after-six-decades-of-searches": {
+   "t": 1798878082.2618942,
+   "n": 1,
+   "items": []
+  },
+  "https://www.dailythanthi.com/news/sirappukatturaigal/no-matter-your-age-you-will-no-longer-be-able-to-buy-cigarettesbritain-introduces-a-new-law": {
+   "t": 1798878082.2618942,
+   "n": 1,
+   "items": []
   }
  },
  "ig_said": "ennavishayam",
