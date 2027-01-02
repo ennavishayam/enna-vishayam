@@ -41,6 +41,7 @@ The corporation says the money goes into fixing the footpaths. Bikes stay at Rs 
 - button: what the reader should do, one of: caption (the normal choice, and always for death, crime, disaster, religion, courts or politics), save (ONLY practical information people will look up again: new rules, dates, routes, steps, prices), send (ONLY if it is fun, or useful for one kind of person), think (ONLY if ordinary people would really disagree about it in a harmless way).
 - hashtags: exactly 5, the most Instagram allows. Ones people really search for: 2 or 3 about this exact story (name, team, film, scheme, place), 1 for the topic and 1 for the place: #TamilNadu, #Chennai or #TamilNews ONLY if the story is about Tamil Nadu, otherwise the state, #India or #IndiaNews. No empty ones like #viral, #trending or #explorepage.
 - category: one of {cats}
+- world: true if it happened outside India and is not about Indians or India, else false.
 - photo_search: 3 searches, in English, to find a REAL free photo in Wikimedia Commons for this post. 2 or 3 plain words each, because every word must match. First the exact place, object, animal, vehicle or sight in the news ("Parliament House Delhi", "Chennai bus", "Marina Beach"), then a slightly wider one, then the general thing ("fishing boats Tamil Nadu", "gold jewellery", "Indian Railways train"). For a problem, search for the problem itself, not the place ("cracked dry lake bed", "dry paddy field India", not "Thanjavur"). Never a whole state, district or city alone. Never a person's name, never an abstract idea like "economy" or "assistance".
 - In the evening reel the thing in the news comes alive as a funny character and says one line.
 - character: the thing, one of {chars}. Pick the thing the story is about. Use newspaper only if nothing fits. gold_slide = gold price fell; bank_hack = cyber trouble at banks; moon_secret = a Moon discovery.
@@ -51,7 +52,7 @@ The corporation says the money goes into fixing the footpaths. Bikes stay at Rs 
 - series: true only if the sources together give at least 4 separate, interesting facts beyond the headline, so that a swipe post with several pictures tells it much better than one picture (how something works, a story with steps, a plan with many parts, a list of dates or rules). Most news is one picture: false.
 - risk: "high" if it involves crime, death, injury, politics, religion, caste, courts, health claims, war, or an accusation against anyone. Otherwise "low".
 - worth_posting: true only if a 20-year-old in Tamil Nadu would stop scrolling or send it to a friend: a moving human story, a clever simple idea, a kind or brave act, surprising, useful, funny, beautiful, a first or a record, money or rules that touch daily life, Chennai and Tamil Nadu life, films, cricket, space, animals, nature, food, travel, tech, serious public safety. false for adverts, opinion, gossip, stale or unclear news, and for routine official news: a leader visits, inaugurates, reviews, meets, greets or pays tribute; a session begins or ends; statements, condemnations, letters, appointments, transfers, committees; routine match scores and share-market moves.
-Reply with one JSON object with exactly these keys: agree, conflict, worth_posting, headline, highlight, figure, figure_label, impact, person, caption, button, hashtags, photo_search, category, character, mood, effect, count, line, series, risk.
+Reply with one JSON object with exactly these keys: agree, conflict, worth_posting, headline, highlight, figure, figure_label, impact, person, caption, button, hashtags, photo_search, category, world, character, mood, effect, count, line, series, risk.
 {fix}
 <source>
 {src}
@@ -270,7 +271,7 @@ def finish(p, src, sources):
     if p["figure"] and numbers(p["figure"])&numbers(re.sub(r"[a-z]+",lambda m:DIGIT.get(m[0],m[0]),p["headline"].lower())): p["figure"]=p["figure_label"]=""          # the same number twice looks careless
     p["line"]=p["line"].strip() if line_ok(p.get("line")) else ""
     who=clean(str(p.get("person") or "")); p["person"]=who if 2<len(who)<=40 and not re.search(r"\d",who) and set(words(who))<=set(words(src)) and set(words(who))&set(words(p["headline"])) else ""
-    p["sources"]=sources; return p
+    p["world"]=p.get("world") is True; p["sources"]=sources; return p
 
 def write(cluster, count=lambda:None, notes=(), asked=False):
     """asked: the owner wants this story himself. Then the AI does not judge if it is worth posting, and tries longer."""

@@ -21,6 +21,7 @@ PALETTE={
 }
 SERIOUS=("#1c2430","#2a3544","#121821","#f3f5f8","#e3b877","rgba(0,0,0,.34)")      # calm slate for serious news
 LABEL={"money":"Money","tech":"Tech","safety":"Stay safe","sports":"Sports","science":"Science","tamilnadu":"Tamil Nadu","travel":"Travel","cinema":"Cinema","weather":"Weather","india":"India","jobs":"Study & jobs","health":"Health"}
+def label(s,cat): return "World" if cat=="india" and s.get("world") else LABEL[cat]
 
 @functools.lru_cache
 def _fonts():
@@ -56,7 +57,7 @@ body{{width:1080px;height:1350px;background:linear-gradient({c0},{c1} 62%,{c2});
 .h{{left:64px;right:60px;top:126px;height:{hh}px}}h1{{line-height:1;font-weight:800;letter-spacing:-.035em;text-wrap:balance}}h1 b{{color:{num};font-weight:800}}
 .g{{left:54px;top:338px;height:270px;line-height:270px;font-weight:900;letter-spacing:-.045em;color:{num};white-space:nowrap}}.c{{left:64px;top:606px;font-size:42px;letter-spacing:-.015em;font-weight:700;line-height:1.1}}
 img{{left:0;top:{dy}px;width:1080px;height:1350px}}.f{{right:64px;bottom:44px;font-size:25px;font-weight:500;opacity:.8}}.p{{left:0;right:0;bottom:0;height:226px;background:{panel};padding:30px 64px}}.p i{{font:700 34px/1.2 T;color:{num};display:block;margin-bottom:9px}}.p p{{font-size:36px;font-weight:600;line-height:1.2;height:88px;overflow:hidden}}.p div{{font-size:25px;font-weight:500;margin-top:10px;opacity:.8;text-align:right}}</style>
-{back}<div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],[] if fig else s.get('highlight'))}</h1></div>
+{back}<div class=t><b>என்ன விஷயம்</b><span>{label(s,cat)}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],[] if fig else s.get('highlight'))}</h1></div>
 {f'<div class=g id=g>{fig}</div><div class=c>{cap}</div>' if fig else ''}{pic}{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p><div>{handle}</div></div>" if why else f"<div class=f>{handle}</div>"}
 <script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p'),g=e('g');let z={96 if fig else 132 if art else 150};h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>52)h.style.fontSize=(z-=2)+'px';
 if(g){{let y=270;g.style.fontSize=y+'px';while(g.offsetWidth>930&&y>120)g.style.fontSize=(y-=4)+'px'}}
@@ -104,7 +105,7 @@ body{{width:1080px;height:1350px;background:{c2};color:#fff;font-family:S,T;posi
 .disc{{left:50%;width:900px;height:900px;margin-left:-450px;border-radius:50%;background:radial-gradient({num}59,{num}1f 55%,transparent 70%)}}
 .cb{{left:50px;right:50px;top:480px;bottom:{low+(0 if low_edge else 104)}px;display:flex;align-items:{'flex-end' if low_edge else 'center'};justify-content:center}}.cb img{{max-width:100%;max-height:100%;filter:drop-shadow(0 26px 34px rgba(0,0,0,.5))}}
 .st{{{'right:52px' if right else 'left:52px'};width:158px;height:158px;transform:rotate({10 if right else -10}deg);filter:{' '.join(f'drop-shadow({x}px {y}px 0 #fff)' for x,y in((3,0),(-3,0),(0,3),(0,-3),(2,2),(-2,-2)))} drop-shadow(0 10px 14px rgba(0,0,0,.4))}}</style>
-<div class=bg></div><div class=tint></div>{'' if cut else '<div class=ph id=ph></div>'}{extra}{'' if cut else '<div class=sh></div>'}{pin}<div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
+<div class=bg></div><div class=tint></div>{'' if cut else '<div class=ph id=ph></div>'}{extra}{'' if cut else '<div class=sh></div>'}{pin}<div class=t><b>என்ன விஷயம்</b><span>{label(s,cat)}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
 {f"<div class=g id=g><b>{fig}</b><span>{q(s.get('figure_label'))}</span></div>" if fig else ""}{f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p></div>" if why else ""}<div class=f><span><b class=wh>{handle}</b></span>{button(s,kind)}</div>
 <script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p'),g=e('g');const im=new Image();im.src="{src}";await im.decode();let z=128;h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>60)h.style.fontSize=(z-=2)+'px';
 const y0=128+h.offsetHeight;if(e('ph'))e('ph').style.top=(y0-22)+'px';if(e('cb')){{e('cb').style.top=(y0+14)+'px';e('dc').style.top=(y0+(1350-{low}-y0)/2-450)+'px';await e('cb').firstChild.decode()}}if(e('st')){{e('st').style.top=(y0+({30 if cut else 62}))+'px';await e('st').decode()}}if(g){{const n=g.querySelector('b');let y=190;while(n.scrollWidth>940&&y>90)n.style.fontSize=(y-=4)+'px'}}
@@ -129,7 +130,7 @@ body{{width:1080px;height:1350px;background:linear-gradient({c0},{c1} 62%,{c2});
 .s{{left:0;right:0;bottom:{low}px;height:190px;background:linear-gradient(transparent,{c2})}}.c{{left:-505px;top:{130 if why else 340}px;width:1080px;height:1350px;transform:scale(.68);transform-origin:50% 60%}}
 .p{{left:0;right:0;bottom:0;height:262px;background:{foot};padding:22px 64px}}.p i{{font:700 34px/1.2 T;color:{num};display:block;margin-bottom:9px}}.p p{{font-size:36px;font-weight:600;line-height:1.2;height:88px;overflow:hidden}}
 .f{{left:64px;right:64px;bottom:{20 if why else 44}px;display:flex;justify-content:space-between;align-items:flex-end;font-size:21px;font-weight:500}}{BT%(num,c2)}</style>
-{scene(kind,pal,s["headline"])}<div class=ph></div><div class=s></div>{f'<img class=c src="data:image/webp;base64,{b64(art)}">' if gone and art and tall else ''}<div class=t><b>என்ன விஷயம்</b><span>{LABEL[cat]}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
+{scene(kind,pal,s["headline"])}<div class=ph></div><div class=s></div>{f'<img class=c src="data:image/webp;base64,{b64(art)}">' if gone and art and tall else ''}<div class=t><b>என்ன விஷயம்</b><span>{label(s,cat)}</span></div><div class=h id=b><h1 id=h>{_headline(s['headline'],s.get('highlight'))}</h1></div>
 {f"<div class=p><i>நமக்கு என்ன?</i><p id=p>{q(why)}</p></div>" if why else ""}<div class=f><span><b class=wh>{handle}</b></span>{button(s,kind)}</div>
 <script>document.fonts.ready.then(async()=>{{const e=x=>document.getElementById(x),h=e('h'),b=e('b'),p=e('p');await Promise.all([...document.images].map(i=>i.decode()));let z=118;h.style.fontSize=z+'px';while((h.offsetHeight>b.clientHeight||h.scrollWidth>b.clientWidth)&&z>52)h.style.fontSize=(z-=2)+'px';
 let q=36;while(p&&p.scrollHeight>p.clientHeight+2&&q>28)p.style.fontSize=(q-=1)+'px';document.body.dataset.ok=(h.offsetHeight<=b.clientHeight&&h.scrollWidth<=b.clientWidth+2&&(!p||p.scrollHeight<=p.clientHeight+3))?'1':'0'}})</script>"""

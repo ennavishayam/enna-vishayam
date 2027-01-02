@@ -54,6 +54,11 @@ class Phone:
         if not got: return None
         r=s._c("sendMessage",chat_id=s.me,text=f"🖼 One post with {len(fs)} pictures\n{why}\n\n{d['caption']}"[:4000],reply_markup=json.dumps(kb),disable_web_page_preview="true")
         return dict(r,album=[m["message_id"] for m in got if isinstance(m,dict)]) if isinstance(r,dict) else r
+    def film(s,d,path,why):
+        """The evening video with its Post and Skip buttons."""
+        if not s.on: return None
+        with open(path,"rb") as f: r=s._c("sendVideo",files={"video":f},chat_id=s.me,caption=f"{why}\n\n{d['caption']}"[:1020],supports_streaming="true",reply_markup=json.dumps({"inline_keyboard":keys(dict(d,status="waiting"))}))
+        return r
     def mark(s,d):
         """Shows his choice on the buttons under the picture."""
         if s.on and isinstance(d.get("msg"),int): s._c("editMessageReplyMarkup",chat_id=s.me,message_id=d["msg"],reply_markup=json.dumps({"inline_keyboard":keys(d)}))

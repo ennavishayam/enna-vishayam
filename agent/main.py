@@ -61,7 +61,7 @@ def picture(s,ph,e):
     """He sent a photo: put it in the draft he replied to, or the newest one that asked for a photo."""
     from PIL import Image, ImageOps
     import io, tempfile
-    w=[d for d in s["drafts"] if d["status"] in("waiting","needphoto")]; late=[d for d in s["drafts"] if d["status"]=="expired" and time.time()-d["t"]<12*3600]
+    w=[d for d in s["drafts"] if d["status"] in("waiting","needphoto") and not d.get("video")]; late=[d for d in s["drafts"] if d["status"]=="expired" and time.time()-d["t"]<12*3600]
     d=next((d for d in w+late if e.get("to") and e["to"] in (d.get("msg"),d.get("ask"),*d.get("album",[]),*d.get("msgs",[]))),None) or (None if e.get("to") else next((d for d in reversed(w) if d.get("ask")),None))
     if not d: ph.say("Which story is this photo for? Please send it again as a reply to that draft. It must still be waiting for your OK."); return
     raw=ph.fetch(e["file"])
@@ -104,12 +104,12 @@ def when(s,d=None):
 def decide(s,ph,d,ok):
     """His answer to a draft. He can change it until the post is out, and always hears back."""
     st=d["status"]; h=d["story"]["headline"]; cat=d["story"]["category"]; taps=talk.prefs(s)["taps"]
-    if ok and st in("waiting","skipped") and time.time()-d["t"]>C.DRAFT_EXPIRES_HOURS*3600: st=d["status"]="expired"; ph.mark(d)
+    if ok and st in("waiting","skipped") and time.time()-d["t"]>d.get("hours",C.DRAFT_EXPIRES_HOURS)*3600: st=d["status"]="expired"; ph.mark(d)
     if st in("waiting","approved","skipped"):
         want="approved" if ok else "skipped"
         if st==want: ph.say(("👍 Already accepted: " if ok else "👍 Already skipped: ")+h); return
-        if st!="waiting" and taps.get(cat): i=0 if st=="approved" else 1; taps[cat][i]=max(0,taps[cat][i]-1)      # he changed his mind: forget the first answer
-        d["status"]=want; d.pop("sure",None); talk.tap(s,cat,ok); ph.mark(d)
+        if st!="waiting" and taps.get(cat) and not d.get("video"): i=0 if st=="approved" else 1; taps[cat][i]=max(0,taps[cat][i]-1)      # he changed his mind: forget the first answer
+        d["status"]=want; d.pop("sure",None); d.get("video") or talk.tap(s,cat,ok); ph.mark(d)
         if ok and not s["stopped"]: ph.say(f"✅ Accepted: {h}\nI'll post it {when(s,d)}.")
         elif ok: ph.say(f"✅ Accepted: {h}\nI'm stopped now. Send /start and I'll post it.")
         else: ph.say(f"❌ Skipped: {h}\nIt won't be posted."+(" I stopped it in time." if st=="approved" else ""))
@@ -120,7 +120,7 @@ def decide(s,ph,d,ok):
     else: ph.say(f"⌛ Too late for this one, the news is more than {C.DRAFT_EXPIRES_HOURS} hours old: {h}" if st=="expired" else f"This one is no longer waiting: {h}")
 
 def send(ph,d,why,again=False):
-    r=ph.draft(d,ROOT/d["image"],why)
+    r=ph.film(d,ROOT/d["video"],why) if d.get("video") else ph.draft(d,ROOT/d["image"],why)
     if not r: return False
     if isinstance(r,dict): d["msg"]=r.get("message_id"); d["album"]=r.get("album",[])
     who=d["story"].get("person")
@@ -226,6 +226,7 @@ def rework(s,ph,say,to=None):
     live=[d for d in s["drafts"] if d["status"] in("waiting","approved","skipped","expired","needphoto")]
     d=next((d for d in s["drafts"] if to and to in(d.get("msg"),d.get("ask"),*d.get("album",[]),*d.get("msgs",[]))),None) or (None if to else next((d for d in reversed(live) if d["status"]=="waiting"),None))
     if not d: ph.say("Which post should I change? Please write it as a reply to its picture."); return
+    if d.get("video"): ph.say("I can't change the video after it is made. You can tap Post or Skip, and the posts in it can be changed before they go out."); return
     if d not in live: ph.say("That one is already on Instagram, and Instagram does not let me change it any more."); return
     was=d["status"]; p=json.loads(json.dumps(d["story"])); count=counter(s,limit=C.AI_CALLS_PER_DAY+C.AI_CALLS_ASKED)
     try: new,do,msg=edit.change(p,say,d["links"],count,mine=edit.OWN.get(d["id"],""),pic=("AI-made" if p.get("ai_image") else "his own photo" if (p.get("src") or {}).get("tg") else "a real photo: "+str((p.get("photo") or {}).get("title","")))+", "+("shown without background" if p.get("deco")=="cut" else "with a sticker" if str(p.get("deco")).startswith("sticker") else "normal"))
@@ -326,17 +327,18 @@ def credited(p,info):
 
 def publish(s,d,ph,ig):
     if not ig.on:
+        if d.get("video"): return      # he has the video on his phone already; it goes out when Instagram is connected again
         d["status"]="handed"; im=[ROOT/i for i in d.get("images") or [d["image"]]]; ph.handover(im[0],d["caption"],*([im[1:]] if im[1:] else []))
         s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],manual=True)); return
     d["status"]="publishing"; save(s); sha=push("ready "+d["id"])
     if not sha: d["status"]="approved"; d.pop("sure",None); ph.say("Can't post from a PC run: pictures need the GitHub link."); return
     ai={"ai":True} if d["story"].get("ai_image") else {}
-    try: mid=ig.carousel([url(ROOT/i,sha) for i in d["images"]],d["caption"],series.alts(d["story"]),**ai) if d.get("images") else ig.photo(url(ROOT/d["image"],sha),d["caption"],d["story"]["headline"]+". "+d["story"]["impact"],**ai)
+    try: mid=ig.reel(url(ROOT/d["video"],sha,True),d["caption"]) if d.get("video") else ig.carousel([url(ROOT/i,sha) for i in d["images"]],d["caption"],series.alts(d["story"]),**ai) if d.get("images") else ig.photo(url(ROOT/d["image"],sha),d["caption"],d["story"]["headline"]+". "+d["story"]["impact"],**ai)
     except Unsure: d["status"]="unsure"; ph.say(f"⚠️ Not sure this went out, please check Instagram: {d['story']['headline']}"); mid=None
     except IGError as e: d["status"]="failed"; ph.say(f"❌ Instagram refused: {d['story']['headline']}\n{e}"); return
     else:
         d["status"]="posted"; d["link"]=ig.link(mid); ph.mark(d); ph.say(f"🎉 Posted on Instagram: {d['story']['headline']}"+("\n"+d["link"] if d["link"] else ""))
-    s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],media=mid)); save(s); push("posted "+d["id"])
+    s["posted"].append(dict(id=d["id"],t=time.time(),day=nowist().date().isoformat(),story=d["story"],media=mid,**({"video":1} if d.get("video") else {}))); save(s); push("posted "+d["id"])
 
 def facts(s,ph):
     """Remembers fact-checks for 7 days and warns about anything we already posted."""
@@ -528,22 +530,33 @@ def find(s,ph,ch,make=True):
         if d: made.append(d); talk.tidy(s,c)
     return made
 
+def film(s,ph,day,mp4,cover,cap):
+    """The evening video as a draft with Post and Skip, like every other post."""
+    name=f"Evening video of {dt.date.fromisoformat(day).strftime('%d %B').lstrip('0')}"
+    d=dict(id="vid"+day,v=4,t=time.time(),hours=24,status="new",story=dict(headline=name,caption=cap,impact="",category="india",hashtags=[],sources=[],look={},risk="low"),caption=cap,links=[],image=Path(cover).relative_to(ROOT).as_posix(),video=Path(mp4).relative_to(ROOT).as_posix(),why=[])
+    s["drafts"]=[x for x in s["drafts"] if x["id"]!=d["id"]]+[d]; d["status"]="waiting" if send(ph,d,"🎬 "+name+". Tap Post and I put it on Instagram as a reel.",again=True) else "unsent"; return d
 def evening(s,ph,ig):
-    day=nowist().date().isoformat()
+    day=nowist().date().isoformat(); last=s.get("digest") or ""; old=POSTS/last/"digest"
+    if last and ph.on and s["mode"]!="auto" and not s.get("films") and last>=(nowist().date()-dt.timedelta(days=1)).isoformat() and (old/"reel.mp4").exists():      # the video he got before there were buttons: send it once more with them
+        s["films"]=1; st=[p["story"] for p in s["posted"] if p["day"]==last and not p.get("video")][-5:]; film(s,ph,last,old/"reel.mp4",old/"c0.jpg",digest_cap(st))
+    s["films"]=1
     if nowist().hour<C.DIGEST_HOUR or nowist().hour>=(C.QUIET_HOURS or (24,))[0] or s["digest"]==day: return
-    done=today(s)[-5:]; st=[p["story"] for p in done]
+    done=[p for p in today(s) if not p.get("video")][-5:]; st=[p["story"] for p in done]
     if len(st)<3: return
     s["digest"]=day; save(s)
-    from .digest import build, full
+    from .digest import build
     out=POSTS/day/"digest"; imgs=[ROOT/f"posts/{day}/{p['id']}.jpg" for p in done]; slides,mp4=build(st,nowist().strftime("%d %B %Y"),out,imgs)
-    cap="Today's news in one minute.\n\n"+"\n".join("• "+full(x)["headline"] for x in st)+"\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: "+", ".join(dict.fromkeys(z for x in st for z in x.get("sources",[])))
+    cap=digest_cap(st)
     sha=push("digest "+day)
     if ig.on and sha and s["mode"]=="auto":              # without /auto the evening video comes to his phone first
         for name,go in (("carousel",lambda:ig.carousel([url(p,sha) for p in slides],cap)),("reel",lambda:ig.reel(url(mp4,sha,True),cap))):
             try: go(); ph.say(f"✅ Evening {name} posted")
             except IGError as e: ph.say(f"⚠️ Evening {name}: {e}. Check Instagram before posting it again.")
     elif ph.on:
-        with open(mp4,"rb") as f: ph._c("sendVideo",files={"video":f},chat_id=ph.me,caption=cap[:1000])
+        film(s,ph,day,mp4,slides[0],cap)
+def digest_cap(st):
+    from .digest import full
+    src=", ".join(dict.fromkeys(z for x in st for z in x.get("sources",[]))); return "The day's news in one minute.\n\n"+"\n".join("• "+full(x)["headline"] for x in st)+"\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam"+("\n\nSources: "+src if src else "")
 
 def token(s,ph,ig):
     """The Instagram key lasts 60 days. Renew weekly when GH_PAT is set, otherwise remind."""
@@ -628,16 +641,19 @@ def finished(s,ph):
     for f in sorted((ROOT/"inbox").glob("*.post")) if (ROOT/"inbox").exists() else []:
         try: d=json.loads(f.read_text())
         except ValueError: d={}
-        f.unlink(); im=d.get("images") or [d.get("image","")]
+        f.unlink(); j=d; old=next((x for x in s["drafts"] if x["id"]==d.get("replaces")),None)
+        if d.get("replaces") and (not old or old["status"]!="waiting"): continue                # he already decided about the old version
+        im=d.get("images") or [d.get("image","")]
         if not d.get("caption") or not all(i.startswith("posts/") and (ROOT/i).exists() for i in im) or any(x["id"]==d["id"] for x in s["drafts"]): continue
-        d=dict(id=d["id"],v=4,t=time.time(),status="new",story=d["story"],caption=d["caption"],links=[],image=d["image"],why=[],own_info=1,**({"images":im} if len(im)>1 else {}),**({"at":d["at"]} if d.get("at") else {})); s["drafts"].append(d)
-        d["status"]="waiting" if send(ph,d,"✨ Ready for you. Tap Post"+(" now and it goes out at "+dt.datetime.fromtimestamp(d["at"],IST).strftime("%I:%M %p").lstrip("0") if d.get("at",0)>time.time() else "")+".",again=True) else "unsent"
+        d=dict(id=d["id"],v=4,t=time.time(),status="new",story=d["story"],caption=d["caption"],links=d.get("links",[]),image=d["image"],why=[],own_info=1,**({"images":im} if len(im)>1 else {}),**({"at":d["at"]} if d.get("at") else {})); s["drafts"].append(d)
+        if old: old["status"]="expired"; ph.mark(old)
+        d["status"]="waiting" if send(ph,d,("✏️ "+j["note"]+" " if j.get("note") else "✨ Ready for you. ")+"Tap Post"+(" now and it goes out at "+dt.datetime.fromtimestamp(d["at"],IST).strftime("%I:%M %p").lstrip("0") if d.get("at",0)>time.time() else "")+".",again=True) else "unsent"
 
 def work(s,ph,ig,ch):
     token(s,ph,ig); finished(s,ph)
     if any(d["status"]=="waiting" and d.get("at",0)>time.time()-600 for d in s["drafts"]): save(s); push("round"); return      # first his answer, everything else later
     for d in s["drafts"]:
-        if d["status"] in("waiting","approved","needphoto") and time.time()-d["t"]>(C.DRAFT_EXPIRES_HOURS+(8 if d["status"]=="approved" else 0))*3600: d["status"]="expired"; ph.mark(d)      # what he accepted at night may go out in the morning
+        if d["status"] in("waiting","approved","needphoto") and time.time()-d["t"]>(d.get("hours",C.DRAFT_EXPIRES_HOURS)+(8 if d["status"]=="approved" else 0))*3600: d["status"]="expired"; ph.mark(d)      # what he accepted at night may go out in the morning
     for d in s["drafts"]:                                # drafts in an older style
         if d["status"] in("waiting","unsent") and d.get("v",0)<4: d["status"]="expired"
     release(s,ph,ig,ch)
