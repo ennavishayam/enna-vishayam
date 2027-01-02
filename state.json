@@ -6730,6 +6730,45 @@
     "vikram"
    ],
    "t": 1798886697.6105347
+  },
+  {
+   "tk": [
+    "against",
+    "cup",
+    "eden",
+    "farewell",
+    "kick",
+    "off",
+    "set",
+    "world",
+    "zimbabwe"
+   ],
+   "t": 1798887023.1962533
+  },
+  {
+   "tk": [
+    "acb",
+    "commercial",
+    "commissioner",
+    "joint",
+    "net",
+    "tax",
+    "warangal"
+   ],
+   "t": 1798887125.8198276
+  },
+  {
+   "tk": [
+    "acb",
+    "bribe",
+    "commercial",
+    "commissioner",
+    "joint",
+    "nabs",
+    "tax",
+    "warangal"
+   ],
+   "t": 1798887125.8198276
   }
  ],
  "drafts": [
@@ -14258,7 +14297,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 115
+  "2027-01-02": 120
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -31942,8 +31981,8 @@
    ]
   },
   "https://thebetterindia.com/startup/new-year-bamboo-anna-startup-five-year-impact-rajasthan-12970802": {
-   "t": 1798881678.8756475,
-   "n": 2,
+   "t": 1798886769.0286484,
+   "n": 3,
    "items": []
   },
   "https://india.mongabay.com/2027/01/elusive-bird-hodgsons-frogmouth-recorded-after-75-years/": {
@@ -32275,6 +32314,11 @@
   },
   "https://www.maalaimalar.com/news/national/delhi-startup-charges-rs-4500-to-hire-fake-relatives-for-weddings": {
    "t": 1798882333.4189558,
+   "n": 1,
+   "items": []
+  },
+  "https://www.polimernews.com/districtnews/fir-copies-to-be-provided-to-complainants-within-24-hours-12978904": {
+   "t": 1798886769.0286484,
    "n": 1,
    "items": []
   }
