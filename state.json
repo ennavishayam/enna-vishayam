@@ -12704,7 +12704,7 @@
    "id": "296861131e",
    "v": 4,
    "t": 1798888970.2662556,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "NDTV",
@@ -12782,7 +12782,8 @@
    "album": [],
    "msgs": [
     357
-   ]
+   ],
+   "sure": true
   },
   {
    "id": "15e2c02e8c",
@@ -32682,8 +32683,8 @@
    "items": []
   },
   "https://www.sciencedaily.com/releases/2026/12/261222040400.htm": {
-   "t": 1798893103.024526,
-   "n": 2,
+   "t": 1798896721.0686333,
+   "n": 3,
    "items": []
   },
   "https://phys.org/news/2026-12-early-farmers-spain-stone-blades.html": {
