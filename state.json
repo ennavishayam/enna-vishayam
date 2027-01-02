@@ -6472,6 +6472,32 @@
     "target"
    ],
    "t": 1798879421.7644892
+  },
+  {
+   "tk": [
+    "book",
+    "cancell",
+    "flight",
+    "happen",
+    "iran",
+    "ticket",
+    "war",
+    "your"
+   ],
+   "t": 1798884839.5307045,
+   "o": 2
+  },
+  {
+   "tk": [
+    "14",
+    "cancell",
+    "chennai",
+    "flight",
+    "iran",
+    "war"
+   ],
+   "t": 1798884839.5307045,
+   "o": 2
   }
  ],
  "drafts": [
@@ -13930,7 +13956,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 98
+  "2027-01-02": 99
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -29036,10 +29062,6 @@
   "n": 0,
   "ok": 1798878735.0074887,
   "asked": {
-   "https://www.dailythanthi.com/news/tamilnadu/new-outpatient-department-at-chengalpattu-government-hospital-at-a-cost-of-rs-9587-crore-government-order-issued https://www.onmanorama.com/kerala/top-news/2026/12/31/nelliyampathy-green-pass-online-system.html": 1798711487.082346,
-   "https://www.ndtv.com/offbeat/uk-learner-driver-fails-theory-test-176-times-spends-over-rs-4-75-lakh-without-passing-12533148#publisher=newsstand https://www.dailythanthi.com/news/tamilnadu/ministers-speak-without-restraint-in-public-e-v-velus-accusation": 1798711487.082346,
-   "https://www.freepressjournal.in/tech/smartphone-average-selling-price-in-india-more-than-doubles-to-34500-in-q3-2026-from-14500-in-2021-amid-rising-memory-costs https://www.dailythanthi.com/news/tamilnadu/prisoners-hunger-strike-at-madurai-central-prison": 1798711487.082346,
-   "https://www.freepressjournal.in/sports/former-new-zealand-captain-kane-williamson-knighted-in-2027-new-year-honours-for-services-to-cricket-after-illustrious-international-career https://www.dnaindia.com/india/report-former-sc-judge-satish-sharma-to-lead-delimitation-commission-cec-gyanesh-kumar-named-member-3226213": 1798711487.082346,
    "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 https://www.onmanorama.com/kerala/top-news/2026/12/31/kakkanad-metro-land-acquisition-completed.html": 1798723277.8480017,
    "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 https://www.siasat.com/trump-signs-law-supporting-india-europe-economic-corridor-3611117/": 1798723277.8480017,
    "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 https://www.gadgets360.com/mobiles/news/qualcomm-mobile-chipset-business-notable-decline-2027-report-12534000": 1798723277.8480017,
