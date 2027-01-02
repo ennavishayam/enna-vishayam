@@ -7013,6 +7013,31 @@
     "virar"
    ],
    "t": 1798895081.1932309
+  },
+  {
+   "tk": [
+    "amazon",
+    "employee",
+    "four",
+    "held",
+    "hyderabad",
+    "kidnapp",
+    "one"
+   ],
+   "t": 1798895899.537787
+  },
+  {
+   "tk": [
+    "amazon",
+    "dollar",
+    "employee",
+    "fraud",
+    "gang",
+    "held",
+    "hyderabad",
+    "payout"
+   ],
+   "t": 1798895899.537787
   }
  ],
  "drafts": [
@@ -12895,6 +12920,88 @@
    "album": [],
    "sure": true,
    "link": "https://www.instagram.com/p/DhscmORDMaW/"
+  },
+  {
+   "id": "c34618b1f9",
+   "v": 4,
+   "t": 1798895899.5378916,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Deccan Chronicle",
+     "The Siasat Daily"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Former Amazon worker kidnapped a colleague to steal foreign payments using a laptop",
+    "highlight": [
+     "Former Amazon worker",
+     "kidnapped a colleague"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Police in Hyderabad arrested a former Amazon employee and his associates for allegedly kidnapping a current worker to divert company funds.\n\nThe main accused, Mohammad Yaseen, worked at Amazon before quitting. Police say the gang stopped transportation specialist Anand Kumar Goud near Taramati Baradari on November 19. They held him captive and forced him to hand over login details to reroute dollar vendor payments into their own accounts.\n\nTo avoid suspicion, the gang even applied for leave on Goud's behalf before releasing him. Golconda police acted on his complaint and made the arrests.",
+    "button": "caption",
+    "hashtags": [
+     "#Hyderabad",
+     "#CyberCrime",
+     "#HyderabadPolice",
+     "#Amazon",
+     "#IndiaNews"
+    ],
+    "category": "safety",
+    "world": false,
+    "photo_search": [
+     "Hyderabad police station",
+     "police patrol car",
+     "Amazon office building"
+    ],
+    "character": "cursor",
+    "mood": "shocked",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "Deccan Chronicle",
+     "The Siasat Daily"
+    ],
+    "look": {
+     "character": null,
+     "object": "gavel",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "o:26bb729e-4fcf-4d71-a15d-ef82c067e0ee",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=124696300",
+     "lic": "CC BY-SA 4.0",
+     "title": "James Street police station, Hyderabad",
+     "short": "adbh266 / CC BY-SA 4.0"
+    },
+    "credit": "adbh266, CC BY-SA 4.0, Wikimedia (cropped)",
+    "src": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/James_Street_police_station%2C_Hyderabad.jpg"
+    },
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "deco": ""
+   },
+   "caption": "Police in Hyderabad arrested a former Amazon employee and his associates for allegedly kidnapping a current worker to divert company funds.\n\nThe main accused, Mohammad Yaseen, worked at Amazon before quitting. Police say the gang stopped transportation specialist Anand Kumar Goud near Taramati Baradari on November 19. They held him captive and forced him to hand over login details to reroute dollar vendor payments into their own accounts.\n\nTo avoid suspicion, the gang even applied for leave on Goud's behalf before releasing him. Golconda police acted on his complaint and made the arrests.\n\n#Hyderabad #CyberCrime #HyderabadPolice #Amazon #IndiaNews\n\nSources: Deccan Chronicle, The Siasat Daily\nFile photo: adbh266, CC BY-SA 4.0, Wikimedia (cropped)",
+   "links": [
+    "https://www.deccanchronicle.com/southern-states/telangana/hyderabad-police-busts-dollar-payout-fraud-gang-that-kidnapped-amazon-staff-2019401",
+    "https://www.siasat.com/four-held-for-kidnapping-in-hyderabad-one-is-ex-amazon-employee-3612308/"
+   ],
+   "image": "posts/2027-01-02/c34618b1f9.jpg",
+   "why": [
+    "sensitive words: accused, allegedly, arrested, fraud, kill",
+    "AI marked it risky"
+   ],
+   "msg": 399,
+   "album": []
   }
  ],
  "posted": [
@@ -14791,7 +14898,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 157
+  "2027-01-02": 162
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
