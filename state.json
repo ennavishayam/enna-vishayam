@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742521,
+ "offset": 636742522,
  "seen": [
   {
    "tk": [
@@ -10688,6 +10688,67 @@
    "album": [],
    "sure": true,
    "link": "https://www.instagram.com/p/DhrT7LvDd77/"
+  },
+  {
+   "id": "d7c0154c82",
+   "v": 4,
+   "t": 1798857374.855916,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "The Hindu",
+     "India Today"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "US and Israel launch missile and drone attacks on Iran",
+    "highlight": [
+     "US and Israel",
+     "Iran"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "The United States and Israel launched joint military strikes against Iran in a fresh wave of aerial, missile, and drone attacks. Explosions rocked Tehran and several other Iranian cities during the operation.\n\nIran's Islamic Revolutionary Guard Corps fired missiles and drones at targets in the region. Saudi Arabia reported intercepting five ballistic missiles over al-Kharj, while Jordan intercepted incoming missiles in its airspace.\n\nUS President Donald Trump announced the military action on social media. Iran warned both nations of heavy consequences as the regional conflict escalated.",
+    "button": "caption",
+    "hashtags": [
+     "#Iran",
+     "#MiddleEast",
+     "#WorldNews",
+     "#USA",
+     "#India"
+    ],
+    "photo_search": [
+     "Tehran city view",
+     "Middle East map",
+     "military jet plane"
+    ],
+    "category": "india",
+    "character": "plane",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "The Hindu",
+     "India Today"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    }
+   },
+   "caption": "The United States and Israel launched joint military strikes against Iran in a fresh wave of aerial, missile, and drone attacks. Explosions rocked Tehran and several other Iranian cities during the operation.\n\nIran's Islamic Revolutionary Guard Corps fired missiles and drones at targets in the region. Saudi Arabia reported intercepting five ballistic missiles over al-Kharj, while Jordan intercepted incoming missiles in its airspace.\n\nUS President Donald Trump announced the military action on social media. Iran warned both nations of heavy consequences as the regional conflict escalated.\n\n#Iran #MiddleEast #WorldNews #USA #India\n\nSources: The Hindu, India Today",
+   "links": [
+    "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+    "https://www.indiatoday.in/world/story/iran-war-live-us-israel-launch-new-wave-of-air-strikes-missiles-tehran-trump-middle-east-uae-explosions-3073602-2027-01-02"
+   ],
+   "image": "posts/2027-01-02/d7c0154c82.jpg",
+   "why": [],
+   "ask": 265
   }
  ],
  "posted": [
@@ -11944,7 +12005,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 21
+  "2027-01-02": 27
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -12090,7 +12151,7 @@
   "2027-01-02": 3
  },
  "nophoto": {
-  "2027-01-01": 4
+  "2027-01-02": 1
  },
  "tr_ai": {
   "2027-01-01": 2
