@@ -6428,6 +6428,50 @@
    ],
    "t": 1798877825.1059048,
    "o": 2
+  },
+  {
+   "tk": [
+    "attack",
+    "build",
+    "debri",
+    "dubai",
+    "fall",
+    "fallout",
+    "interception",
+    "iran",
+    "kill",
+    "missile",
+    "one"
+   ],
+   "t": 1798879421.7644892
+  },
+  {
+   "tk": [
+    "attack",
+    "base",
+    "dubai",
+    "iran",
+    "launch",
+    "military",
+    "missile",
+    "saudi"
+   ],
+   "t": 1798879421.7644892
+  },
+  {
+   "tk": [
+    "attack",
+    "base",
+    "full",
+    "iran",
+    "israel",
+    "list",
+    "military",
+    "nuclear",
+    "site",
+    "target"
+   ],
+   "t": 1798879421.7644892
   }
  ],
  "drafts": [
@@ -13742,7 +13786,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 95
+  "2027-01-02": 98
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
