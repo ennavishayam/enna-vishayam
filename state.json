@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742543,
+ "offset": 636742544,
  "seen": [
   {
    "tk": [
@@ -11242,31 +11242,24 @@
      "Daily Thanthi"
     ],
     "look": {
-     "character": "bus",
+     "character": null,
      "mood": "excited",
      "effect": "none",
      "count": 1,
-     "bg": "pink"
-    },
-    "ai_image": true,
-    "photo": {
-     "id": "ai:e187851978",
-     "page": "",
-     "lic": "",
-     "title": "AI picture",
-     "short": "AI"
+     "bg": "pink",
+     "photo": true
     },
     "credit": "",
     "src": {
-     "file": "posts/2027-01-02/e187851978.src.jpg"
+     "tg": "AgACAgUAAxkBAAIBQGs4oQs2cOYamhi3KfNCmObFObBLAAKXEWsbaSrAVXrfwO9Bj1sRAQADAgADeQADPQQ"
     },
     "focus": [
      0.5,
-     0.45
+     0.35
     ],
     "deco": ""
    },
-   "caption": "Indian Railways is planning twenty four new Amrit Bharat trains by the year 2027.\n\nThe plans also include an artificial intelligence powered ticket booking system and the country's first bullet train.\n\n#IndianRailways #AmritBharat #TrainTravel #IndianNews\n\nSources: OneIndia, Daily Thanthi\nImage: AI generated",
+   "caption": "Indian Railways is planning twenty four new Amrit Bharat trains by the year 2027.\n\nThe plans also include an artificial intelligence powered ticket booking system and the country's first bullet train.\n\n#IndianRailways #AmritBharat #TrainTravel #IndianNews\n\nSources: OneIndia, Daily Thanthi",
    "links": [
     "https://www.oneindia.com/india/24-amrit-bharat-trains-ai-ticket-booking-to-first-bullet-train-whats-changing-for-indian-railways-8306185.html",
     "https://www.dailythanthi.com/news/india/24-new-amrit-bharat-trains-to-be-introduced-by-2027-union-ministers-announcement"
@@ -11275,7 +11268,7 @@
    "why": [
     "the picture is made by AI"
    ],
-   "msg": 312,
+   "msg": 323,
    "album": []
   },
   {
