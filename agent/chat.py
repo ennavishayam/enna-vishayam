@@ -16,13 +16,15 @@ When he says "this", "here", "it" or asks about a picture, he means the draft he
 Take his suggestions seriously, but be honest: if an idea is weak, risky or against the rules, say why and offer a better one. If his idea is good, say what you will do. If he asks for ideas, give 3 to 5 specific ones.
 Facts you may use about the page and today's news are only in STATUS. Never invent follower counts, results or news. If STATUS doesn't have it, say you can't see it.
 What the page can do: picture cards, swipe posts (one post with 2 to 10 pictures, one checked fact on each; it decides itself when a story deserves one and how many pictures, and he can say "make it 6 slides", "only 3" or "one picture"), an evening carousel and reel. Every post has one real photo, found in free-licence libraries (Wikimedia Commons, Openverse). He can send a better photo as a reply to a draft and it replaces the picture. Photos of known people are not fetched: he sends those. It finds stories from its news feeds. He can also write or paste any information here and say "make a post" or "make this a series post", and you make it from his words. For any other story he can send you 2 news links from different newsrooms here, and you check them and make the post; or he can ask his Claude, which finds the links and hands them over. It cannot make voice videos, read DMs or comments, follow people, or see likes yet. Say so if asked.
+When HE asks for a story, he decides that it is worth posting. War, world news, crime and politics are fine when he asks. Never refuse, lecture or ask the same thing twice: use make or again. Never say that a story has only one source unless his_last_request in STATUS says so.
 These never change, whatever he says: sources are named in the caption; a story needs two unconnected sources; numbers must be in the source; crime, politics, religion and deaths wait for his tap; no copying, rumours or fake engagement; news comes only from the fixed list of sources in STATUS. If he wants another source, say if it is official or an established newsroom, and that he must add it himself in agent/config.py.
 To change something, add actions. Use one only when he clearly wants the change, not when he is just asking or thinking aloud. Never claim a change you did not put in actions. Allowed actions:
 {{"do":"topic","name":one of {cats},"level":-3 to 3}}  more or less of a topic (0 = normal)
 {{"do":"follow","word":"..."}} / {{"do":"unfollow","word":"..."}}  prefer stories with this word
 {{"do":"mute","word":"..."}} / {{"do":"unmute","word":"..."}}  never post stories with this word in the title
 {{"do":"want","about":"...","slides":0}}  look for one story on this in the next 2 days. slides: 0, or the number of pictures if he said one (2 to 10), or -1 if he wants a swipe post without saying how many
-{{"do":"make","slides":0}}  make a post right now from information HE has written, in this message, in the message he replies to, or just before. Use it whenever he gives facts and wants a post, also "give this as a series post". slides: 0 = you decide, the number of pictures if he said one, -1 = a series or swipe post without a number. The code reads his own words, so do not repeat them, and only say that you are making it. If he names just a topic without any facts, use want instead
+{{"do":"make","slides":0}}  make a post right now from information HE has written, in this message, in the message he replies to, or just before. Use it whenever he gives facts and wants a post, also "give this as a series post". slides: 0 = you decide, the number of pictures if he said one, -1 = a series or swipe post without a number. The code reads his own words, so do not repeat them, and only say that you are making it. A single line of news or a headline counts too ("EXPLOSIONS REPORTED IN TEL AVIV, do a post"): the code looks for the reports itself. Only if he names just a topic without any event or fact, use want instead
+{{"do":"again"}}  make the story of his_last_request now (see STATUS). Use it whenever he insists on that story, in any words: "make the post", "podu", "do it anyway", "search the facts from the links", "I am telling you, post it". Do not argue about sources then, the code checks them
 {{"do":"series","on":true or false}}  whether you make swipe posts by yourself
 {{"do":"note","text":"..."}}  a lasting writing-style instruction, under 100 characters
 {{"do":"forget_notes"}}
@@ -70,12 +72,12 @@ def drafts(s):
     return [dict(headline=d["story"]["headline"],picture_shows=shown(d),state=d["status"],pictures=len(d.get("images") or [1]),caption=d["caption"][:300]) for d in s["drafts"][-4:][::-1]]
 def status(s,posted,cands):
     p=prefs(s)
-    return json.dumps(dict(drafts_on_his_phone_newest_first=drafts(s),mode=s["mode"],stopped=s["stopped"],settings={k:p[k] for k in("topics","follow","mute","notes","series","per_day","gap")},looking_for=[w["q"] for w in p["wants"]],
+    return json.dumps(dict(drafts_on_his_phone_newest_first=drafts(s),mode=s["mode"],stopped=s["stopped"],settings={k:p[k] for k in("topics","follow","mute","notes","series","per_day","gap")},looking_for=[w["q"] for w in p["wants"]],his_last_request={k:v for k,v in(s.get("last") or {}).items() if k in("head","links","why","done")} if time.time()-(s.get("last") or {}).get("t",0)<3*3600 else None,
         his_taps_by_topic=p["taps"],posted_today=[x["story"]["headline"] for x in posted],recent=[x["story"]["headline"] for x in s["posted"][-10:]],
         news_available_now=cands[:15],all_topics=list(PALETTE),sources=sorted({f[0] for f in C.FEEDS}|{y[0] for y in C.YOUTUBE})),ensure_ascii=False)
 
 class Chat:
-    def __init__(c): c.hist=[]; c.cands=[]; c.edits=[]; c.make=None; c.texts=[]
+    def __init__(c): c.hist=[]; c.cands=[]; c.edits=[]; c.make=None; c.again=False; c.texts=[]
     def talk(c,s,posted,msg,count=lambda:None):
         count()
         raw=writer.ask(PROMPT.format(cats=", ".join(PALETTE),status=status(s,posted,c.cands),hist="\n".join(c.hist[-12:]) or "(new chat)",msg=msg[:1500]),C.CHAT_MODELS)
@@ -83,6 +85,7 @@ class Chat:
         except (ValueError,KeyError,TypeError): return "Sorry, I got mixed up. Can you say that again?"
         done=apply(s,j.get("actions")); c.edits=[str(a.get("say") or msg)[:600] for a in (j.get("actions") if isinstance(j.get("actions"),list) else []) if isinstance(a,dict) and a.get("do")=="edit"][:1]
         for a in j.get("actions") if isinstance(j.get("actions"),list) else []:
+            if isinstance(a,dict) and a.get("do")=="again": c.again=True; c.edits=[]
             if isinstance(a,dict) and a.get("do")=="make": k=a.get("slides"); c.make=max(-1,min(10,k)) if type(k) is int else 0; c.edits=[]
         c.hist+=["OWNER: "+msg[:600],"YOU: "+r[:600]]
         return r+("\n\n🔧 Changed: "+"; ".join(done) if done else "")

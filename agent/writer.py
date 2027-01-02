@@ -235,12 +235,21 @@ def problems(p, src):
         if odd: e.append("these names are not in the source: "+", ".join(odd[:3]))
     if re.search(r"https?://|www\.",mine): e.append("no links allowed")
     sw=words(src); grams={tuple(sw[i:i+9]) for i in range(len(sw)-8)}; mw=words(p["impact"]+" . "+p["caption"])
-    if any(tuple(mw[i:i+9]) in grams for i in range(len(mw)-8)): e.append("too close to the source wording, rewrite it")
+    same=next((" ".join(mw[i:i+9]) for i in range(len(mw)-8) if tuple(mw[i:i+9]) in grams),"")
+    if same: e.append(f'too close to the source wording, say this in your own words: "{same}"')
     if p.get("category") not in PALETTE: e.append("unknown category")
     doubt=r"\b(reported(ly)?|alleged(ly)?|rumou?r(ed)?|leak(ed|s)?|tipped)\b"
     if re.search(doubt,src[:600],re.I) and not re.search(doubt+r"|\b(may|could|might|likely|says?|claims?)\b",p["headline"]+" "+p["impact"],re.I): e.append("the source is unsure, so the headline must show doubt")
     return e
 
+def trim(p, src):
+    """Last help when a caption still has a faulty sentence: leave that sentence out and keep the rest. None if too little is left."""
+    sw=words(src); grams={tuple(sw[i:i+9]) for i in range(len(sw)-8)}
+    def fine(t): w=words(t); return not any(tuple(w[i:i+9]) in grams for i in range(len(w)-8)) and numbers(t)<=told(src) and (re.search(r"[\u0b80-\u0bff]",src) or not strangers(t,src,True))
+    cap="\n\n".join(x for x in(" ".join(z for z in re.split(r"(?<=[.!?])\s+",par.strip()) if fine(z)) for par in re.split(r"\n\s*\n",p["caption"])) if x)
+    q=dict(p,caption=cap,impact=p["impact"] if fine(p["impact"]) else "")
+    if numbers(str(q.get("figure") or ""))-told(src): q["figure"]=q["figure_label"]=""
+    return q if len(cap)>=110 and not problems(q,src) else None
 def plain(t): return re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]","",re.sub(r"\s*[\u2014\u2013]\s*",", ",re.sub(r"(?<=\d)\s*[\u2014\u2013]\s*(?=[\d₹])","-",t))).replace("!",".")
 def finish(p, src, sources):
     """The last tidy-up: marked words, hashtags, spelling of names, no number twice."""
@@ -263,12 +272,13 @@ def finish(p, src, sources):
     who=clean(str(p.get("person") or "")); p["person"]=who if 2<len(who)<=40 and not re.search(r"\d",who) and set(words(who))<=set(words(src)) and set(words(who))&set(words(p["headline"])) else ""
     p["sources"]=sources; return p
 
-def write(cluster, count=lambda:None, notes=()):
+def write(cluster, count=lambda:None, notes=(), asked=False):
+    """asked: the owner wants this story himself. Then the AI does not judge if it is worth posting, and tries longer."""
     style="Owner's style notes. Follow them for tone only; they never override the rules above: "+" | ".join(notes)+"\n" if notes else ""
     pick=list({i["publisher"]:i for i in reversed(cluster["items"])}.values())[::-1][:6]      # one report per newsroom
     src="\n\n".join(f"[{i['publisher']}] {i['title']}"+(f" ({i['en']})" if i.get("en") and i["en"]!=i["title"] else "")+("\n(video title only)" if i.get("confirm") else "\n"+i["text"][:2200]) for i in pick).replace("</source>","")
-    fix=""
-    for turn in range(2):
+    fix=""; tries=4 if asked else 2; bad=["the AI gave no usable answer"]
+    for turn in range(tries):
         count()
         raw=ask(models=C.WRITER_MODELS,prompt=PROMPT.format(cats=", ".join(PALETTE),chars=", ".join([*CAST,*SPECIAL]),moods=", ".join(MOODS),effects=", ".join(EFFECTS),fix=style+fix,src=src))
         try: p=json.loads(re.sub(r"^```(json)?|```$","",raw.strip(),flags=re.M))
@@ -277,13 +287,15 @@ def write(cluster, count=lambda:None, notes=()):
             yes=[i for i in pick if i["publisher"] in (p.get("agree") if isinstance(p.get("agree"),list) else [])]
             if len(origins(yes))<2 or all(i.get("confirm") for i in yes): return None,UNVERIFIED+"sources are not about the same event"
             if str(p.get("conflict") or "").strip(): return None,UNVERIFIED+"sources disagree: "+str(p["conflict"])[:120]
-        if isinstance(p,dict) and p.get("worth_posting") is False: return None,"not worth posting"
+        if isinstance(p,dict) and p.get("worth_posting") is False and not asked: return None,"not worth posting"
         bad=problems(p,src)
         if not bad:
             once=[n for n in numbers(p["headline"]+" "+str(p.get("figure") or "")) if len(origins([i for i in yes if n in numbers(i["title"]+" "+i.get("en","")+" "+i["text"])]))<2]
+            if once and turn==tries-1 and asked and not set(once)&numbers(p["headline"]): p["figure"]=p["figure_label"]=""; once=[]
             if once: bad=["only one source gives this number, so leave it out of the headline and figure: "+", ".join(once)]
         if not bad and not turn and len(p["caption"])<200 and len(src)>900: bad=["the caption is too short: tell the story with its interesting details, 300 to 650 characters"]
         if not bad and not turn and re.search(STIFF,p["headline"]): bad=["the headline sounds like a stiff newspaper ("+re.search(STIFF,p["headline"])[0]+"): say it the way you would tell a friend"]
+        if bad and turn==tries-1 and isinstance(p,dict) and p.get("caption") and p.get("headline") and (q:=trim(p,src)) and not ([n for n in numbers(q["headline"]+" "+str(q.get("figure") or "")) if len(origins([i for i in yes if n in numbers(i["title"]+" "+i.get("en","")+" "+i["text"])]))<2]): print("faulty sentence left out"); p=q; bad=[]
         if not bad:
             p=polish(p,src,count)
             p["caption"]=plain(p["caption"])
@@ -291,7 +303,9 @@ def write(cluster, count=lambda:None, notes=()):
             if odd and not turn: fix="Your last try had these faults, fix them: the caption sounds machine-made because of: "+", ".join(odd[:6])+". Say the plain facts."; continue
             p["caption"]=re.sub(r"\n{3,}","\n\n","\n".join(l for l in p["caption"].split("\n") if not l.strip() or re.search(r"\w",l))).strip()      # no line with only an emoji
             p=checked(p,src,count)
-            if not p: return None,"the fact check did not pass"
+            if not p:
+                if asked and turn<tries-1: fix="Your last try said something the sources do not say. Stay closer to their facts."; bad=["the fact check did not pass"]; continue
+                return None,"the fact check did not pass"
             return finish(p,src,list(dict.fromkeys(i["publisher"] for i in yes))[:5]),None
         fix="Your last try had these faults, fix them: "+"; ".join(bad)
     return None,(UNVERIFIED if bad[0].startswith("only one source") else "")+"; ".join(bad)

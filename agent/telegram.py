@@ -12,6 +12,9 @@ def keys(d):
     if st=="skipped": return [[b("✅ Post instead","ok"),b("❌ Skipped","no")]]
     if d.get("link"): return [[{"text":"✅ Posted. See it on Instagram","url":d["link"]}]]
     return [[b("✅ Post","ok"),b("❌ Skip","no")]] if st in("waiting","unsent","needphoto","new") else []
+def picture_sticker(m):
+    """Telegram turns a .webp photo into a sticker. Real stickers belong to a set, his photo does not."""
+    k=m.get("sticker") or {}; return bool(k) and not (k.get("set_name") or k.get("is_animated") or k.get("is_video"))
 class Phone:
     def __init__(s): s.to={}; s.full={}; s.t=os.getenv("TELEGRAM_TOKEN"); s.me=str(os.getenv("TELEGRAM_CHAT_ID",""))
     @property
@@ -81,9 +84,9 @@ class Phone:
             q=u.get("callback_query"); m=u.get("message")
             if q and str(q["from"]["id"])==s.me:
                 ev.append(q.get("data","")); s._c("answerCallbackQuery",callback_query_id=q["id"],text="Got it 👍")
-            elif m and str(m.get("from",{}).get("id"))==s.me and (m.get("photo") or str((m.get("document") or {}).get("mime_type","")).startswith("image/")):
-                f=m["photo"][-1] if m.get("photo") else m["document"]
-                ev.append("pic:"+json.dumps(dict(file=f["file_id"],credit=(m.get("caption") or "").strip()[:60],to=(m.get("reply_to_message") or {}).get("message_id"))))
+            elif m and str(m.get("from",{}).get("id"))==s.me and (m.get("photo") or str((m.get("document") or {}).get("mime_type","")).startswith("image/") or picture_sticker(m)):
+                f=m["photo"][-1] if m.get("photo") else m.get("document") or m["sticker"]
+                ev.append("pic:"+json.dumps(dict(file=f["file_id"],credit=(m.get("caption") or "").strip()[:60],to=(m.get("reply_to_message") or {}).get("message_id"),**({"sticker":1} if m.get("sticker") else {}))))
             elif m and str(m.get("from",{}).get("id"))==s.me and m.get("text","").strip():
                 x=m["text"].strip(); w=WORDS.get(x.lower().replace("’","'").strip(" .!✅❌"))
                 if w: ev.append(f"word:{w}:{(m.get('reply_to_message') or {}).get('message_id','')}"); continue      # a written answer is kept for 24 hours, a tap only 150 seconds
@@ -91,4 +94,5 @@ class Phone:
                 ev.append(x.split()[0].split("@")[0].lower() if x[0]=="/" else "txt:"+(f"[he is replying to {'his own earlier' if mine else 'this'} message: {quoted(m)}] " if quoted(m) else "")+x)
                 if mine: s.full[ev[-1]]=mine
                 s.to[ev[-1]]=(m.get("reply_to_message") or {}).get("message_id")      # which post he means
+            elif m and str(m.get("from",{}).get("id"))==s.me and not (m.get("sticker") or {}).get("set_name"): ev.append("other:")      # a video, a voice message: say that it can't be used, never stay silent
         return ev,offset

@@ -2,13 +2,26 @@
 The links are only a hint where to look. The agent opens the reports itself and checks them like every other story:
 only known newsrooms, two unconnected sources, recent, and his tap before anything is posted."""
 import calendar, datetime as dt, html, json, re, time
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 import requests
 from . import config as C, news
 LINK=re.compile(r"https?://[^\s<>\"'\\)\]}]+")
 SITES={**{f[3]:f[0] for f in reversed(C.FEEDS)},**C.CONFIRM}
 MAX_DAYS=7
-def links(t): return list(dict.fromkeys(l.rstrip(".,;:!?*_") for l in LINK.findall(t or "")))[:6]
+def straight(l):
+    """A link copied from Google or Facebook carries the real address inside."""
+    u=urlparse(l); h=(u.hostname or "").lower(); q=parse_qs(u.query)
+    if re.search(r"(^|\.)google\.[a-z.]+$",h) and u.path in("/url","/imgres","/amp/s"): l=next((q[k][0] for k in("url","q","imgrefurl") if q.get(k) and q[k][0].startswith("http")),l)
+    elif h in("l.facebook.com","lm.facebook.com","l.instagram.com") and q.get("u"): l=q["u"][0]
+    elif re.search(r"(^|\.)google\.[a-z.]+$",h) and u.path.startswith("/amp/s/"): l="https://"+u.path[7:]
+    return l
+SHORT=("share.google","g.co","goo.gl","t.co","bit.ly","tinyurl.com","search.app")
+def unfold(l):
+    """Short links say nothing about the newsroom: follow them once."""
+    if (urlparse(l).hostname or "").lower() not in SHORT: return l
+    try: r=requests.get(l,timeout=20,stream=True,headers={"User-Agent":"Mozilla/5.0 (compatible; EnnaVishayamBot/1.0; news reader)"}); r.close(); return straight(r.url)
+    except requests.RequestException: return l
+def links(t): return list(dict.fromkeys(straight(l.rstrip(".,;:!?*_")) for l in LINK.findall(t or "")))[:6]
 def newsroom(link):
     h=(urlparse(link).hostname or "").lower()
     if h=="tamil.oneindia.com": return "OneIndia Tamil"
@@ -35,7 +48,7 @@ def _meta(page,*names):
     return ""
 def read(link):
     """-> (news item, None) or (None, reason in plain words)"""
-    name=newsroom(link)
+    link=unfold(link); name=newsroom(link)
     if not name: return None,(urlparse(link).hostname or link)+" is not on my list of trusted newsrooms"
     try: r=requests.get(link,timeout=25,headers={"User-Agent":"Mozilla/5.0 (compatible; EnnaVishayamBot/1.0; news reader)","Accept-Language":"en,ta"})
     except requests.RequestException as e: return None,f"{name}'s page did not open ({type(e).__name__})"
@@ -52,6 +65,7 @@ def read(link):
         text=(body or short)[:6000],agency=news.agency(who,body),confirm=len(body)<300),None
 def cluster(items):
     c=dict(tk=max((news.tokens(news.en(i)) for i in items),key=len) or {"story"},items=[dict(i,ts=i["ts"] or time.time()) for i in items]); return news._done(c)
+ONE="Only one independent source so far"
 def check(ls):
     """-> (story to write, doubts, None) or (None, [], why not)"""
     got=[]; no=[]
@@ -68,7 +82,7 @@ def check(ls):
         try: more=news.search(c["title"],c["tk"]) or []
         except Exception as e: print("search:",type(e).__name__); more=[]
         news.add(c,more)
-    if len(c["origins"])<2: return None,[],f"Only one independent source so far ({c['origins'][0]}). Send me one more link from another newsroom."+tail
+    if len(c["origins"])<2: return None,[],f"{ONE} ({c['origins'][0]}). Send me one more link from another newsroom."+tail
     if not news.ready(c): return None,[],"I could read only the headlines, not one full report. Send me a link from another newsroom."+tail
     doubts=[] if new else ["I could not read the date, please check that it is new"]
     if new and time.time()-new>2*86400: doubts.append(f"this is {int((time.time()-new)//86400)} days old")

@@ -105,6 +105,18 @@ def suits(p, c, im, count):
     try: j=json.loads(re.sub(r"^```(json)?|```$","",writer.ask(LAST.format(head=p["headline"],title=c["title"][:110]),images=[base64.b64encode(b.getvalue()).decode()]).strip(),flags=re.M)); ok=j.get("ok") is True
     except (ValueError,AttributeError): return False
     print("last look:",ok,str(j.get("why"))[:80]); return ok
+WIDE="""A news post needs a calm free file photo, and nothing fitting was found. Give other searches for Wikimedia Commons.
+HEADLINE: {head}
+CAPTION: {cap}
+Think of real places and things that are named in the story and are surely photographed there: the skyline of the city, a landmark of the city or country, the headquarters, the type of plane, ship, vehicle or building. For war, attacks and disasters: the city skyline or a landmark, never people, weapons firing, damage or flags.
+Reply with one JSON object: {{"search": [5 searches of 2 or 3 plain English words, best first, like "Tehran skyline", "Azadi Tower Tehran"]}}"""
+def wide(p, used=(), count=lambda:None):
+    """A second, wider search for stories he asked for himself: a file photo of the place is fine."""
+    count()
+    try: q=[str(x) for x in json.loads(re.sub(r"^```(json)?|```$","",writer.ask(WIDE.format(head=p["headline"],cap=p["caption"][:600])).strip(),flags=re.M))["search"]][:5]
+    except (ValueError,KeyError,TypeError,AttributeError): return None
+    print("wider photo search:",q); p2=dict(p,headline=p["headline"]+" (a calm file photo of the city, a landmark or the kind of thing in this story is exactly right, even if it does not show the event)")
+    return find(dict(p2,photo_search=q[:3]),used,count) or find(dict(p2,photo_search=q[3:]),used,count)
 def find(p, used=(), count=lambda:None):
     """-> (image, info) or None. used = ids of photos on recent posts, so none repeats."""
     seen=set(used); cand=[]
