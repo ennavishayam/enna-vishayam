@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742587,
+ "offset": 636742591,
  "seen": [
   {
    "tk": [
@@ -13254,7 +13254,7 @@
    "id": "ce37e45fed",
    "v": 4,
    "t": 1798899858.5661287,
-   "status": "waiting",
+   "status": "publishing",
    "story": {
     "agree": [
      "Telangana Today",
@@ -13331,14 +13331,15 @@
     "sensitive words: border"
    ],
    "msg": 408,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "vid2027-01-02",
    "v": 4,
    "t": 1798900601.8427112,
    "hours": 24,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "headline": "Evening video of 2 January",
     "caption": "The day's news in one minute.\n\n• Eggs survive a four-story drop using a tiny gel pad\n• Two Russian tourists reportedly caught hanging from a moving local train\n• US embassies in Iraq and Saudi Arabia on fire after attacks\n• Twenty eight people died after multiple drone strikes hit Iraq: 28 people killed in Iraq\n• Former Amazon worker kidnapped a colleague to steal foreign payments using a laptop\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: Phys.org, Daily Thanthi, Free Press Journal, DNA India, NDTV, Maalaimalar, OneIndia Tamil, The Siasat Daily, DT Next, Deccan Chronicle",
@@ -13361,7 +13362,7 @@
    "id": "8870c05dd9",
    "v": 4,
    "t": 1798903960.7865937,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "Telangana Today",
@@ -15576,7 +15577,7 @@
     1
    ],
    "safety": [
-    8,
+    9,
     0
    ],
    "money": [
@@ -15588,7 +15589,7 @@
     0
    ],
    "sports": [
-    0,
+    1,
     1
    ],
    "tech": [
