@@ -12849,7 +12849,7 @@
    "id": "01b43af953",
    "v": 4,
    "t": 1798877729.1401496,
-   "status": "needphoto",
+   "status": "expired",
    "story": {
     "agree": [
      "Free Press Journal",
@@ -15787,44 +15787,6 @@
   "same": [
    [
     [
-     "https://www.polimernews.com/districtnews/clash-between-inmates-at-madurai-central-prison-again-sparks-tension-12970179",
-     "https://www.vikatan.com/government-and-politics/governance/madurai-prison-riot-21-people-admitted-to-hospital-adgp-provides-clarification-on-the-firing-incident",
-     "https://www.dtnext.in/news/tamilnadu/medical-demands-behind-madurai-prison-violence-guard-fired-twice-in-self-defence-says-dgp",
-     "https://www.deccanherald.com/india/tamil-nadu/violence-in-madurai-central-prison-2-inmates-hurt-in-firing-50-prisoners-to-be-shifted-to-other-jails-4273712",
-     "https://www.dailythanthi.com/news/tamilnadu/a-judicial-inquiry-must-be-conducted-into-the-prison-riot-edappadi-palaniswami-demands"
-    ],
-    1798734034.1568353
-   ],
-   [
-    [
-     "https://www.dnaindia.com/india/report-former-sc-judge-satish-sharma-to-lead-delimitation-commission-cec-gyanesh-kumar-named-member-3226213",
-     "https://www.freepressjournal.in/analysis/delimiting-democracy-the-formation-of-delimitation-commission",
-     "https://www.thehansindia.com/news/cities/new-delhi/delimitation-commission-chief-justice-satish-sharma-was-part-of-several-major-apex-court-verdicts-1157974",
-     "https://www.dailythanthi.com/news/tamilnadu/appointments-to-the-delimitation-commission-must-be-cancelled-thirumavalavan-urges"
-    ],
-    1798734034.1568353
-   ],
-   [
-    [
-     "https://www.ndtv.com/india-news/gurez-gg-village-avalanche-jammu-and-kashmir-chief-minister-busy-making-reels-in-srinagar-bjp-as-65-dead-12535314#publisher=newsstand",
-     "https://www.freepressjournal.in/india/gurez-avalanche-pm-narendra-modi-calls-omar-abdullah-jk-ladakh-l-gs-assures-centres-full-support-for-rescue-ops",
-     "https://www.deccanherald.com/india/jammu-and-kashmir/gurez-avalanche-pm-announces-rs-2-lakh-ex-gratia-for-victims-families-shah-reviews-rescue-efforts-4273651",
-     "https://www.ndtv.com/india-news/why-jammu-and-kashmirs-gurez-is-prone-to-avalanches-unstable-snowpiles-dangerous-slopes-death-toll-12535440#publisher=newsstand",
-     "https://www.ndtv.com/india-news/pm-modi-dials-ladakh-lt-governor-as-avalanche-death-count-rises-to-7-12535812#publisher=newsstand",
-     "https://www.ndtv.com/india-news/j-k-village-buried-in-snow-omar-abdullah-seeks-centres-urgent-help-12535292#publisher=newsstand",
-     "https://www.ndtv.com/india-news/jammu-kashmir-avalanche-live-updates-gurez-bandipora-gund-gul-sheikh-village-loc-heavy-snowfall-rescue-operations-for-people-buried-under-snow-weather-12534076#publisher=newsstand"
-    ],
-    1798734034.1568353
-   ],
-   [
-    [
-     "https://www.freepressjournal.in/sports/himachal-pradesh-news-national-level-shooter-sneha-yadav-husband-sandeep-mehta-killed-during-new-year-trip-to-spiti-valley",
-     "https://www.dtnext.in/news/sports/shooting-fraternity-in-shock-after-sneha-yadav-a-recent-nationals-competitor-dies-in-road-mishap"
-    ],
-    1798734034.1568353
-   ],
-   [
-    [
      "https://www.dnaindia.com/india/report-former-sc-judge-satish-sharma-to-lead-delimitation-commission-cec-gyanesh-kumar-named-member-3226213",
      "https://www.thehansindia.com/news/cities/new-delhi/delimitation-commission-chief-justice-satish-sharma-was-part-of-several-major-apex-court-verdicts-1157974"
     ],
@@ -18471,11 +18433,6 @@
     "",
     1798737431.3973494
    ],
-   "https://telanganatoday.com/vijay-to-hand-over-policevijay-to-distribute-vehicles-to-tamil-nadu-police-units-to-boost-womens-safety-vehicles": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-one/": [
     0,
     "",
@@ -18530,11 +18487,6 @@
     0,
     "",
     1798737431.3973494
-   ],
-   "https://www.dailythanthi.com/news/tamilnadu/participation-in-vijays-event-selvamohandas-pandian-expelled-from-aiadmk": [
-    0,
-    "",
-    1798734034.1568353
    ],
    "https://www.ndtv.com/offbeat/happy-new-year-2027-ai-images-ready-prompts-for-gemini-chatgpt-and-meta-ai-on-whatsapp-12533996#publisher=newsstand": [
     0,
@@ -18611,16 +18563,6 @@
     "",
     1798739049.8886385
    ],
-   "https://www.dtnext.in/news/chennai/staring-at-punishing-summer-metro-water-charts-plan-to-tap-206-private-wells-upgrade-supply-lines": [
-    0,
-    "",
-    1798734034.1568353
-   ],
-   "https://www.freepressjournal.in/business/indias-fiscal-deficit-hits-1071-lakh-crore-in-april-november-reaches-632-per-cent-of-fy27-target-capital-expenditure-at-754-lakh-cr": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://www.dtnext.in/news/tamilnadu/cm-vijay-writes-to-eam-jaishankar-seeks-immediate-release-of-68-tn-fishermen-from-sri-lankan-custody": [
     0,
     "",
@@ -18646,11 +18588,6 @@
     "",
     1798747330.127716
    ],
-   "https://www.dailythanthi.com/advertorial/dac-developers-net-sales-have-crossed-1000-crore-the-company-is-now-moving-toward-even-higher-goals-for-2027": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://www.polimernews.com/worldnews/5000-drones-light-up-the-night-sky-with-a-spectacular-aerial-show-at-hong-kongs-victoria-harbour-12971185": [
     3,
     "hong kong victoria harbour drone show",
@@ -18666,35 +18603,15 @@
     "petrol diesel prices US Iran tensions",
     1798756304.481215
    ],
-   "https://www.dailythanthi.com/cinema/cinemanews/i-misjudged-ravi-teja-based-on-his-appearance-chiranjeevi-shares-old-memories": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64302": [
     0,
     "",
     1798739049.8886385
    ],
-   "https://www.dtnext.in/news/sports/shubman-gill-has-not-let-captaincy-affect-his-batting-form-ajit-agarkar": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64301": [
     0,
     "",
     1798739049.8886385
-   ],
-   "https://www.dailythanthi.com/cinema/cinemanews/naagin-actress-mouni-roy-hits-back-at-critics": [
-    0,
-    "",
-    1798734034.1568353
-   ],
-   "https://www.dtnext.in/news/world/somali-pirates-hijack-fishing-vessel-as-piracy-resurges": [
-    0,
-    "",
-    1798734034.1568353
    ],
    "https://www.polimernews.com/bigstoriesnews/a-film-made-to-take-revenge-on-mother-in-law-police-complaint-filed-against-director-12970995": [
     0,
@@ -18746,11 +18663,6 @@
     "",
     1798842731.2083738
    ],
-   "https://www.freepressjournal.in/business/ncc-bags-176273-crore-orders-in-december-buildings-division-leads-fresh-contract-wins": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://www.dtnext.in/entertainment/cinema/shanthnu-bhagyarajs-oru-kaidhiyin-diary-unit-wraps-up-first-schedule-of-shooting": [
     0,
     "",
@@ -18765,11 +18677,6 @@
     2,
     "upi sms alerts small payments",
     1798749108.857345
-   ],
-   "https://www.freepressjournal.in/business/indias-natural-gas-consumption-falls-11-in-nov-as-high-lng-prices-hit-power-sector-demand": [
-    0,
-    "",
-    1798734034.1568353
    ],
    "https://www.dtnext.in/news/tamilnadu/dmk-moves-privilege-complaints-against-two-tn-ministers-deputy-speaker-tvk-mla": [
     0,
@@ -18791,16 +18698,6 @@
     "",
     1798737431.3973494
    ],
-   "https://www.maalaimalar.com/newyear-rasipalan/mithunam-2027-new-year-rasipalan": [
-    0,
-    "",
-    1798734034.1568353
-   ],
-   "https://www.freepressjournal.in/education/noida-girl-slapped-after-being-dragged-out-of-suv-near-amity-university-video": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://www.ndtv.com/education/debasweta-banik-re-designated-as-director-level-private-secretary-to-president-droupadi-murmu-12535224#publisher=newsstand": [
     0,
     "",
@@ -18820,11 +18717,6 @@
     0,
     "",
     1798844575.2255015
-   ],
-   "https://www.dtnext.in/news/world/trump-has-formally-notified-congress-of-cuba-strikes-calls-attack-limited-measured-planned": [
-    0,
-    "",
-    1798734034.1568353
    ],
    "https://www.goodnewsnetwork.org/lost-in-the-woods-a-hansel-and-gretel-trail-of-hotdogs-brought-a-womans-beloved-dog-home/": [
     3,
@@ -19071,25 +18963,10 @@
     "",
     1798735878.309091
    ],
-   "https://www.siasat.com/2026-indias-warmest-year-since-1901-imd-3611316/": [
-    2,
-    "2026 India warmest year since 1901 IMD",
-    1798734034.1568353
-   ],
    "https://www.siasat.com/telangana-gaddar-film-awards-on-april-7-3611317/": [
     2,
     "Telangana Gaddar Film Awards",
     1798756304.481215
-   ],
-   "https://www.freepressjournal.in/bhopal/23-year-old-man-critically-injured-after-falling-from-gwalior-fort-police-launch-probe-video": [
-    0,
-    "",
-    1798734034.1568353
-   ],
-   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months": [
-    2,
-    "Selling old vehicles automatic ownership transfer dealers",
-    1798734034.1568353
    ],
    "https://www.oneindia.com/in-the-news/seros-geothermal-india-energy-transition-puga-valley-drilling-012-8305215.html": [
     0,
@@ -19416,26 +19293,6 @@
     "",
     1798735878.309091
    ],
-   "https://www.freepressjournal.in/business/indias-gdp-growth-for-fy22-revised-to-seven-decade-high-of-119-per-cent-fy23-expansion-raised-to-106-pc-under-new-base-year-series": [
-    0,
-    "",
-    1798734034.1568353
-   ],
-   "https://www.freepressjournal.in/mumbai/maharashtra-approves-21-crore-hostel-in-kalwa-to-merge-thane-ulhasnagar-girls-hostels": [
-    0,
-    "",
-    1798734034.1568353
-   ],
-   "https://www.freepressjournal.in/mumbai/census-2027-self-enumeration-will-begin-in-maharashtra-on-january-10-heres-how-citizens-can-register-their-details": [
-    0,
-    "",
-    1798734034.1568353
-   ],
-   "https://www.freepressjournal.in/india/rajasthans-ucc-bill-sparks-wedding-rush-in-jaipur-jodhpur-nagaur-as-families-advance-scheduled-nikahs": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://www.thehansindia.com/odisha/odisha-vigilance-warns-private-aides-contractors-against-helping-officials-conceal-illegal-wealth-1157994": [
     0,
     "",
@@ -19591,11 +19448,6 @@
     "",
     1798743757.4274309
    ],
-   "https://www.maalaimalar.com/sports/cricket/adelaide-strikers-beat-melbourne-stars-in-bbl": [
-    0,
-    "",
-    1798734034.1568353
-   ],
    "https://www.freepressjournal.in/pune/muhs-completes-transfer-selection-for-280-of-888-navale-medical-students-in-just-two-days": [
     0,
     "",
@@ -19635,11 +19487,6 @@
     0,
     "",
     1798765472.4139569
-   ],
-   "https://www.thehansindia.com/news/national/cm-satheesans-new-age-kerala-dream-takes-centre-stage-in-new-year-message-1158008": [
-    0,
-    "",
-    1798734034.1568353
    ],
    "https://www.onmanorama.com/kerala/top-news/2026/12/31/kochi-youth-injured-idukki-resort-air-gun-incident.html": [
     0,
@@ -19820,16 +19667,6 @@
     0,
     "",
     1798787131.6539738
-   ],
-   "https://www.freepressjournal.in/entertainment/face-cutting-achha-hai-but-body-mein-rhythm-lao-pawan-singh-tells-woman-to-improve-her-dance-moves-at-lucknow-event-video-goes-viral": [
-    0,
-    "",
-    1798734034.1568353
-   ],
-   "https://www.freepressjournal.in/lifestyle/new-year-2027-7-things-to-do-on-january-1-to-start-the-year-on-a-positive-note": [
-    0,
-    "",
-    1798734034.1568353
    ],
    "https://www.dtnext.in/news/chennai/two-killed-as-mtc-bus-runs-over-two-wheeler-after-tyre-burst-on-pallavaram-radial-road": [
     0,
@@ -29622,23 +29459,6 @@
   "n": 0,
   "ok": 1798878735.0074887,
   "asked": {
-   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-fog-rain-in-northern-and-southern-districts-strong-winds-along-coast https://www.polimernews.com/districtnews/tender-issued-for-elevated-road-to-chennai-airports-terminal-5-12969277": 1798734035.5540476,
-   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-fog-rain-in-northern-and-southern-districts-strong-winds-along-coast https://www.thehansindia.com/karnataka/dig-arun-singh-takes-charge-as-coast-guard-commander-at-new-mangaluru-1157984": 1798734035.5540476,
-   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-fog-rain-in-northern-and-southern-districts-strong-winds-along-coast https://www.oneindia.com/international/over-9-tonnes-of-fireworks-40-000-pyrotechnic-effects-sydney-welcomes-2027-despite-rain-8305367.html": 1798734035.5540476,
-   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-fog-rain-in-northern-and-southern-districts-strong-winds-along-coast https://www.gadgets360.com/mobiles/news/motorola-razr-flex-27-design-spotted-official-looking-renders-specifications-features-12529913": 1798734035.5540476,
-   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-fog-rain-in-northern-and-southern-districts-strong-winds-along-coast https://www.polimernews.com/justnownews/rs-1000-cash-along-with-pongal-gift-hamper-announced-by-chief-minister-vijay-12964982": 1798734035.5540476,
-   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-fog-rain-in-northern-and-southern-districts-strong-winds-along-coast https://www.dtnext.in/news/chennai/tamil-nadu-rain-fails-to-ease-deficit-at-6-dams": 1798734035.5540476,
-   "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 https://www.freepressjournal.in/mumbai/mumbai-suburban-rail-network-gets-capacity-push-panvel-karjat-corridor-99-complete-virar-dahanu-at-66-mrvc-targets-key-works-for-2027": 1798734035.5540476,
-   "https://www.dtnext.in/news/chennai/chennai-metro-rail-completes-double-decker-viaduct-link-connecting-corridors-4-5 https://www.thehansindia.com/mumbai/accidental-fire-alarm-sparks-brief-panic-at-mumbais-csmt-metro-station-1157980": 1798734035.5540476,
-   "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html https://www.deccanherald.com/india/jammu-and-kashmir/buried-under-snow-lost-from-radar-how-kashmirs-gurez-village-went-unnoticed-for-four-days-4273764": 1798734035.5540476,
-   "https://www.ndtv.com/india-news/daman-mps-new-years-eve-offer-to-drunk-drivers-600-beds-and-lemonade-12535760#publisher=newsstand https://www.freepressjournal.in/mumbai/mumbai-new-year-celebrations-over-3000-traffic-police-personnel-254-breath-analysers-to-curb-drunk-driving-across-city": 1798734035.5540476,
-   "https://www.goodnewsnetwork.org/lost-in-the-woods-a-hansel-and-gretel-trail-of-hotdogs-brought-a-womans-beloved-dog-home/ https://www.deccanherald.com/india/jammu-and-kashmir/buried-under-snow-lost-from-radar-how-kashmirs-gurez-village-went-unnoticed-for-four-days-4273764": 1798734035.5540476,
-   "https://www.freepressjournal.in/business/gold-prices-rise-700-to-127600-per-10-grams-silver-rebounds-1000-to-151-lakh-per-kg-on-final-trading-day-of-2026 https://www.freepressjournal.in/lifestyle/new-year-2027-7-things-to-do-on-january-1-to-start-the-year-on-a-positive-note": 1798734035.5540476,
-   "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.freepressjournal.in/mumbai/mumbai-local-train-shortage-4-hour-20-minute-gap-between-morning-services-on-diva-vasai-route-leaves-bhiwandi-commuters-struggling": 1798734035.5540476,
-   "https://www.oneindia.com/international/japan-considers-bronze-statue-for-punch-the-baby-monkey-who-won-hearts-online-8304763.html https://www.dnaindia.com/india/report-former-sc-judge-satish-sharma-to-lead-delimitation-commission-cec-gyanesh-kumar-named-member-3226213": 1798734035.5540476,
-   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.thehansindia.com/news/cities/chennai/tn-cm-vijay-flags-off-1402-vehicles-worth-rs-14497-cr-for-police-forensic-departments-1157955": 1798734035.5540476,
-   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.thehansindia.com/kolkata/bengal-forest-department-monitoring-movement-of-tiger-spotted-in-purulia-1157985": 1798734035.5540476,
-   "https://www.thehansindia.com/business/telecom-reforms-impact-indias-teledensity-rises-to-9552-pc-internet-connections-cross-113-crore-1157902 https://www.oneindia.com/india/jk-avalanche-pm-modi-announces-2-lakh-aid-as-gurez-death-toll-may-cross-60-8304961.html": 1798734035.5540476,
    "https://www.freepressjournal.in/india/indian-chinese-soldiers-sing-srks-tujh-mein-rab-dikhta-hai-in-snow-covered-mountains-video-goes-viral https://www.ndtv.com/india-news/5-matters-are-still-pending-a-manifesto-for-raghav-chadha-by-ad-guru-on-x-goes-viral-12535749#publisher=newsstand": 1798735880.5156887,
    "https://www.freepressjournal.in/india/indian-chinese-soldiers-sing-srks-tujh-mein-rab-dikhta-hai-in-snow-covered-mountains-video-goes-viral https://www.ndtv.com/offbeat/chinese-actor-turns-to-food-delivery-for-survival-as-ai-dramas-shrink-acting-jobs-12533767#publisher=newsstand": 1798735880.5156887,
    "https://www.freepressjournal.in/india/indian-chinese-soldiers-sing-srks-tujh-mein-rab-dikhta-hai-in-snow-covered-mountains-video-goes-viral https://www.thehansindia.com/news/national/those-living-in-west-bengal-have-to-sing-vande-mataram-cm-suvendu-adhikari-1157951": 1798735880.5156887,
