@@ -580,6 +580,16 @@ class Insist(Series):
     def drafts(s): return [d for d in s.st()["drafts"] if d["status"]=="waiting"]
     def test_google_links(s):
         f=M.handoff.links; s.assertEqual(f("https://www.google.com/url?sa=i&source=web&rct=j&url=https://www.thehindu.com/news/x/article71881679.ece&ved=2ahUKE&opi=89978449"),["https://www.thehindu.com/news/x/article71881679.ece"]); s.assertEqual(f("https://www.google.com/url?q=https%3A%2F%2Fwww.ndtv.com%2Fa&sa=U"),["https://www.ndtv.com/a"]); s.assertEqual(f("https://www.google.com/search?q=iran"),["https://www.google.com/search?q=iran"])
+    def test_other_google_links(s):
+        H=M.handoff; news="https://www.thehindu.com/news/national/some-long-story/article7.ece"; R=lambda u,t="":mock.Mock(url=u,text=t)
+        with mock.patch.object(H.requests,"get",lambda u,**k:R(news)): s.assertEqual([H.unfold("https://share.google/AbC1"),H.unfold("https://www.google.com/goto?url=CAESabc")],[news]*2)
+        with mock.patch.object(H.requests,"get",lambda u,**k:R("https://www.google.com/share.google?q=x",'<a href="https://www.thehindu.com/">home</a><a href="'+news+'">x</a>')): s.assertEqual(H.unfold("https://share.google/AbC1"),news)
+        with mock.patch.object(H.requests,"get",lambda u,**k:R(u,'<c-wiz data-n-a-sg="SIG" data-n-a-ts="123">')),mock.patch.object(H.requests,"post",lambda u,**k:R(u,')]}\n\n[["wrb.fr","Fbv4je","[\\"garturlres\\",\\"'+news+'\\",1]"]]')): s.assertEqual(H.unfold("https://news.google.com/rss/articles/CBMiabc?oc=5"),news)
+        s.assertEqual(H.searched("https://www.google.com/search?q=tel+aviv+explosions&sca=1"),"tel aviv explosions"); s.assertEqual(H.searched(news),"")
+    def test_google_search_page_is_a_wish(s):
+        s.own=dict(enough=False); s.items=list(GOLD); s.ai=dict(GOOD); s.ph.ev=["/stop","txt:https://www.google.com/search?q=gold+price+falls+chennai+960"]
+        with mock.patch.object(writer,"match",lambda st:{0:list(range(len(st[0][1])))}): M.run()
+        s.assertEqual(len(s.drafts()),1,s.ph.said)
     def test_links_one_after_the_other(s): s.ph.ev=["txt:"+s.A]; M.run(); s.assertFalse(s.drafts()); s.assertTrue(any("one more link" in t for t in s.ph.said)); s.ph.ev=["txt:"+s.B]; M.run(); s.assertEqual(s.drafts()[0]["story"]["sources"],["The Hindu","NDTV"]); s.assertTrue(s.st()["last"]["done"])
     def test_his_story_is_always_worth_posting(s): s.ai=dict(GOOD,agree=AG,worth_posting=False); s.ph.ev=["txt:"+s.A+" "+s.B]; M.run(); s.assertEqual(len(s.drafts()),1)
     def test_copied_sentence_is_left_out(s):
@@ -589,7 +599,7 @@ class Insist(Series):
         finds=[]
         def find(p,used=(),count=None): finds.append(p["headline"]); return None
         with mock.patch.object(M.photos,"find",find),mock.patch.object(M.photos,"wide",lambda *a:None): s.ph.ev=["txt:"+s.A+" "+s.B]; M.run()
-        s.assertEqual(s.st()["drafts"][0]["status"],"needphoto"); s.ph.ev=["txt:Ipo podu"]; M.run(); s.assertEqual(len(s.drafts()),1); s.assertEqual(s.st()["drafts"][0]["status"],"expired")
+        s.assertEqual(s.st()["drafts"][0]["status"],"needphoto"); s.ph.ev=["txt:Ipo podu"]; M.run(); s.assertEqual(len(s.drafts()),1); s.assertEqual(s.st()["drafts"][0]["status"],"expired"); s.ph.ev=["ok:"+s.drafts()[0]["id"]]; M.run(); s.assertEqual(len(s.ig.posts),1)
     def test_world_news_is_not_tagged_india(s):
         from agent.design import label; s.assertEqual([label(dict(world=True),"india"),label(dict(),"india"),label(dict(world=True),"money")],["World","India","Money"]); s.ai=dict(GOOD,agree=AG,world=True); s.ph.ev=["txt:"+s.A+" "+s.B]; M.run(); s.assertTrue(s.drafts()[0]["story"]["world"])
     def test_corrected_post_replaces_the_old_one(s):
