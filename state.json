@@ -10611,7 +10611,7 @@
    "id": "2019e0b3b6",
    "v": 4,
    "t": 1798851181.215184,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "Deccan Herald",
@@ -10686,7 +10686,8 @@
    ],
    "msg": 240,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhrT7LvDd77/"
   }
  ],
  "posted": [
@@ -11871,6 +11872,75 @@
     "deco": "sticker:1f682"
    },
    "media": "18620529859069270"
+  },
+  {
+   "id": "2019e0b3b6",
+   "t": 1798857139.219963,
+   "day": "2027-01-02",
+   "story": {
+    "agree": [
+     "Deccan Herald",
+     "The Hans India"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Karnataka asks public to help find old temple tanks",
+    "highlight": [
+     "Karnataka",
+     "old temple tanks"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Karnataka has asked the public to help locate and revive traditional stepwells, kalyanis and pushkaranis across villages. Officials have been told to prepare a restoration plan for these water bodies.\n\nThe government announced this on New Year's Day, stating that protecting the state's heritage is a collective responsibility.",
+    "button": "caption",
+    "hashtags": [
+     "#Karnataka",
+     "#WaterBodies",
+     "#Heritage",
+     "#TempleTanks",
+     "#India"
+    ],
+    "photo_search": [
+     "temple tank Karnataka",
+     "kalyani stepwell India",
+     "ancient Indian water tank"
+    ],
+    "category": "india",
+    "character": "building",
+    "mood": "happy",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "Deccan Herald",
+     "The Hans India"
+    ],
+    "look": {
+     "character": null,
+     "object": "vilakku",
+     "tone": "festive"
+    },
+    "photo": {
+     "id": "c:File:Krishna Pushkarani - Hampi Ruins.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Krishna_Pushkarani_-_Hampi_Ruins.jpg",
+     "lic": "CC BY-SA 3.0",
+     "title": "Krishna Pushkarani - Hampi Ruins",
+     "short": "Dey.sandip / CC BY-SA 3.0"
+    },
+    "credit": "Dey.sandip, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Krishna_Pushkarani_-_Hampi_Ruins.jpg/1280px-Krishna_Pushkarani_-_Hampi_Ruins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": ""
+   },
+   "media": "17987470569133410"
   }
  ],
  "ai": {
