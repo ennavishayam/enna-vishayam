@@ -11876,7 +11876,7 @@
    "id": "5972c3c385",
    "v": 4,
    "t": 1798875729.6573257,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "Daily Thanthi",
@@ -11949,7 +11949,8 @@
    "ask": 335,
    "msg": 341,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhsAA8QDzMb/"
   },
   {
    "id": "155a50ce19",
@@ -13784,6 +13785,73 @@
     "deco": ""
    },
    "media": "18442969861149159"
+  },
+  {
+   "id": "5972c3c385",
+   "t": 1798880254.5913227,
+   "day": "2027-01-02",
+   "story": {
+    "agree": [
+     "Daily Thanthi",
+     "OneIndia",
+     "DT Next"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Anbumani Ramadoss wants tobacco sales ban for people born after 2010",
+    "highlight": [
+     "Anbumani Ramadoss",
+     "tobacco sales ban"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "Anbumani Ramadoss",
+    "caption": "Pattali Makkal Katchi president Anbumani Ramadoss has asked the central government to stop selling cigarettes and tobacco to anyone born in 2010 or later. He says the new rule is needed to create a tobacco-free generation.\n\nHe has pushed for this policy change to keep young people away from smoking habits. The party wants strict national laws passed to enforce this age cutoff.",
+    "button": "caption",
+    "hashtags": [
+     "#AnbumaniRamadoss",
+     "#PMK",
+     "#TobaccoBan",
+     "#India"
+    ],
+    "photo_search": [
+     "Anbumani Ramadoss",
+     "Indian politician portrait",
+     "Parliament House Delhi"
+    ],
+    "category": "india",
+    "world": false,
+    "character": "book",
+    "mood": "cool",
+    "effect": "none",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "Daily Thanthi",
+     "OneIndia",
+     "DT Next"
+    ],
+    "look": {
+     "character": null,
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "teal",
+     "photo": true
+    },
+    "credit": "",
+    "src": {
+     "tg": "AgACAgUAAxkBAAIBVGs4rkO7zx3ovgv-ZCHTCpBfE_BgAALVEWsbaSrAVeE8fAOezReXAQADAgADeQADPQQ"
+    },
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "deco": ""
+   },
+   "media": "17924592138468073"
   }
  ],
  "ai": {
