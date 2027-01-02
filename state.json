@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742550,
+ "offset": 636742551,
  "seen": [
   {
    "tk": [
@@ -11743,7 +11743,7 @@
    "id": "5972c3c385",
    "v": 4,
    "t": 1798875729.6573257,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "Daily Thanthi",
@@ -13543,7 +13543,7 @@
   "gap": 25,
   "taps": {
    "india": [
-    6,
+    7,
     1
    ],
    "tamilnadu": [
