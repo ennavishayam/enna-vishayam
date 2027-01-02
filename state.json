@@ -28551,9 +28551,6 @@
   "n": 0,
   "ok": 1798853502.7402573,
   "asked": {
-   "https://www.dailythanthi.com/news/india/central-government-aims-to-implement-a-seamless-automated-toll-collection-system-across-the-country-within-the-next-6-months https://www.deccanchronicle.com/southern-states/tamil-nadu/tns-central-inspection-system-to-boost-msmes-2018772": 1798681879.3856442,
-   "https://www.sciencedaily.com/releases/2026/12/261229020627.htm https://www.deccanchronicle.com/sports/shrivalli-rashmikaa-bhamidipaty-sinks-vaidehee-in-last-8-2018790": 1798681879.3856442,
-   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html https://www.dtnext.in/edit/a-century-ago-keynes-was-fascinated-by-ancient-currencies-but-he-never-published": 1798681879.3856442,
    "https://www.thehansindia.com/news/cities/kurnool/tomato-farmers-hit-hard-as-price-crashes-to-rs-3-per-kg-1157783 https://www.deccanherald.com/india/maharashtra/maharashtra-rabi-sowing-hits-5-decade-low-as-drought-bites-hard-4273053": 1798682516.6486945,
    "https://www.thehansindia.com/news/cities/kurnool/tomato-farmers-hit-hard-as-price-crashes-to-rs-3-per-kg-1157783 https://www.ndtv.com/world-news/ecuador-plane-crash-ecuadorean-military-plane-crashes-after-failed-landing-at-mariscal-la-mar-airport-12532793#publisher=newsstand": 1798682516.6486945,
    "https://www.dailythanthi.com/news/world/russia-launches-attack-on-kyiv-ahead-of-new-years-ceasefire-one-person-killed-water-supply-disrupted https://www.ndtv.com/world-news/new-year-ceasefire-between-russia-and-ukraine-begins-12532622#publisher=newsstand": 1798682516.6486945,
@@ -30652,33 +30649,6 @@
    "n": 2,
    "items": []
   },
-  "https://www.ndtv.com/offbeat/rs-3-86-lakh-single-order-rs-1-54-lakh-in-tips-and-rs-31-533-on-dhaniya-how-india-shopped-on-blinkit-zepto-in-2026-12532330#publisher=newsstand": {
-   "t": 1798681514.6948075,
-   "n": 1,
-   "items": [
-    {
-     "publisher": "The Economic Times",
-     "base": 0,
-     "title": "Flipkart Minutes Expands to 1 , 300 Dark Stores as Quick Commerce Orders Surge Fourfold , ETRetail",
-     "en": "Flipkart Minutes Expands to 1 , 300 Dark Stores as Quick Commerce Orders Surge Fourfold , ETRetail",
-     "link": "https://retail.economictimes.indiatimes.com/news/e-commerce/e-tailing/flipkart-minutes-scales-to-1300-dark-stores-as-quick-commerce-growth-accelerates/137108997",
-     "ts": 1798467300,
-     "text": "",
-     "agency": "",
-     "confirm": true
-    }
-   ]
-  },
-  "https://www.sciencedaily.com/releases/2026/12/261229020627.htm": {
-   "t": 1798681514.6948075,
-   "n": 1,
-   "items": []
-  },
-  "https://phys.org/news/2026-12-beetles-spiders-flies-scientists-critter.html": {
-   "t": 1798681880.036376,
-   "n": 1,
-   "items": []
-  },
   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html": {
    "t": 1798764104.786235,
    "n": 3,
@@ -31594,6 +31564,11 @@
      "confirm": true
     }
    ]
+  },
+  "https://www.thehansindia.com/news/cities/visakhapatnam/doctors-remove-lodged-popcorn-from-a-one-year-old-childs-airway-1158510": {
+   "t": 1798854709.8667495,
+   "n": 1,
+   "items": []
   }
  },
  "ig_said": "ennavishayam",
