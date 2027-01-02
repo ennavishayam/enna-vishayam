@@ -7208,6 +7208,38 @@
     "zim"
    ],
    "t": 1798899858.566021
+  },
+  {
+   "tk": [
+    "aimed",
+    "attack",
+    "demolish",
+    "donald",
+    "fanatical",
+    "iran",
+    "regime",
+    "terrorist",
+    "trump"
+   ],
+   "t": 1798902022.5359123
+  },
+  {
+   "tk": [
+    "back",
+    "call",
+    "defend",
+    "donald",
+    "fanatical",
+    "fight",
+    "iran",
+    "president",
+    "regime",
+    "strik",
+    "tehran",
+    "trump",
+    "win"
+   ],
+   "t": 1798902022.5359123
   }
  ],
  "drafts": [
@@ -15389,7 +15421,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 176
+  "2027-01-02": 180
  },
  "digest": "2027-01-02",
  "warned": "2026-12-31",
