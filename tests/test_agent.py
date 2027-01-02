@@ -303,9 +303,16 @@ class Rounds(unittest.TestCase):
         p,why=go(dict(headline_ok=False,unsupported=[])); s.assertIsNone(p); s.assertIn("fact check",why)
     def test_auto_waits_when_the_fact_check_is_silent(s):
         s.ai={k:v for k,v in GOOD.items() if k!="headline_ok"}; s.ph.ev=["/auto"]; M.run(); s.assertFalse(s.ig.posts); s.assertIn("fact check",s.ph.drafts[0][1])
-    def test_evening_video_waits_for_auto(s):
-        s.ph.ev=['/auto']; M.run(); x=s.st(); x['posted']=[dict(x['posted'][0],t=0)]*3; x['mode']='review'; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); s.hour=20; got=[]; s.ph._c=lambda m,**k:got.append(m)
-        s.ig.carousel=s.ig.reel=lambda *a:s.fail('posted without asking'); M.run(); s.assertIn('sendVideo',got)
+    def evening_video(s):
+        s.ph.ev=['/auto']; M.run(); x=s.st(); x['posted']=[dict(x['posted'][0],t=0)]*3; x['mode']='review'; (Path(s.d.name)/'state.json').write_text(json.dumps(x)); s.hour=20; s.sent=[]; s.reels=[]; s.ig.posts.clear(); s.items=[]
+        s.ph.film=lambda d,path,why:(s.sent.append((d["id"],Path(path).exists(),why)),dict(message_id=77))[1]; s.ig.carousel=lambda *a:s.fail('posted without asking'); s.ig.reel=lambda u,c:(s.reels.append((u,c)),"m9")[1]
+    def test_evening_video_has_buttons_and_posts_as_a_reel(s):
+        s.evening_video(); M.run(); s.assertEqual([x[1] for x in s.sent],[True]); s.assertFalse(s.reels); d=s.st()["drafts"][-1]; s.assertEqual(d["status"],"waiting")
+        s.ph.ev=["word:ok:77"]; M.run(); s.assertEqual(len(s.reels),1); s.assertTrue(s.reels[0][0].endswith("reel.mp4")); s.assertEqual(s.st()["drafts"][-1]["status"],"posted"); s.assertTrue(s.st()["posted"][-1]["video"]); s.assertEqual(len(s.sent),1)
+    def test_evening_video_skip_and_change(s):
+        s.evening_video(); M.run(); v=s.st()["drafts"][-1]["id"]; M.rework(s.st(),s.ph,"other music",77); s.assertTrue(any("can't change the video" in t for t in s.ph.said)); s.ph.ev=["no:"+v]; M.run(); s.assertFalse(s.reels); s.assertEqual(s.st()["drafts"][-1]["status"],"skipped")
+    def test_yesterdays_video_comes_once_more_with_buttons(s):
+        s.evening_video(); M.run(); x=s.st(); x.pop("films"); x["drafts"]=[d for d in x["drafts"] if not d.get("video")]; M.save(x); s.hour=9; s.sent.clear(); M.run(); M.run(); s.assertEqual(len(s.sent),1)
     def test_he_is_told_once_when_instagram_connects_or_fails(s):
         s.items=[]; s.ig.name='ennavishayam'; M.run(); M.run(); s.assertEqual(sum('Instagram connected' in x for x in s.ph.said),1)
         s.ig=mock.Mock(on=False,why='this key does not open @ennavishayam'); M.run(); M.run(); s.assertEqual(sum('not connected' in x for x in s.ph.said),1)
@@ -537,7 +544,7 @@ class Series(Change):
         s.items=[]; s.acts(dict(do="make",slides=5)); e="txt:[he is replying to his own earlier message: Gold rate] make this 5 slides"; s.ph.full={e:s.INFO[25:]}; s.ph.ev=[e]; M.run(); s.assertEqual(len(s.st()["drafts"][0]["images"]),5)
     def test_accusation_without_links_is_refused(s):
         s.items=[]; s.own=dict(s.own,needs_links=True); s.acts(dict(do="make",slides=-1)); s.ph.ev=["txt:"+s.INFO]; M.run(); s.assertFalse(s.ph.drafts); s.assertTrue(any("2 links" in t for t in s.ph.said))
-    def test_only_a_topic(s): s.items=[]; s.own=dict(enough=False); s.acts(dict(do="make",slides=-1)); s.ph.ev=["txt:"+s.INFO]; M.run(); s.assertFalse(s.ph.drafts); s.assertTrue(any("send me the facts" in t for t in s.ph.said))
+    def test_only_a_topic(s): s.items=[]; s.own=dict(enough=False); s.acts(dict(do="make",slides=-1)); s.ph.ev=["txt:"+s.INFO]; M.run(); s.assertFalse(s.ph.drafts); s.assertTrue(any("write the facts" in t for t in s.ph.said))
     def test_capitals_and_no_photo_twice(s):
         from agent import series as S; from PIL import Image
         src="[the owner] x\nPongal is held in places like Alanganallur near Madurai. In Chennai many go to Marina Beach."; s.assertEqual(S.caps("families visit marina beach near madurai",src),"Families visit Marina Beach near Madurai")
@@ -563,6 +570,51 @@ class Series(Change):
         i._r=r; i.carousel(["a","b","c"],"cap",["x","y"],True); made=[k for p,k in calls if p=="9/media"]; s.assertEqual([k.get("alt_text") for k in made],["x","y",None,None]); s.assertEqual((made[-1]["children"].count(","),made[-1]["is_ai_generated"]),(2,"true")); s.assertNotIn("is_ai_generated",made[0])
 for _n in dir(Change):
     if _n.startswith('test_') and _n not in Series.__dict__: setattr(Series,_n,None)
+AG=["The Hindu","NDTV"]
+class Insist(Series):
+    """What went wrong on 2 January: links from Google, one link after the other, a photo that Telegram made a sticker of, "podu"."""
+    A="https://www.thehindu.com/a-1"; B="https://www.ndtv.com/b-2"
+    def setUp(s):
+        super().setUp(); s.slides=[]; s.ai=dict(GOOD,agree=AG); two=[dict(GOLD[0],publisher="The Hindu",link=s.A,ts=time.time(),confirm=False),dict(GOLD[1],publisher="NDTV",link=s.B,ts=time.time(),confirm=False)]; s.items=[]
+        s.pages={s.A:two[0],s.B:two[1]}; q=mock.patch.object(M.handoff,"read",lambda l:(dict(s.pages[l]),None) if l in s.pages else (None,l+" is not on my list")); q.start(); s.addCleanup(q.stop)
+    def drafts(s): return [d for d in s.st()["drafts"] if d["status"]=="waiting"]
+    def test_google_links(s):
+        f=M.handoff.links; s.assertEqual(f("https://www.google.com/url?sa=i&source=web&rct=j&url=https://www.thehindu.com/news/x/article71881679.ece&ved=2ahUKE&opi=89978449"),["https://www.thehindu.com/news/x/article71881679.ece"]); s.assertEqual(f("https://www.google.com/url?q=https%3A%2F%2Fwww.ndtv.com%2Fa&sa=U"),["https://www.ndtv.com/a"]); s.assertEqual(f("https://www.google.com/search?q=iran"),["https://www.google.com/search?q=iran"])
+    def test_links_one_after_the_other(s): s.ph.ev=["txt:"+s.A]; M.run(); s.assertFalse(s.drafts()); s.assertTrue(any("one more link" in t for t in s.ph.said)); s.ph.ev=["txt:"+s.B]; M.run(); s.assertEqual(s.drafts()[0]["story"]["sources"],["The Hindu","NDTV"]); s.assertTrue(s.st()["last"]["done"])
+    def test_his_story_is_always_worth_posting(s): s.ai=dict(GOOD,agree=AG,worth_posting=False); s.ph.ev=["txt:"+s.A+" "+s.B]; M.run(); s.assertEqual(len(s.drafts()),1)
+    def test_copied_sentence_is_left_out(s):
+        cap="Gold rate in Chennai fell by ₹960 a sovereign on Monday. Jewellers say more people are walking in to buy since the price came down this week. Gold prices dropped by Rs 960 a sovereign in the city on Monday morning as global rates fell."
+        s.pages[s.A]["text"]+=" Gold prices dropped by Rs 960 a sovereign in the city on Monday morning as global rates fell."; s.ai=dict(GOOD,agree=AG,caption=cap); s.ph.ev=["txt:"+s.A+" "+s.B]; M.run(); d=s.drafts(); s.assertEqual(len(d),1,s.ph.said); s.assertNotIn("global rates fell",d[0]["caption"])
+    def test_podu_makes_it_without_his_photo(s):
+        finds=[]
+        def find(p,used=(),count=None): finds.append(p["headline"]); return None
+        with mock.patch.object(M.photos,"find",find),mock.patch.object(M.photos,"wide",lambda *a:None): s.ph.ev=["txt:"+s.A+" "+s.B]; M.run()
+        s.assertEqual(s.st()["drafts"][0]["status"],"needphoto"); s.ph.ev=["txt:Ipo podu"]; M.run(); s.assertEqual(len(s.drafts()),1); s.assertEqual(s.st()["drafts"][0]["status"],"expired")
+    def test_world_news_is_not_tagged_india(s):
+        from agent.design import label; s.assertEqual([label(dict(world=True),"india"),label(dict(),"india"),label(dict(world=True),"money")],["World","India","Money"]); s.ai=dict(GOOD,agree=AG,world=True); s.ph.ev=["txt:"+s.A+" "+s.B]; M.run(); s.assertTrue(s.drafts()[0]["story"]["world"])
+    def test_corrected_post_replaces_the_old_one(s):
+        import shutil; s.ph.ev=["txt:"+s.A+" "+s.B]; M.run(); d=s.drafts()[0]; r=Path(s.d.name); (r/"inbox").mkdir(exist_ok=True); shutil.copy(r/d["image"],r/"posts/n.jpg")
+        for st,n in(("waiting",1),("skipped",0)):
+            x=M.load(); x["drafts"]=[dict(d,status=st)]; M.save(x); (r/"inbox/a.post").write_text(json.dumps(dict(id="new",replaces=d["id"],note="Fixed.",story=d["story"],caption="c",image="posts/n.jpg"))); M.run(); s.assertEqual(len([y for y in s.st()["drafts"] if y["id"]=="new"]),n)
+    def test_his_words(s):
+        import re
+        for t in("Make the post","Ipo podu","Naa soldren podu","Anyways make the post as. You always do","post pannu da","Podu"): s.assertTrue(re.match(M.GO,t),t)
+        for t in("make the headline shorter","Search the facts","post about gold","podu vendam","make it 6 slides","do you have news"): s.assertFalse(re.match(M.GO,t),t)
+    def test_chat_ai_says_again(s): s.pages={s.A:s.pages[s.A]}; s.ph.ev=["txt:"+s.A]; M.run(); s.pages[s.B]=dict(s.pages[s.A],publisher="NDTV",link=s.B,title=GOLD[1]["title"],text=GOLD[1]["text"]); x=M.load(); x["last"]["links"]=[s.A,s.B]; M.save(x); s.acts(dict(do="again")); s.ph.ev=["txt:search the facts from the links"]; M.run(); s.assertEqual(len(s.drafts()),1)
+    def test_one_line_of_news(s):
+        s.own=dict(enough=False); s.acts(dict(do="make",slides=0)); s.items=list(GOLD); s.ai=dict(GOOD); s.ph.ev=["/stop","txt:GOLD PRICE FALLS BY 960 RUPEES IN CHENNAI. Do a post regarding this information"]
+        with mock.patch.object(writer,"match",lambda st:{0:list(range(len(st[0][1])))}): M.run()
+        s.assertEqual(len(s.drafts()),1,s.ph.said); s.assertIn("You asked for this one",s.ph.drafts[0][1])
+    def test_webp_photo_arrives_as_sticker(s):
+        from agent import telegram as P; ph=P.Phone(); ph.t,ph.me="t","1"; u=lambda n,**m:dict(update_id=n,message=dict({"from":{"id":1}},**m))
+        ph._c=lambda m,**k:[u(1,sticker=dict(file_id="W",is_animated=False,is_video=False),reply_to_message=dict(message_id=265)),u(2,sticker=dict(file_id="X",set_name="cats")),u(3,voice=dict(file_id="v"))]
+        ev,o=ph.updates(0); s.assertEqual(len(ev),2); s.assertEqual(json.loads(ev[0][4:]),dict(file="W",credit="",to=265,sticker=1)); s.assertEqual((ev[1],o),("other:",4))
+    def test_photo_for_a_request_that_was_replaced(s):
+        import io; from PIL import Image; b=io.BytesIO(); Image.effect_noise((1200,800),60).convert("RGB").save(b,"WEBP"); s.ph.file=b.getvalue()
+        with mock.patch.object(M.photos,"find",lambda *a,**k:None),mock.patch.object(M.photos,"wide",lambda *a:None): s.ph.ev=["txt:"+s.A+" "+s.B]; M.run()
+        x=M.load(); x["drafts"][0].update(status="expired",ask=265); M.save(x); s.ph.ev=["pic:"+json.dumps(dict(file="W",credit="",to=265,sticker=1))]; M.run(); s.assertEqual(len(s.drafts()),1); s.assertTrue(s.st()["last"]["done"])
+for _n in dir(Series):
+    if _n.startswith('test_') and _n not in Insist.__dict__: setattr(Insist,_n,None)
 class Night(unittest.TestCase):
     def test_no_sound_at_night(s):
         from agent import telegram as T
