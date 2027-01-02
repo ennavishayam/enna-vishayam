@@ -154,7 +154,8 @@ def orders(s,ph,ch,wait=0):
             ch.texts=(getattr(ch,"texts",[])+[t])[-4:]
             for say in getattr(ch,"edits",[]): rework(s,ph,say,getattr(ph,"to",{}).get(e))
         elif e[:3] in("ok:","no:"):
-            for d in [d for d in s["drafts"] if d["id"]==e[3:]][:1]: decide(s,ph,d,e[:2]=="ok")
+            for d in [d for d in s["drafts"] if d["id"]==e[3:]][-1:]:      # the newest, when a story was made twice
+                decide(s,ph,d,e[:2]=="ok")
         elif e.startswith("word:"):                         # he wrote post or skip
             _,w,to=e.split(":"); live=[d for d in s["drafts"] if d["status"]=="waiting"]
             d=next((d for d in s["drafts"] if to and to in map(str,(d.get("msg"),*d.get("album",[])))),None) or (live[0] if len(live)==1 and not to else None)
@@ -641,7 +642,7 @@ def finished(s,ph):
     for f in sorted((ROOT/"inbox").glob("*.post")) if (ROOT/"inbox").exists() else []:
         try: d=json.loads(f.read_text())
         except ValueError: d={}
-        f.unlink(); j=d; old=next((x for x in s["drafts"] if x["id"]==d.get("replaces")),None)
+        f.unlink(); j=d; old=next((x for x in s["drafts"][::-1] if x["id"]==d.get("replaces")),None)
         if d.get("replaces") and (not old or old["status"]!="waiting"): continue                # he already decided about the old version
         im=d.get("images") or [d.get("image","")]
         if not d.get("caption") or not all(i.startswith("posts/") and (ROOT/i).exists() for i in im) or any(x["id"]==d["id"] for x in s["drafts"]): continue
