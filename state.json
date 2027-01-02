@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742562,
+ "offset": 636742567,
  "seen": [
   {
    "tk": [
@@ -12650,7 +12650,7 @@
    "id": "296861131e",
    "v": 4,
    "t": 1798888970.2662556,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "NDTV",
@@ -14815,7 +14815,7 @@
   "gap": 25,
   "taps": {
    "india": [
-    8,
+    9,
     1
    ],
    "tamilnadu": [
