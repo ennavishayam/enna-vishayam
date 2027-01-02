@@ -11578,7 +11578,7 @@
    "id": "1df8c123cc",
    "v": 4,
    "t": 1798873897.625961,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "The News Minute",
@@ -11653,7 +11653,8 @@
    "why": [],
    "msg": 325,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/Dhr5TpAHSkX/"
   },
   {
    "id": "32cfe3b83f",
@@ -13428,6 +13429,77 @@
     "deco": ""
    },
    "media": "17959825194302357"
+  },
+  {
+   "id": "1df8c123cc",
+   "t": 1798876739.9332523,
+   "day": "2027-01-02",
+   "story": {
+    "agree": [
+     "The News Minute",
+     "OneIndia"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Karnataka caps peak cab fares and sets new per-kilometre rates",
+    "highlight": [
+     "Karnataka caps peak cab fares"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "Cab rides in Karnataka will now follow fixed per-km rates with surge pricing capped at 20 percent above base fares.",
+    "person": "",
+    "caption": "The Karnataka government has announced a revised fare structure for taxis across the state.\n\nDifferent per-kilometre rates now apply to hatchbacks, sedans, and SUVs. Cab operators can no longer charge unlimited surge prices during peak hours.\n\nSurge pricing is now capped at a maximum of 20 percent above the prescribed base fares.",
+    "button": "save",
+    "hashtags": [
+     "#Karnataka",
+     "#TaxiFares",
+     "#CabServices",
+     "#IndiaNews",
+     "#Travel"
+    ],
+    "photo_search": [
+     "Bangalore taxi",
+     "Indian cab street",
+     "yellow taxi car"
+    ],
+    "category": "money",
+    "world": false,
+    "character": "car",
+    "mood": "cool",
+    "effect": "down",
+    "count": 1,
+    "line": "Meter enna solla?",
+    "risk": "low",
+    "sources": [
+     "The News Minute",
+     "OneIndia"
+    ],
+    "look": {
+     "character": "car",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "yellow"
+    },
+    "photo": {
+     "id": "c:File:UB City towers, Bangalore (2025).jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:UB_City_towers,_Bangalore_(2025).jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "UB City towers, Bangalore (2025)",
+     "short": "Gpkp / CC BY-SA 4.0"
+    },
+    "credit": "Gpkp, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/UB_City_towers%2C_Bangalore_%282025%29.jpg/1280px-UB_City_towers%2C_Bangalore_%282025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "deco": ""
+   },
+   "media": "18123500177048073"
   }
  ],
  "ai": {
