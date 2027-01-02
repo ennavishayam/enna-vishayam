@@ -11251,7 +11251,7 @@
    "id": "e187851978",
    "v": 4,
    "t": 1798868588.3329837,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "OneIndia",
@@ -11322,7 +11322,8 @@
    ],
    "msg": 323,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/Dhr2XRclrMH/"
   },
   {
    "id": "d4ee3f9df1",
@@ -13045,6 +13046,71 @@
     "deco": ""
    },
    "media": "18399836797224276"
+  },
+  {
+   "id": "e187851978",
+   "t": 1798875193.9491503,
+   "day": "2027-01-02",
+   "story": {
+    "agree": [
+     "OneIndia",
+     "Daily Thanthi"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Indian railways plans twenty four new amrit bharat trains by 2027",
+    "highlight": [
+     "amrit bharat trains",
+     "twenty four new"
+    ],
+    "figure": "24",
+    "figure_label": "new amrit bharat trains",
+    "impact": "",
+    "person": "",
+    "caption": "Indian Railways is planning twenty four new Amrit Bharat trains by the year 2027.\n\nThe plans also include an artificial intelligence powered ticket booking system and the country's first bullet train.",
+    "button": "caption",
+    "hashtags": [
+     "#IndianRailways",
+     "#AmritBharat",
+     "#TrainTravel",
+     "#IndianNews"
+    ],
+    "photo_search": [
+     "Indian Railways train",
+     "train station India",
+     "railway track India"
+    ],
+    "category": "india",
+    "world": false,
+    "character": "bus",
+    "mood": "excited",
+    "effect": "up",
+    "count": 1,
+    "line": "putham pudhu vandio!",
+    "risk": "low",
+    "sources": [
+     "OneIndia",
+     "Daily Thanthi"
+    ],
+    "look": {
+     "character": null,
+     "mood": "excited",
+     "effect": "none",
+     "count": 1,
+     "bg": "pink",
+     "photo": true
+    },
+    "credit": "",
+    "src": {
+     "tg": "AgACAgUAAxkBAAIBQGs4oQs2cOYamhi3KfNCmObFObBLAAKXEWsbaSrAVXrfwO9Bj1sRAQADAgADeQADPQQ"
+    },
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "deco": ""
+   },
+   "media": "17959825194302357"
   }
  ],
  "ai": {
