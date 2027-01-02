@@ -28237,16 +28237,6 @@
   "n": 0,
   "ok": 1798861231.3210614,
   "asked": {
-   "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs https://www.freepressjournal.in/bhopal/mp-guest-teachers-face-replacement-amid-ongoing-protest-in-bhopal-as-education-department-forms-committee-to-address-demands": 1798689084.2031868,
-   "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs https://tamil.oneindia.com/news/sports/cricket/young-indian-star-vaibhav-suryavanshi-faces-criticism-for-lacking-grace-despite-aggressive-batting-857153.html": 1798689084.2031868,
-   "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs https://telanganatoday.com/sundar-pichai-to-face-us-house-panel-over-ai-rules": 1798689084.2031868,
-   "https://www.dailythanthi.com/news/tamilnadu/as-the-price-of-silver-drops-orders-for-anklets-risemanufacturers-are-delighted https://www.ndtv.com/india-news/temperatures-to-drop-across-north-india-this-week-as-cold-wave-tightens-grip-12532814#publisher=newsstand": 1798689084.2031868,
-   "https://www.dtnext.in/news/chennai/613-beds-rs-574-crore-perambur-hospital-plan-scaled-up https://telanganatoday.com/jagadish-reddy-demands-clear-action-plan-on-el-nino-relief-measures": 1798689084.2031868,
-   "https://www.dtnext.in/news/chennai/613-beds-rs-574-crore-perambur-hospital-plan-scaled-up https://tamil.oneindia.com/news/international/china-explored-military-bases-in-pakistan-sri-lanka-myanmar-and-bangladesh-over-past-10-years-857541.html": 1798689084.2031868,
-   "https://www.dailythanthi.com/news/tamilnadu/new-cars-for-the-singappen-womens-police-task-force-chief-minister-vijay-to-hand-them-over-today https://www.polimernews.com/tamilnadunews/cm-vijay-condoles-the-death-of-a-sailor-from-thoothukudi-12964458": 1798689084.2031868,
-   "https://www.ndtv.com/india-news/andhra-pradesh-relaxes-liquor-sale-timings-for-new-year-bars-to-remain-open-till-1-am-12532523#publisher=newsstand https://telanganatoday.com/nrai-bars-coaches-from-accepting-private-fees": 1798689084.2031868,
-   "https://www.sciencedaily.com/releases/2026/12/261220230338.htm https://www.ndtv.com/education/ctet-answer-key-2026-live-updates-direct-link-to-response-sheet-objection-window-teacher-eligibility-test-certificate-12528857#publisher=newsstand": 1798689084.2031868,
-   "https://www.sciencedaily.com/releases/2026/12/261220230338.htm https://telanganatoday.com/revanth-reddy-family-links-medicover-former-promoters-admit-relationships-explain-business-interests": 1798689084.2031868,
    "https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-hit-farmers-to-get-loan-reprieve-repayment-extended-up-to-five-years https://tamil.oneindia.com/news/tamilnadu/dharmapuri-sugarcane-farmers-devastated-by-drought-say-crop-completely-destroyed-857339.html": 1798697501.9188724,
    "https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-hit-farmers-to-get-loan-reprieve-repayment-extended-up-to-five-years https://telanganatoday.com/rs-30-000-crore-el-nino-package-leans-on-centre": 1798697501.9188724,
    "https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-hit-farmers-to-get-loan-reprieve-repayment-extended-up-to-five-years https://tamil.oneindia.com/news/tamilnadu/mayiladuthurai-farmers-spend-extra-on-tanker-water-to-save-crops-amid-delta-drought-ask-when-govt-r-857515.html": 1798697501.9188724,
@@ -30267,28 +30257,6 @@
    "n": 3,
    "items": []
   },
-  "https://www.dtnext.in/news/chennai/chennai-police-launch-mobile-app-to-strengthen-kaaval-karangal-rescue-efforts": {
-   "t": 1798689085.4863913,
-   "n": 1,
-   "items": [
-    {
-     "publisher": "The Hindu",
-     "base": 0,
-     "title": "Chennai Police launch digital app for Kaaval Karangal scheme",
-     "en": "Chennai Police launch digital app for Kaaval Karangal scheme",
-     "link": "https://www.thehindu.com/news/cities/chennai/chennai-police-launch-digital-app-for-kaaval-karangal-scheme/article71872269.ece",
-     "ts": 1798627500,
-     "text": "",
-     "agency": "",
-     "confirm": true
-    }
-   ]
-  },
-  "https://www.dtnext.in/news/chennai/new-year-revelry-chennais-marina-elliots-beach-face-traffic-curbs": {
-   "t": 1798689085.4863913,
-   "n": 1,
-   "items": []
-  },
   "https://www.dtnext.in/news/tamilnadu/tamil-nadu-drought-hit-farmers-to-get-loan-reprieve-repayment-extended-up-to-five-years": {
    "t": 1798698085.022806,
    "n": 1,
@@ -31210,6 +31178,11 @@
      "confirm": true
     }
    ]
+  },
+  "https://www.dtnext.in/news/chennai/six-puzhal-prison-officials-ate-4800-kg-of-toor-dal-in-3-months-pocketed-rs-88-lakh": {
+   "t": 1798861917.4938807,
+   "n": 1,
+   "items": []
   }
  },
  "ig_said": "ennavishayam",
