@@ -10929,7 +10929,7 @@
    "v": 4,
    "t": 1798860281.4914677,
    "hours": 24,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "headline": "Evening video of 1 January",
     "caption": "The day's news in one minute.\n\n• India hit a record in car sales as electric vehicle sales grew sharply: 50 lakh cars sold in a year\n• India GST collection jumps 24 percent in December\n• NASA astronaut Anil Menon shares view of India from space for New Year 2027\n• Indians placed over 11 million delivery orders on New Year Eve!: 1,716 biryanis per minute\n• Indian railways upgrades ticket booking system to handle massive rush\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: Telangana Today, The Hans India, Polimer News, DT Next, Free Press Journal, Deccan Herald, The Hindu, Puthiya Thalaimurai, NDTV, Maalaimalar",
@@ -10946,7 +10946,8 @@
    "video": "posts/2027-01-01/digest/reel.mp4",
    "why": [],
    "msg": 292,
-   "album": []
+   "album": [],
+   "sure": true
   }
  ],
  "posted": [
