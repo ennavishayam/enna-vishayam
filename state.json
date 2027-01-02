@@ -11578,7 +11578,7 @@
    "id": "1df8c123cc",
    "v": 4,
    "t": 1798873897.625961,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "The News Minute",
@@ -11652,7 +11652,8 @@
    "image": "posts/2027-01-02/1df8c123cc.jpg",
    "why": [],
    "msg": 325,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "32cfe3b83f",
