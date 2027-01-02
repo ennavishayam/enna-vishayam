@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742549,
+ "offset": 636742550,
  "seen": [
   {
    "tk": [
@@ -11743,7 +11743,7 @@
    "id": "5972c3c385",
    "v": 4,
    "t": 1798875729.6573257,
-   "status": "needphoto",
+   "status": "waiting",
    "story": {
     "agree": [
      "Daily Thanthi",
@@ -11788,12 +11788,22 @@
      "DT Next"
     ],
     "look": {
-     "character": "book",
+     "character": null,
      "mood": "cool",
      "effect": "none",
      "count": 1,
-     "bg": "teal"
-    }
+     "bg": "teal",
+     "photo": true
+    },
+    "credit": "",
+    "src": {
+     "tg": "AgACAgUAAxkBAAIBVGs4rkO7zx3ovgv-ZCHTCpBfE_BgAALVEWsbaSrAVeE8fAOezReXAQADAgADeQADPQQ"
+    },
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "deco": ""
    },
    "caption": "Pattali Makkal Katchi president Anbumani Ramadoss has asked the central government to stop selling cigarettes and tobacco to anyone born in 2010 or later. He says the new rule is needed to create a tobacco-free generation.\n\nHe has pushed for this policy change to keep young people away from smoking habits. The party wants strict national laws passed to enforce this age cutoff.\n\n#AnbumaniRamadoss #PMK #TobaccoBan #India\n\nSources: Daily Thanthi, OneIndia, DT Next",
    "links": [
@@ -11803,7 +11813,9 @@
    ],
    "image": "posts/2027-01-02/5972c3c385.jpg",
    "why": [],
-   "ask": 335
+   "ask": 335,
+   "msg": 341,
+   "album": []
   },
   {
    "id": "155a50ce19",
