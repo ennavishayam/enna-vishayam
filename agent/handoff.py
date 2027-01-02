@@ -15,12 +15,32 @@ def straight(l):
     elif h in("l.facebook.com","lm.facebook.com","l.instagram.com") and q.get("u"): l=q["u"][0]
     elif re.search(r"(^|\.)google\.[a-z.]+$",h) and u.path.startswith("/amp/s/"): l="https://"+u.path[7:]
     return l
-SHORT=("share.google","g.co","goo.gl","t.co","bit.ly","tinyurl.com","search.app")
+SHORT=("share.google","g.co","goo.gl","t.co","bit.ly","tinyurl.com","search.app","www.google.com","google.com","google.co.in","www.google.co.in")
+UA={"User-Agent":"Mozilla/5.0 (compatible; EnnaVishayamBot/1.0; news reader)","Accept-Language":"en"}
+def google(l): return bool(re.search(r"(^|\.)(google\.[a-z.]+|share\.google|search\.app|g\.co)$",(urlparse(l).hostname or "").lower()))
+def searched(l):
+    """The words of a Google search page. Such a page is no news report, but it says what he is looking for."""
+    u=urlparse(l); return (parse_qs(u.query).get("q") or [""])[0].strip() if google(l) and u.path in("/search","/") else ""
+def google_news(l):
+    """Google News hides the real address. Its own page asks for it with a small signed question, and so do we."""
+    k=re.search(r"/(?:articles|read)/([\w-]+)",urlparse(l).path)
+    if not k: return l
+    page=requests.get("https://news.google.com/rss/articles/"+k[1],timeout=20,headers=UA); page=page.text if "data-n-a-sg" in page.text else requests.get("https://news.google.com/articles/"+k[1],timeout=20,headers=UA).text
+    g,t=re.search(r'data-n-a-sg="([^"]+)"',page),re.search(r'data-n-a-ts="(\d+)"',page)
+    if not g or not t: return l
+    ask=["Fbv4je",'["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],"%s",%s,"%s"]'%(k[1],t[1],g[1])]
+    r=requests.post("https://news.google.com/_/DotsSplashUi/data/batchexecute",timeout=20,headers=UA,data={"f.req":json.dumps([[ask]])}); m=re.search(r'garturlres\\",\\"(https?://.+?)\\"',r.text)
+    return m[1].encode().decode("unicode_escape").replace("\\u003d","=") if m else l
 def unfold(l):
-    """Short links say nothing about the newsroom: follow them once."""
-    if (urlparse(l).hostname or "").lower() not in SHORT: return l
-    try: r=requests.get(l,timeout=20,stream=True,headers={"User-Agent":"Mozilla/5.0 (compatible; EnnaVishayamBot/1.0; news reader)"}); r.close(); return straight(r.url)
-    except requests.RequestException: return l
+    """Short links and Google's own links say nothing about the newsroom: follow them once."""
+    h=(urlparse(l).hostname or "").lower()
+    try:
+        if h=="news.google.com": return google_news(l)
+        if h not in SHORT or searched(l): return l
+        r=requests.get(l,timeout=20,headers=UA); u=straight(r.url)
+        if newsroom(u) or not google(u): return u
+        return next((x for x in(straight(html.unescape(m)) for m in LINK.findall(r.text[:300000])) if newsroom(x) and len(urlparse(x).path)>12),l)      # a page in between: the news link stands in it
+    except (requests.RequestException,ValueError,IndexError) as e: print("unfold:",type(e).__name__); return l
 def links(t): return list(dict.fromkeys(straight(l.rstrip(".,;:!?*_")) for l in LINK.findall(t or "")))[:6]
 def newsroom(link):
     h=(urlparse(link).hostname or "").lower()
@@ -49,6 +69,7 @@ def _meta(page,*names):
 def read(link):
     """-> (news item, None) or (None, reason in plain words)"""
     link=unfold(link); name=newsroom(link)
+    if not name and google(link): return None,"this Google link does not lead me to the news page. Open the news itself, then copy its address or tap Share there"
     if not name: return None,(urlparse(link).hostname or link)+" is not on my list of trusted newsrooms"
     try: r=requests.get(link,timeout=25,headers={"User-Agent":"Mozilla/5.0 (compatible; EnnaVishayamBot/1.0; news reader)","Accept-Language":"en,ta"})
     except requests.RequestException as e: return None,f"{name}'s page did not open ({type(e).__name__})"

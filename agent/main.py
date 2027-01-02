@@ -141,6 +141,7 @@ def orders(s,ph,ch,wait=0):
         elif e.startswith("pic:"): said=True; picture(s,ph,json.loads(e[4:]))
         elif e=="other:": said=True; ph.say("I can't use that kind of message. Please send me text, news links or a normal photo.")
         elif e.startswith("txt:") and not getattr(ph,"to",{}).get(e) and re.match(GO,bare(e)) and insist(s,ph): said=True
+        elif e.startswith("txt:") and handoff.links(bare(e)) and all(map(handoff.searched,handoff.links(bare(e)))): said=True; info(s,ph,handoff.searched(handoff.links(bare(e))[0]),series.asked(handoff.LINK.sub(" ",bare(e))))      # a Google search page: look for that story
         elif e.startswith("txt:") and handoff.links(bare(e)) and (any(map(handoff.newsroom,handoff.links(bare(e)))) or len(handoff.LINK.sub("",bare(e)))<200):      # news links: check them and make the post
             l=handoff.links(bare(e)); n=series.asked(handoff.LINK.sub(" ",bare(e))); s["asked"]=s.get("asked",[])+[dict(name="your message",links=l,**({"n":n} if n else {}))]; said=True
             ph.say(f"🔎 Got {len(l)} link{'s' if len(l)>1 else ''}. I'm checking the story now, give me a minute or two.")
@@ -188,7 +189,7 @@ def bare(e):
     return re.sub(r"(?s)^\[he is replying to [^:\n]*: .*?\] ","",e[4:])
 def info(s,ph,text,n):
     """He wrote the facts himself and wants a post, one picture or a series."""
-    ph.say("✍️ I'm making a post from your info. Give me a few minutes, I also look for news reports that confirm it.")
+    ph.say("✍️ I'm on it. Give me a few minutes, I also look for news reports that confirm it.")
     count=counter(s,limit=C.AI_CALLS_PER_DAY+C.AI_CALLS_ASKED)
     try:
         p,notes,find=own.write(text,count)
