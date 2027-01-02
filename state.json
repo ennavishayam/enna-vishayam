@@ -5847,6 +5847,75 @@
     "smash"
    ],
    "t": 1798851928.8166354
+  },
+  {
+   "tk": [
+    "1",
+    "2027",
+    "chang",
+    "january",
+    "number",
+    "old",
+    "railway",
+    "remain",
+    "ticket",
+    "timetable",
+    "train",
+    "valid",
+    "your"
+   ],
+   "t": 1798854272.0072577,
+   "o": 4
+  },
+  {
+   "tk": [
+    "12",
+    "book",
+    "chang",
+    "lakh",
+    "million",
+    "minute",
+    "now",
+    "per",
+    "proces",
+    "railway",
+    "ticket"
+   ],
+   "t": 1798854272.0072577,
+   "o": 4
+  },
+  {
+   "tk": [
+    "1",
+    "6",
+    "alternativ",
+    "book",
+    "counter",
+    "january",
+    "name",
+    "railway",
+    "reservation",
+    "shut",
+    "station",
+    "ticket"
+   ],
+   "t": 1798854272.0072577,
+   "o": 4
+  },
+  {
+   "tk": [
+    "book",
+    "faster",
+    "make",
+    "railway",
+    "reservation",
+    "smoother",
+    "system",
+    "ticket",
+    "upgrade"
+   ],
+   "t": 1798854272.0072577,
+   "o": 4
   }
  ],
  "drafts": [
@@ -11776,7 +11845,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 18
+  "2027-01-02": 19
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -30565,11 +30634,17 @@
    "https://www.dailythanthi.com/news/tamilnadu/changes-to-the-railway-ticket-booking-process-12-million-12-lakh-tickets-can-now-be-booked-per-minute https://telanganatoday.com/india-vs-australia-test-in-chennai-check-ticket-prices-booking-date-and-venue-details": 1798853504.0303512,
    "https://www.dailythanthi.com/news/tamilnadu/changes-to-the-railway-ticket-booking-process-12-million-12-lakh-tickets-can-now-be-booked-per-minute https://www.ndtv.com/offbeat/video-shows-passengers-creating-extra-seat-with-ropes-in-crowded-train-railways-reacts-12535344#publisher=newsstand": 1798853504.0303512,
    "https://www.dailythanthi.com/news/tamilnadu/changes-to-the-railway-ticket-booking-process-12-million-12-lakh-tickets-can-now-be-booked-per-minute https://www.siasat.com/delimitation-panel-asks-ls-state-speakers-to-nominate-members-3611861/": 1798853504.0303512,
-   "https://www.dailythanthi.com/news/tamilnadu/changes-to-the-railway-ticket-booking-process-12-million-12-lakh-tickets-can-now-be-booked-per-minute https://www.ndtv.com/offbeat/1-716-biryanis-per-minute-1-8-lakh-cakes-and-11-million-orders-how-india-celebrated-new-years-eve-12538356#publisher=newsstand": 1798853504.0303512
+   "https://www.dailythanthi.com/news/tamilnadu/changes-to-the-railway-ticket-booking-process-12-million-12-lakh-tickets-can-now-be-booked-per-minute https://www.ndtv.com/offbeat/1-716-biryanis-per-minute-1-8-lakh-cakes-and-11-million-orders-how-india-celebrated-new-years-eve-12538356#publisher=newsstand": 1798853504.0303512,
+   "https://www.dailythanthi.com/news/india/tamil-nadus-pride-featured-in-the-central-governments-calendar-tirupparankundram-murugan-temple-included https://thebetterindia.com/culture/why-india-celebrates-january-1-new-year-history-gregorian-calendar-12943329": 1798854211.5688298,
+   "https://www.dailythanthi.com/news/india/tamil-nadus-pride-featured-in-the-central-governments-calendar-tirupparankundram-murugan-temple-included https://www.ndtv.com/offbeat/january-2027-calendar-full-list-of-festivals-and-important-days-in-india-12535098#publisher=newsstand": 1798854211.5688298,
+   "https://www.dailythanthi.com/news/india/tamil-nadus-pride-featured-in-the-central-governments-calendar-tirupparankundram-murugan-temple-included https://www.polimernews.com/districtnews/2027-calendar-trade-worth-350-crore-12975068": 1798854211.5688298,
+   "https://www.dailythanthi.com/news/india/fine-of-rs-3000-for-throwing-stones-at-trains-legal-amendment-comes-into-effect https://telanganatoday.com/malaysia-s-new-cybercrime-law-comes-into-force": 1798854211.5688298,
+   "https://www.dailythanthi.com/news/tamilnadu/changes-to-the-railway-ticket-booking-process-12-million-12-lakh-tickets-can-now-be-booked-per-minute https://telanganatoday.com/rbi-to-introduce-new-security-features-in-rs-10-rs-20-notes": 1798854211.5688298,
+   "https://www.dailythanthi.com/news/tamilnadu/changes-to-the-railway-ticket-booking-process-12-million-12-lakh-tickets-can-now-be-booked-per-minute https://www.onmanorama.com/kerala/top-news/2027/01/01/mushroom-biryani-changed-life-kottayam-youth-mushroom-business.html": 1798854211.5688298
   }
  },
  "desk_ai": {
-  "2027-01-02": 53
+  "2027-01-02": 54
  },
  "found": {
   "https://www.dtnext.in/edit/chronic-pain-may-lock-brain-into-learning-from-punishment-pattern-study-2": {
@@ -31480,6 +31555,45 @@
    "t": 1798853504.5867095,
    "n": 1,
    "items": []
+  },
+  "https://www.dailythanthi.com/news/tamilnadu/changes-to-the-railway-ticket-booking-process-12-million-12-lakh-tickets-can-now-be-booked-per-minute": {
+   "t": 1798854212.1881058,
+   "n": 1,
+   "items": [
+    {
+     "publisher": "Moneycontrol",
+     "base": 0,
+     "title": "Indian Railways to upgrade ticket booking system , make reservations faster and smoother",
+     "en": "Indian Railways to upgrade ticket booking system , make reservations faster and smoother",
+     "link": "https://www.moneycontrol.com/news/india/indian-railways-to-upgrade-ticket-booking-system-make-reservations-faster-and-smoother-14115141.html",
+     "ts": 1798823700,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "The Economic Times",
+     "base": 0,
+     "title": "Indian Railways to shut reservation counters at 6 stations from January 1 : Check names , ticket booking alternatives",
+     "en": "Indian Railways to shut reservation counters at 6 stations from January 1 : Check names , ticket booking alternatives",
+     "link": "https://economictimes.indiatimes.com/news/new-updates/indian-railways-to-shut-reservation-counters-at-6-stations-from-january-1-check-names-ticket-booking-alternatives/articleshow/137205603.cms",
+     "ts": 1798736400,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    },
+    {
+     "publisher": "Business Today",
+     "base": 0,
+     "title": "Railways timetable from January 1 , 2027 : Will your old train ticket remain valid after number changes ?",
+     "en": "Railways timetable from January 1 , 2027 : Will your old train ticket remain valid after number changes ?",
+     "link": "https://www.businesstoday.in/india/story/railways-timetable-from-january-1-2027-will-your-old-train-ticket-remain-valid-after-number-changes-576573-2026-12-31",
+     "ts": 1798705800,
+     "text": "",
+     "agency": "",
+     "confirm": true
+    }
+   ]
   }
  },
  "ig_said": "ennavishayam",
