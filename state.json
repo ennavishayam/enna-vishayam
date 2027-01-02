@@ -7240,6 +7240,33 @@
     "win"
    ],
    "t": 1798902022.5359123
+  },
+  {
+   "tk": [
+    "bureau",
+    "first",
+    "introduc",
+    "national",
+    "quality",
+    "school",
+    "shoe",
+    "standard"
+   ],
+   "t": 1798903960.7864926
+  },
+  {
+   "tk": [
+    "boost",
+    "first",
+    "national",
+    "quality",
+    "safety",
+    "school",
+    "sets",
+    "shoe",
+    "standard"
+   ],
+   "t": 1798903960.7864926
   }
  ],
  "drafts": [
@@ -13317,6 +13344,86 @@
    "why": [],
    "msg": 411,
    "album": []
+  },
+  {
+   "id": "8870c05dd9",
+   "v": 4,
+   "t": 1798903960.7865937,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Telangana Today",
+     "Deccan Herald"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "India gets its first national quality standard for school shoes",
+    "highlight": [
+     "India",
+     "first national quality standard"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "The Bureau of Indian Standards has introduced the country's first dedicated national quality standard for school shoes.\n\nThe new rule, IS 20256:2026, sets uniform benchmarks for durability, safety, and physical and chemical requirements. It covers tests for slip resistance, flexing, water resistance, and toxic substance limits in parts touching the feet.\n\nIndia has 24.72 crore students enrolled across 14.67 lakh schools.",
+    "button": "caption",
+    "hashtags": [
+     "#SchoolShoes",
+     "#ConsumerAffairs",
+     "#BIS",
+     "#IndiaNews"
+    ],
+    "photo_search": [
+     "school shoes India",
+     "children shoes",
+     "leather shoes"
+    ],
+    "category": "safety",
+    "world": false,
+    "character": "shoe",
+    "mood": "cool",
+    "effect": "none",
+    "count": 1,
+    "line": "Safety first, daily walk!",
+    "risk": "low",
+    "sources": [
+     "Telangana Today",
+     "Deccan Herald"
+    ],
+    "look": {
+     "character": "cursor",
+     "mood": "cool",
+     "effect": "none",
+     "count": 1,
+     "bg": "lilac"
+    },
+    "photo": {
+     "id": "c:File:India - Colours of India - 005 - Shoes (376419167).jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:India_-_Colours_of_India_-_005_-_Shoes_(376419167).jpg",
+     "lic": "CC BY 2.0",
+     "title": "India - Colours of India - 005 - Shoes (376419167)",
+     "short": "McKay Savage / CC BY 2.0"
+    },
+    "credit": "McKay Savage, CC BY 2.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/India_-_Colours_of_India_-_005_-_Shoes_%28376419167%29.jpg/1280px-India_-_Colours_of_India_-_005_-_Shoes_%28376419167%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.55,
+     0.35
+    ],
+    "deco": "sticker:1f393"
+   },
+   "caption": "The Bureau of Indian Standards has introduced the country's first dedicated national quality standard for school shoes.\n\nThe new rule, IS 20256:2026, sets uniform benchmarks for durability, safety, and physical and chemical requirements. It covers tests for slip resistance, flexing, water resistance, and toxic substance limits in parts touching the feet.\n\nIndia has 24.72 crore students enrolled across 14.67 lakh schools.\n\n#SchoolShoes #ConsumerAffairs #BIS #IndiaNews\n\nSources: Telangana Today, Deccan Herald\nFile photo: McKay Savage, CC BY 2.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://telanganatoday.com/bureau-of-indian-standards-introduces-india-s-first-national-quality-standard-for-school-shoes",
+    "https://www.deccanherald.com/india/india-sets-first-national-standard-for-school-shoes-to-boost-safety-and-quality-4275674"
+   ],
+   "image": "posts/2027-01-02/8870c05dd9.jpg",
+   "why": [],
+   "msg": 412,
+   "album": []
   }
  ],
  "posted": [
@@ -15421,7 +15528,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 180
+  "2027-01-02": 186
  },
  "digest": "2027-01-02",
  "warned": "2026-12-31",
@@ -15588,13 +15695,6 @@
  "desk": {
   "t": 1798878735.0074887,
   "same": [
-   [
-    [
-     "https://www.dtnext.in/news/tamilnadu/cm-vijay-writes-to-eam-jaishankar-seeks-immediate-release-of-68-tn-fishermen-from-sri-lankan-custody",
-     "https://www.deccanchronicle.com/southern-states/tamil-nadu/vijay-urges-centre-to-ensure-release-of-tn-fishermen-held-in-sri-lanka-2018889"
-    ],
-    1798730650.1007152
-   ],
    [
     [
      "https://www.freepressjournal.in/india/pm-modi-mourns-gurez-avalanche-deaths-announces-ex-gratia",
@@ -29640,19 +29740,6 @@
   "n": 0,
   "ok": 1798878735.0074887,
   "asked": {
-   "https://www.goodnewsnetwork.org/trees-are-absorbing-25-more-carbon-now-than-a-century-ago-100-year-analysis-shows/ https://www.deccanchronicle.com/southern-states/telangana/decomposed-body-of-unidentified-man-found-hanging-from-tree-in-warangal-2018958": 1798730650.1007152,
-   "https://thebetterindia.com/senior-citizens/pbalasubramanian-menon-100-year-old-lawyer-guinness-record-12965106 https://www.thehansindia.com/news/cities/new-delhi/bjp-donations-at-rs-2414-crore-in-2025-26-over-18-times-those-of-congress-1157930": 1798730650.1007152,
-   "https://www.deccanchronicle.com/nation/2026-breaks-125-year-record-becomes-indias-warmest-year-since-1901-2018892 https://www.freepressjournal.in/sports/vaibhav-sooryavanshi-visits-gujarats-salangpur-temple-ahead-of-new-year-after-record-breaking-2026": 1798730650.1007152,
-   "https://www.deccanchronicle.com/nation/2026-breaks-125-year-record-becomes-indias-warmest-year-since-1901-2018892 https://telanganatoday.com/kane-williamson-becomes-second-new-zealand-cricketer-to-receive-knighthood": 1798730650.1007152,
-   "https://www.deccanchronicle.com/nation/2026-breaks-125-year-record-becomes-indias-warmest-year-since-1901-2018892 https://tamil.oneindia.com/news/sports/cricket/mohammad-shami-breaks-silence-on-gambhir-equation-says-coach-may-have-found-better-options-than-him-857419.html": 1798730650.1007152,
-   "https://www.freepressjournal.in/business/gold-prices-rise-700-to-127600-per-10-grams-silver-rebounds-1000-to-151-lakh-per-kg-on-final-trading-day-of-2026 https://www.thehansindia.com/business/gold-rate-in-odisha-cities-today-31-december-slashes-check-gold-prices-of-22k-24k-18k-1157934": 1798730650.1007152,
-   "https://www.dtnext.in/news/tamilnadu/cm-vijay-writes-to-eam-jaishankar-seeks-immediate-release-of-68-tn-fishermen-from-sri-lankan-custody https://www.deccanchronicle.com/southern-states/tamil-nadu/vijay-urges-centre-to-ensure-release-of-tn-fishermen-held-in-sri-lanka-2018889": 1798730650.1007152,
-   "https://www.polimernews.com/districtnews/pyro-park-to-be-established-in-sivakasi-at-a-cost-of-300-crore-12971386 https://www.deccanchronicle.com/southern-states/andhra-pradesh/30-entrepreneurs-scout-sites-for-proposed-msme-park-in-vizianagaram-2018952": 1798730650.1007152,
-   "https://www.ndtv.com/offbeat/uk-learner-driver-fails-theory-test-176-times-spends-over-rs-4-75-lakh-without-passing-12533148#publisher=newsstand https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-to-spend-rs-46-crore-on-mechanised-roadside-cleaning-2018953": 1798730650.1007152,
-   "https://www.freepressjournal.in/business/indias-gdp-growth-for-fy22-revised-to-seven-decade-high-of-119-per-cent-fy23-expansion-raised-to-106-pc-under-new-base-year-series https://www.dtnext.in/news/chennai/southern-railway-revises-timings-of-13-chennai-suburban-trains-from-january-1": 1798730650.1007152,
-   "https://www.freepressjournal.in/business/selling-old-vehicles-to-become-easier-from-january-1-2027-ownership-to-automatically-shift-to-authorised-dealers-after-6-months https://www.deccanchronicle.com/southern-states/telangana/two-month-old-girl-rescued-after-parents-allegedly-sell-her-for-rs-114-lakh-2018938": 1798730650.1007152,
-   "https://www.oneindia.com/international/japan-considers-bronze-statue-for-punch-the-baby-monkey-who-won-hearts-online-8304763.html https://www.deccanchronicle.com/world/asia/japan-south-korea-welcome-2027-with-traditional-ceremonies-fireworks-and-music-2018954": 1798730650.1007152,
-   "https://www.onmanorama.com/kerala/top-news/2026/12/31/keralam-fishing-fleet-registration-deadline.html https://www.deccanchronicle.com/southern-states/kerala/vd-satheesan-governor-extend-new-year-greetings-to-people-of-keralam-2018920": 1798730650.1007152,
    "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html https://www.thehansindia.com/news/national/j-k-injured-in-avalanche-hit-village-in-gurez-area-being-evacuated-to-helipad-1157945": 1798731118.9479122,
    "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html https://www.thehansindia.com/news/national/10-year-old-girl-who-went-missing-from-home-in-meerut-village-found-dead-1157953": 1798731118.9479122,
    "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html https://www.dtnext.in/news/world/us-authorities-arrest-28-year-old-indian-convicted-of-child-cruelty-sexual-battery": 1798731118.9479122,
@@ -31461,23 +31548,6 @@
     }
    ]
   },
-  "https://www.dtnext.in/news/chennai/southern-railway-revises-timings-of-13-chennai-suburban-trains-from-january-1": {
-   "t": 1798730651.9115279,
-   "n": 1,
-   "items": [
-    {
-     "publisher": "Business Today",
-     "base": 0,
-     "title": "Railways timetable from January 1 , 2027 : Will your old train ticket remain valid after number changes ?",
-     "en": "Railways timetable from January 1 , 2027 : Will your old train ticket remain valid after number changes ?",
-     "link": "https://www.businesstoday.in/india/story/railways-timetable-from-january-1-2027-will-your-old-train-ticket-remain-valid-after-number-changes-576573-2026-12-31",
-     "ts": 1798705800,
-     "text": "",
-     "agency": "",
-     "confirm": true
-    }
-   ]
-  },
   "https://tamil.oneindia.com/news/india/kashmir-avalanche-man-walks-53-km-to-alert-authorities-after-village-is-buried-in-snow-fall-857807.html": {
    "t": 1798739737.2875059,
    "n": 3,
@@ -32407,8 +32477,8 @@
    "items": []
   },
   "https://www.goodnewsnetwork.org/teaching-himself-passionate-teen-leads-effort-to-repair-towns-136-year-old-church-organ/": {
-   "t": 1798899680.1356263,
-   "n": 1,
+   "t": 1798903906.7151601,
+   "n": 2,
    "items": []
   },
   "https://www.thehansindia.com/tech/new-power-bank-rules-for-flights-5-things-passengers-must-know-1158673": {
