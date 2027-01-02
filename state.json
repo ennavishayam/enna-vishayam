@@ -11059,7 +11059,7 @@
    "id": "2209226fd8",
    "v": 4,
    "t": 1798863758.1085274,
-   "status": "publishing",
+   "status": "posted",
    "story": {
     "agree": [
      "The Siasat Daily",
@@ -11135,7 +11135,8 @@
    ],
    "msg": 306,
    "album": [],
-   "sure": true
+   "sure": true,
+   "link": "https://www.instagram.com/p/DhrmS-IjXaH/"
   }
  ],
  "posted": [
@@ -12470,6 +12471,76 @@
    },
    "media": "18136852468932063",
    "video": 1
+  },
+  {
+   "id": "2209226fd8",
+   "t": 1798866770.0637984,
+   "day": "2027-01-02",
+   "story": {
+    "agree": [
+     "The Siasat Daily",
+     "OneIndia Tamil"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "West Asia tensions force Air India and IndiGo flight changes",
+    "highlight": [
+     "West Asia tensions",
+     "flight changes"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Air India and IndiGo have warned passengers that international flights may face delays, rerouting, or cancellations due to airspace restrictions in West Asia.\n\nThe airlines issued travel advisories asking travellers to check their flight status before heading to the airport. Iran, Iraq, and Israel have closed their airspace following recent attacks in the region.\n\nTravellers heading abroad are advised to check updates directly on the airline websites before leaving.",
+    "button": "caption",
+    "hashtags": [
+     "#AirIndia",
+     "#IndiGo",
+     "#TravelAdvisory",
+     "#WestAsia",
+     "#India"
+    ],
+    "photo_search": [
+     "Air India airplane",
+     "commercial airliner in flight",
+     "airport terminal departures board"
+    ],
+    "category": "travel",
+    "world": false,
+    "character": "plane",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "The Siasat Daily",
+     "OneIndia Tamil"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Boeing 777-337ER - Air India (VT-ALK).JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Boeing_777-337ER_-_Air_India_(VT-ALK).JPG",
+     "lic": "CC BY-SA 3.0",
+     "title": "Boeing 777-337ER - Air India (VT-ALK)",
+     "short": "Eluveitie / CC BY-SA 3.0"
+    },
+    "credit": "Eluveitie, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Boeing_777-337ER_-_Air_India_%28VT-ALK%29.JPG/1280px-Boeing_777-337ER_-_Air_India_%28VT-ALK%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.55,
+     0.52
+    ],
+    "deco": ""
+   },
+   "media": "17972687544209378"
   }
  ],
  "ai": {
