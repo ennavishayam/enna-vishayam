@@ -6825,6 +6825,36 @@
     "smoke"
    ],
    "t": 1798888519.2449186
+  },
+  {
+   "tk": [
+    "28",
+    "iran",
+    "iraq",
+    "israel",
+    "kill",
+    "leadership",
+    "military",
+    "overnight",
+    "strik",
+    "target",
+    "while"
+   ],
+   "t": 1798890411.9430473
+  },
+  {
+   "tk": [
+    "28",
+    "doha",
+    "embassy",
+    "far",
+    "iran",
+    "iraq",
+    "kill",
+    "target",
+    "war"
+   ],
+   "t": 1798890411.9430473
   }
  ],
  "drafts": [
@@ -12541,6 +12571,88 @@
    "msgs": [
     357
    ]
+  },
+  {
+   "id": "15e2c02e8c",
+   "v": 4,
+   "t": 1798890411.9431334,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "The Siasat Daily",
+     "DT Next"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Twenty eight people died after multiple drone strikes hit Iraq",
+    "highlight": [
+     "Twenty eight people",
+     "drone strikes"
+    ],
+    "figure": "28",
+    "figure_label": "people killed in Iraq",
+    "impact": "",
+    "person": "",
+    "caption": "At least 28 people died and 120 others sustained injuries after multiple strikes hit 10 provinces across Iraq.\n\nThe government states that 25 sites in central, northern, western, and southern regions faced attacks between midnight and afternoon. Meanwhile, five drone attacks targeted the US embassy located in the Green Zone in Baghdad.\n\nAirspace in Iraq remains closed following the escalation.",
+    "button": "caption",
+    "hashtags": [
+     "#Iraq",
+     "#Baghdad",
+     "#MiddleEast",
+     "#WorldNews",
+     "#IndiaNews"
+    ],
+    "photo_search": [
+     "Baghdad skyline Iraq",
+     "Middle East city street",
+     "urban building exterior"
+    ],
+    "category": "india",
+    "world": true,
+    "character": "building",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "The Siasat Daily",
+     "DT Next"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Baghdad Green Zone.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Baghdad_Green_Zone.jpg",
+     "lic": "Public domain",
+     "title": "Baghdad Green Zone",
+     "short": "Bobsmith040689 / Public domain"
+    },
+    "credit": "Bobsmith040689, Public domain, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Baghdad_Green_Zone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": ""
+   },
+   "caption": "At least 28 people died and 120 others sustained injuries after multiple strikes hit 10 provinces across Iraq.\n\nThe government states that 25 sites in central, northern, western, and southern regions faced attacks between midnight and afternoon. Meanwhile, five drone attacks targeted the US embassy located in the Green Zone in Baghdad.\n\nAirspace in Iraq remains closed following the escalation.\n\n#Iraq #Baghdad #MiddleEast #WorldNews #IndiaNews\n\nSources: The Siasat Daily, DT Next\nFile photo: Bobsmith040689, Public domain, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.siasat.com/us-embassy-in-riyadh-hit-fire-reported-as-saudi-arabia-issues-alert-3612170/",
+    "https://www.dtnext.in/news/world/us-israel-target-irans-leadership-in-overnight-strikes-while-iraqs-military-says-28-killed"
+   ],
+   "image": "posts/2027-01-02/15e2c02e8c.jpg",
+   "why": [
+    "sensitive words: attack, attacked, died, fire, iran",
+    "AI marked it risky"
+   ],
+   "msg": 361,
+   "album": []
   }
  ],
  "posted": [
@@ -14367,7 +14479,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 133
+  "2027-01-02": 139
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -14385,18 +14497,6 @@
    {
     "q": "chennai airport train between terminals",
     "t": 1798808005.7657478
-   },
-   {
-    "q": "usisrael iran war",
-    "t": 1798875221.7409382
-   },
-   {
-    "q": "us israel iran war",
-    "t": 1798876774.6393657
-   },
-   {
-    "q": "us israel iran war",
-    "t": 1798876789.2894347
    }
   ],
   "per_day": 0,
