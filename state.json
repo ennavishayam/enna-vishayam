@@ -5794,6 +5794,34 @@
     "tehran"
    ],
    "t": 1798849993.835721
+  },
+  {
+   "tk": [
+    "crowdsourc",
+    "flag",
+    "heritage",
+    "invit",
+    "kalyani",
+    "karnataka",
+    "old",
+    "public",
+    "pushkarani",
+    "revival",
+    "stepwell"
+   ],
+   "t": 1798851181.2150977
+  },
+  {
+   "tk": [
+    "acros",
+    "kalyani",
+    "khandre",
+    "pushkarini",
+    "reviv",
+    "traditional",
+    "villag"
+   ],
+   "t": 1798851181.2150977
   }
  ],
  "drafts": [
@@ -10456,6 +10484,86 @@
    ],
    "msg": 225,
    "album": []
+  },
+  {
+   "id": "2019e0b3b6",
+   "v": 4,
+   "t": 1798851181.215184,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Deccan Herald",
+     "The Hans India"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Karnataka asks public to help find old temple tanks",
+    "highlight": [
+     "Karnataka",
+     "old temple tanks"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Karnataka has asked the public to help locate and revive traditional stepwells, kalyanis and pushkaranis across villages. Officials have been told to prepare a restoration plan for these water bodies.\n\nThe government announced this on New Year's Day, stating that protecting the state's heritage is a collective responsibility.",
+    "button": "caption",
+    "hashtags": [
+     "#Karnataka",
+     "#WaterBodies",
+     "#Heritage",
+     "#TempleTanks",
+     "#India"
+    ],
+    "photo_search": [
+     "temple tank Karnataka",
+     "kalyani stepwell India",
+     "ancient Indian water tank"
+    ],
+    "category": "india",
+    "character": "building",
+    "mood": "happy",
+    "effect": "sparkle",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "Deccan Herald",
+     "The Hans India"
+    ],
+    "look": {
+     "character": null,
+     "object": "vilakku",
+     "tone": "festive"
+    },
+    "photo": {
+     "id": "c:File:Krishna Pushkarani - Hampi Ruins.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Krishna_Pushkarani_-_Hampi_Ruins.jpg",
+     "lic": "CC BY-SA 3.0",
+     "title": "Krishna Pushkarani - Hampi Ruins",
+     "short": "Dey.sandip / CC BY-SA 3.0"
+    },
+    "credit": "Dey.sandip, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Krishna_Pushkarani_-_Hampi_Ruins.jpg/1280px-Krishna_Pushkarani_-_Hampi_Ruins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": ""
+   },
+   "caption": "Karnataka has asked the public to help locate and revive traditional stepwells, kalyanis and pushkaranis across villages. Officials have been told to prepare a restoration plan for these water bodies.\n\nThe government announced this on New Year's Day, stating that protecting the state's heritage is a collective responsibility.\n\n#Karnataka #WaterBodies #Heritage #TempleTanks #India\n\nSources: Deccan Herald, The Hans India\nFile photo: Dey.sandip, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.deccanherald.com/india/karnataka/bengaluru/karnataka-crowdsources-heritage-revival-public-invited-to-flag-old-stepwells-kalyanis-and-pushkaranis-4274937",
+    "https://www.thehansindia.com/news/cities/bengaluru/traditional-kalyanis-and-pushkarinis-to-be-revived-across-villages-khandre-1158567"
+   ],
+   "image": "posts/2027-01-02/2019e0b3b6.jpg",
+   "why": [
+    "sensitive words: temple"
+   ],
+   "msg": 240,
+   "album": []
   }
  ],
  "posted": [
@@ -11643,7 +11751,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 10
+  "2027-01-02": 16
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -14471,6 +14579,13 @@
      "https://india.mongabay.com/2026/12/a-new-jungle-cat-captured-on-camera-spotlights-melanism-in-wildcats/"
     ],
     1798849906.9524043
+   ],
+   [
+    [
+     "https://www.deccanherald.com/india/karnataka/bengaluru/karnataka-crowdsources-heritage-revival-public-invited-to-flag-old-stepwells-kalyanis-and-pushkaranis-4274937",
+     "https://www.thehansindia.com/news/cities/bengaluru/traditional-kalyanis-and-pushkarinis-to-be-revived-across-villages-khandre-1158567"
+    ],
+    1798851088.3341413
    ]
   ],
   "stars": {
@@ -30329,11 +30444,16 @@
    "https://www.siasat.com/cyber-attacks-rbi-starts-hiring-ai-and-info-security-chiefs-3611936/ https://telanganatoday.com/the-us-and-israel-launch-new-joint-strikes-on-iran": 1798849909.2433915,
    "https://www.siasat.com/cyber-attacks-rbi-starts-hiring-ai-and-info-security-chiefs-3611936/ https://www.thehansindia.com/news/cities/visakhapatnam/visakha-utsav-2027-starts-with-a-grand-carnival-parade-1158500": 1798849909.2433915,
    "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://www.thehansindia.com/news/cities/visakhapatnam/phase-ii-of-artificial-reef-project-to-gather-pace-in-andhra-pradesh-1158499": 1798850482.5937119,
-   "https://www.oneindia.com/india/24-amrit-bharat-trains-ai-ticket-booking-to-first-bullet-train-whats-changing-for-indian-railways-8306185.html https://www.thehansindia.com/andhra-pradesh/adapt-to-tech-changes-embrace-ai-dgp-to-cops-1158552": 1798850482.5937119
+   "https://www.oneindia.com/india/24-amrit-bharat-trains-ai-ticket-booking-to-first-bullet-train-whats-changing-for-indian-railways-8306185.html https://www.thehansindia.com/andhra-pradesh/adapt-to-tech-changes-embrace-ai-dgp-to-cops-1158552": 1798850482.5937119,
+   "https://www.freepressjournal.in/indore/indore-doctors-launch-safed-coat-whatsapp-platform-offer-free-health-guidance-and-second-opinions https://www.thehansindia.com/featured/women/early-menopause-why-greater-awareness-research-and-support-are-essential-for-womens-health-1158572": 1798851088.3341413,
+   "https://www.deccanherald.com/india/karnataka/kea-logs-record-41-exams-for-12071-posts-in-five-months-9899-post-tests-to-begin-on-january-2-4274934 https://telanganatoday.com/five-taken-to-hospital-after-jetblue-plane-slides-off-florida-runway": 1798851088.3341413,
+   "https://www.deccanherald.com/india/karnataka/kea-logs-record-41-exams-for-12071-posts-in-five-months-9899-post-tests-to-begin-on-january-2-4274934 https://www.oneindia.com/india/gautam-adani-five-generational-bets-ai-renewables-nuclear-2027-012-8305929.html": 1798851088.3341413,
+   "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://www.thehansindia.com/news/cities/bengaluru/centre-okays-rs-148976-cr-for-ballarimoka-four-lane-highway-project-1158571": 1798851088.3341413,
+   "https://www.deccanherald.com/india/karnataka/bengaluru/karnataka-crowdsources-heritage-revival-public-invited-to-flag-old-stepwells-kalyanis-and-pushkaranis-4274937 https://www.thehansindia.com/news/cities/bengaluru/traditional-kalyanis-and-pushkarinis-to-be-revived-across-villages-khandre-1158567": 1798851088.3341413
   }
  },
  "desk_ai": {
-  "2027-01-02": 46
+  "2027-01-02": 47
  },
  "found": {
   "https://www.dailythanthi.com/news/india/selection-of-the-first-female-driver-for-the-mumbai-ahmedabad-bullet-train-set-to-launch-on-independence-day": {
@@ -31261,6 +31381,6 @@
  "ig_said": "ennavishayam",
  "asked": [],
  "cf": {
-  "2027-01-01": 18
+  "2027-01-02": 0
  }
 }
