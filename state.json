@@ -11956,7 +11956,7 @@
    "id": "155a50ce19",
    "v": 4,
    "t": 1798875753.0435328,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "Phys.org",
@@ -12034,7 +12034,8 @@
     "the picture is made by AI"
    ],
    "msg": 336,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "01b43af953",
