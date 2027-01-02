@@ -10771,7 +10771,7 @@
    "id": "d7c0154c82",
    "v": 4,
    "t": 1798859725.0735078,
-   "status": "waiting",
+   "status": "expired",
    "story": {
     "agree": [
      "The Hindu",
@@ -10846,6 +10846,110 @@
     "AI marked it risky"
    ],
    "msg": 288,
+   "album": []
+  },
+  {
+   "id": "d7c0154c82w",
+   "v": 4,
+   "t": 1798860278.7129183,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "The Hindu",
+     "India Today"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "US and Israel hit Iran with new missile and drone attacks",
+    "highlight": [
+     "US and Israel",
+     "Iran"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "The United States and Israel carried out new missile, aerial and drone attacks against Iran on Saturday. Explosions were heard in Tehran and other Iranian cities following the latest military action.\n\nPresident Donald Trump said the operation was ordered due to ongoing security threats. Iran warned of heavy consequences in response, while air travel in the region faced disruptions and airspace restrictions.",
+    "button": "caption",
+    "hashtags": [
+     "#MiddleEast",
+     "#USIran",
+     "#WorldNews",
+     "#India",
+     "#IndiaNews"
+    ],
+    "photo_search": [
+     "Tehran city view",
+     "Middle East map",
+     "airplane in flight"
+    ],
+    "category": "india",
+    "character": "plane",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "The Hindu",
+     "India Today"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:North of Tehran Skyline view.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:North_of_Tehran_Skyline_view.jpg",
+     "lic": "CC BY-SA 3.0",
+     "title": "North of Tehran Skyline view",
+     "short": "Ninara / CC BY-SA 3.0"
+    },
+    "credit": "Ninara, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/North_of_Tehran_Skyline_view.jpg/1280px-North_of_Tehran_Skyline_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "deco": "",
+    "world": true
+   },
+   "caption": "The United States and Israel carried out new missile, aerial and drone attacks against Iran on Saturday. Explosions were heard in Tehran and other Iranian cities following the latest military action.\n\nPresident Donald Trump said the operation was ordered due to ongoing security threats. Iran warned of heavy consequences in response, while air travel in the region faced disruptions and airspace restrictions.\n\n#MiddleEast #USIran #WorldNews #India #IndiaNews\n\nSources: The Hindu, India Today\nFile photo: Ninara, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+    "https://www.indiatoday.in/world/story/iran-war-live-us-israel-launch-new-wave-of-air-strikes-missiles-tehran-trump-middle-east-uae-explosions-3073602-2027-01-02"
+   ],
+   "image": "posts/2027-01-02/iran-world.jpg",
+   "why": [],
+   "own_info": 1,
+   "msg": 290,
+   "album": []
+  },
+  {
+   "id": "vid2027-01-01",
+   "v": 4,
+   "t": 1798860281.4914677,
+   "hours": 24,
+   "status": "waiting",
+   "story": {
+    "headline": "Evening video of 1 January",
+    "caption": "The day's news in one minute.\n\n• India hit a record in car sales as electric vehicle sales grew sharply: 50 lakh cars sold in a year\n• India GST collection jumps 24 percent in December\n• NASA astronaut Anil Menon shares view of India from space for New Year 2027\n• Indians placed over 11 million delivery orders on New Year Eve!: 1,716 biryanis per minute\n• Indian railways upgrades ticket booking system to handle massive rush\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: Telangana Today, The Hans India, Polimer News, DT Next, Free Press Journal, Deccan Herald, The Hindu, Puthiya Thalaimurai, NDTV, Maalaimalar",
+    "impact": "",
+    "category": "india",
+    "hashtags": [],
+    "sources": [],
+    "look": {},
+    "risk": "low"
+   },
+   "caption": "The day's news in one minute.\n\n• India hit a record in car sales as electric vehicle sales grew sharply: 50 lakh cars sold in a year\n• India GST collection jumps 24 percent in December\n• NASA astronaut Anil Menon shares view of India from space for New Year 2027\n• Indians placed over 11 million delivery orders on New Year Eve!: 1,716 biryanis per minute\n• Indian railways upgrades ticket booking system to handle massive rush\n\n#TamilNadu #Chennai #TamilNews #IndiaNews #EnnaVishayam\n\nSources: Telangana Today, The Hans India, Polimer News, DT Next, Free Press Journal, Deccan Herald, The Hindu, Puthiya Thalaimurai, NDTV, Maalaimalar",
+   "links": [],
+   "image": "posts/2027-01-01/digest/c0.jpg",
+   "video": "posts/2027-01-01/digest/reel.mp4",
+   "why": [],
+   "msg": 292,
    "album": []
   }
  ],
@@ -28781,15 +28885,6 @@
   "n": 0,
   "ok": 1798858918.6510453,
   "asked": {
-   "https://www.dtnext.in/news/sports/railways-return-to-viral-vijay-celebration-inside-tamil-nadus-historic-womens-basketball-gold https://www.ndtv.com/offbeat/japan-to-honour-viral-monkey-punch-with-bronze-statue-and-public-farewell-12525923#publisher=newsstand": 1798687306.8232331,
-   "https://www.dtnext.in/news/sports/railways-return-to-viral-vijay-celebration-inside-tamil-nadus-historic-womens-basketball-gold https://www.ndtv.com/offbeat/couple-ties-the-knot-in-snow-covered-pahalgam-heartwarming-video-goes-viral-12527156#publisher=newsstand": 1798687306.8232331,
-   "https://www.dtnext.in/news/sports/railways-return-to-viral-vijay-celebration-inside-tamil-nadus-historic-womens-basketball-gold https://www.oneindia.com/india/railways-amendment-bill-2026-passed-from-rs-3-000-fine-to-3-years-in-jail-heres-what-the-bill-sta-8303667.html": 1798687306.8232331,
-   "https://www.goodnewsnetwork.org/after-coordinating-the-evacuation-of-hundreds-from-sinking-ferry-coast-guards-honored-as-heroes/ https://www.sciencedaily.com/releases/2026/12/261230080901.htm": 1798687306.8232331,
-   "https://www.goodnewsnetwork.org/after-coordinating-the-evacuation-of-hundreds-from-sinking-ferry-coast-guards-honored-as-heroes/ https://www.gadgets360.com/ai/news/delhi-metro-commuter-chatgpt-ai-regenerate-ticket-qr-code-12526011": 1798687306.8232331,
-   "https://thebetterindia.com/culture/how-to-identify-handloom-saree-vs-powerloom-keyphrase-how-to-identify-handloom-saree-12940279 https://www.siasat.com/bank-fraud-why-mobile-operators-should-share-victims-losses-3610842/": 1798687306.8232331,
-   "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.goodnewsnetwork.org/after-coordinating-the-evacuation-of-hundreds-from-sinking-ferry-coast-guards-honored-as-heroes/": 1798687306.8232331,
-   "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://www.gadgets360.com/ai/news/delhi-metro-commuter-chatgpt-ai-regenerate-ticket-qr-code-12526011": 1798687306.8232331,
-   "https://www.sciencedaily.com/releases/2026/12/261230080901.htm https://thebetterindia.com/innovation/ai-device-neurodivergent-children-dtu-student-kush-garg-innovation-12960203": 1798687306.8232331,
    "https://www.dtnext.in/news/chennai/chennai-police-launch-mobile-app-to-strengthen-kaaval-karangal-rescue-efforts https://www.thehansindia.com/hans/young-hans/bodhan-ai-launches-four-foundational-models-to-strengthen-ai-infrastructure-1157806": 1798687900.9186964,
    "https://www.dtnext.in/news/chennai/chennai-police-launch-mobile-app-to-strengthen-kaaval-karangal-rescue-efforts https://telanganatoday.com/venkaiah-naidu-launches-mobile-science-lab-for-school-students": 1798687900.9186964,
    "https://www.dtnext.in/news/chennai/chennai-police-launch-mobile-app-to-strengthen-kaaval-karangal-rescue-efforts https://www.thehansindia.com/news/cities/guntur/guntur-efforts-on-to-turn-students-into-job-creators-1157836": 1798687900.9186964,
@@ -31750,8 +31845,8 @@
    ]
   },
   "https://www.thehansindia.com/news/cities/visakhapatnam/doctors-remove-lodged-popcorn-from-a-one-year-old-childs-airway-1158510": {
-   "t": 1798854709.8667495,
-   "n": 1,
+   "t": 1798860288.8792624,
+   "n": 2,
    "items": []
   },
   "https://www.dailythanthi.com/automobile/india-sets-a-new-record-in-vehicle-sales-18-percent-growth-compared-to-the-previous-year": {
@@ -31819,5 +31914,6 @@
   "why": "",
   "one": false,
   "done": true
- }
+ },
+ "films": 1
 }
