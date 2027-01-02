@@ -6038,6 +6038,34 @@
    ],
    "t": 1798863258.9653018,
    "o": 5
+  },
+  {
+   "tk": [
+    "air",
+    "asia",
+    "disruption",
+    "flight",
+    "indigo",
+    "tension",
+    "warn",
+    "west"
+   ],
+   "t": 1798863758.1084247
+  },
+  {
+   "tk": [
+    "air",
+    "airspace",
+    "close",
+    "indigo",
+    "internationa",
+    "iran",
+    "iraq",
+    "israel",
+    "reroute",
+    "strik"
+   ],
+   "t": 1798863758.1084247
   }
  ],
  "drafts": [
@@ -11026,6 +11054,87 @@
    "album": [],
    "sure": true,
    "link": "https://www.instagram.com/reel/DhreSxShaty/"
+  },
+  {
+   "id": "2209226fd8",
+   "v": 4,
+   "t": 1798863758.1085274,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "The Siasat Daily",
+     "OneIndia Tamil"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "West Asia tensions force Air India and IndiGo flight changes",
+    "highlight": [
+     "West Asia tensions",
+     "flight changes"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Air India and IndiGo have warned passengers that international flights may face delays, rerouting, or cancellations due to airspace restrictions in West Asia.\n\nThe airlines issued travel advisories asking travellers to check their flight status before heading to the airport. Iran, Iraq, and Israel have closed their airspace following recent attacks in the region.\n\nTravellers heading abroad are advised to check updates directly on the airline websites before leaving.",
+    "button": "caption",
+    "hashtags": [
+     "#AirIndia",
+     "#IndiGo",
+     "#TravelAdvisory",
+     "#WestAsia",
+     "#India"
+    ],
+    "photo_search": [
+     "Air India airplane",
+     "commercial airliner in flight",
+     "airport terminal departures board"
+    ],
+    "category": "travel",
+    "world": false,
+    "character": "plane",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "low",
+    "sources": [
+     "The Siasat Daily",
+     "OneIndia Tamil"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Boeing 777-337ER - Air India (VT-ALK).JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Boeing_777-337ER_-_Air_India_(VT-ALK).JPG",
+     "lic": "CC BY-SA 3.0",
+     "title": "Boeing 777-337ER - Air India (VT-ALK)",
+     "short": "Eluveitie / CC BY-SA 3.0"
+    },
+    "credit": "Eluveitie, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Boeing_777-337ER_-_Air_India_%28VT-ALK%29.JPG/1280px-Boeing_777-337ER_-_Air_India_%28VT-ALK%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.55,
+     0.52
+    ],
+    "deco": ""
+   },
+   "caption": "Air India and IndiGo have warned passengers that international flights may face delays, rerouting, or cancellations due to airspace restrictions in West Asia.\n\nThe airlines issued travel advisories asking travellers to check their flight status before heading to the airport. Iran, Iraq, and Israel have closed their airspace following recent attacks in the region.\n\nTravellers heading abroad are advised to check updates directly on the airline websites before leaving.\n\n#AirIndia #IndiGo #TravelAdvisory #WestAsia #India\n\nSources: The Siasat Daily, OneIndia Tamil\nFile photo: Eluveitie, CC BY-SA 3.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.siasat.com/air-india-indigo-warn-of-flight-disruptions-amid-west-asia-tensions-3612031/",
+    "https://tamil.oneindia.com/news/international/iran-iraq-and-israel-close-airspace-after-us-israel-strikes-air-india-indigo-reroute-internationa-858137.html"
+   ],
+   "image": "posts/2027-01-02/2209226fd8.jpg",
+   "why": [
+    "sensitive words: attack, iran, israel, killed, missile"
+   ],
+   "msg": 306,
+   "album": []
   }
  ],
  "posted": [
@@ -12363,7 +12472,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 40
+  "2027-01-02": 45
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -15229,6 +15338,13 @@
      "https://telanganatoday.com/indian-air-force-evacuates-1-160-people-from-avalanche-hit-gurez-valley"
     ],
     1798863161.3220553
+   ],
+   [
+    [
+     "https://www.siasat.com/air-india-indigo-warn-of-flight-disruptions-amid-west-asia-tensions-3612031/",
+     "https://tamil.oneindia.com/news/international/iran-iraq-and-israel-close-airspace-after-us-israel-strikes-air-india-indigo-reroute-internationa-858137.html"
+    ],
+    1798863700.474366
    ]
   ],
   "stars": {
@@ -30578,11 +30694,14 @@
    "https://www.ndtv.com/education/swayam-july-2026-semester-exam-admit-card-released-check-direct-link-to-download-12540484#publisher=newsstand https://telanganatoday.com/hyderabad-cybercrime-constable-s-swift-action-helps-recover-stolen-money-in-credit-card-fraud": 1798863163.222838,
    "https://www.goodnewsnetwork.org/lost-in-the-woods-a-hansel-and-gretel-trail-of-hotdogs-brought-a-womans-beloved-dog-home/ https://www.siasat.com/armed-gang-kills-murder-accused-at-nanded-district-court-3611870/": 1798863163.222838,
    "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/ https://www.freepressjournal.in/bhopal/bhopal-welcomes-new-year-2027-with-prayers-festivities-boat-club-and-van-vihar-road-draw-15000-visitors": 1798863163.222838,
-   "https://www.sciencedaily.com/releases/2026/12/261222040400.htm https://www.maalaimalar.com/news/national/possibility-of-two-more-intense-weather-events-in-western-himalayas-region-imd-scientist": 1798863163.222838
+   "https://www.sciencedaily.com/releases/2026/12/261222040400.htm https://www.maalaimalar.com/news/national/possibility-of-two-more-intense-weather-events-in-western-himalayas-region-imd-scientist": 1798863163.222838,
+   "https://www.dailythanthi.com/news/tamilnadu/only-20-days-worth-of-drinking-water-remains-for-chennai-from-the-veeranam-lake https://telanganatoday.com/warming-arabian-sea-waters-threaten-food-supply-for-small-fish-says-incois": 1798863700.474366,
+   "https://www.dailythanthi.com/news/tamilnadu/only-20-days-worth-of-drinking-water-remains-for-chennai-from-the-veeranam-lake https://www.siasat.com/vijay-transfers-his-water-portfolio-amid-drought-opposition-hits-out-3611797/": 1798863700.474366,
+   "https://www.siasat.com/air-india-indigo-warn-of-flight-disruptions-amid-west-asia-tensions-3612031/ https://tamil.oneindia.com/news/international/iran-iraq-and-israel-close-airspace-after-us-israel-strikes-air-india-indigo-reroute-internationa-858137.html": 1798863700.474366
   }
  },
  "desk_ai": {
-  "2027-01-02": 69
+  "2027-01-02": 70
  },
  "found": {
   "https://phys.org/news/2026-12-century-museum-skin-kenya-legendary.html": {
@@ -31529,6 +31648,11 @@
   },
   "https://www.dtnext.in/news/tamilnadu/disability-therapy-centres-in-tamil-nadu-given-three-month-deadline-to-follow-new-norms": {
    "t": 1798863163.9666457,
+   "n": 1,
+   "items": []
+  },
+  "https://www.dailythanthi.com/news/tamilnadu/only-20-days-worth-of-drinking-water-remains-for-chennai-from-the-veeranam-lake": {
+   "t": 1798863700.9757776,
    "n": 1,
    "items": []
   }
