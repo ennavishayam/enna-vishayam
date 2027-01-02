@@ -6769,6 +6769,34 @@
     "warangal"
    ],
    "t": 1798887125.8198276
+  },
+  {
+   "tk": [
+    "arthur",
+    "brazil",
+    "dies",
+    "footballer",
+    "injury",
+    "sale",
+    "train"
+   ],
+   "t": 1798888022.6595232
+  },
+  {
+   "tk": [
+    "arthur",
+    "brazilian",
+    "dies",
+    "footballer",
+    "injury",
+    "sale",
+    "seriou",
+    "sustain",
+    "train",
+    "two",
+    "week"
+   ],
+   "t": 1798888022.6595232
   }
  ],
  "drafts": [
@@ -14297,7 +14325,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 120
+  "2027-01-02": 124
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -32319,6 +32347,11 @@
   },
   "https://www.polimernews.com/districtnews/fir-copies-to-be-provided-to-complainants-within-24-hours-12978904": {
    "t": 1798886769.0286484,
+   "n": 1,
+   "items": []
+  },
+  "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/": {
+   "t": 1798887723.0192537,
    "n": 1,
    "items": []
   }
