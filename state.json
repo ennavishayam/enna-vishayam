@@ -13099,7 +13099,7 @@
    "id": "c34618b1f9",
    "v": 4,
    "t": 1798895899.5378916,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "Deccan Chronicle",
@@ -13175,7 +13175,8 @@
     "AI marked it risky"
    ],
    "msg": 399,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "ce37e45fed",
