@@ -11747,7 +11747,7 @@
    "id": "32cfe3b83f",
    "v": 4,
    "t": 1798874647.9166288,
-   "status": "approved",
+   "status": "publishing",
    "story": {
     "agree": [
      "The Siasat Daily",
@@ -11824,7 +11824,8 @@
     "AI marked it risky"
    ],
    "msg": 327,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "5972c3c385",
