@@ -6557,6 +6557,179 @@
     "trump"
    ],
    "t": 1798885581.3179314
+  },
+  {
+   "tk": [
+    "80",
+    "81",
+    "82",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "8dus",
+    "95",
+    "99",
+    "arabia",
+    "attack",
+    "drone",
+    "embassi",
+    "fire",
+    "iranian",
+    "iraq",
+    "saudi"
+   ],
+   "t": 1798886160.8403609
+  },
+  {
+   "tk": [
+    "arabia",
+    "drone",
+    "embassi",
+    "fire",
+    "gutt",
+    "iran",
+    "iraq",
+    "saudi",
+    "strik"
+   ],
+   "t": 1798886160.8403609
+  },
+  {
+   "tk": [
+    "arabia",
+    "attack",
+    "drone",
+    "embassi",
+    "fire",
+    "iranian",
+    "iraq",
+    "saudi"
+   ],
+   "t": 1798886160.8403609
+  },
+  {
+   "tk": [
+    "arabia",
+    "attack",
+    "diplomatic",
+    "drone",
+    "iran",
+    "iraq",
+    "mission",
+    "retaliat",
+    "saudi"
+   ],
+   "t": 1798886160.8403609
+  },
+  {
+   "tk": [
+    "century",
+    "equal",
+    "fifth",
+    "hazare",
+    "jaiswal",
+    "record",
+    "season",
+    "trophy",
+    "vijay",
+    "yashasvi"
+   ],
+   "t": 1798886439.068929
+  },
+  {
+   "tk": [
+    "again",
+    "century",
+    "hazare",
+    "jaiswal",
+    "trophy",
+    "vijay"
+   ],
+   "t": 1798886439.068929
+  },
+  {
+   "tk": [
+    "ordinary",
+    "politic",
+    "sethupathi",
+    "thing",
+    "vijay"
+   ],
+   "t": 1798886519.3084383
+  },
+  {
+   "tk": [
+    "about",
+    "ambition",
+    "philosophy",
+    "politic",
+    "sethupathi",
+    "vijay"
+   ],
+   "t": 1798886519.3084383
+  },
+  {
+   "tk": [
+    "13",
+    "abuse",
+    "arrest",
+    "girl",
+    "illicit",
+    "kallakurichi",
+    "lover",
+    "mother",
+    "near",
+    "old",
+    "sexual"
+   ],
+   "t": 1798886580.842858
+  },
+  {
+   "tk": [
+    "13",
+    "arrest",
+    "daughter",
+    "harass",
+    "kallakurichi",
+    "lover",
+    "old",
+    "woman"
+   ],
+   "t": 1798886580.842858
+  },
+  {
+   "tk": [
+    "additional",
+    "ajit",
+    "doval",
+    "foreign",
+    "misri",
+    "nsa",
+    "nscs",
+    "return",
+    "secretary",
+    "set",
+    "team",
+    "vikram"
+   ],
+   "t": 1798886697.6105347
+  },
+  {
+   "tk": [
+    "additional",
+    "advisor",
+    "appoint",
+    "foreign",
+    "former",
+    "misri",
+    "national",
+    "secretary",
+    "security",
+    "vikram"
+   ],
+   "t": 1798886697.6105347
   }
  ],
  "drafts": [
@@ -12189,6 +12362,76 @@
    "want_slides": 1,
    "n": 2,
    "ask": 348
+  },
+  {
+   "id": "296861131e",
+   "v": 4,
+   "t": 1798886160.8404965,
+   "status": "needphoto",
+   "story": {
+    "agree": [
+     "NDTV",
+     "Daily Thanthi",
+     "Maalaimalar",
+     "OneIndia Tamil"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "US embassies in Iraq and Saudi Arabia are on fire after attacks",
+    "highlight": [
+     "US embassies",
+     "Iraq and Saudi Arabia"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "US diplomatic missions in Iraq and Saudi Arabia caught fire following drone strikes. The strikes are reported as a retaliatory move by Iran, with tensions rising across the Gulf region.\n\nAir raid sirens were heard across the region through the night as the conflict escalated. One person was killed in Dubai after being hit by debris from an intercepted projectile.",
+    "button": "caption",
+    "hashtags": [
+     "#Iran",
+     "#USA",
+     "#MiddleEast",
+     "#InternationalNews",
+     "#WorldNews"
+    ],
+    "photo_search": [
+     "US Embassy building",
+     "Diplomatic mission building",
+     "Middle East city skyline"
+    ],
+    "category": "india",
+    "world": true,
+    "character": "plane",
+    "mood": "scared",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "NDTV",
+     "Daily Thanthi",
+     "Maalaimalar",
+     "OneIndia Tamil"
+    ],
+    "look": {
+     "character": null,
+     "object": "newspaper",
+     "tone": "serious"
+    }
+   },
+   "caption": "US diplomatic missions in Iraq and Saudi Arabia caught fire following drone strikes. The strikes are reported as a retaliatory move by Iran, with tensions rising across the Gulf region.\n\nAir raid sirens were heard across the region through the night as the conflict escalated. One person was killed in Dubai after being hit by debris from an intercepted projectile.\n\n#Iran #USA #MiddleEast #InternationalNews #WorldNews\n\nSources: NDTV, Daily Thanthi, Maalaimalar, OneIndia Tamil",
+   "links": [
+    "https://www.ndtv.com/world-news/us-embassies-in-iraqs-baghdad-saudi-arabias-riyadh-on-fire-after-iranian-drone-strikes-12541400#publisher=newsstand",
+    "https://www.dailythanthi.com/news/world/drone-attacks-on-us-diplomatic-missions-in-saudi-arabia-and-iraq-iran-retaliates",
+    "https://www.maalaimalar.com/news/world/%E0%AE%88%E0%AE%B0%E0%AE%BE%E0%AE%95%E0%AF%8D-%E0%AE%9A%E0%AE%B5%E0%AF%81%E0%AE%A4%E0%AE%BF-%E0%AE%85%E0%AE%B0%E0%AF%87%E0%AE%AA%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D-%E0%AE%89%E0%AE%B3%E0%AF%8D%E0%AE%B3-%E0%AE%85%E0%AE%AE%E0%AF%86%E0%AE%B0%E0%AE%BF%E0%AE%95%E0%AF%8D%E0%AE%95-%E0%AE%A4%E0%AF%82%E0%AE%A4%E0%AE%B0%E0%AE%95%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-%E0%AE%AE%E0%AF%80%E0%AE%A4%E0%AF%81-%E0%AE%88%E0%AE%B0%E0%AE%BE%E0%AE%A9%E0%AF%8D-%E0%AE%A4%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AE%B2%E0%AF%8Dus-embassies-in-iraq-saudi-arabia-on-fire-after-iranian-drone-attack",
+    "https://tamil.oneindia.com/news/international/us-embassies-in-saudi-arabia-and-iraq-gutted-fire-after-iran-drone-strikes-858233.html"
+   ],
+   "image": "posts/2027-01-02/296861131e.jpg",
+   "why": [],
+   "want_slides": 1,
+   "n": 3,
+   "ask": 355
   }
  ],
  "posted": [
@@ -14015,7 +14258,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 103
+  "2027-01-02": 115
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -14182,7 +14425,7 @@
   "2027-01-02": 13
  },
  "nophoto": {
-  "2027-01-02": 3
+  "2027-01-02": 4
  },
  "tr_ai": {
   "2027-01-02": 2
@@ -32026,8 +32269,8 @@
    "items": []
   },
   "https://www.freepressjournal.in/indore/scary-pair-of-6-foot-long-cobras-found-hiding-beneath-bedroom-floor-tiles-rescue-video-goes-viral": {
-   "t": 1798881078.95007,
-   "n": 1,
+   "t": 1798885941.556407,
+   "n": 2,
    "items": []
   },
   "https://www.maalaimalar.com/news/national/delhi-startup-charges-rs-4500-to-hire-fake-relatives-for-weddings": {
