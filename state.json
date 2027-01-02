@@ -6855,6 +6855,38 @@
     "war"
    ],
    "t": 1798890411.9430473
+  },
+  {
+   "tk": [
+    "2",
+    "again",
+    "break",
+    "farzi",
+    "kapoor",
+    "little",
+    "reveal",
+    "shahid",
+    "should",
+    "small",
+    "space",
+    "start",
+    "take",
+    "taking",
+    "then",
+    "you"
+   ],
+   "t": 1798894026.0526521
+  },
+  {
+   "tk": [
+    "23",
+    "acting",
+    "break",
+    "kapoor",
+    "shahid",
+    "take"
+   ],
+   "t": 1798894026.0526521
   }
  ],
  "drafts": [
@@ -14479,7 +14511,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 139
+  "2027-01-02": 144
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
