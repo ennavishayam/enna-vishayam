@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742544,
+ "offset": 636742546,
  "seen": [
   {
    "tk": [
@@ -11251,7 +11251,7 @@
    "id": "e187851978",
    "v": 4,
    "t": 1798868588.3329837,
-   "status": "waiting",
+   "status": "publishing",
    "story": {
     "agree": [
      "OneIndia",
@@ -11321,7 +11321,8 @@
     "the picture is made by AI"
    ],
    "msg": 323,
-   "album": []
+   "album": [],
+   "sure": true
   },
   {
    "id": "d4ee3f9df1",
@@ -11410,7 +11411,7 @@
    "id": "1df8c123cc",
    "v": 4,
    "t": 1798873897.625961,
-   "status": "waiting",
+   "status": "approved",
    "story": {
     "agree": [
      "The News Minute",
@@ -13071,7 +13072,7 @@
   "gap": 25,
   "taps": {
    "india": [
-    5,
+    6,
     1
    ],
    "tamilnadu": [
@@ -13087,7 +13088,7 @@
     0
    ],
    "money": [
-    5,
+    6,
     1
    ],
    "science": [
