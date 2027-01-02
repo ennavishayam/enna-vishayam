@@ -6887,6 +6887,69 @@
     "take"
    ],
    "t": 1798894026.0526521
+  },
+  {
+   "tk": [
+    "abide",
+    "captain",
+    "decision",
+    "enjoy",
+    "iyer",
+    "return",
+    "shreya",
+    "team",
+    "want"
+   ],
+   "t": 1798894397.3841677
+  },
+  {
+   "tk": [
+    "abide",
+    "call",
+    "captaincy",
+    "enjoy",
+    "iyer",
+    "keen",
+    "return",
+    "team"
+   ],
+   "t": 1798894397.3841677
+  },
+  {
+   "tk": [
+    "2027",
+    "2047",
+    "appeal",
+    "assembly",
+    "bihar",
+    "bjp",
+    "choudhary",
+    "collective",
+    "develop",
+    "effort",
+    "nda",
+    "poll",
+    "samrat",
+    "support",
+    "toward",
+    "urge"
+   ],
+   "t": 1798894418.8186598,
+   "o": 2
+  },
+  {
+   "tk": [
+    "2027",
+    "assembly",
+    "begin",
+    "bjp",
+    "brahmin",
+    "mollify",
+    "outreach",
+    "poll"
+   ],
+   "t": 1798894418.8186598,
+   "o": 2
   }
  ],
  "drafts": [
@@ -14511,7 +14574,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 144
+  "2027-01-02": 149
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
