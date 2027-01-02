@@ -6797,6 +6797,34 @@
     "week"
    ],
    "t": 1798888022.6595232
+  },
+  {
+   "tk": [
+    "again",
+    "attack",
+    "baghdad",
+    "embassi",
+    "flar",
+    "iran",
+    "riyadh",
+    "war"
+   ],
+   "t": 1798888519.2449186
+  },
+  {
+   "tk": [
+    "attack",
+    "baghdad",
+    "conflict",
+    "drone",
+    "embassi",
+    "explosion",
+    "iran",
+    "near",
+    "riyadh",
+    "smoke"
+   ],
+   "t": 1798888519.2449186
   }
  ],
  "drafts": [
@@ -14325,7 +14353,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 124
+  "2027-01-02": 129
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -32352,6 +32380,11 @@
   },
   "https://www.goodnewsnetwork.org/middle-schools-mini-sailboat-project-mr-boat-jangles-completes-197-day-trip-lands-in-england/": {
    "t": 1798887723.0192537,
+   "n": 1,
+   "items": []
+  },
+  "https://www.sciencedaily.com/releases/2026/12/261215010435.htm": {
+   "t": 1798888278.0891757,
    "n": 1,
    "items": []
   }
