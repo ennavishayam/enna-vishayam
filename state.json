@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742524,
+ "offset": 636742526,
  "seen": [
   {
    "tk": [
@@ -12005,7 +12005,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 27
+  "2027-01-02": 28
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -12148,7 +12148,7 @@
   }
  ],
  "chat_ai": {
-  "2027-01-02": 3
+  "2027-01-02": 5
  },
  "nophoto": {
   "2027-01-02": 1
@@ -28696,8 +28696,6 @@
   "n": 0,
   "ok": 1798857146.2703397,
   "asked": {
-   "https://www.oneindia.com/bengaluru/bengaluru-beats-chennai-hyderabad-and-kochi-as-south-indias-top-gateway-for-foreign-tourists-8304563.html https://www.dnaindia.com/india/report-after-kashmir-severe-avalanche-hits-himachal-uttarakhand-roads-closed-tourists-stranded-red-warning-issued-3226184": 1798685476.376182,
-   "https://www.goodnewsnetwork.org/after-coordinating-the-evacuation-of-hundreds-from-sinking-ferry-coast-guards-honored-as-heroes/ https://www.dailythanthi.com/sports/cricket/last-t20-match-south-africa-defeats-india": 1798685476.376182,
    "https://www.dtnext.in/news/sports/railways-return-to-viral-vijay-celebration-inside-tamil-nadus-historic-womens-basketball-gold https://phys.org/news/2026-12-historic-breakthrough-years-telescopes-sweden.html": 1798686117.4111762,
    "https://www.dtnext.in/news/sports/railways-return-to-viral-vijay-celebration-inside-tamil-nadus-historic-womens-basketball-gold https://www.polimernews.com/tamilnadunews/cm-vijay-condoles-the-death-of-a-sailor-from-thoothukudi-12964458": 1798686117.4111762,
    "https://www.dtnext.in/news/sports/railways-return-to-viral-vijay-celebration-inside-tamil-nadus-historic-womens-basketball-gold https://www.deccanherald.com/india/karnataka/gold-in-chitradurga-copper-in-hassan-karnatakas-new-mining-push-4272986": 1798686117.4111762,
@@ -30754,11 +30752,12 @@
    "https://www.sciencedaily.com/releases/2026/12/261222040400.htm https://www.dtnext.in/news/national/isro-invites-scientists-to-explore-cosmic-mysteries-via-xposat": 1798857147.9122865,
    "https://www.dailythanthi.com/news/india/fine-of-rs-3000-for-throwing-stones-at-trains-legal-amendment-comes-into-effect https://telanganatoday.com/president-murmu-gives-assent-to-national-anti-doping-amendment-bill-2026": 1798857996.0077798,
    "https://www.sciencedaily.com/releases/2026/12/261222040400.htm https://www.ndtv.com/world-news/iran-arrests-dozens-over-alleged-links-to-anti-government-protests-12540424#publisher=newsstand": 1798857996.0077798,
-   "https://www.thehansindia.com/news/cities/mahaboobnagar/centres-green-signal-for-brahmos-manufacturing-unit-in-devarakadra-1158504 https://www.deccanherald.com/india/karnataka/rs-2762-cr-against-rs-22400-cr-demand-centres-drought-relief-insult-to-farmers-says-cm-shivakumar-4274942": 1798857996.0077798
+   "https://www.thehansindia.com/news/cities/mahaboobnagar/centres-green-signal-for-brahmos-manufacturing-unit-in-devarakadra-1158504 https://www.deccanherald.com/india/karnataka/rs-2762-cr-against-rs-22400-cr-demand-centres-drought-relief-insult-to-farmers-says-cm-shivakumar-4274942": 1798857996.0077798,
+   "https://www.thehansindia.com/news/cities/mahaboobnagar/centres-green-signal-for-brahmos-manufacturing-unit-in-devarakadra-1158504 https://www.dtnext.in/news/national/centre-revokes-licence-of-malayalam-channel-reporter-due-to-denial-of-security-clearance": 1798858285.8113158
   }
  },
  "desk_ai": {
-  "2027-01-02": 60
+  "2027-01-02": 61
  },
  "found": {
   "https://www.dtnext.in/edit/chronic-pain-may-lock-brain-into-learning-from-punishment-pattern-study-2": {
