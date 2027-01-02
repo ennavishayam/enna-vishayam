@@ -7125,6 +7125,89 @@
     "panel"
    ],
    "t": 1798898638.067965
+  },
+  {
+   "tk": [
+    "launch",
+    "operation",
+    "police",
+    "smile",
+    "telangana",
+    "xiii"
+   ],
+   "t": 1798899758.4954317,
+   "o": 2
+  },
+  {
+   "tk": [
+    "children",
+    "city",
+    "exploit",
+    "future",
+    "launch",
+    "miss",
+    "operation",
+    "rescue",
+    "smile",
+    "xiii"
+   ],
+   "t": 1798899758.4954317,
+   "o": 2
+  },
+  {
+   "tk": [
+    "13",
+    "6",
+    "8",
+    "836",
+    "collect",
+    "collection",
+    "cyberabad",
+    "property",
+    "tax"
+   ],
+   "t": 1798899761.8348293
+  },
+  {
+   "tk": [
+    "836",
+    "cmc",
+    "collect",
+    "list",
+    "property",
+    "serilingampally",
+    "tax",
+    "tops"
+   ],
+   "t": 1798899761.8348293
+  },
+  {
+   "tk": [
+    "aakash",
+    "chopra",
+    "home",
+    "kohli",
+    "last",
+    "odis",
+    "rohit",
+    "seri",
+    "zimbabwe"
+   ],
+   "t": 1798899858.566021
+  },
+  {
+   "tk": [
+    "aakash",
+    "chance",
+    "chopra",
+    "ind",
+    "kohli",
+    "last",
+    "rohit",
+    "seri",
+    "zim"
+   ],
+   "t": 1798899858.566021
   }
  ],
  "drafts": [
@@ -13093,6 +13176,89 @@
    ],
    "msg": 399,
    "album": []
+  },
+  {
+   "id": "ce37e45fed",
+   "v": 4,
+   "t": 1798899858.5661287,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Telangana Today",
+     "Deccan Chronicle"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "India vs Zimbabwe ODIs might be Kohli and Rohit's last home games",
+    "highlight": [
+     "India vs Zimbabwe ODIs",
+     "Kohli and Rohit"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "Former cricketer Aakash Chopra says the India vs Zimbabwe ODI series starting in Kolkata might be the last time fans see Virat Kohli and Rohit Sharma play international cricket at home.\n\nRohit Sharma will feature in his 300th ODI match at Eden Gardens. Both Rohit and Kohli scored centuries during their recent series against Sri Lanka.\n\nThis three-match series is India's final ODI assignment before June. Ishan Kishan and Ruturaj Gaikwad are also in the squad for the series.",
+    "button": "caption",
+    "hashtags": [
+     "#INDvsZIM",
+     "#RohitSharma",
+     "#ViratKohli",
+     "#Cricket",
+     "#India"
+    ],
+    "category": "sports",
+    "world": false,
+    "photo_search": [
+     "Eden Gardens Kolkata",
+     "cricket stadium India",
+     "cricket match"
+    ],
+    "character": "cricket",
+    "mood": "sad",
+    "effect": "none",
+    "count": 1,
+    "line": "Home game mudiyapogudha",
+    "risk": "low",
+    "sources": [
+     "Telangana Today",
+     "Deccan Chronicle"
+    ],
+    "look": {
+     "character": "cricket",
+     "mood": "sad",
+     "effect": "none",
+     "count": 1,
+     "bg": "sky"
+    },
+    "photo": {
+     "id": "o:248bca8c-7fc8-4b9d-8db8-49c96d32f7dc",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=99620877",
+     "lic": "CC BY-SA 4.0",
+     "title": "Eden Garden Stadium Kolkata MB01",
+     "short": "Marajozkee / CC BY-SA 4.0"
+    },
+    "credit": "Marajozkee, CC BY-SA 4.0, Wikimedia (cropped)",
+    "src": {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Eden_Garden_Stadium_Kolkata_MB01.jpg"
+    },
+    "focus": [
+     0.54,
+     0.58
+    ],
+    "deco": ""
+   },
+   "caption": "Former cricketer Aakash Chopra says the India vs Zimbabwe ODI series starting in Kolkata might be the last time fans see Virat Kohli and Rohit Sharma play international cricket at home.\n\nRohit Sharma will feature in his 300th ODI match at Eden Gardens. Both Rohit and Kohli scored centuries during their recent series against Sri Lanka.\n\nThis three-match series is India's final ODI assignment before June. Ishan Kishan and Ruturaj Gaikwad are also in the squad for the series.\n\n#INDvsZIM #RohitSharma #ViratKohli #Cricket #India\n\nSources: Telangana Today, Deccan Chronicle\nFile photo: Marajozkee, CC BY-SA 4.0, Wikimedia (cropped)",
+   "links": [
+    "https://telanganatoday.com/ind-vs-zim-aakash-chopra-says-series-could-be-last-chance-to-watch-kohli-rohit-in-india",
+    "https://www.deccanchronicle.com/sports/cricket/zimbabwe-odis-could-be-kohli-rohits-last-home-series-aakash-chopra-2019442"
+   ],
+   "image": "posts/2027-01-02/ce37e45fed.jpg",
+   "why": [
+    "sensitive words: border"
+   ],
+   "msg": 408,
+   "album": []
   }
  ],
  "posted": [
@@ -15127,7 +15293,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 166
+  "2027-01-02": 176
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
@@ -32476,6 +32642,11 @@
   },
   "https://phys.org/news/2026-12-early-farmers-spain-stone-blades.html": {
    "t": 1798893103.024526,
+   "n": 1,
+   "items": []
+  },
+  "https://www.goodnewsnetwork.org/teaching-himself-passionate-teen-leads-effort-to-repair-towns-136-year-old-church-organ/": {
+   "t": 1798899680.1356263,
    "n": 1,
    "items": []
   }
