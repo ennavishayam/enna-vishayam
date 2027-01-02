@@ -6950,6 +6950,69 @@
    ],
    "t": 1798894418.8186598,
    "o": 2
+  },
+  {
+   "tk": [
+    "2027",
+    "asses",
+    "both",
+    "combination",
+    "cup",
+    "first",
+    "odi",
+    "side",
+    "take",
+    "world",
+    "zimbabwe"
+   ],
+   "t": 1798895067.8535705,
+   "o": 2
+  },
+  {
+   "tk": [
+    "first",
+    "kolkatta",
+    "meet",
+    "odi",
+    "zimbabwe"
+   ],
+   "t": 1798895067.8535705,
+   "o": 2
+  },
+  {
+   "tk": [
+    "arrest",
+    "caught",
+    "dadar",
+    "hang",
+    "local",
+    "moving",
+    "mumbai",
+    "national",
+    "rpf",
+    "russian",
+    "train",
+    "two"
+   ],
+   "t": 1798895081.1932309
+  },
+  {
+   "tk": [
+    "2",
+    "apprehend",
+    "buffer",
+    "caught",
+    "dadar",
+    "hang",
+    "local",
+    "moving",
+    "national",
+    "rpf",
+    "russian",
+    "train",
+    "virar"
+   ],
+   "t": 1798895081.1932309
   }
  ],
  "drafts": [
@@ -12748,6 +12811,88 @@
    ],
    "msg": 361,
    "album": []
+  },
+  {
+   "id": "c50f48e5ce",
+   "v": 4,
+   "t": 1798895081.193325,
+   "status": "waiting",
+   "story": {
+    "agree": [
+     "Free Press Journal",
+     "DNA India"
+    ],
+    "conflict": "",
+    "worth_posting": true,
+    "headline": "Two Russian tourists reportedly caught hanging from a moving local train",
+    "highlight": [
+     "Two Russian tourists",
+     "moving local train"
+    ],
+    "figure": "",
+    "figure_label": "",
+    "impact": "",
+    "person": "",
+    "caption": "The duo was reportedly filming a stunt while the train was moving. Officers apprehended them when the train reached Dadar station.\n\nPolice are investigating the incident.",
+    "button": "caption",
+    "hashtags": [
+     "#Mumbai",
+     "#MumbaiLocal",
+     "#TrainStunt",
+     "#Maharashtra",
+     "#India"
+    ],
+    "photo_search": [
+     "Mumbai local train",
+     "Dadar railway station",
+     "Indian Railways train"
+    ],
+    "category": "safety",
+    "world": false,
+    "character": "train",
+    "mood": "shocked",
+    "effect": "alert",
+    "count": 1,
+    "line": "",
+    "risk": "high",
+    "sources": [
+     "Free Press Journal",
+     "DNA India"
+    ],
+    "look": {
+     "character": null,
+     "object": "gavel",
+     "tone": "serious"
+    },
+    "photo": {
+     "id": "c:File:Mumbai Local Train passing.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mumbai_Local_Train_passing.jpg",
+     "lic": "CC BY-SA 4.0",
+     "title": "Mumbai Local Train passing",
+     "short": "Pratishkhedekar / CC BY-SA 4.0"
+    },
+    "credit": "Pratishkhedekar, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+    "src": {
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Mumbai_Local_Train_passing.jpg/1280px-Mumbai_Local_Train_passing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    "focus": [
+     0.55,
+     0.46
+    ],
+    "deco": ""
+   },
+   "caption": "The duo was reportedly filming a stunt while the train was moving. Officers apprehended them when the train reached Dadar station.\n\nPolice are investigating the incident.\n\n#Mumbai #MumbaiLocal #TrainStunt #Maharashtra #India\n\nSources: Free Press Journal, DNA India\nFile photo: Pratishkhedekar, CC BY-SA 4.0, Wikimedia Commons (cropped)",
+   "links": [
+    "https://www.freepressjournal.in/mumbai/video-2-russian-nationals-caught-hanging-from-buffer-of-moving-virar-local-train-apprehended-by-rpf-at-dadar-mumbai-news",
+    "https://www.dnaindia.com/india/report-two-russian-nationals-caught-hanging-from-moving-mumbai-local-train-arrested-by-rpf-at-dadar-3226296"
+   ],
+   "image": "posts/2027-01-02/c50f48e5ce.jpg",
+   "why": [
+    "sensitive words: arrested",
+    "AI marked it risky"
+   ],
+   "msg": 363,
+   "album": []
   }
  ],
  "posted": [
@@ -14574,7 +14719,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 149
+  "2027-01-02": 157
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
