@@ -1,7 +1,7 @@
 {
  "mode": "review",
  "stopped": false,
- "offset": 636742526,
+ "offset": 636742527,
  "seen": [
   {
    "tk": [
@@ -10693,7 +10693,7 @@
    "id": "d7c0154c82",
    "v": 4,
    "t": 1798857374.855916,
-   "status": "needphoto",
+   "status": "expired",
    "story": {
     "agree": [
      "The Hindu",
@@ -12005,7 +12005,7 @@
   }
  ],
  "ai": {
-  "2027-01-02": 28
+  "2027-01-02": 30
  },
  "digest": "2027-01-01",
  "warned": "2026-12-31",
